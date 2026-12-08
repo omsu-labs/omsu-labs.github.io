@@ -32,6 +32,7 @@ p { margin: 0 0 1em; }
 .top .wrap { display: flex; align-items: center; gap: 14px; height: 66px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 1.25rem; white-space: nowrap; }
 .brand svg { width: 40px; height: 40px; flex: none; }
+.brand svg.wordmark { width: auto; height: 38px; }
 .nav { display: flex; gap: 4px; margin-left: auto; align-items: center; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 800; padding: 8px 12px; border-radius: 999px; }
 .nav a:hover { background: var(--pinkL); }
