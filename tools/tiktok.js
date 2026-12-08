@@ -1,0 +1,112 @@
+// TikTok / Reels / Shorts için dikey (1080x1920) kısa videolar kaydeder: oyunun kendi görüntüsü VE kendi sesi.
+// Kullanım: PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/tiktok.js [video-adı ...]
+// Çıktı: tmp/tiktok/<ad>/kareler (jpg) + <ad>.wav. Sonra: sh tools/tiktok-isle.sh  → tmp/tiktok/<ad>.mp4
+//
+// Nasıl çalışır:
+// - Sahte saat: oyun zamanı kare kare ilerletilir, her kare çekilir (akıcı 30 kare/sn, bilgisayar yavaş olsa bile).
+// - Ses: oyun sesleri cihazda üretiliyor (Web Audio). Gerçek ses kartı yerine "çevrim dışı" bir ses bağlamı veriyoruz,
+//   saatini sahte saate bağlıyoruz; kayıt bitince bütün ses tek seferde WAV olarak üretilir. Böylece ses görüntüyle birebir eşleşir.
+// - Yazılar (kanca, kapanış kartı) sayfaya geçici olarak eklenir; oyunun dosyası değişmez.
+const { chromium } = require("playwright");
+const path = require("path"), fs = require("fs");
+const PATI = path.resolve(process.env.PATI || path.join(__dirname, "..", "..", "pati-yolu"));
+const FILE = "file://" + path.join(PATI, "index.html");
+const OUT = path.join(__dirname, "..", "tmp", "tiktok"); fs.mkdirSync(OUT, { recursive: true });
+const ONLY = process.argv.slice(2);
+const W = 360, H = 640, DPR = 3, FPS = 30, AUDIO_SEC = 50;
+const ICON = "data:image/png;base64," + fs.readFileSync(path.join(PATI, "assets", "icon-512.png")).toString("base64");
+
+const SAVE = (lang, best, extra = {}) => JSON.stringify(Object.assign({ v: 7, lang, best, treats: 180, birthYear: 1990, sound: true, music: true, vibrate: false,
+  sfxVol: 80, musicVol: 55, seenRegion: 9, stars: Object.fromEntries(Array.from({ length: best - 1 }, (_, i) => [i + 1, 3])), login: { last: 999999, n: 3 },
+  daily: { last: 999999, streak: 4, days: 6, best: 4 }, story: { seen: [0, 10, 30, 60, 90, 120] }, coach: { seen: ["hint", "lantern", "trail"] },
+  helpers: { trail: 2, lantern: 2, gift: { trail: 1, lantern: 1 } } }, extra));
+
+// sayfaya eklenen yardımcılar: dokunuş halkası, kanca yazısı, kapanış kartı, sahte-saatli ses
+const INIT = `(() => {
+  window.__tap = (x, y) => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:99999;pointer-events:none;left:' + (x - 22) + 'px;top:' + (y - 22) + 'px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(61,44,30,.55);transition:transform .35s ease-out,opacity .35s ease-out'; document.body.appendChild(d); requestAnimationFrame(() => { d.style.transform = 'scale(1.5)'; d.style.opacity = '0' }); setTimeout(() => d.remove(), 450) };
+  window.__cap = (txt, top) => { let d = document.getElementById('__cap'); if (!txt) { if (d) { d.style.opacity = 0; d.style.transform = 'translateX(-50%) scale(.9)'; } return; }
+    if (!d) { d = document.createElement('div'); d.id = '__cap'; document.body.appendChild(d); }
+    d.style.cssText = 'position:fixed;z-index:99998;pointer-events:none;left:50%;top:' + (top || 13) + '%;transform:translateX(-50%) scale(.85);opacity:0;width:86%;text-align:center;font:900 27px/1.15 "Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff;background:rgba(61,44,30,.82);border:3px solid #fff;border-radius:22px;padding:12px 14px;box-shadow:0 6px 0 rgba(61,44,30,.35);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s';
+    d.textContent = txt; requestAnimationFrame(() => { d.style.opacity = 1; d.style.transform = 'translateX(-50%) scale(1)'; }); };
+  window.__end = (l1, l2, l3) => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#bfe9cf,#8fd3a8);opacity:0;transition:opacity .35s;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#3d2c1e;text-align:center;padding:0 30px;padding-bottom:90px';
+    d.innerHTML = '<img src="${ICON}" style="width:150px;height:150px;border-radius:34px;border:4px solid #3d2c1e;box-shadow:0 8px 0 rgba(61,44,30,.3);transform:scale(.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1)"><div style="font-weight:900;font-size:36px;margin-top:10px">' + l1 + '</div><div style="font-weight:800;font-size:21px">' + l2 + '</div><div style="font-weight:700;font-size:17px;background:#fff;border:3px solid #3d2c1e;border-radius:16px;padding:8px 14px;margin-top:8px">' + l3 + '</div>';
+    document.body.appendChild(d); requestAnimationFrame(() => { d.style.opacity = 1; d.querySelector('img').style.transform = 'scale(1)'; }); };
+  // ses: gerçek ses kartı yerine çevrim dışı bağlam; saati sahte saate bağlı
+  const Off = window.OfflineAudioContext;
+  function Fake() { const ctx = new Off(2, 44100 * ${AUDIO_SEC}, 44100), t0 = performance.now();
+    Object.defineProperty(ctx, 'currentTime', { get: () => (performance.now() - t0) / 1000 });
+    Object.defineProperty(ctx, 'state', { get: () => 'running' }); ctx.resume = () => Promise.resolve();
+    window.__ac = { ctx, t0 }; return ctx; }
+  window.AudioContext = Fake; window.webkitAudioContext = Fake;
+})();`;
+
+async function tap(p, x, y, wait = 380) { await p.evaluate(([x, y]) => window.__tap(x, y), [x, y]); await p.mouse.click(x, y); await p.step(wait); }
+// bölümdeki yanlış karoları gerçek dokunuşlarla çevirir
+async function tapsToSolve(p) {
+  return p.evaluate(() => { const r = cv.getBoundingClientRect(), out = [];
+    for (const [rr, cc] of L.path) { const t = L.grid[rr][cc]; if (FIXED[t.type]) continue; let k = 0;
+      const save0 = t.k; while (maskOf(t) !== t.sol && k < 4) { t.k++; k++; } t.k = save0; L._tr = null;
+      const [x, y] = cellCenter(rr, cc); for (let i = 0; i < (k % 4); i++) out.push([r.left + x, r.top + y]); }
+    return out; });
+}
+async function solve(p, wait) { for (const [x, y] of await tapsToSolve(p)) await tap(p, x, y, wait); }
+const go = (p, l) => p.evaluate(l => { hideAll(); startLevel(l); toast = () => {}; }, l);   // bölüm kartı olmadan doğrudan bölüm
+
+// Her video: lang, kayıt (save), adımlar. Süreler milisaniye.
+const VIDEOS = {
+  // 1) "Çözebilir misin?" — bulmaca önce dağınık görünür, sonra çözülür, dost eve koşar
+  "1-cozebilir-misin": { best: 28, run: async p => {
+    await go(p, 27); await p.evaluate(() => __cap("Can you get " + L.pet.en + " home?")); await p.step(2600);
+    const n = (await tapsToSolve(p)).length; await p.evaluate(n => __cap(n + " taps. That's all."), n); await p.step(900);
+    await p.evaluate(() => __cap(null)); await solve(p, 360); await p.step(4300);
+    await p.evaluate(() => __end("Homeward Tails", "a cozy path puzzle", "Coming soon to Google Play")); await p.step(2600); } },
+  // 2) Hikaye: Fırtınalı gece → ilk bölüm
+  "2-firtinali-gece": { best: 1, extra: { story: { seen: [] } }, run: async p => {
+    await p.evaluate(() => { toast = () => {}; document.getElementById("bPlay").click(); }); await p.step(400);
+    await p.evaluate(() => __cap("One stormy night...", 9)); await p.step(2200); await p.evaluate(() => __cap(null)); await p.step(9200); await p.evaluate(() => __cap("...so they fixed them. One tile at a time.", 9)); await solve(p, 520);
+    await p.evaluate(() => __cap(null)); await p.step(4000);
+    await p.evaluate(() => __end("Homeward Tails", "a cozy story puzzle", "Coming soon to Google Play")); await p.step(2600); } },
+  // 3) Rüzgâr (at) lunaparka gidiyor (bölüm 83: gerçekten atın bölümü ve varış yeri lunapark)
+  "3-ruzgar-lunapark": { best: 83, run: async p => {
+    await go(p, 83); await p.evaluate(() => __cap("Breezy wants to go to the fair")); await p.step(2400);
+    await p.evaluate(() => __cap(null)); await solve(p, 330); await p.step(5200);
+    await p.evaluate(() => __end("Homeward Tails", "turn the tiles, bring them home", "Coming soon to Google Play")); await p.step(2600); } },
+  // 4) Sesi aç: dört bölgede art arda çözümler (rahatlatıcı, ASMR havası)
+  "4-sesi-ac": { best: 100, run: async p => {
+    for (const [l, cap] of [[6, null], [37, null], [91, "Which world is your favorite?"]]) {
+      await go(p, l); if (l === 6) await p.evaluate(() => __cap("Sound on. Relax.")); await p.step(400); if (cap) await p.evaluate(c => __cap(c), cap); else if (l === 37) await p.evaluate(() => __cap(null));
+      await solve(p, 240); await p.step(l === 91 ? 3200 : 1900); }
+    await p.evaluate(() => __cap(null));
+    await p.evaluate(() => __end("Homeward Tails", "cozy puzzles, 4 worlds", "Coming soon to Google Play")); await p.step(2600); } },
+};
+
+(async () => {
+  const b = await chromium.launch();
+  for (const [name, V] of Object.entries(VIDEOS)) {
+    if (ONLY.length && !ONLY.includes(name)) continue;
+    const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+    const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, locale: "en-US", hasTouch: false });
+    const p = await ctx.newPage(); p.on("pageerror", e => console.log("HATA: " + e.message));
+    await p.addInitScript(s => localStorage.setItem("patiyolu_v1", s), SAVE("en", V.best, V.extra)); await p.addInitScript(INIT);
+    await p.clock.install(); await p.goto(FILE); await p.clock.runFor(3600); await p.waitForTimeout(200);
+    // sahte saatte rAF'nin verdiği zaman performance.now() ile aynı değil; hikaye sahneleri buna bakıyor, eşitle
+    await p.evaluate(() => { const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => raf(() => f(performance.now())); });
+    await p.evaluate(() => { audio(); hideToast(); });   // ses bağlamını şimdi kur (zaman çizelgesi buradan başlar)
+    const recStart = await p.evaluate(() => performance.now() - window.__ac.t0);
+    let n = 0;
+    p.step = async ms => { for (let t = 0; t < ms; t += 1000 / FPS) { await p.clock.runFor(1000 / FPS);
+      await p.screenshot({ path: path.join(dir, String(n++).padStart(5, "0") + ".jpg"), type: "jpeg", quality: 92 }); } };
+    await V.run(p);
+    // ses: kayıt boyunca planlanan bütün notaları tek seferde üret, 16 bit WAV olarak al
+    const wav = await p.evaluate(async () => { const buf = await window.__ac.ctx.startRendering(), L0 = buf.getChannelData(0), R0 = buf.getChannelData(1), n = buf.length;
+      const ab = new ArrayBuffer(44 + n * 4), v = new DataView(ab), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+      w(0, "RIFF"); v.setUint32(4, 36 + n * 4, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 2, true);
+      v.setUint32(24, 44100, true); v.setUint32(28, 44100 * 4, true); v.setUint16(32, 4, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 4, true);
+      for (let i = 0; i < n; i++) { v.setInt16(44 + i * 4, Math.max(-1, Math.min(1, L0[i])) * 32767, true); v.setInt16(46 + i * 4, Math.max(-1, Math.min(1, R0[i])) * 32767, true); }
+      let s = "", u = new Uint8Array(ab); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); });
+    fs.writeFileSync(path.join(OUT, name + ".wav"), Buffer.from(wav, "base64"));
+    fs.writeFileSync(path.join(OUT, name + ".json"), JSON.stringify({ frames: n, fps: FPS, audioStart: recStart / 1000 }));
+    await ctx.close(); console.log("kaydedildi", name, n, "kare", (n / FPS).toFixed(1), "sn, ses başlangıcı", (recStart / 1000).toFixed(2));
+  }
+  await b.close();
+})();
