@@ -11,10 +11,10 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;background:linear-gradie
 </style></head><body><div class="h"></div><div class="t"><div class="b">${icon}</div><h1>${title}</h1><p>${sub}</p></div>
 <div class="p">${pets.map(i => `<img src="${A}img/dostlar/${i}.webp">`).join("")}</div></body></html>`;
 const OG = {
-  "studio-en": ["Small games with big hearts.", "Cozy games and apps for kids and grown-ups.", `${svg}<span>Omsu Labs</span>`, [1, 6, 3]],
-  "studio-tr": ["Küçük oyunlar, kocaman kalpler.", "Çocuklar ve büyükler için sevimli oyunlar.", `${svg}<span>Omsu Labs</span>`, [1, 6, 3]],
-  "homewardtails-en": ["Turn the path. Bring them home.", "A cozy puzzle. Play free in your browser.", `<img src="${A}img/homewardtails-icon.webp"><span>Homeward Tails</span>`, [2, 12, 9]],
-  "homewardtails-tr": ["Yolu çevir, dostunu evine ulaştır.", "Sevimli bir bulmaca. Tarayıcıda ücretsiz oyna.", `<img src="${A}img/homewardtails-icon.webp"><span>Pati Yolu</span>`, [2, 12, 9]],
+  "studio-en": ["Small games with big hearts.", "Cozy, relaxing games for everyone.", `${svg}<span>Omsu Labs</span>`, [1, 6, 3]],
+  "studio-tr": ["Küçük oyunlar, kocaman kalpler.", "Herkes için sevimli, rahatlatıcı oyunlar.", `${svg}<span>Omsu Labs</span>`, [1, 6, 3]],
+  "homewardtails-en": ["Turn the path. Bring them home.", "A cozy, satisfying puzzle. Play free in your browser.", `<img src="${A}img/homewardtails-icon.webp"><span>Homeward Tails</span>`, [2, 12, 9]],
+  "homewardtails-tr": ["Yolu çevir, dostunu evine ulaştır.", "Keyifli bir bulmaca. Tarayıcıda ücretsiz oyna.", `<img src="${A}img/homewardtails-icon.webp"><span>Pati Yolu</span>`, [2, 12, 9]],
 };
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
