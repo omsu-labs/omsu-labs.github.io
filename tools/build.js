@@ -189,9 +189,9 @@ function head(L, o) {
 <meta property="og:url" content="${alt(L, o.paths)}">
 <meta property="og:locale" content="${L === "tr" ? "tr_TR" : "en_US"}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${o.up}assets/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="${o.up}assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="${o.up}assets/img/apple-touch-icon.png">
+<link rel="icon" href="${o.up}assets/img/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="${o.up}assets/img/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${o.up}assets/img/apple-touch-icon.png?v=2">
 <link rel="stylesheet" href="${o.up}assets/css/site.css?v=${V}">
 ${o.extraHead || ""}</head>
 <body>
