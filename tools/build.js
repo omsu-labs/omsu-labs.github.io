@@ -4,7 +4,7 @@
 // Dokunulmayanlar: homewardtails/privacy/ ve homewardtails/gizlilik/ (Play formlarında kayıtlı adresler, asla taşınmaz).
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), SITE = "https://omsu-labs.github.io";
-const V = "5";   // css/js önbellek sürümü: stil değişince artır
+const V = "6";   // css/js önbellek sürümü: stil değişince artır
 const PETS = JSON.parse(fs.readFileSync(path.join(__dirname, "dostlar.json"), "utf8"));
 const EMAIL = "omsulabs@gmail.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
