@@ -10,7 +10,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--font); }
-img, video { max-width: 100%; display: block; }
+img, video { max-width: 100%; height: auto; display: block; }
 a { color: #c2406f; text-underline-offset: 3px; }
 a:hover { color: var(--ink); }
 :focus-visible { outline: 4px solid var(--lilac); outline-offset: 3px; border-radius: 10px; }
@@ -65,7 +65,7 @@ section { padding: 72px 0; position: relative; }
 .kicker { display: inline-block; font-weight: 900; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: #c2406f; margin-bottom: .6em; }
 
 /* ---------- açılış ---------- */
-.hero { padding: 56px 0 24px; }
+.hero { padding: 56px 0 24px; overflow-x: clip; }
 .hero .grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
 @media (max-width: 860px) { .hero .grid { grid-template-columns: 1fr; text-align: center; } .hero .btns { justify-content: center; } .hero .lead { margin-left: auto; margin-right: auto; } .hero .chips { justify-content: center; } }
 .hero h1 .hl { background: linear-gradient(transparent 62%, var(--sun) 62%); padding: 0 .1em; }
@@ -123,7 +123,7 @@ section { padding: 72px 0; position: relative; }
 .friends { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; list-style: none; padding: 0; margin: 30px 0 0; }
 @media (max-width: 900px) { .friends { grid-template-columns: repeat(4, 1fr); } }
 .friends li { text-align: center; }
-.friends button { all: unset; cursor: pointer; display: block; width: 100%; border-radius: 18px; padding: 8px 4px 6px; transition: transform .15s, background .15s; }
+.friends button { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; border-radius: 18px; padding: 8px 4px 6px; transition: transform .15s, background .15s; }
 .friends button:hover, .friends button:focus-visible, .friends button[aria-pressed="true"] { background: rgba(255,255,255,.8); transform: translateY(-4px); }
 .friends img { width: 100%; max-width: 110px; margin: 0 auto; }
 .friends b { display: block; font-weight: 900; margin-top: 4px; }
@@ -177,3 +177,46 @@ footer .small { margin-top: 30px; opacity: .75; font-size: .85rem; }
 .vplay { position: absolute; inset: 0; margin: auto; width: 70px; height: 70px; border-radius: 50%; border: var(--line); background: var(--orange); box-shadow: var(--pop); cursor: pointer; display: none; }
 .vplay::after { content: ""; position: absolute; left: 26px; top: 19px; border-left: 22px solid var(--ink); border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
 .vwrap.paused .vplay { display: block; }
+
+/* ---------- telefon düzeltmeleri ---------- */
+.nav a { white-space: nowrap; }
+.two > *, .feature > *, .hero .grid > * { min-width: 0; }
+.facts dd, .dl a { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .nav a.keep { background: var(--orange); border: var(--line); padding: 4px 14px; box-shadow: 0 3px 0 var(--ink); }
+}
+@media (max-width: 860px) {
+  .gameTitle { flex-direction: column; gap: 10px; text-align: center; }
+  .gameTitle img { width: 72px; height: 72px; }
+}
+@media (max-width: 600px) {
+  section { padding: 52px 0; }
+  .hero { padding: 36px 0 20px; }
+  .wrap { padding: 0 16px; }
+  .lead { font-size: 1.08rem; }
+  .card { padding: 20px; }
+  .feature { padding: 22px 18px; gap: 26px; }
+  .feature .phone { width: min(250px, 100%); }
+  .dashed img { width: 80px; }
+  .two { gap: 18px; }
+  .friends { gap: 6px; }
+  .friends b { font-size: .92rem; }
+  .clips { gap: 34px; }
+  footer ul a, footer p a { display: inline-block; padding: 5px 0; }
+  .dl a { display: inline-block; padding: 4px 0; }
+}
+@media (max-width: 400px) {
+  .facts { gap: 6px 14px; }
+  .top .wrap { gap: 8px; }
+  .brand svg.wordmark { height: 30px; }
+  .nav .lang { margin-left: 2px; padding: 3px 10px; }
+  .btn { padding: 12px 16px 11px; font-size: 1rem; }
+  .btn.go { font-size: 1.06rem; }
+  .btns { gap: 12px; }
+}
+@media (max-width: 340px) { .friends { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 370px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: 10px; } }
+/* tablette tek sütunda: tavşan ve köpek telefonun yanında dursun, kenara kaçmasın */
+@media (max-width: 860px) { .heroArt { max-width: 400px; margin: 0 auto; } }
+/* bilgisayarda ekran görüntüleri yana kaydırmadan, iki sıra halinde hepsi görünsün */
+@media (min-width: 900px) { .shots { display: grid; grid-template-columns: repeat(3, 230px); justify-content: center; gap: 26px; overflow: visible; margin: 24px 0 0; padding: 10px 0 24px; } }
