@@ -1,5 +1,29 @@
 # Omsu Labs
 
-Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/
+Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına giren her şey birkaç dakikada yayında olur.
 
-- `homewardtails/gizlilik/` ve `homewardtails/privacy/`: Homeward Tails gizlilik politikası (kaynak: pati-yolu deposu `docs/gizlilik-politikasi.md`).
+## Sayfalar
+| Adres | Ne |
+|---|---|
+| `/` ve `/tr/` | Stüdyo ana sayfası (İngilizce / Türkçe). Türkçe tarayıcı ilk ziyarette `/tr/`'ye yönlenir. |
+| `/homewardtails/` ve `/homewardtails/tr/` | Homeward Tails (Pati Yolu) tanıtım sayfası: kesitler, dostlar, özellikler, ebeveynler, Ana Ekran'a ekleme, SSS, basın kiti |
+| `/homewardtails/play/` | Oyunun web sürümü. Telefona "uygulama gibi" eklenebilir (PWA), internetsiz çalışır. **Bu adres asla değişmemeli:** web oyuncularının kaydı bu adrese bağlı. |
+| `/homewardtails/privacy/` ve `/homewardtails/gizlilik/` | Gizlilik politikası. **Play formlarında kayıtlı, asla taşınmaz.** Kaynak: pati-yolu `docs/gizlilik-politikasi.md` |
+| `/homewardtails/presskit/` | Basın kiti (zip, ikon, afiş) |
+
+## Kurallar
+- Çerez yok, ölçüm/izleme yok, dış kaynak (yazı tipi, kütüphane, CDN) yok. Kitle çocuk da içeriyor.
+- Google Play rozeti mağaza sayfası açılınca eklenecek (resmi rozet sadece gerçek bağlantıyla ve değiştirilmeden kullanılabiliyor). O zamana kadar "Yakında Google Play'de" yazısı var.
+- Metinler `tools/build.js` içinde (TR + EN). HTML dosyalarını elle düzenleme, build ile üret.
+
+## Araçlar (oyun deposu yanında: `../pati-yolu`)
+```
+node tools/build.js                                        # sayfaları üret
+PATI=../pati-yolu node tools/oyunu-guncelle.js             # oyunun yeni sürümünü /homewardtails/play/'e kopyala (oyun her güncellendiğinde)
+PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/kayit.js && sh tools/kesit-isle.sh   # oyundan kesitleri yeniden kaydet
+PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/dostlar.js                          # 16 dostun görselleri (sonra webp'ye çevrilir, bkz. aşağı)
+NODE_PATH=$(npm root -g) node tools/gorseller.js           # paylaşım görselleri (og-*.png) ve küçük ikonlar
+sh tools/basin-kiti.sh                                     # basın kiti zip
+NODE_PATH=$(npm root -g) node tools/ekran.js               # tüm sayfaların ekran görüntüsü + hata kontrolü (tmp/ekran/)
+```
+`tmp/` klasörü depoya girmez.

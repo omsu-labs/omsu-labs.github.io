@@ -1,0 +1,47 @@
+// Oyunun web sürümünü siteye kopyalar ve "uygulama gibi yükle" (PWA) parçalarını ekler. Oyunun kendi dosyası değişmez.
+// Kullanım: PATI=../pati-yolu node tools/oyunu-guncelle.js   (oyun her güncellendiğinde çalıştır, sonra commit)
+// Not: oyuncunun kaydı tarayıcıda (localStorage "patiyolu_v1") durur; bu adres (omsu-labs.github.io/homewardtails/play/) hiç değişmemeli,
+// yoksa web oyuncularının ilerlemesi yeni adreste görünmez.
+const fs = require("fs"), path = require("path"), crypto = require("crypto"), { execFileSync } = require("child_process");
+const PATI = path.resolve(process.env.PATI || path.join(__dirname, "..", "..", "pati-yolu"));
+const OUT = path.join(__dirname, "..", "homewardtails", "play"); fs.mkdirSync(OUT, { recursive: true });
+let html = fs.readFileSync(path.join(PATI, "index.html"), "utf8");
+const ver = crypto.createHash("sha1").update(html).digest("hex").slice(0, 10);
+let commit = ""; try { commit = execFileSync("git", ["-C", PATI, "rev-parse", "--short", "HEAD"]).toString().trim(); } catch (e) {}
+const HEAD = `<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<meta name="description" content="Homeward Tails (Pati Yolu): turn the path tiles and bring cute friends home. A cozy puzzle by Omsu Labs.">
+<script>/* iPhone Ana Ekran adı: Türkçe cihazda "Pati Yolu", diğerlerinde "Homeward Tails" */
+if (!/^tr\\b/i.test(navigator.language || "")) { var m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m) m.content = "Homeward Tails"; }</script>
+`;
+const BODY = `<script>/* internetsiz oynama ve kaydın korunması (site sürümü ${ver}${commit ? ", oyun " + commit : ""}) */
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
+`;
+if (!html.includes("</head>") || !html.includes("</body>")) throw new Error("index.html beklenen yapıda değil");
+html = html.replace("</head>", HEAD + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, BODY + "</body>");
+fs.writeFileSync(path.join(OUT, "index.html"), html);
+fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({
+  name: "Homeward Tails", short_name: "Homeward Tails", description: "A cozy path puzzle: turn the tiles and bring cute friends home.",
+  id: "/homewardtails/play/", start_url: "./", scope: "./", display: "standalone", orientation: "portrait",
+  background_color: "#bfe9cf", theme_color: "#8fd3a8", lang: "en", categories: ["games", "kids", "puzzle"],
+  icons: [{ src: "icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" }, { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+    { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }],
+  translations: { tr: { name: "Pati Yolu", short_name: "Pati Yolu", description: "Sevimli yol bulmacası: karoları çevir, dostlarını evine ulaştır." } },
+}, null, 2) + "\n");
+// servis çalışanı: önce önbellekten açar (internetsiz çalışır), arkada yeni sürümü indirir; bir sonraki açılışta yeni sürüm gelir
+fs.writeFileSync(path.join(OUT, "sw.js"), `// Homeward Tails web sürümü: internetsiz oynama. Bu dosya tools/oyunu-guncelle.js ile üretilir.
+const CACHE = "ht-${ver}", FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ht-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", e => {
+  const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return;
+  const key = e.request.mode === "navigate" ? "index.html" : e.request;
+  const net = caches.open(CACHE).then(c => fetch(e.request).then(r => { if (r.ok) c.put(key, r.clone()); return r; }));
+  e.waitUntil(net.catch(() => {}));
+  e.respondWith(caches.match(key, { ignoreSearch: true }).then(hit => hit || net));
+});
+`);
+for (const [src, dst, size] of [["assets/icon-512.png", "icon-512.png", 512], ["assets/icon-512.png", "icon-192.png", 192]])
+  execFileSync("convert", [path.join(PATI, src), "-resize", `${size}x${size}`, "-strip", path.join(OUT, dst)]);
+console.log("oyun kopyalandı: sürüm " + ver + (commit ? " (oyun " + commit + ")" : ""));

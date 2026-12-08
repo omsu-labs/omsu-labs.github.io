@@ -1,0 +1,45 @@
+{
+  "name": "Homeward Tails",
+  "short_name": "Homeward Tails",
+  "description": "A cozy path puzzle: turn the tiles and bring cute friends home.",
+  "id": "/homewardtails/play/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#bfe9cf",
+  "theme_color": "#8fd3a8",
+  "lang": "en",
+  "categories": [
+    "games",
+    "kids",
+    "puzzle"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "translations": {
+    "tr": {
+      "name": "Pati Yolu",
+      "short_name": "Pati Yolu",
+      "description": "Sevimli yol bulmacası: karoları çevir, dostlarını evine ulaştır."
+    }
+  }
+}
