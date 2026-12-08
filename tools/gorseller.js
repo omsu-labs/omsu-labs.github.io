@@ -6,7 +6,7 @@ const word = fs.readFileSync(path.join(ROOT, "assets/img/logo/omsu-labs-yatay.sv
 const square = fs.readFileSync(path.join(ROOT, "assets/img/logo/omsu-simge-kare.svg"), "utf8");
 const card = (title, sub, icon, pets) => `<!DOCTYPE html><html><head><link rel="stylesheet" href="${A}css/site.css"><style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:linear-gradient(180deg,#c9f0ff,#dff6ea);position:relative}
-.t{position:absolute;left:70px;top:70px;width:700px}.t h1{font-size:76px;margin:0 0 18px}.t p{font-size:32px;color:#6b5848;font-weight:700;margin:0}
+.t{position:absolute;left:70px;top:70px;width:700px}.t h1{font-size:76px;margin:0 0 18px}.t p{font-size:28px;color:#6b5848;font-weight:700;margin:0}
 .b{display:flex;align-items:center;gap:16px;font-weight:900;font-size:34px;margin-bottom:34px}.b svg,.b img{width:70px;height:70px}.b img{border-radius:18px;border:3px solid #3d2c1e}
 .h{position:absolute;left:-40px;right:-40px;bottom:-120px;height:260px;border-radius:50%;background:#8fd3a8;border-top:4px solid #3d2c1e}
 .p{position:absolute;right:40px;bottom:36px;display:flex;align-items:flex-end}.p img{width:160px;margin-left:-24px}.p img:nth-child(2){width:190px}
