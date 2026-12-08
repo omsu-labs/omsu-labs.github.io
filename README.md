@@ -11,6 +11,9 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 | `/homewardtails/privacy/` ve `/homewardtails/gizlilik/` | Gizlilik politikası. **Play formlarında kayıtlı, asla taşınmaz.** Kaynak: pati-yolu `docs/gizlilik-politikasi.md` |
 | `/homewardtails/presskit/` | Basın kiti (zip, ikon, afiş) |
 
+## Logo
+`assets/img/logo/` içinde Omsu Labs logosu (yatay, koyu zemin, dikey, simge). Site simgesi `assets/img/favicon.svg` ve `favicon.ico`. Tam set ve kaynak (`uret.py`) proje dosyalarındaki `omsu-labs-logo/son/` klasöründe; logo değişirse oradan kopyala, sonra `node tools/build.js` ve `tools/gorseller.js` çalıştır.
+
 ## Kurallar
 - Çerez yok, ölçüm/izleme yok, dış kaynak (yazı tipi, kütüphane, CDN) yok. Kitle çocuk da içeriyor.
 - Google Play rozeti mağaza sayfası açılınca eklenecek (resmi rozet sadece gerçek bağlantıyla ve değiştirilmeden kullanılabiliyor). O zamana kadar "Yakında Google Play'de" yazısı var.

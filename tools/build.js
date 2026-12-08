@@ -4,14 +4,15 @@
 // Dokunulmayanlar: homewardtails/privacy/ ve homewardtails/gizlilik/ (Play formlarında kayıtlı adresler, asla taşınmaz).
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), SITE = "https://omsu-labs.github.io";
-const V = "4";   // css/js önbellek sürümü: stil değişince artır
+const V = "5";   // css/js önbellek sürümü: stil değişince artır
 const PETS = JSON.parse(fs.readFileSync(path.join(__dirname, "dostlar.json"), "utf8"));
 const EMAIL = "omsulabs@gmail.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // ---------- küçük çizimler (SVG) ----------
 const I = {
-  logo: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="5" width="42" height="40" rx="14" fill="#3d2c1e"/><rect x="3" y="2" width="42" height="40" rx="14" fill="#ffb067" stroke="#3d2c1e" stroke-width="3"/><ellipse cx="24" cy="27" rx="8" ry="6.5" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="13.5" cy="18" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="20" cy="12.5" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="28" cy="12.5" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="34.5" cy="18" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="19" cy="27" r="1.6" fill="#ff8fb1"/><circle cx="29" cy="27" r="1.6" fill="#ff8fb1"/></svg>`,
+  logo: `<svg class="wordmark" viewBox="0 72 375 80" role="img" aria-label="Omsu Labs"><circle cx="36" cy="112" r="28.5" fill="#ff8fb1" stroke="#3d2c1e" stroke-width="7"/><circle cx="27.450000000000003" cy="108.58" r="3.42" fill="#3d2c1e"/><circle cx="44.55" cy="108.58" r="3.42" fill="#3d2c1e"/><path d="M31.439999999999998,115.99 q4.5600000000000005,5.016000000000001 9.120000000000001,0" fill="none" stroke="#3d2c1e" stroke-width="2.565" stroke-linecap="round"/><ellipse cx="23.174999999999997" cy="97.75" rx="6.2700000000000005" ry="3.42" fill="#fff" opacity=".55" transform="rotate(-35 23.174999999999997 97.75)"/><path d="M84,136 V102 A14,14 0 0 1 112,102 V136 M112,102 A14,14 0 0 1 140,102 V136" fill="none" stroke="#3d2c1e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M191,95 C188,90 183,88 177,88 C169,88 163,92 163,99 C163,106 169,109 177,111 C186,113 192,117 192,125 C192,132 185,136 177,136 C170,136 164,133 162,128" fill="none" stroke="#3d2c1e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M216,88 V122 A14,14 0 0 0 244,122 V88 V136" fill="none" stroke="#3d2c1e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M272,88 V136 M301,126 A10,10 0 1 0 281,126 A10,10 0 1 0 301,126 M301,116 V136 M313,88 V136 M313,126 A10,10 0 1 1 333,126 A10,10 0 1 1 313,126 M364,120 C362,117 359,116 355,116 C350,116 346,118 346,121 C346,124 349,125 355,126 C361,127 365,128.5 365,131 C365,134.5 360,136 355,136 C350,136 346,135 345,132" fill="none" stroke="#a0846b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  logoDark: `<svg class="wordmark" viewBox="0 72 375 80" role="img" aria-label="Omsu Labs"><circle cx="36" cy="112" r="28.5" fill="#ff8fb1" stroke="#fff7ef" stroke-width="7"/><circle cx="27.450000000000003" cy="108.58" r="3.42" fill="#3d2c1e"/><circle cx="44.55" cy="108.58" r="3.42" fill="#3d2c1e"/><path d="M31.439999999999998,115.99 q4.5600000000000005,5.016000000000001 9.120000000000001,0" fill="none" stroke="#3d2c1e" stroke-width="2.565" stroke-linecap="round"/><ellipse cx="23.174999999999997" cy="97.75" rx="6.2700000000000005" ry="3.42" fill="#fff" opacity=".55" transform="rotate(-35 23.174999999999997 97.75)"/><path d="M84,136 V102 A14,14 0 0 1 112,102 V136 M112,102 A14,14 0 0 1 140,102 V136" fill="none" stroke="#fff7ef" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M191,95 C188,90 183,88 177,88 C169,88 163,92 163,99 C163,106 169,109 177,111 C186,113 192,117 192,125 C192,132 185,136 177,136 C170,136 164,133 162,128" fill="none" stroke="#fff7ef" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M216,88 V122 A14,14 0 0 0 244,122 V88 V136" fill="none" stroke="#fff7ef" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M272,88 V136 M301,126 A10,10 0 1 0 281,126 A10,10 0 1 0 301,126 M301,116 V136 M313,88 V136 M313,126 A10,10 0 1 1 333,126 A10,10 0 1 1 313,126 M364,120 C362,117 359,116 355,116 C350,116 346,118 346,121 C346,124 349,125 355,126 C361,127 365,128.5 365,131 C365,134.5 360,136 355,136 C350,136 346,135 345,132" fill="none" stroke="#d9c2a8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#3d2c1e" stroke="#3d2c1e" stroke-width="2" stroke-linejoin="round"/></svg>`,
   bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>`,
   share: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H5.5v9.5h13V11H17"/></svg>`,
@@ -199,7 +200,7 @@ ${o.extraHead || ""}</head>
 function topbar(L, o) {
   const t = T[L], home = o.up + t.dir, ht = o.up + "homewardtails/" + t.dir;
   return `<header class="top"><div class="wrap">
-<a class="brand" href="${home}">${I.logo}<span>Omsu Labs</span></a>
+<a class="brand" href="${home}">${I.logo}</a>
 <nav class="nav" aria-label="Menu">
 <a href="${home}#games">${t.nav.games}</a><a href="${home}#promise">${t.nav.promise}</a><a href="${home}#about">${t.nav.about}</a><a href="${home}#contact">${t.nav.contact}</a>
 ${o.game ? `<a class="keep" href="${o.up}homewardtails/play/">▶ ${t.nav.play}</a>` : ""}
@@ -210,7 +211,7 @@ function footer(L, o) {
   const t = T[L], f = t.footer, home = o.up + t.dir;
   return `<footer><div class="wrap">
 <div class="cols">
-<div><a class="brand" href="${home}">${I.logo}<span>Omsu Labs</span></a><p style="margin-top:10px">${f.tag}</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
+<div><a class="brand" href="${home}">${I.logoDark}</a><p style="margin-top:10px">${f.tag}</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
 <div><b>${f.games}</b><ul><li><a href="${o.up}homewardtails/${t.dir}">${L === "tr" ? "Pati Yolu" : "Homeward Tails"}</a></li><li><a href="${o.up}homewardtails/play/">${t.playBrowser}</a></li></ul></div>
 <div><b>${f.legal}</b><ul><li><a href="${o.up}homewardtails/${L === "tr" ? "gizlilik" : "privacy"}/">${f.privacy}</a></li><li>${f.noCookies}</li></ul></div>
 </div>
