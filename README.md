@@ -16,6 +16,7 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 
 ## Kurallar
 - Çerez yok, ölçüm/izleme yok, dış kaynak (yazı tipi, kütüphane, CDN) yok. Kitle çocuk da içeriyor.
+- Başlık yazı tipi Baloo 2 (SIL OFL lisanslı) sitenin içinde: `assets/fonts/baloo2.woff2` (Latin + Türkçe harfler, ~38 KB) ve lisansı `assets/fonts/OFL-baloo2.txt`. Dışarıdan yüklenmez.
 - Google Play rozeti mağaza sayfası açılınca eklenecek (resmi rozet sadece gerçek bağlantıyla ve değiştirilmeden kullanılabiliyor). O zamana kadar "Yakında Google Play'de" yazısı var.
 - Metinler `tools/build.js` içinde (TR + EN). HTML dosyalarını elle düzenleme, build ile üret.
 

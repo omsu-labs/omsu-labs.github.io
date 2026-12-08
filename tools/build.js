@@ -4,7 +4,7 @@
 // Dokunulmayanlar: homewardtails/privacy/ ve homewardtails/gizlilik/ (Play formlarında kayıtlı adresler, asla taşınmaz).
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), SITE = "https://omsu-labs.github.io";
-const V = "6";   // css/js önbellek sürümü: stil değişince artır
+const V = "7";   // css/js önbellek sürümü: stil değişince artır
 const PETS = JSON.parse(fs.readFileSync(path.join(__dirname, "dostlar.json"), "utf8"));
 const EMAIL = "omsulabs@gmail.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -36,7 +36,7 @@ const T = {
     studioTitle: "Omsu Labs: cozy games for everyone",
     studioDesc: "Omsu Labs is a tiny independent studio making cozy, relaxing games and apps. Meet Homeward Tails, a satisfying path puzzle with 16 cute friends.",
     heroKicker: "Tiny indie studio",
-    heroH1: `Small games with <span class="hl">big hearts.</span>`,
+    heroH1: `Small games with big hearts.`,
     heroLead: "We make cozy, relaxing games and apps: easy to pick up, hard to put down, and kind to your time.",
     meet: "Meet Homeward Tails", playBrowser: "Play in your browser", playFree: "Play free in your browser",
     gamesK: "Our games", gamesH: "What we're making",
@@ -60,7 +60,8 @@ const T = {
     htTitle: "Homeward Tails: a cozy path puzzle | Omsu Labs",
     htMeta: "A relaxing, satisfying path puzzle: turn the tiles and bring 16 cute friends home. No lives, no timers. Play free in your browser, coming soon to Google Play.",
     htName: "Homeward Tails", htAlt: "Pati Yolu in Turkish",
-    htH1: `Turn the path.<br>Bring them <span class="hl">home.</span>`,
+    htH1: `Turn the path.<br>Bring them home.`,
+    pzTip: "Tap the tiles to turn them. Can you get {n} home?", pzDone: "{n} made it home! Endless paths like this are waiting in the game.", pzTile: "Turn this tile", pzLabel: "Mini puzzle: turn the tiles to build a path", pzHome: "Home", pzNext: "Play the next path",
     htLead: "A relaxing, satisfying tile-turning puzzle. Tap the tiles, click the path into place, and watch your little friend wiggle all the way home. No lives, no timers, no pop-up ads.",
     iphoneNote: "On iPhone or iPad? Open it in Safari and add it to your Home Screen. It works like a real app.", howInstall: "How?",
     howK: "How it plays", howH: "Easy to learn, lovely to finish",
@@ -103,7 +104,7 @@ const T = {
     studioTitle: "Omsu Labs: herkes için sevimli oyunlar",
     studioDesc: "Omsu Labs, sevimli ve rahatlatıcı oyunlar ve uygulamalar yapan küçük bir bağımsız stüdyo. 16 sevimli dostlu, keyifli bir yol bulmacası olan Pati Yolu ile tanışın.",
     heroKicker: "Küçük, bağımsız stüdyo",
-    heroH1: `Küçük oyunlar, <span class="hl">kocaman kalpler.</span>`,
+    heroH1: `Küçük oyunlar, kocaman kalpler.`,
     heroLead: "Sevimli, rahatlatıcı oyunlar ve uygulamalar yapıyoruz: başlaması kolay, bırakması zor, zamanına saygılı.",
     meet: "Pati Yolu ile tanış", playBrowser: "Tarayıcıda oyna", playFree: "Tarayıcıda ücretsiz oyna",
     gamesK: "Oyunlarımız", gamesH: "Neler yapıyoruz",
@@ -126,7 +127,8 @@ const T = {
     htTitle: "Pati Yolu (Homeward Tails): sevimli yol bulmacası | Omsu Labs",
     htMeta: "Rahatlatıcı, keyifli bir yol bulmacası: karoları çevir, 16 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna, yakında Google Play'de.",
     htName: "Pati Yolu", htAlt: "İngilizce adı Homeward Tails",
-    htH1: `Yolu çevir,<br>dostunu <span class="hl">evine ulaştır.</span>`,
+    htH1: `Yolu çevir,<br>dostunu evine ulaştır.`,
+    pzTip: "Karolara dokunup çevir. {n} evine ulaşabilecek mi?", pzDone: "{n} evine vardı! Oyunda bunun gibi bitmeyen yollar seni bekliyor.", pzTile: "Bu karoyu çevir", pzLabel: "Mini bulmaca: karoları çevirip yolu kur", pzHome: "Ev", pzNext: "Sıradaki yolu oyna",
     htLead: "Rahatlatıcı, insanı tatmin eden bir karo çevirme bulmacası. Karolara dokun, yolu tık tık yerine oturt, minik dostunun kıpır kıpır evine yürüyüşünü izle. Can yok, süre yok, araya giren reklam yok.",
     iphoneNote: "iPhone ya da iPad mi? Safari'de aç, Ana Ekran'a ekle. Gerçek bir uygulama gibi çalışır.", howInstall: "Nasıl?",
     howK: "Nasıl oynanır", howH: "Öğrenmesi kolay, bitirmesi keyifli",
@@ -224,6 +226,38 @@ function footer(L, o) {
 }
 const video = (up, L, name, alt, cls = "") => `<div class="phone ${cls} vwrap"><video data-src="${up}assets/video/${L}-${name}.mp4" poster="${up}assets/video/${L}-${name}.webp" muted loop playsinline preload="none" aria-label="${esc(alt)}"></video><button class="vplay" type="button" aria-label="Play"></button></div>`;
 
+
+// ---------- açılıştaki mini bulmaca (4×3) ----------
+// Yol: soldan (0,1) girer, sağdan (3,1) çıkar. Karo: s = düz (K-G), c = köşe (K-D); r = 90° dönüş sayısı.
+// Başta 5 karo yanlış duruyor, 5 dokunuşta çözülür. Süs karoları dönmez.
+const PZ = [
+  ["d1", "c:1:0", "c:2:1", "d2"],
+  ["s:1:1", "c:3:2", "s:0:0", "c:1:0"],
+  ["d3", "d4", "c:0:3", "c:3:3"]];
+const deco = { d1: `<circle cx="32" cy="34" r="9" fill="#fff"/><circle cx="32" cy="34" r="4" fill="#ffd36b"/><circle cx="66" cy="62" r="8" fill="#ff8fb1"/><circle cx="66" cy="62" r="3.5" fill="#fff3c4"/>`,
+  d2: `<path d="M30 70c0-16 8-26 20-26s20 10 20 26z" fill="#6fbf86" stroke="#3d2c1e" stroke-width="4"/><circle cx="42" cy="58" r="3" fill="#ff8fb1"/><circle cx="58" cy="62" r="3" fill="#ff8fb1"/>`,
+  d3: `<path d="M38 66h24v10H38z" fill="#fff7ea" stroke="#3d2c1e" stroke-width="4"/><path d="M28 66c0-14 10-22 22-22s22 8 22 22z" fill="#ff7a7a" stroke="#3d2c1e" stroke-width="4"/><circle cx="42" cy="56" r="4" fill="#fff"/><circle cx="58" cy="54" r="3" fill="#fff"/>`,
+  d4: `<circle cx="34" cy="66" r="8" fill="#fff"/><circle cx="34" cy="66" r="3.5" fill="#ffd36b"/><circle cx="64" cy="36" r="9" fill="#b48cff"/><circle cx="64" cy="36" r="4" fill="#fff3c4"/>` };
+function puzzle(L, up) {
+  const t = T[L], p = PETS[0], n = L === "tr" ? p.tr : p.en;
+  const cells = PZ.map((row, y) => row.map((c, x) => {
+    if (c[0] === "d") return `<span class="tile deco" aria-hidden="true"><svg viewBox="0 0 100 100">${deco[c]}</svg></span>`;
+    const [k, sol, r] = c.split(":");
+    const d = k === "s" ? "M50 -4V104" : "M50 -4Q50 50 104 50";
+    return `<button type="button" class="tile" data-k="${k}" data-sol="${sol}" data-r="${r}" data-x="${x}" data-y="${y}" style="--r:${r}" aria-label="${esc(t.pzTile)}"><svg viewBox="0 0 100 100" aria-hidden="true"><path class="rim" d="${d}"/><path class="road" d="${d}"/></svg></button>`;
+  }).join("")).join("");
+  return `<div class="puzzle" data-done="${esc(t.pzDone.replace("{n}", n))}">
+<div class="pzboard">
+<img class="pzpet" src="${up}assets/img/dostlar/1.webp" width="240" height="250" alt="${esc(n)}">
+<div class="pzgrid" role="group" aria-label="${esc(t.pzLabel)}">${cells}</div>
+<svg class="pzhome" viewBox="0 0 64 64" role="img" aria-label="${esc(t.pzHome)}"><path d="M8 30L32 9l24 21" fill="none" stroke="#3d2c1e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 28v26h36V28L32 13z" fill="#fff3d9" stroke="#3d2c1e" stroke-width="4.5" stroke-linejoin="round"/><path d="M6 31L32 8l26 23" fill="none" stroke="#ff7a7a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="27" y="38" width="11" height="16" rx="4" fill="#ffb067" stroke="#3d2c1e" stroke-width="4"/><path d="M32 22c-2-3-6-1-4 2l4 4 4-4c2-3-2-5-4-2z" fill="#ff8fb1"/></svg>
+<span class="pzheart" aria-hidden="true">${I.heart}${I.heart}${I.heart}</span>
+</div>
+<p class="pzmsg" aria-live="polite">${esc(t.pzTip.replace("{n}", n))}</p>
+<p class="pzcta" hidden><a class="btn go" href="${up}homewardtails/play/">${I.play} ${t.pzNext}</a></p>
+</div>`;
+}
+
 // ---------- stüdyo ana sayfası ----------
 function studio(L) {
   const t = T[L], up = L === "en" ? "" : "../", ht = up + "homewardtails/" + t.dir;
@@ -232,7 +266,7 @@ function studio(L) {
   return head(L, o) + topbar(L, o) + `
 <main id="main">
 <section class="hero sky"><div class="wrap center">
-<span class="kicker">${t.heroKicker}</span>
+
 <h1>${t.heroH1}</h1>
 <p class="lead">${t.heroLead}</p>
 <div class="btns"><a class="btn go" href="${ht}">${I.heart} ${t.meet}</a><a class="btn" href="${up}homewardtails/play/">${I.play} ${t.playBrowser}</a></div>
@@ -240,7 +274,7 @@ function studio(L) {
 </div></section>
 ${hill("#dff6ea")}
 <section id="games"><div class="wrap">
-<div class="center"><span class="kicker">${t.gamesK}</span><h2>${t.gamesH}</h2></div>
+<div class="head"><h2>${t.gamesH}</h2></div>
 <article class="card feature" style="margin-top:30px">
 ${video(up, L, "cozum", t.how[0][2], "tilt")}
 <div>
@@ -254,17 +288,17 @@ ${video(up, L, "cozum", t.how[0][2], "tilt")}
 <div class="card dashed" style="margin-top:28px"><img src="${up}assets/img/dostlar/14.webp" width="240" height="250" alt=""><h3>${t.nextH}</h3><p>${t.nextP}</p></div>
 </div></section>
 <section id="about"><div class="wrap two" style="align-items:center">
-<div><span class="kicker">${t.aboutK}</span><h2>${t.aboutH}</h2>${t.aboutP.map(p => `<p>${p}</p>`).join("")}</div>
+<div><h2>${t.aboutH}</h2>${t.aboutP.map(p => `<p>${p}</p>`).join("")}</div>
 <div class="parade few" style="max-width:420px">${[9, 5, 16].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("")}</div>
 </div></section>
 ${hill("#dff5e6", true)}
 <section id="promise" class="mintbg"><div class="wrap">
-<div class="center"><span class="kicker">${t.promiseK}</span><h2>${t.promiseH}</h2></div>
-<div class="cards" style="margin-top:30px">${t.promise.map(([ic, h, p]) => `<div class="card"><div class="ico">${I[ic]}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
+<div class="head"><h2>${t.promiseH}</h2></div>
+<ul class="promise">${t.promise.map(([ic, h, p]) => `<li><span class="ico">${I[ic]}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("")}</ul>
 </div></section>
 ${hill("#dff5e6")}
 <section id="contact"><div class="wrap center">
-<span class="kicker">${t.contactK}</span><h2>${t.contactH}</h2>
+<h2>${t.contactH}</h2>
 <p class="lead">${t.contactP}</p>
 <div class="btns"><a class="btn pink" href="mailto:${EMAIL}">${I.mail} ${EMAIL}</a></div>
 <p class="note">${t.pressNote} <a href="${ht}#press">${t.press}</a>.</p>
@@ -285,36 +319,36 @@ function game(L) {
     return `<li><button type="button" aria-pressed="false" data-name="${esc(n)}" data-story="${esc(s)}"><img src="${up}assets/img/dostlar/${p.i + 1}.webp" width="240" height="250" loading="lazy" alt=""><b>${esc(n)}</b></button></li>`; }).join("");
   return head(L, o) + topbar(L, o) + `
 <main id="main">
-<section class="hero sky"><div class="wrap grid">
-<div>
-<div class="gameTitle"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><span class="kicker" style="margin:0">${t.htName}</span><b>${t.htAlt}</b></div></div>
+<section class="hero sky ht"><div class="wrap grid">
+<div class="copy">
+<div class="gameTitle"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><strong class="gname">${t.htName}</strong><b>${t.htAlt}</b></div></div>
 <h1>${t.htH1}</h1>
 <p class="lead">${t.htLead}</p>
 <div class="btns"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><span class="soon">${I.bell} ${t.soonPlay}</span></div>
 <p class="note">${t.iphoneNote} <a href="#install">${t.howInstall}</a></p>
 </div>
-<div class="heroArt">${video(up, L, "cozum", t.how[0][2], "tilt")}<img class="pet" src="${up}assets/img/dostlar/2.webp" width="240" height="250" alt=""><img class="pet r" src="${up}assets/img/dostlar/3.webp" width="240" height="250" alt=""></div>
+${puzzle(L, up)}
 </div></section>
 ${hill("#dff6ea")}
 <section id="how"><div class="wrap">
-<div class="center"><span class="kicker">${t.howK}</span><h2>${t.howH}</h2></div>
+<div class="head"><h2>${t.howH}</h2></div>
 <div class="clips" style="margin-top:34px">${t.how.map(([v, h, p], i) => `<div class="clip">${video(up, L, v, p, "sm")}<h3><span class="num">${i + 1}</span>${h}</h3><p>${p}</p></div>`).join("")}</div>
 </div></section>
 ${hill("#ffe3ec", true)}
-<section id="friends" class="pinkbg"><div class="wrap center">
-<span class="kicker">${t.friendsK}</span><h2>${t.friendsH}</h2><p class="muted">${t.friendsTip}</p>
+<section id="friends" class="pinkbg"><div class="wrap">
+<div class="head"><h2>${t.friendsH}</h2><p>${t.friendsTip}</p></div>
 <ul class="friends">${friends}</ul>
 <p class="story" id="story" aria-live="polite"><b>${esc(L === "tr" ? PETS[0].tr : PETS[0].en)}:</b> ${esc(L === "tr" ? PETS[0].storyTr : PETS[0].storyEn)}</p>
 </div></section>
 ${hill("#ffe3ec")}
 <section id="features"><div class="wrap">
-<div class="center"><span class="kicker">${t.featK}</span><h2>${t.featH}</h2></div>
+<div class="head"><h2>${t.featH}</h2></div>
 <ul class="ticks" style="margin-top:28px">${t.feats.map(f => `<li>${f}</li>`).join("")}</ul>
-<div class="center" style="margin-top:56px"><span class="kicker">${t.shotsK}</span><h2>${t.shotsH}</h2></div>
+<div class="head" style="margin-top:64px"><h2>${t.shotsH}</h2></div>
 <div class="shots">${shots}</div>
 </div></section>
 <section id="install"><div class="wrap">
-<div class="center"><span class="kicker">${t.installK}</span><h2>${t.installH}</h2></div>
+<div class="head"><h2>${t.installH}</h2></div>
 <div class="two" style="margin-top:28px">
 <div class="card"><h3>${t.iosH}</h3><ol class="steps">${t.iosSteps.map(s => `<li>${s}</li>`).join("")}</ol></div>
 <div class="card"><h3>${t.andH}</h3><ol class="steps">${t.andSteps.map(s => `<li>${s}</li>`).join("")}</ol></div>
@@ -322,18 +356,18 @@ ${hill("#ffe3ec")}
 <p class="center note" style="margin-top:20px">${t.installNote}</p>
 </div></section>
 <section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
-<div class="center"><span class="kicker">${t.faqK}</span><h2>${t.faqH}</h2></div>
+<div class="head"><h2>${t.faqH}</h2></div>
 <div style="margin-top:24px">${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </div></section>
 ${hill("#dff5e6", true)}
 <section id="parents" class="mintbg"><div class="wrap" style="max-width:820px">
-<div class="center"><span class="kicker">${t.parentsK}</span><h2>${t.parentsH}</h2></div>
+<div class="head"><h2>${t.parentsH}</h2></div>
 <div class="card" style="margin-top:24px"><ul class="ticks">${t.parentsYes.map(f => `<li>${f}</li>`).join("")}</ul>
 <p class="note" style="margin:18px 0 0">${t.parentsP} <a href="${up}homewardtails/${L === "tr" ? "gizlilik" : "privacy"}/">${t.readPrivacy}</a>.</p></div>
 </div></section>
 ${hill("#dff5e6")}
 <section id="press"><div class="wrap">
-<div class="center"><span class="kicker">${t.pressK}</span><h2>${t.pressH}</h2></div>
+<div class="head"><h2>${t.pressH}</h2></div>
 <div class="two" style="margin-top:28px">
 <div class="card"><dl class="facts">${t.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>
 <div class="card"><ul class="dl">${t.pressDl.map(([h, d]) => `<li><a href="${h}" download>${d}</a></li>`).join("")}</ul><p class="note" style="margin-top:14px">${t.pressUse}</p></div>
