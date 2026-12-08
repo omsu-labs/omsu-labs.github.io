@@ -1,0 +1,130 @@
+[
+ {
+  "i": 0,
+  "kind": "cat",
+  "tr": "Pofuduk",
+  "en": "Puffy",
+  "storyTr": "Güneşte uyumayı ve balık kokusunu takip etmeyi sever.",
+  "storyEn": "Loves napping in the sun and following the smell of fish."
+ },
+ {
+  "i": 1,
+  "kind": "dog",
+  "tr": "Bıdık",
+  "en": "Biscuit",
+  "storyTr": "Kuyruğunu hiç durduramaz. Her yolu koklayarak bulur.",
+  "storyEn": "Can never stop wagging. Sniffs out every path."
+ },
+ {
+  "i": 2,
+  "kind": "bunny",
+  "tr": "Zıpzıp",
+  "en": "Hoppy",
+  "storyTr": "Yürümek yerine zıplamayı tercih eden, havuç meraklısı.",
+  "storyEn": "Would rather hop than walk. A big carrot fan."
+ },
+ {
+  "i": 3,
+  "kind": "panda",
+  "tr": "Tombik",
+  "en": "Chubby",
+  "storyTr": "Yavaş ama kararlı. Yaprak atıştırmadan yola çıkmaz.",
+  "storyEn": "Slow but steady. Never leaves without a leafy snack."
+ },
+ {
+  "i": 4,
+  "kind": "fox",
+  "tr": "Kızıl",
+  "en": "Rusty",
+  "storyTr": "Ormanın en meraklısı, her çalının arkasına bakar.",
+  "storyEn": "The most curious one in the forest, peeks behind every bush."
+ },
+ {
+  "i": 5,
+  "kind": "bear",
+  "tr": "Ballı",
+  "en": "Honey",
+  "storyTr": "Kocaman ama çok utangaç. Bal kavanozu en iyi arkadaşı.",
+  "storyEn": "Big but very shy. A honey jar is its best friend."
+ },
+ {
+  "i": 6,
+  "kind": "cat",
+  "tr": "Gece",
+  "en": "Midnight",
+  "storyTr": "Yıldızları sayarken uyuyakalan uykucu kedi.",
+  "storyEn": "A sleepy cat who dozes off counting stars."
+ },
+ {
+  "i": 7,
+  "kind": "dog",
+  "tr": "Kartopu",
+  "en": "Snowball",
+  "storyTr": "Karda yuvarlanmaya bayılan bembeyaz köpek.",
+  "storyEn": "A snow-white pup who loves rolling in the snow."
+ },
+ {
+  "i": 8,
+  "kind": "hedgehog",
+  "tr": "Diken",
+  "en": "Prickles",
+  "storyTr": "Dikenli ama yumuşacık bir kalbi var. Elmaya dayanamaz.",
+  "storyEn": "Prickly outside, soft inside. Can't resist apples."
+ },
+ {
+  "i": 9,
+  "kind": "turtle",
+  "tr": "Kabuk",
+  "en": "Shelly",
+  "storyTr": "Hiç acele etmez, ama hep zamanında varır.",
+  "storyEn": "Never in a hurry, but always on time."
+ },
+ {
+  "i": 10,
+  "kind": "penguin",
+  "tr": "Paytak",
+  "en": "Waddles",
+  "storyTr": "Yürürken sallanır, kayarken çok hızlıdır.",
+  "storyEn": "Wobbles when walking, zooms when sliding."
+ },
+ {
+  "i": 11,
+  "kind": "owl",
+  "tr": "Bilge",
+  "en": "Sage",
+  "storyTr": "Gece uyumaz, herkese masal anlatır.",
+  "storyEn": "Stays up all night telling stories to everyone."
+ },
+ {
+  "i": 12,
+  "kind": "raccoon",
+  "tr": "Maske",
+  "en": "Bandit",
+  "storyTr": "Gizemli maskesinin altında çok meraklı bir yüz var.",
+  "storyEn": "Under that mysterious mask is a very curious face."
+ },
+ {
+  "i": 13,
+  "kind": "koala",
+  "tr": "Uykucu",
+  "en": "Snoozy",
+  "storyTr": "Günde yirmi saat uyur, kalan dört saatte sarılır.",
+  "storyEn": "Sleeps twenty hours a day and hugs for the other four."
+ },
+ {
+  "i": 14,
+  "kind": "duck",
+  "tr": "Vakvak",
+  "en": "Quackers",
+  "storyTr": "Su birikintisi gördüğü yerde zıplar.",
+  "storyEn": "Jumps into every puddle it sees."
+ },
+ {
+  "i": 15,
+  "kind": "squirrel",
+  "tr": "Fındık",
+  "en": "Hazel",
+  "storyTr": "Kışa hazırlık için her yere palamut saklar.",
+  "storyEn": "Hides acorns everywhere to get ready for winter."
+ }
+]

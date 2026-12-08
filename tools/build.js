@@ -1,0 +1,374 @@
+// Sitenin HTML sayfalarını iki dilde üretir. Metinleri değiştirmek için bu dosyadaki T (çeviriler) kısmını düzenle,
+// sonra çalıştır:  node tools/build.js
+// Üretilenler: index.html, tr/index.html, homewardtails/index.html, homewardtails/tr/index.html, 404.html, sitemap.xml
+// Dokunulmayanlar: homewardtails/privacy/ ve homewardtails/gizlilik/ (Play formlarında kayıtlı adresler, asla taşınmaz).
+const fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, ".."), SITE = "https://omsu-labs.github.io";
+const V = "4";   // css/js önbellek sürümü: stil değişince artır
+const PETS = JSON.parse(fs.readFileSync(path.join(__dirname, "dostlar.json"), "utf8"));
+const EMAIL = "omsulabs@gmail.com";
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// ---------- küçük çizimler (SVG) ----------
+const I = {
+  logo: `<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="5" width="42" height="40" rx="14" fill="#3d2c1e"/><rect x="3" y="2" width="42" height="40" rx="14" fill="#ffb067" stroke="#3d2c1e" stroke-width="3"/><ellipse cx="24" cy="27" rx="8" ry="6.5" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="13.5" cy="18" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="20" cy="12.5" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="28" cy="12.5" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="34.5" cy="18" r="3.4" fill="#fff7ef" stroke="#3d2c1e" stroke-width="2.5"/><circle cx="19" cy="27" r="1.6" fill="#ff8fb1"/><circle cx="29" cy="27" r="1.6" fill="#ff8fb1"/></svg>`,
+  play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#3d2c1e" stroke="#3d2c1e" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>`,
+  share: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M7 11H5.5v9.5h13V11H17"/></svg>`,
+  add: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>`,
+  dots: `<svg viewBox="0 0 24 24" fill="#3d2c1e" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>`,
+  heart: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="#ff8fb1" stroke="#3d2c1e" stroke-width="2.2" stroke-linejoin="round"/></svg>`,
+  clock: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#c9f0ff"/><path d="M12 7.5V12l3 2"/><path d="M4 4l16 16"/></svg>`,
+  coin: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="#ffe08a"/><path d="M12 7.5v9M9.5 10c0-1.2 1-2 2.5-2s2.5.8 2.5 2-1 1.6-2.5 2-2.5.8-2.5 2 1 2 2.5 2 2.5-.8 2.5-2"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.3 8-7.5 9.5-4.2-1.5-7.5-5-7.5-9.5V6z" fill="#dff5e6"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="3" fill="#ffe3ec"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.4" fill="#3d2c1e"/></svg>`,
+  sprout: `<svg viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z" fill="#8fd3a8"/><path d="M12 11c0-3.5 2.5-6 6.5-6 0 3.5-2.5 6-6.5 6z" fill="#8fd3a8"/></svg>`,
+};
+const hill = (col, up) => `<svg class="hill${up ? " up" : ""}" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="${up ? "M0 60V30C240 0 480 0 720 22s480 30 720 0v38z" : "M0 0v30c240 30 480 30 720 8S1200-8 1440 22V0z"}" fill="${col}"/></svg>`;
+
+// ---------- çeviriler ----------
+const T = {
+  en: {
+    dir: "", other: "tr", otherName: "Türkçe", otherShort: "TR",
+    skip: "Skip to content", nav: { games: "Games", promise: "Our promise", about: "About", contact: "Contact", play: "Play" },
+    studioTitle: "Omsu Labs: cozy games for kids and grown-ups",
+    studioDesc: "Omsu Labs is a tiny independent studio making cozy, gentle games and apps for kids and grown-ups. Meet Homeward Tails, a path puzzle with 16 cute friends.",
+    heroKicker: "Tiny indie studio",
+    heroH1: `Small games with <span class="hl">big hearts.</span>`,
+    heroLead: "We make cozy, gentle games and apps that kids and grown-ups can enjoy together. No timers, no tricks, just good fun.",
+    meet: "Meet Homeward Tails", playBrowser: "Play in your browser", playFree: "Play free in your browser",
+    gamesK: "Our games", gamesH: "What we're making",
+    htDesc: "Turn the path tiles and help 16 little friends find their way home. Short, cozy levels you can play at your own pace.",
+    chips: ["Puzzle", "Everyone", "Plays offline", "English · Türkçe"],
+    gamePage: "Game page", soonPlay: "Coming soon to Google Play",
+    nextH: "Something new is brewing", nextP: "Our next game (or maybe a helpful little app) is in the oven. It'll follow the same promise below.",
+    promiseK: "Kind by design", promiseH: "Our promise to players and parents",
+    promise: [["clock", "No waiting timers", "No lives, no energy bars. Play as long as you like, stop whenever you want."],
+      ["coin", "No pay to continue", "No loot boxes, no countdowns, no pressure to buy. Anything we ever sell is one clear, one-time price."],
+      ["shield", "No personal data", "We don't collect names, locations, contacts or advertising IDs. This website has no cookies or trackers."],
+      ["lock", "Grown-ups in charge", "Purchases and outside links sit behind a grown-up question, so little fingers stay in the game."]],
+    aboutK: "About us", aboutH: "Two people, one cozy studio",
+    aboutP: ["Omsu Labs is a tiny two-person studio from Türkiye. We make the kind of games we'd happily hand to a niece or nephew, and then play ourselves after they've gone to bed.",
+      "We care about soft colors, friendly sounds, levels that teach one new idea at a time, and respecting your time and your family's privacy."],
+    contactK: "Contact", contactH: "Say hi!",
+    contactP: "Questions, ideas, bug reports, press or partnerships: we read every message.",
+    press: "Press kit", pressNote: "Press and creators: logos, screenshots and clips are in the",
+    footer: { tag: "Cozy games and apps for kids and grown-ups.", games: "Games", legal: "Legal", privacy: "Homeward Tails privacy policy", noCookies: "This site uses no cookies and no tracking.", made: "Made with love in Türkiye" },
+    // ---------- Homeward Tails ----------
+    htTitle: "Homeward Tails: a cozy path puzzle | Omsu Labs",
+    htMeta: "Turn the path tiles and bring 16 cute friends home. No lives, no timers. Play free in your browser, coming soon to Google Play.",
+    htName: "Homeward Tails", htAlt: "Pati Yolu in Turkish",
+    htH1: `Turn the path.<br>Bring them <span class="hl">home.</span>`,
+    htLead: "A cozy tile-turning puzzle. Tap the path tiles, build a road, and watch your little friend wiggle all the way home. No lives, no timers, no pop-up ads.",
+    iphoneNote: "On iPhone or iPad? Open it in Safari and add it to your Home Screen. It works like a real app.", howInstall: "How?",
+    howK: "How it plays", howH: "Easy to learn, lovely to finish",
+    how: [["cozum", "Tap to turn", "Every tap turns a tile. Line up the path and your friend walks home."],
+      ["kopru", "One new idea at a time", "Stones, bridges, twin tiles, dark nights and one-way arrows arrive slowly, each with its own easy level."],
+      ["koy", "Build the Friends' Village", "Spend the stars you earn on flowers, ponds, swings and windmills."],
+      ["sapka", "Hats, stickers, badges", "Dress your friends in 16 cute hats and fill your sticker album."]],
+    friendsK: "The friends", friendsH: "16 friends waiting to get home", friendsTip: "Tap a friend to say hello.",
+    featK: "What's inside", featH: "Cozy for kids, clever for grown-ups",
+    feats: ["Endless levels across Daisy Meadow, Mushroom Woods, Seashell Beach and Snowflake Hill",
+      "Hand-made first levels that teach one thing at a time", "A daily puzzle with a gentle streak (missing a day won't break it)",
+      "Relaxed, Normal or Master difficulty", "3 free hints every day", "Plays offline, no account needed", "Readable without colors alone (shapes and marks too)", "English and Turkish"],
+    shotsK: "Screenshots", shotsH: "Take a peek",
+    parentsK: "For parents", parentsH: "Made for families",
+    parentsYes: ["Free to play in your browser", "No personal information collected", "Purchases and links behind a grown-up question", "Age question stays on the device"],
+    parentsNo: ["No lives or energy", "No pay to continue", "No loot boxes or countdowns", "No chat between players"],
+    parentsP: "When the Android version gets ads and a one-time \"No ads\" purchase, kids under 13 will only see family-safe ads that they choose to watch. Never an ad at start-up, never a banner.",
+    readPrivacy: "Read the privacy policy",
+    installK: "Play anywhere", installH: "Put it on your Home Screen",
+    iosH: "iPhone and iPad (Safari)",
+    iosSteps: [`Open <a href="play/">the game</a> in <b>Safari</b>.`, `Tap the <b>Share</b> button ${I.share}.`, `Choose <b>Add to Home Screen</b> ${I.add}, then <b>Add</b>.`, `Open Homeward Tails from your Home Screen. It runs full screen and saves your progress.`],
+    andH: "Android and computers (Chrome, Edge)",
+    andSteps: [`Open <a href="play/">the game</a>.`, `Tap the menu ${I.dots} and choose <b>Install app</b> or <b>Add to Home screen</b>.`, `The Google Play version is coming soon.`],
+    installNote: "Your progress is saved on your device. The Home Screen app keeps its own save, so start playing from the icon.",
+    faqK: "Questions", faqH: "Good to know",
+    faq: [["Is it free?", "Yes. You can play the whole game for free in your browser. The Android app will also be free to download."],
+      ["Will I lose my progress?", "Your progress is saved on your device. On iPhone, the safest place to play is the Home Screen app: Safari may clear website data you haven't opened for a while, but Home Screen apps keep theirs."],
+      ["Does it work without internet?", "Yes. After the first visit the game plays offline."],
+      ["When is it coming to Google Play?", "Soon! We're in closed testing now. And an App Store version will follow after Android."],
+      ["What age is it for?", "Everyone. Young kids can play on Relaxed, grown-ups can try Master."]],
+    pressK: "Press kit", pressH: "For press and creators",
+    facts: [["Developer", "Omsu Labs (Türkiye)"], ["Title", "Homeward Tails (Turkish: Pati Yolu)"], ["Genre", "Cozy puzzle"], ["Platforms", "Web (now), Android (coming soon), iOS (later)"], ["Price", "Free"], ["Languages", "English, Turkish"], ["Contact", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
+    pressDl: [["presskit/homewardtails-presskit.zip", "Everything in one zip (icon, banner, screenshots, clips, friends)"], ["presskit/icon-1024.png", "App icon (1024 × 1024)"], ["presskit/banner-1024x500.png", "Banner (1024 × 500)"]],
+    pressUse: "You're welcome to use these in articles and videos about the game.",
+    ctaH: "Ready to bring them home?", ctaP: "It's free, it's cozy, and it takes ten seconds to start.",
+    nf: { title: "Page not found | Omsu Labs", h: "Oops, this path doesn't lead anywhere!", p: "Let's take you back home.", home: "Go home" },
+  },
+  tr: {
+    dir: "tr/", other: "en", otherName: "English", otherShort: "EN",
+    skip: "İçeriğe geç", nav: { games: "Oyunlar", promise: "Sözümüz", about: "Hakkımızda", contact: "İletişim", play: "Oyna" },
+    studioTitle: "Omsu Labs: çocuklar ve büyükler için sevimli oyunlar",
+    studioDesc: "Omsu Labs, çocukların ve büyüklerin birlikte keyif alacağı sevimli, yumuşak oyunlar ve uygulamalar yapan küçük bir bağımsız stüdyo. Pati Yolu ile tanışın.",
+    heroKicker: "Küçük, bağımsız stüdyo",
+    heroH1: `Küçük oyunlar, <span class="hl">kocaman kalpler.</span>`,
+    heroLead: "Çocukların ve büyüklerin birlikte keyif alacağı sevimli, yumuşak oyunlar ve uygulamalar yapıyoruz. Süre yok, hile yok, sadece güzel vakit.",
+    meet: "Pati Yolu ile tanış", playBrowser: "Tarayıcıda oyna", playFree: "Tarayıcıda ücretsiz oyna",
+    gamesK: "Oyunlarımız", gamesH: "Neler yapıyoruz",
+    htDesc: "Yol karolarını çevir, 16 minik dostun evinin yolunu bulmasına yardım et. Kendi hızında oynayacağın kısa, sıcacık bölümler.",
+    chips: ["Bulmaca", "Her yaşa uygun", "İnternetsiz oynanır", "Türkçe · English"],
+    gamePage: "Oyunun sayfası", soonPlay: "Yakında Google Play'de",
+    nextH: "Yeni bir şey pişiyor", nextP: "Sıradaki oyunumuz (belki de işe yarar küçük bir uygulama) fırında. O da aşağıdaki sözümüze uyacak.",
+    promiseK: "İyilik için tasarlandı", promiseH: "Oyunculara ve ailelere sözümüz",
+    promise: [["clock", "Bekleme süresi yok", "Can yok, enerji yok. İstediğin kadar oyna, istediğin an bırak."],
+      ["coin", "Devam etmek için ödeme yok", "Sürpriz kutu yok, geri sayım yok, satın alma baskısı yok. Bir şey satarsak tek ve net bir fiyatı olur."],
+      ["shield", "Kişisel veri yok", "Ad, konum, kişiler ya da reklam kimliği toplamayız. Bu sitede de çerez ve izleme yok."],
+      ["lock", "Söz büyüklerde", "Satın almalar ve dış bağlantılar bir büyük sorusunun arkasında; minik parmaklar oyunda kalır."]],
+    aboutK: "Hakkımızda", aboutH: "İki kişi, sıcacık bir stüdyo",
+    aboutP: ["Omsu Labs, Türkiye'den iki kişilik minik bir stüdyo. Yeğenimize gönül rahatlığıyla verebileceğimiz, o uyuduktan sonra da kendimizin oynayacağı oyunlar yapıyoruz.",
+      "Yumuşak renkleri, sevimli sesleri, her seferinde tek bir yenilik öğreten bölümleri, zamanına ve ailenin gizliliğine saygıyı önemsiyoruz."],
+    contactK: "İletişim", contactH: "Merhaba de!",
+    contactP: "Soru, fikir, hata bildirimi, basın ya da iş birliği: her mesajı okuyoruz.",
+    press: "Basın kiti", pressNote: "Basın ve içerik üreticileri: logo, ekran görüntüsü ve kesitler",
+    footer: { tag: "Çocuklar ve büyükler için sevimli oyunlar ve uygulamalar.", games: "Oyunlar", legal: "Yasal", privacy: "Pati Yolu gizlilik politikası", noCookies: "Bu sitede çerez ve izleme yok.", made: "Türkiye'de sevgiyle yapıldı" },
+    htTitle: "Pati Yolu (Homeward Tails): sevimli yol bulmacası | Omsu Labs",
+    htMeta: "Yol karolarını çevir, 16 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna, yakında Google Play'de.",
+    htName: "Pati Yolu", htAlt: "İngilizce adı Homeward Tails",
+    htH1: `Yolu çevir,<br>dostunu <span class="hl">evine ulaştır.</span>`,
+    htLead: "Sıcacık bir karo çevirme bulmacası. Yol karolarına dokun, yolu kur, minik dostunun kıpır kıpır evine yürüyüşünü izle. Can yok, süre yok, araya giren reklam yok.",
+    iphoneNote: "iPhone ya da iPad mi? Safari'de aç, Ana Ekran'a ekle. Gerçek bir uygulama gibi çalışır.", howInstall: "Nasıl?",
+    howK: "Nasıl oynanır", howH: "Öğrenmesi kolay, bitirmesi keyifli",
+    how: [["cozum", "Dokun, çevir", "Her dokunuş bir karoyu çevirir. Yolu birleştir, dostun evine yürüsün."],
+      ["kopru", "Her seferinde tek yenilik", "Taşlar, köprüler, eş karolar, karanlık geceler ve tek yönlü oklar yavaş yavaş, her biri kendi kolay bölümüyle gelir."],
+      ["koy", "Dostların köyünü kur", "Kazandığın yıldızlarla çiçek, gölet, salıncak ve yel değirmeni al."],
+      ["sapka", "Şapka, çıkartma, rozet", "Dostlarına 16 tatlı şapka giydir, çıkartma albümünü doldur."]],
+    friendsK: "Dostlar", friendsH: "Evine kavuşmayı bekleyen 16 dost", friendsTip: "Merhaba demek için bir dosta dokun.",
+    featK: "İçinde neler var", featH: "Çocuklara sevimli, büyüklere zekice",
+    feats: ["Papatya Çayırı, Mantar Ormanı, Deniz Kabuğu Sahili ve Kardan Tepe'de bitmeyen bölümler",
+      "Her seferinde tek bir şey öğreten elle yapılmış ilk bölümler", "Cezasız seriyle günün bulmacası (bir gün kaçırmak seriyi bozmaz)",
+      "Rahat, Normal ya da Usta zorluk", "Her gün 3 ücretsiz ipucu", "İnternetsiz oynanır, hesap gerekmez", "Sadece renge dayanmaz (şekil ve işaret de var)", "Türkçe ve İngilizce"],
+    shotsK: "Ekran görüntüleri", shotsH: "Bir göz at",
+    parentsK: "Ebeveynler için", parentsH: "Aileler için yapıldı",
+    parentsYes: ["Tarayıcıda ücretsiz oynanır", "Kişisel bilgi toplanmaz", "Satın alma ve bağlantılar büyük sorusunun arkasında", "Yaş bilgisi cihazda kalır"],
+    parentsNo: ["Can ya da enerji yok", "Devam etmek için ödeme yok", "Sürpriz kutu ya da geri sayım yok", "Oyuncular arası sohbet yok"],
+    parentsP: "Android sürümüne reklam ve tek seferlik \"Reklamsız\" satın alma geldiğinde, 13 yaş altı çocuklar yalnızca kendi seçtikleri, aileye uygun reklamları görecek. Açılışta reklam yok, şerit reklam yok.",
+    readPrivacy: "Gizlilik politikasını oku",
+    installK: "Her yerde oyna", installH: "Ana Ekran'a ekle",
+    iosH: "iPhone ve iPad (Safari)",
+    iosSteps: [`<a href="../play/">Oyunu</a> <b>Safari</b>'de aç.`, `<b>Paylaş</b> düğmesine dokun ${I.share}.`, `<b>Ana Ekrana Ekle</b>'yi seç ${I.add}, sonra <b>Ekle</b>'ye dokun.`, `Pati Yolu'nu Ana Ekran'dan aç. Tam ekran çalışır, ilerlemen kaydedilir.`],
+    andH: "Android ve bilgisayar (Chrome, Edge)",
+    andSteps: [`<a href="../play/">Oyunu</a> aç.`, `Menüye ${I.dots} dokun, <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.`, `Google Play sürümü yakında geliyor.`],
+    installNote: "İlerlemen cihazında saklanır. Ana Ekran uygulamasının kaydı ayrıdır; o yüzden oynamaya simgeden başla.",
+    faqK: "Sorular", faqH: "Bilmekte fayda var",
+    faq: [["Ücretsiz mi?", "Evet. Oyunun tamamını tarayıcıda ücretsiz oynayabilirsin. Android uygulaması da ücretsiz indirilebilecek."],
+      ["İlerlemem kaybolur mu?", "İlerlemen cihazında saklanır. iPhone'da en güvenli yer Ana Ekran uygulaması: Safari uzun süre açılmayan sitelerin verisini silebilir, Ana Ekran uygulamalarınınkini silmez."],
+      ["İnternetsiz çalışır mı?", "Evet. İlk ziyaretten sonra internetsiz oynanır."],
+      ["Google Play'e ne zaman geliyor?", "Yakında! Şu an kapalı testteyiz. App Store sürümü Android'den sonra gelecek."],
+      ["Kaç yaş için?", "Herkes için. Küçükler Rahat modda, büyükler Usta modda oynayabilir."]],
+    pressK: "Basın kiti", pressH: "Basın ve içerik üreticileri için",
+    facts: [["Geliştirici", "Omsu Labs (Türkiye)"], ["Ad", "Pati Yolu (İngilizce: Homeward Tails)"], ["Tür", "Sevimli bulmaca"], ["Platformlar", "Web (şimdi), Android (yakında), iOS (sonra)"], ["Fiyat", "Ücretsiz"], ["Diller", "Türkçe, İngilizce"], ["İletişim", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
+    pressDl: [["../presskit/homewardtails-presskit.zip", "Hepsi tek zip'te (ikon, afiş, ekran görüntüleri, kesitler, dostlar)"], ["../presskit/icon-1024.png", "Uygulama ikonu (1024 × 1024)"], ["../presskit/banner-1024x500.png", "Afiş (1024 × 500)"]],
+    pressUse: "Oyunla ilgili yazı ve videolarda gönül rahatlığıyla kullanabilirsin.",
+    ctaH: "Dostlarını evine ulaştırmaya hazır mısın?", ctaP: "Ücretsiz, sıcacık ve başlamak on saniye sürüyor.",
+    nf: { title: "Sayfa bulunamadı | Omsu Labs", h: "Hay aksi, bu yol bir yere çıkmıyor!", p: "Seni eve geri götürelim.", home: "Ana sayfaya dön" },
+  },
+};
+
+// ---------- ortak parçalar ----------
+// up: sayfanın kökten derinliği ("" , "../", "../../")
+function head(L, o) {
+  const alt = (l, p) => `${SITE}/${p[l]}`;
+  return `<!DOCTYPE html>
+<html lang="${L}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${esc(o.title)}</title>
+<meta name="description" content="${esc(o.desc)}">
+<meta name="theme-color" content="#fff7ef">
+<link rel="canonical" href="${alt(L, o.paths)}">
+<link rel="alternate" hreflang="en" href="${alt("en", o.paths)}">
+<link rel="alternate" hreflang="tr" href="${alt("tr", o.paths)}">
+<link rel="alternate" hreflang="x-default" href="${alt("en", o.paths)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omsu Labs">
+<meta property="og:title" content="${esc(o.title)}">
+<meta property="og:description" content="${esc(o.desc)}">
+<meta property="og:image" content="${SITE}/assets/img/og-${o.og}-${L}.png">
+<meta property="og:url" content="${alt(L, o.paths)}">
+<meta property="og:locale" content="${L === "tr" ? "tr_TR" : "en_US"}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${o.up}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${o.up}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${o.up}assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="${o.up}assets/css/site.css?v=${V}">
+${o.extraHead || ""}</head>
+<body>
+<a class="skip" href="#main">${T[L].skip}</a>`;
+}
+function topbar(L, o) {
+  const t = T[L], home = o.up + t.dir, ht = o.up + "homewardtails/" + t.dir;
+  return `<header class="top"><div class="wrap">
+<a class="brand" href="${home}">${I.logo}<span>Omsu Labs</span></a>
+<nav class="nav" aria-label="Menu">
+<a href="${home}#games">${t.nav.games}</a><a href="${home}#promise">${t.nav.promise}</a><a href="${home}#about">${t.nav.about}</a><a href="${home}#contact">${t.nav.contact}</a>
+${o.game ? `<a class="keep" href="${o.up}homewardtails/play/">▶ ${t.nav.play}</a>` : ""}
+<a class="lang" href="${o.otherHref}" hreflang="${t.other}" lang="${t.other}" data-lang="${t.other}" title="${t.otherName}">${t.otherShort}</a>
+</nav></div></header>`;
+}
+function footer(L, o) {
+  const t = T[L], f = t.footer, home = o.up + t.dir;
+  return `<footer><div class="wrap">
+<div class="cols">
+<div><a class="brand" href="${home}">${I.logo}<span>Omsu Labs</span></a><p style="margin-top:10px">${f.tag}</p><p><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
+<div><b>${f.games}</b><ul><li><a href="${o.up}homewardtails/${t.dir}">${L === "tr" ? "Pati Yolu" : "Homeward Tails"}</a></li><li><a href="${o.up}homewardtails/play/">${t.playBrowser}</a></li></ul></div>
+<div><b>${f.legal}</b><ul><li><a href="${o.up}homewardtails/${L === "tr" ? "gizlilik" : "privacy"}/">${f.privacy}</a></li><li>${f.noCookies}</li></ul></div>
+</div>
+<p class="small">© 2026 Omsu Labs · ${f.made} · <a href="${o.otherHref}" hreflang="${t.other}" data-lang="${t.other}">${t.otherName}</a></p>
+</div></footer>
+<script src="${o.up}assets/js/site.js?v=${V}" defer></script>
+</body>
+</html>
+`;
+}
+const video = (up, L, name, alt, cls = "") => `<div class="phone ${cls} vwrap"><video data-src="${up}assets/video/${L}-${name}.mp4" poster="${up}assets/video/${L}-${name}.webp" muted loop playsinline preload="none" aria-label="${esc(alt)}"></video><button class="vplay" type="button" aria-label="Play"></button></div>`;
+
+// ---------- stüdyo ana sayfası ----------
+function studio(L) {
+  const t = T[L], up = L === "en" ? "" : "../", ht = up + "homewardtails/" + t.dir;
+  const o = { up, paths: { en: "", tr: "tr/" }, title: t.studioTitle, desc: t.studioDesc, og: "studio", otherHref: L === "en" ? "tr/" : "../" };
+  const pets = [1, 3, 6, 12, 2].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("");
+  return head(L, o) + topbar(L, o) + `
+<main id="main">
+<section class="hero sky"><div class="wrap center">
+<span class="kicker">${t.heroKicker}</span>
+<h1>${t.heroH1}</h1>
+<p class="lead">${t.heroLead}</p>
+<div class="btns"><a class="btn go" href="${ht}">${I.heart} ${t.meet}</a><a class="btn" href="${up}homewardtails/play/">${I.play} ${t.playBrowser}</a></div>
+<div class="parade">${pets}</div>
+</div></section>
+${hill("#dff6ea")}
+<section id="games"><div class="wrap">
+<div class="center"><span class="kicker">${t.gamesK}</span><h2>${t.gamesH}</h2></div>
+<article class="card feature" style="margin-top:30px">
+${video(up, L, "cozum", t.how[0][2], "tilt")}
+<div>
+<div class="gameTitle"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h3 style="margin:0">${t.htName}</h3><b>${t.htAlt}</b></div></div>
+<p>${t.htDesc}</p>
+<ul class="chips">${t.chips.map(c => `<li>${c}</li>`).join("")}</ul>
+<div class="btns"><a class="btn go" href="${up}homewardtails/play/">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a></div>
+<span class="soon">${I.bell} ${t.soonPlay}</span>
+</div>
+</article>
+<div class="card dashed" style="margin-top:28px"><img src="${up}assets/img/dostlar/14.webp" width="240" height="250" alt=""><h3>${t.nextH}</h3><p>${t.nextP}</p></div>
+</div></section>
+${hill("#dff5e6", true)}
+<section id="promise" class="mintbg"><div class="wrap">
+<div class="center"><span class="kicker">${t.promiseK}</span><h2>${t.promiseH}</h2></div>
+<div class="cards" style="margin-top:30px">${t.promise.map(([ic, h, p]) => `<div class="card"><div class="ico">${I[ic]}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
+</div></section>
+${hill("#dff5e6")}
+<section id="about"><div class="wrap two" style="align-items:center">
+<div><span class="kicker">${t.aboutK}</span><h2>${t.aboutH}</h2>${t.aboutP.map(p => `<p>${p}</p>`).join("")}</div>
+<div class="parade few" style="max-width:420px">${[9, 5, 16].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("")}</div>
+</div></section>
+${hill("#ffe3ec", true)}
+<section id="contact" class="pinkbg"><div class="wrap center">
+<span class="kicker">${t.contactK}</span><h2>${t.contactH}</h2>
+<p class="lead">${t.contactP}</p>
+<div class="btns"><a class="btn pink" href="mailto:${EMAIL}">${I.mail} ${EMAIL}</a></div>
+<p class="note">${t.pressNote} <a href="${ht}#press">${t.press}</a>.</p>
+</div></section>
+</main>
+` + footer(L, o);
+}
+
+// ---------- Homeward Tails sayfası ----------
+function game(L) {
+  const t = T[L], up = L === "en" ? "../" : "../../", play = up + "homewardtails/play/";
+  const o = { up, game: true, paths: { en: "homewardtails/", tr: "homewardtails/tr/" }, title: t.htTitle, desc: t.htMeta, og: "homewardtails", otherHref: L === "en" ? "tr/" : "../",
+    extraHead: `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "VideoGame", name: "Homeward Tails", alternateName: "Pati Yolu",
+      url: `${SITE}/homewardtails/`, genre: "Puzzle", gamePlatform: ["Web browser", "Android"], applicationCategory: "Game", inLanguage: ["en", "tr"],
+      author: { "@type": "Organization", name: "Omsu Labs", url: SITE + "/", email: EMAIL }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } })}</script>\n` };
+  const shots = [1, 2, 3, 4, 5, 6].map(i => `<img src="${up}assets/img/shots/${L}-${i}.webp" width="460" height="818" loading="lazy" alt="${esc(t.shotsH)} ${i}">`).join("");
+  const friends = PETS.map(p => { const n = L === "tr" ? p.tr : p.en, s = L === "tr" ? p.storyTr : p.storyEn;
+    return `<li><button type="button" aria-pressed="false" data-name="${esc(n)}" data-story="${esc(s)}"><img src="${up}assets/img/dostlar/${p.i + 1}.webp" width="240" height="250" loading="lazy" alt=""><b>${esc(n)}</b></button></li>`; }).join("");
+  return head(L, o) + topbar(L, o) + `
+<main id="main">
+<section class="hero sky"><div class="wrap grid">
+<div>
+<div class="gameTitle"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><span class="kicker" style="margin:0">${t.htName}</span><b>${t.htAlt}</b></div></div>
+<h1>${t.htH1}</h1>
+<p class="lead">${t.htLead}</p>
+<div class="btns"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><span class="soon">${I.bell} ${t.soonPlay}</span></div>
+<p class="note">${t.iphoneNote} <a href="#install">${t.howInstall}</a></p>
+</div>
+<div class="heroArt">${video(up, L, "cozum", t.how[0][2], "tilt")}<img class="pet" src="${up}assets/img/dostlar/2.webp" width="240" height="250" alt=""><img class="pet r" src="${up}assets/img/dostlar/3.webp" width="240" height="250" alt=""></div>
+</div></section>
+${hill("#dff6ea")}
+<section id="how"><div class="wrap">
+<div class="center"><span class="kicker">${t.howK}</span><h2>${t.howH}</h2></div>
+<div class="clips" style="margin-top:34px">${t.how.map(([v, h, p], i) => `<div class="clip">${video(up, L, v, p, "sm")}<h3><span class="num">${i + 1}</span>${h}</h3><p>${p}</p></div>`).join("")}</div>
+</div></section>
+${hill("#ffe3ec", true)}
+<section id="friends" class="pinkbg"><div class="wrap center">
+<span class="kicker">${t.friendsK}</span><h2>${t.friendsH}</h2><p class="muted">${t.friendsTip}</p>
+<ul class="friends">${friends}</ul>
+<p class="story" id="story" aria-live="polite"><b>${esc(L === "tr" ? PETS[0].tr : PETS[0].en)}:</b> ${esc(L === "tr" ? PETS[0].storyTr : PETS[0].storyEn)}</p>
+</div></section>
+${hill("#ffe3ec")}
+<section id="features"><div class="wrap">
+<div class="center"><span class="kicker">${t.featK}</span><h2>${t.featH}</h2></div>
+<ul class="ticks" style="margin-top:28px">${t.feats.map(f => `<li>${f}</li>`).join("")}</ul>
+<div class="center" style="margin-top:56px"><span class="kicker">${t.shotsK}</span><h2>${t.shotsH}</h2></div>
+<div class="shots">${shots}</div>
+</div></section>
+${hill("#dff5e6", true)}
+<section id="parents" class="mintbg"><div class="wrap">
+<div class="center"><span class="kicker">${t.parentsK}</span><h2>${t.parentsH}</h2></div>
+<div class="two" style="margin-top:28px"><div class="card"><ul class="ticks" style="grid-template-columns:1fr">${t.parentsYes.map(f => `<li>${f}</li>`).join("")}</ul></div>
+<div class="card"><ul class="ticks no" style="grid-template-columns:1fr">${t.parentsNo.map(f => `<li>${f}</li>`).join("")}</ul></div></div>
+<p class="center" style="margin-top:26px;max-width:46em;margin-left:auto;margin-right:auto">${t.parentsP} <a href="${up}homewardtails/${L === "tr" ? "gizlilik" : "privacy"}/">${t.readPrivacy}</a>.</p>
+</div></section>
+${hill("#dff5e6")}
+<section id="install"><div class="wrap">
+<div class="center"><span class="kicker">${t.installK}</span><h2>${t.installH}</h2></div>
+<div class="two" style="margin-top:28px">
+<div class="card"><h3>${t.iosH}</h3><ol class="steps">${t.iosSteps.map(s => `<li>${s}</li>`).join("")}</ol></div>
+<div class="card"><h3>${t.andH}</h3><ol class="steps">${t.andSteps.map(s => `<li>${s}</li>`).join("")}</ol></div>
+</div>
+<p class="center note" style="margin-top:20px">${t.installNote}</p>
+</div></section>
+<section id="faq" style="padding-top:0"><div class="wrap" style="max-width:820px">
+<div class="center"><span class="kicker">${t.faqK}</span><h2>${t.faqH}</h2></div>
+<div style="margin-top:24px">${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
+</div></section>
+${hill("#ffe3ec", true)}
+<section id="press" class="pinkbg"><div class="wrap">
+<div class="center"><span class="kicker">${t.pressK}</span><h2>${t.pressH}</h2></div>
+<div class="two" style="margin-top:28px">
+<div class="card"><dl class="facts">${t.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>
+<div class="card"><ul class="dl">${t.pressDl.map(([h, d]) => `<li><a href="${h}" download>${d}</a></li>`).join("")}</ul><p class="note" style="margin-top:14px">${t.pressUse}</p></div>
+</div>
+</div></section>
+${hill("#ffe3ec")}
+<section class="center"><div class="wrap">
+<div class="parade few" style="max-width:360px;margin-bottom:10px">${[7, 11, 15].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" loading="lazy" alt="">`).join("")}</div>
+<h2>${t.ctaH}</h2><p class="lead">${t.ctaP}</p>
+<div class="btns"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a></div>
+</div></section>
+</main>
+` + footer(L, o);
+}
+
+function notFound() {
+  const t = T.en, o = { up: "/", paths: { en: "", tr: "tr/" }, title: t.nf.title, desc: t.studioDesc, og: "studio", otherHref: "/tr/" };
+  return head("en", o).replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, "") + topbar("en", o) + `
+<main id="main"><section class="sky center" style="min-height:60vh"><div class="wrap">
+<div class="parade few" style="max-width:200px"><img src="/assets/img/dostlar/5.webp" width="240" height="250" alt=""></div>
+<h1>${t.nf.h}</h1><p class="lead">${t.nf.p} <span lang="tr">(${T.tr.nf.h})</span></p>
+<div class="btns"><a class="btn go" href="/">${t.nf.home}</a><a class="btn" href="/tr/" lang="tr">${T.tr.nf.home}</a></div>
+</div></section></main>
+` + footer("en", o);
+}
+
+// ---------- yaz ----------
+const W = (p, s) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); console.log("yazıldı", p); };
+W("index.html", studio("en")); W("tr/index.html", studio("tr"));
+W("homewardtails/index.html", game("en")); W("homewardtails/tr/index.html", game("tr"));
+W("404.html", notFound());
+const urls = ["", "tr/", "homewardtails/", "homewardtails/tr/", "homewardtails/play/", "homewardtails/privacy/", "homewardtails/gizlilik/"];
+W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+W("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
