@@ -1243,7 +1243,7 @@ function toastPlace() { const el = document.getElementById("toast"), st = el.sty
   const free = layout && L && !document.querySelector(".screen.on:not(.overlay)") && innerWidth > innerHeight && innerHeight < 520 ? layout.x0 - layout.cell * 1.4 - 20 : 0;
   if (free >= 140) { st.left = "12px"; st.transform = "none"; st.maxWidth = Math.round(free) + "px"; st.bottom = "16px"; }
   else { st.left = st.transform = st.maxWidth = ""; const shop = document.querySelector("#villageScr.on") ? document.getElementById("shop") : null;   // köyde dükkânın üstünde
-    if (document.querySelector("#menu.on") && !document.querySelector(".screen.overlay.on")) { st.bottom = Math.max(0, innerHeight - 70 - el.offsetHeight) + "px"; return; }   // menüde üstte: büyük Bölüm düğmesini kapatmasın
+    if (document.querySelector("#menu.on") && !document.querySelector(".screen.overlay.on")) { st.bottom = Math.round(innerHeight - document.getElementById("mPlay").getBoundingClientRect().top + 6) + "px"; return; }   // menüde Bölüm düğmesinin hemen üstünde: ne başlığı ne düğmeyi kapatır
     st.bottom = shop ? (shop.offsetHeight + 10) + "px" : !document.querySelector(".screen.on") && document.querySelector("#helpers .btn.on") ? "calc(env(safe-area-inset-bottom) + 78px)" : ""; } }   // yardımcı düğmeleri kapanmasın
 function hideToast() { const el = document.getElementById("toast"); clearTimeout(toastT); el.style.opacity = 0; }
 function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; toastPlace(); el.style.opacity = 1;
@@ -2417,7 +2417,9 @@ function drawHomeBg(c, Lh) {
 function setupHome() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2), Lh = homeLayout(); if (!Lh.w || !Lh.h) return null;
   const key = Lh.w + "x" + Lh.h + "|" + Lh.top + "|" + Lh.gb + "|" + save.best + "|" + save.village.items.length + "|" + LANG;
-  if (key !== homeKey) { homeKey = key; hcv.width = Math.round(Lh.w * dpr); hcv.height = Math.round(Lh.h * dpr); homeBg.width = hcv.width; homeBg.height = hcv.height;
+  if (key !== homeKey) { homeKey = key;
+    const h1 = document.querySelector("#mMid h1"), ms = document.getElementById("mSide");   // Günlük düğmesi başlığın altında dursun (uzun İngilizce ad dar ekranda kesilmesin)
+    if (h1 && ms) ms.style.top = Math.round(h1.getBoundingClientRect().bottom - hcv.getBoundingClientRect().top + 4) + "px"; hcv.width = Math.round(Lh.w * dpr); hcv.height = Math.round(Lh.h * dpr); homeBg.width = hcv.width; homeBg.height = hcv.height;
     const b = homeBg.getContext("2d"); b.setTransform(dpr, 0, 0, dpr, 0, 0); drawHomeBg(b, Lh);
     // dostlar: öndeki büyük olan sıradaki bölümün dostu; diğerleri açılmış dostlardan
     const n = unlockedPets(), cur = PETS.indexOf(petForLevel(save.best)), others = []; for (let i = n - 1; i >= 0 && others.length < 4; i--) if (i !== cur) others.push(i);
@@ -2456,7 +2458,7 @@ hcv.addEventListener("pointerdown", e => { const r = hcv.getBoundingClientRect()
 window.addEventListener("resize", () => { homeKey = ""; });
 runSplash(() => { show(save.birthYear ? "menu" : "ageScr"); if (save.birthYear) maybeLogin(); });
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 5209845781, oyun 057ef80) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 9274989c04, oyun cce7eec) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
