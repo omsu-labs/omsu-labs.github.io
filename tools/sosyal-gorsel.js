@@ -1,4 +1,4 @@
-// Instagram/TikTok için durağan görseller: sabitlenecek tanıtım gönderileri (1080x1440, 3:4), storyler (1080x1920) ve öne çıkan kapakları.
+// Instagram/TikTok için durağan görseller: sabitlenecek tanıtım gönderileri (1080x1350, 4:5; Instagram profil ızgarası bu oranı kesmeden gösterir), storyler (1080x1920) ve öne çıkan kapakları.
 // Dostlar oyunun kendi çizim koduyla büyük boyda çizilir (kopya çizim yok). Ekran kesitleri tools/tiktok.js kayıtlarından alınır.
 // Kullanım: önce node tools/tiktok.js 1-cozebilir-misin, sonra PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/sosyal-gorsel.js [çıktı-klasörü]
 const { chromium } = require("playwright"); const path = require("path"), fs = require("fs"), { execFileSync } = require("child_process");
@@ -26,18 +26,17 @@ const pets = (ids, h, gap = -8) => `<div class="pets" style="gap:0">${ids.map((i
 // Her görsel: ad, CSS boyutu (x3 = gerçek piksel), içerik
 const ITEMS = [
   // --- sabitlenecek 3 gönderi (3:4) ---
-  ["gonderi-1-merhaba", 360, 480, `<div class="dots"></div><div style="margin-top:34px"><span class="tag">HELLO, WORLD</span></div>
-    <img class="icon" src="${ICON}" style="width:112px;margin-top:18px"><div class="h" style="margin-top:14px">Meet<br>Homeward Tails</div>
+  ["gonderi-1-merhaba", 360, 450, `<div class="dots"></div><div style="margin-top:26px"><span class="tag">HELLO, WORLD</span></div>
+    <img class="icon" src="${ICON}" style="width:96px;margin-top:14px"><div class="h" style="margin-top:14px">Meet<br>Homeward Tails</div>
     <div class="s" style="margin-top:8px;padding:0 30px">A cozy path puzzle for everyone.<br>Turn the tiles, bring cute friends home.</div>
     <div style="margin-top:auto">${pets([1, 0, 16, 2, 3], 66, 2)}</div><div style="background:#fffaf0;border-top:3px solid #3d2c1e;width:100%;padding:12px 0 16px;font-weight:800;font-size:15px">Coming soon to Google Play</div>`],
-  ["gonderi-2-nasil-oynanir", 360, 480, `<div class="dots"></div><div class="h" style="margin-top:22px;font-size:30px">How to play</div>
-    ${[["1", "Tap a tile to turn it", 0], ["2", "Connect the path", 1], ["3", "Watch them run home!", 2]].map(([n, txt, i]) => `
-    <div class="card" style="width:316px;margin-top:10px;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;text-align:left">
-      <img src="${CROPS[i]}" style="width:150px;height:117px;object-fit:cover;border-radius:14px;border:2px solid #3d2c1e">
+  ["gonderi-2-nasil-oynanir", 360, 450, `<div class="dots"></div><div class="h" style="margin-top:16px;font-size:28px">How to play</div>
+    ${[["1", "Tap a tile<br>to turn it", 0], ["2", "Connect the path", 1], ["3", "Watch them<br>run home!", 2]].map(([n, txt, i]) => `
+    <div class="card" style="width:316px;margin-top:8px;display:flex;align-items:center;gap:10px;padding:6px 10px 6px 6px;text-align:left">
+      <img src="${CROPS[i]}" style="width:136px;height:104px;object-fit:cover;border-radius:14px;border:2px solid #3d2c1e">
       <div><div style="width:30px;height:30px;border-radius:50%;background:#ffb347;border:3px solid #3d2c1e;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center">${n}</div>
-      <div style="font-weight:900;font-size:17px;margin-top:5px;line-height:1.15">${txt}</div></div></div>`).join("")}
-    <div class="s" style="margin-top:10px;font-size:14px">No timers. No rush. Just you and the path.</div>`],
-  ["gonderi-3-biz-kimiz", 360, 480, `<div class="dots"></div><img src="${LOGO}" style="width:190px;margin-top:30px">
+      <div style="font-weight:900;font-size:17px;margin-top:5px;line-height:1.15">${txt}</div></div></div>`).join("")}`],
+  ["gonderi-3-biz-kimiz", 360, 450, `<div class="dots"></div><img src="${LOGO}" style="width:190px;margin-top:30px">
     <div class="h" style="margin-top:14px;font-size:27px">A tiny indie studio<br>making cozy games</div>
     <div class="card" style="width:300px;margin-top:16px;padding:12px 16px;text-align:left;font-weight:800;font-size:15px;line-height:1.75">
       <div>✓ No lives or energy timers</div><div>✓ No "pay to continue"</div><div>✓ Ads only if you choose to watch</div><div>✓ A story, 17 friends, 4 worlds</div></div>
