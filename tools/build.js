@@ -32,35 +32,35 @@ const T = {
   en: {
     dir: "", other: "tr", otherName: "Türkçe", otherShort: "TR",
     skip: "Skip to content", nav: { games: "Games", promise: "Our promise", about: "About", contact: "Contact", play: "Play" },
-    studioTitle: "Omsu Labs: cozy games for kids and grown-ups",
-    studioDesc: "Omsu Labs is a tiny independent studio making cozy, gentle games and apps for kids and grown-ups. Meet Homeward Tails, a path puzzle with 16 cute friends.",
+    studioTitle: "Omsu Labs: cozy games for everyone",
+    studioDesc: "Omsu Labs is a tiny independent studio making cozy, relaxing games and apps. Meet Homeward Tails, a satisfying path puzzle with 16 cute friends.",
     heroKicker: "Tiny indie studio",
     heroH1: `Small games with <span class="hl">big hearts.</span>`,
-    heroLead: "We make cozy, gentle games and apps that kids and grown-ups can enjoy together. No timers, no tricks, just good fun.",
+    heroLead: "We make cozy, relaxing games and apps: easy to pick up, hard to put down, and kind to your time.",
     meet: "Meet Homeward Tails", playBrowser: "Play in your browser", playFree: "Play free in your browser",
     gamesK: "Our games", gamesH: "What we're making",
     htDesc: "Turn the path tiles and help 16 little friends find their way home. Short, cozy levels you can play at your own pace.",
     chips: ["Puzzle", "Everyone", "Plays offline", "English · Türkçe"],
     gamePage: "Game page", soonPlay: "Coming soon to Google Play",
     nextH: "Something new is brewing", nextP: "Our next game (or maybe a helpful little app) is in the oven. It'll follow the same promise below.",
-    promiseK: "Kind by design", promiseH: "Our promise to players and parents",
+    promiseK: "Fair play", promiseH: "No timers, no tricks",
     promise: [["clock", "No waiting timers", "No lives, no energy bars. Play as long as you like, stop whenever you want."],
       ["coin", "No pay to continue", "No loot boxes, no countdowns, no pressure to buy. Anything we ever sell is one clear, one-time price."],
       ["shield", "No personal data", "We don't collect names, locations, contacts or advertising IDs. This website has no cookies or trackers."],
-      ["lock", "Grown-ups in charge", "Purchases and outside links sit behind a grown-up question, so little fingers stay in the game."]],
+      ["sprout", "Play your way", "Offline, no account, no sign-up. Open it and play, whenever you like."]],
     aboutK: "About us", aboutH: "Two people, one cozy studio",
-    aboutP: ["Omsu Labs is a tiny two-person studio from Türkiye. We make the kind of games we'd happily hand to a niece or nephew, and then play ourselves after they've gone to bed.",
-      "We care about soft colors, friendly sounds, levels that teach one new idea at a time, and respecting your time and your family's privacy."],
+    aboutP: ["Omsu Labs is a tiny two-person studio from Türkiye. We make the kind of games we want to play ourselves on the couch after a long day: calm, cute and quietly clever.",
+      "We care about soft colors, friendly sounds, levels that teach one new idea at a time, and respecting your time and your privacy."],
     contactK: "Contact", contactH: "Say hi!",
     contactP: "Questions, ideas, bug reports, press or partnerships: we read every message.",
     press: "Press kit", pressNote: "Press and creators: logos, screenshots and clips are in the",
-    footer: { tag: "Cozy games and apps for kids and grown-ups.", games: "Games", legal: "Legal", privacy: "Homeward Tails privacy policy", noCookies: "This site uses no cookies and no tracking.", made: "Made with love in Türkiye" },
+    footer: { tag: "Cozy games and apps for everyone.", games: "Games", legal: "Legal", privacy: "Homeward Tails privacy policy", noCookies: "This site uses no cookies and no tracking.", made: "Made with love in Türkiye" },
     // ---------- Homeward Tails ----------
     htTitle: "Homeward Tails: a cozy path puzzle | Omsu Labs",
-    htMeta: "Turn the path tiles and bring 16 cute friends home. No lives, no timers. Play free in your browser, coming soon to Google Play.",
+    htMeta: "A relaxing, satisfying path puzzle: turn the tiles and bring 16 cute friends home. No lives, no timers. Play free in your browser, coming soon to Google Play.",
     htName: "Homeward Tails", htAlt: "Pati Yolu in Turkish",
     htH1: `Turn the path.<br>Bring them <span class="hl">home.</span>`,
-    htLead: "A cozy tile-turning puzzle. Tap the path tiles, build a road, and watch your little friend wiggle all the way home. No lives, no timers, no pop-up ads.",
+    htLead: "A relaxing, satisfying tile-turning puzzle. Tap the tiles, click the path into place, and watch your little friend wiggle all the way home. No lives, no timers, no pop-up ads.",
     iphoneNote: "On iPhone or iPad? Open it in Safari and add it to your Home Screen. It works like a real app.", howInstall: "How?",
     howK: "How it plays", howH: "Easy to learn, lovely to finish",
     how: [["cozum", "Tap to turn", "Every tap turns a tile. Line up the path and your friend walks home."],
@@ -68,15 +68,14 @@ const T = {
       ["koy", "Build the Friends' Village", "Spend the stars you earn on flowers, ponds, swings and windmills."],
       ["sapka", "Hats, stickers, badges", "Dress your friends in 16 cute hats and fill your sticker album."]],
     friendsK: "The friends", friendsH: "16 friends waiting to get home", friendsTip: "Tap a friend to say hello.",
-    featK: "What's inside", featH: "Cozy for kids, clever for grown-ups",
+    featK: "What's inside", featH: "Relaxing, satisfying, endlessly cozy",
     feats: ["Endless levels across Daisy Meadow, Mushroom Woods, Seashell Beach and Snowflake Hill",
       "Hand-made first levels that teach one thing at a time", "A daily puzzle with a gentle streak (missing a day won't break it)",
       "Relaxed, Normal or Master difficulty", "3 free hints every day", "Plays offline, no account needed", "Readable without colors alone (shapes and marks too)", "English and Turkish"],
     shotsK: "Screenshots", shotsH: "Take a peek",
-    parentsK: "For parents", parentsH: "Made for families",
-    parentsYes: ["Free to play in your browser", "No personal information collected", "Purchases and links behind a grown-up question", "Age question stays on the device"],
-    parentsNo: ["No lives or energy", "No pay to continue", "No loot boxes or countdowns", "No chat between players"],
-    parentsP: "When the Android version gets ads and a one-time \"No ads\" purchase, kids under 13 will only see family-safe ads that they choose to watch. Never an ad at start-up, never a banner.",
+    parentsK: "Fair play", parentsH: "Play at your own pace",
+    parentsYes: ["No lives or energy bars", "No pay to continue, no loot boxes", "No personal data collected", "Purchases behind a grown-up question"],
+    parentsP: "Ads, if they ever come, are only ones you choose to watch, and a one-time \"No ads\" purchase turns them off. Never an ad at start-up, never a banner. Younger players only ever see family-safe ads.",
     readPrivacy: "Read the privacy policy",
     installK: "Play anywhere", installH: "Put it on your Home Screen",
     iosH: "iPhone and iPad (Safari)",
@@ -89,9 +88,9 @@ const T = {
       ["Will I lose my progress?", "Your progress is saved on your device. On iPhone, the safest place to play is the Home Screen app: Safari may clear website data you haven't opened for a while, but Home Screen apps keep theirs."],
       ["Does it work without internet?", "Yes. After the first visit the game plays offline."],
       ["When is it coming to Google Play?", "Soon! We're in closed testing now. And an App Store version will follow after Android."],
-      ["What age is it for?", "Everyone. Young kids can play on Relaxed, grown-ups can try Master."]],
+      ["Is it just for kids?", "Not at all! It's a calm puzzle for anyone who likes a cozy break. Try Master difficulty for a real challenge, or Relaxed for pure chill."]],
     pressK: "Press kit", pressH: "For press and creators",
-    facts: [["Developer", "Omsu Labs (Türkiye)"], ["Title", "Homeward Tails (Turkish: Pati Yolu)"], ["Genre", "Cozy puzzle"], ["Platforms", "Web (now), Android (coming soon), iOS (later)"], ["Price", "Free"], ["Languages", "English, Turkish"], ["Contact", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
+    facts: [["Developer", "Omsu Labs (Türkiye)"], ["Title", "Homeward Tails (Turkish: Pati Yolu)"], ["Genre", "Cozy puzzle, for everyone"], ["Platforms", "Web (now), Android (coming soon), iOS (later)"], ["Price", "Free"], ["Languages", "English, Turkish"], ["Contact", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
     pressDl: [["presskit/homewardtails-presskit.zip", "Everything in one zip (icon, banner, screenshots, clips, friends)"], ["presskit/icon-1024.png", "App icon (1024 × 1024)"], ["presskit/banner-1024x500.png", "Banner (1024 × 500)"]],
     pressUse: "You're welcome to use these in articles and videos about the game.",
     ctaH: "Ready to bring them home?", ctaP: "It's free, it's cozy, and it takes ten seconds to start.",
@@ -100,34 +99,34 @@ const T = {
   tr: {
     dir: "tr/", other: "en", otherName: "English", otherShort: "EN",
     skip: "İçeriğe geç", nav: { games: "Oyunlar", promise: "Sözümüz", about: "Hakkımızda", contact: "İletişim", play: "Oyna" },
-    studioTitle: "Omsu Labs: çocuklar ve büyükler için sevimli oyunlar",
-    studioDesc: "Omsu Labs, çocukların ve büyüklerin birlikte keyif alacağı sevimli, yumuşak oyunlar ve uygulamalar yapan küçük bir bağımsız stüdyo. Pati Yolu ile tanışın.",
+    studioTitle: "Omsu Labs: herkes için sevimli oyunlar",
+    studioDesc: "Omsu Labs, sevimli ve rahatlatıcı oyunlar ve uygulamalar yapan küçük bir bağımsız stüdyo. 16 sevimli dostlu, keyifli bir yol bulmacası olan Pati Yolu ile tanışın.",
     heroKicker: "Küçük, bağımsız stüdyo",
     heroH1: `Küçük oyunlar, <span class="hl">kocaman kalpler.</span>`,
-    heroLead: "Çocukların ve büyüklerin birlikte keyif alacağı sevimli, yumuşak oyunlar ve uygulamalar yapıyoruz. Süre yok, hile yok, sadece güzel vakit.",
+    heroLead: "Sevimli, rahatlatıcı oyunlar ve uygulamalar yapıyoruz: başlaması kolay, bırakması zor, zamanına saygılı.",
     meet: "Pati Yolu ile tanış", playBrowser: "Tarayıcıda oyna", playFree: "Tarayıcıda ücretsiz oyna",
     gamesK: "Oyunlarımız", gamesH: "Neler yapıyoruz",
     htDesc: "Yol karolarını çevir, 16 minik dostun evinin yolunu bulmasına yardım et. Kendi hızında oynayacağın kısa, sıcacık bölümler.",
     chips: ["Bulmaca", "Her yaşa uygun", "İnternetsiz oynanır", "Türkçe · English"],
     gamePage: "Oyunun sayfası", soonPlay: "Yakında Google Play'de",
     nextH: "Yeni bir şey pişiyor", nextP: "Sıradaki oyunumuz (belki de işe yarar küçük bir uygulama) fırında. O da aşağıdaki sözümüze uyacak.",
-    promiseK: "İyilik için tasarlandı", promiseH: "Oyunculara ve ailelere sözümüz",
+    promiseK: "Adil oyun", promiseH: "Süre yok, hile yok",
     promise: [["clock", "Bekleme süresi yok", "Can yok, enerji yok. İstediğin kadar oyna, istediğin an bırak."],
       ["coin", "Devam etmek için ödeme yok", "Sürpriz kutu yok, geri sayım yok, satın alma baskısı yok. Bir şey satarsak tek ve net bir fiyatı olur."],
       ["shield", "Kişisel veri yok", "Ad, konum, kişiler ya da reklam kimliği toplamayız. Bu sitede de çerez ve izleme yok."],
-      ["lock", "Söz büyüklerde", "Satın almalar ve dış bağlantılar bir büyük sorusunun arkasında; minik parmaklar oyunda kalır."]],
+      ["sprout", "Nasıl istersen öyle oyna", "İnternetsiz, hesapsız, üyeliksiz. Aç ve oyna, ne zaman istersen."]],
     aboutK: "Hakkımızda", aboutH: "İki kişi, sıcacık bir stüdyo",
-    aboutP: ["Omsu Labs, Türkiye'den iki kişilik minik bir stüdyo. Yeğenimize gönül rahatlığıyla verebileceğimiz, o uyuduktan sonra da kendimizin oynayacağı oyunlar yapıyoruz.",
-      "Yumuşak renkleri, sevimli sesleri, her seferinde tek bir yenilik öğreten bölümleri, zamanına ve ailenin gizliliğine saygıyı önemsiyoruz."],
+    aboutP: ["Omsu Labs, Türkiye'den iki kişilik minik bir stüdyo. Uzun bir günün sonunda koltukta kendimizin oynamak isteyeceği oyunlar yapıyoruz: sakin, sevimli ve sessizce zekice.",
+      "Yumuşak renkleri, sevimli sesleri, her seferinde tek bir yenilik öğreten bölümleri, zamanına ve gizliliğine saygıyı önemsiyoruz."],
     contactK: "İletişim", contactH: "Merhaba de!",
     contactP: "Soru, fikir, hata bildirimi, basın ya da iş birliği: her mesajı okuyoruz.",
     press: "Basın kiti", pressNote: "Basın ve içerik üreticileri: logo, ekran görüntüsü ve kesitler",
-    footer: { tag: "Çocuklar ve büyükler için sevimli oyunlar ve uygulamalar.", games: "Oyunlar", legal: "Yasal", privacy: "Pati Yolu gizlilik politikası", noCookies: "Bu sitede çerez ve izleme yok.", made: "Türkiye'de sevgiyle yapıldı" },
+    footer: { tag: "Herkes için sevimli oyunlar ve uygulamalar.", games: "Oyunlar", legal: "Yasal", privacy: "Pati Yolu gizlilik politikası", noCookies: "Bu sitede çerez ve izleme yok.", made: "Türkiye'de sevgiyle yapıldı" },
     htTitle: "Pati Yolu (Homeward Tails): sevimli yol bulmacası | Omsu Labs",
-    htMeta: "Yol karolarını çevir, 16 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna, yakında Google Play'de.",
+    htMeta: "Rahatlatıcı, keyifli bir yol bulmacası: karoları çevir, 16 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna, yakında Google Play'de.",
     htName: "Pati Yolu", htAlt: "İngilizce adı Homeward Tails",
     htH1: `Yolu çevir,<br>dostunu <span class="hl">evine ulaştır.</span>`,
-    htLead: "Sıcacık bir karo çevirme bulmacası. Yol karolarına dokun, yolu kur, minik dostunun kıpır kıpır evine yürüyüşünü izle. Can yok, süre yok, araya giren reklam yok.",
+    htLead: "Rahatlatıcı, insanı tatmin eden bir karo çevirme bulmacası. Karolara dokun, yolu tık tık yerine oturt, minik dostunun kıpır kıpır evine yürüyüşünü izle. Can yok, süre yok, araya giren reklam yok.",
     iphoneNote: "iPhone ya da iPad mi? Safari'de aç, Ana Ekran'a ekle. Gerçek bir uygulama gibi çalışır.", howInstall: "Nasıl?",
     howK: "Nasıl oynanır", howH: "Öğrenmesi kolay, bitirmesi keyifli",
     how: [["cozum", "Dokun, çevir", "Her dokunuş bir karoyu çevirir. Yolu birleştir, dostun evine yürüsün."],
@@ -135,15 +134,14 @@ const T = {
       ["koy", "Dostların köyünü kur", "Kazandığın yıldızlarla çiçek, gölet, salıncak ve yel değirmeni al."],
       ["sapka", "Şapka, çıkartma, rozet", "Dostlarına 16 tatlı şapka giydir, çıkartma albümünü doldur."]],
     friendsK: "Dostlar", friendsH: "Evine kavuşmayı bekleyen 16 dost", friendsTip: "Merhaba demek için bir dosta dokun.",
-    featK: "İçinde neler var", featH: "Çocuklara sevimli, büyüklere zekice",
+    featK: "İçinde neler var", featH: "Rahatlatıcı, keyifli, bitmeyen bir sıcaklık",
     feats: ["Papatya Çayırı, Mantar Ormanı, Deniz Kabuğu Sahili ve Kardan Tepe'de bitmeyen bölümler",
       "Her seferinde tek bir şey öğreten elle yapılmış ilk bölümler", "Cezasız seriyle günün bulmacası (bir gün kaçırmak seriyi bozmaz)",
       "Rahat, Normal ya da Usta zorluk", "Her gün 3 ücretsiz ipucu", "İnternetsiz oynanır, hesap gerekmez", "Sadece renge dayanmaz (şekil ve işaret de var)", "Türkçe ve İngilizce"],
     shotsK: "Ekran görüntüleri", shotsH: "Bir göz at",
-    parentsK: "Ebeveynler için", parentsH: "Aileler için yapıldı",
-    parentsYes: ["Tarayıcıda ücretsiz oynanır", "Kişisel bilgi toplanmaz", "Satın alma ve bağlantılar büyük sorusunun arkasında", "Yaş bilgisi cihazda kalır"],
-    parentsNo: ["Can ya da enerji yok", "Devam etmek için ödeme yok", "Sürpriz kutu ya da geri sayım yok", "Oyuncular arası sohbet yok"],
-    parentsP: "Android sürümüne reklam ve tek seferlik \"Reklamsız\" satın alma geldiğinde, 13 yaş altı çocuklar yalnızca kendi seçtikleri, aileye uygun reklamları görecek. Açılışta reklam yok, şerit reklam yok.",
+    parentsK: "Adil oyun", parentsH: "Kendi hızında oyna",
+    parentsYes: ["Can ya da enerji yok", "Devam etmek için ödeme yok, sürpriz kutu yok", "Kişisel veri toplanmaz", "Satın alma bir büyük sorusunun arkasında"],
+    parentsP: "Reklam gelirse sadece senin seçip izlediğin reklamlar olacak; tek seferlik \"Reklamsız\" satın almayla tamamen kapanır. Açılışta reklam yok, şerit reklam yok. Küçük oyuncular yalnızca aileye uygun reklam görür.",
     readPrivacy: "Gizlilik politikasını oku",
     installK: "Her yerde oyna", installH: "Ana Ekran'a ekle",
     iosH: "iPhone ve iPad (Safari)",
@@ -156,9 +154,9 @@ const T = {
       ["İlerlemem kaybolur mu?", "İlerlemen cihazında saklanır. iPhone'da en güvenli yer Ana Ekran uygulaması: Safari uzun süre açılmayan sitelerin verisini silebilir, Ana Ekran uygulamalarınınkini silmez."],
       ["İnternetsiz çalışır mı?", "Evet. İlk ziyaretten sonra internetsiz oynanır."],
       ["Google Play'e ne zaman geliyor?", "Yakında! Şu an kapalı testteyiz. App Store sürümü Android'den sonra gelecek."],
-      ["Kaç yaş için?", "Herkes için. Küçükler Rahat modda, büyükler Usta modda oynayabilir."]],
+      ["Sadece çocuklar için mi?", "Hiç değil! Sakin bir mola isteyen herkes için bir bulmaca. Gerçek bir meydan okuma için Usta, tamamen kafa dinlemek için Rahat zorluğu dene."]],
     pressK: "Basın kiti", pressH: "Basın ve içerik üreticileri için",
-    facts: [["Geliştirici", "Omsu Labs (Türkiye)"], ["Ad", "Pati Yolu (İngilizce: Homeward Tails)"], ["Tür", "Sevimli bulmaca"], ["Platformlar", "Web (şimdi), Android (yakında), iOS (sonra)"], ["Fiyat", "Ücretsiz"], ["Diller", "Türkçe, İngilizce"], ["İletişim", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
+    facts: [["Geliştirici", "Omsu Labs (Türkiye)"], ["Ad", "Pati Yolu (İngilizce: Homeward Tails)"], ["Tür", "Sevimli bulmaca, herkes için"], ["Platformlar", "Web (şimdi), Android (yakında), iOS (sonra)"], ["Fiyat", "Ücretsiz"], ["Diller", "Türkçe, İngilizce"], ["İletişim", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
     pressDl: [["../presskit/homewardtails-presskit.zip", "Hepsi tek zip'te (ikon, afiş, ekran görüntüleri, kesitler, dostlar)"], ["../presskit/icon-1024.png", "Uygulama ikonu (1024 × 1024)"], ["../presskit/banner-1024x500.png", "Afiş (1024 × 500)"]],
     pressUse: "Oyunla ilgili yazı ve videolarda gönül rahatlığıyla kullanabilirsin.",
     ctaH: "Dostlarını evine ulaştırmaya hazır mısın?", ctaP: "Ücretsiz, sıcacık ve başlamak on saniye sürüyor.",
@@ -254,18 +252,17 @@ ${video(up, L, "cozum", t.how[0][2], "tilt")}
 </article>
 <div class="card dashed" style="margin-top:28px"><img src="${up}assets/img/dostlar/14.webp" width="240" height="250" alt=""><h3>${t.nextH}</h3><p>${t.nextP}</p></div>
 </div></section>
+<section id="about"><div class="wrap two" style="align-items:center">
+<div><span class="kicker">${t.aboutK}</span><h2>${t.aboutH}</h2>${t.aboutP.map(p => `<p>${p}</p>`).join("")}</div>
+<div class="parade few" style="max-width:420px">${[9, 5, 16].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("")}</div>
+</div></section>
 ${hill("#dff5e6", true)}
 <section id="promise" class="mintbg"><div class="wrap">
 <div class="center"><span class="kicker">${t.promiseK}</span><h2>${t.promiseH}</h2></div>
 <div class="cards" style="margin-top:30px">${t.promise.map(([ic, h, p]) => `<div class="card"><div class="ico">${I[ic]}</div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
 </div></section>
 ${hill("#dff5e6")}
-<section id="about"><div class="wrap two" style="align-items:center">
-<div><span class="kicker">${t.aboutK}</span><h2>${t.aboutH}</h2>${t.aboutP.map(p => `<p>${p}</p>`).join("")}</div>
-<div class="parade few" style="max-width:420px">${[9, 5, 16].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("")}</div>
-</div></section>
-${hill("#ffe3ec", true)}
-<section id="contact" class="pinkbg"><div class="wrap center">
+<section id="contact"><div class="wrap center">
 <span class="kicker">${t.contactK}</span><h2>${t.contactH}</h2>
 <p class="lead">${t.contactP}</p>
 <div class="btns"><a class="btn pink" href="mailto:${EMAIL}">${I.mail} ${EMAIL}</a></div>
@@ -315,14 +312,6 @@ ${hill("#ffe3ec")}
 <div class="center" style="margin-top:56px"><span class="kicker">${t.shotsK}</span><h2>${t.shotsH}</h2></div>
 <div class="shots">${shots}</div>
 </div></section>
-${hill("#dff5e6", true)}
-<section id="parents" class="mintbg"><div class="wrap">
-<div class="center"><span class="kicker">${t.parentsK}</span><h2>${t.parentsH}</h2></div>
-<div class="two" style="margin-top:28px"><div class="card"><ul class="ticks" style="grid-template-columns:1fr">${t.parentsYes.map(f => `<li>${f}</li>`).join("")}</ul></div>
-<div class="card"><ul class="ticks no" style="grid-template-columns:1fr">${t.parentsNo.map(f => `<li>${f}</li>`).join("")}</ul></div></div>
-<p class="center" style="margin-top:26px;max-width:46em;margin-left:auto;margin-right:auto">${t.parentsP} <a href="${up}homewardtails/${L === "tr" ? "gizlilik" : "privacy"}/">${t.readPrivacy}</a>.</p>
-</div></section>
-${hill("#dff5e6")}
 <section id="install"><div class="wrap">
 <div class="center"><span class="kicker">${t.installK}</span><h2>${t.installH}</h2></div>
 <div class="two" style="margin-top:28px">
@@ -335,16 +324,21 @@ ${hill("#dff5e6")}
 <div class="center"><span class="kicker">${t.faqK}</span><h2>${t.faqH}</h2></div>
 <div style="margin-top:24px">${t.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("")}</div>
 </div></section>
-${hill("#ffe3ec", true)}
-<section id="press" class="pinkbg"><div class="wrap">
+${hill("#dff5e6", true)}
+<section id="parents" class="mintbg"><div class="wrap" style="max-width:820px">
+<div class="center"><span class="kicker">${t.parentsK}</span><h2>${t.parentsH}</h2></div>
+<div class="card" style="margin-top:24px"><ul class="ticks">${t.parentsYes.map(f => `<li>${f}</li>`).join("")}</ul>
+<p class="note" style="margin:18px 0 0">${t.parentsP} <a href="${up}homewardtails/${L === "tr" ? "gizlilik" : "privacy"}/">${t.readPrivacy}</a>.</p></div>
+</div></section>
+${hill("#dff5e6")}
+<section id="press"><div class="wrap">
 <div class="center"><span class="kicker">${t.pressK}</span><h2>${t.pressH}</h2></div>
 <div class="two" style="margin-top:28px">
 <div class="card"><dl class="facts">${t.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl></div>
 <div class="card"><ul class="dl">${t.pressDl.map(([h, d]) => `<li><a href="${h}" download>${d}</a></li>`).join("")}</ul><p class="note" style="margin-top:14px">${t.pressUse}</p></div>
 </div>
 </div></section>
-${hill("#ffe3ec")}
-<section class="center"><div class="wrap">
+<section class="center" style="padding-top:0"><div class="wrap">
 <div class="parade few" style="max-width:360px;margin-bottom:10px">${[7, 11, 15].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" loading="lazy" alt="">`).join("")}</div>
 <h2>${t.ctaH}</h2><p class="lead">${t.ctaP}</p>
 <div class="btns"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a></div>
