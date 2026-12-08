@@ -35,4 +35,44 @@
         story.textContent = ""; story.appendChild(n); story.appendChild(document.createTextNode(b.getAttribute("data-story"))); }
     });
   });
+  // 4) Açılıştaki mini bulmaca: karoya dokununca 90° döner; soldaki dosttan sağdaki eve yol kurulunca dost yürür.
+  var pz = document.querySelector(".puzzle");
+  if (pz) {
+    var grid = pz.querySelector(".pzgrid"), pet = pz.querySelector(".pzpet"), home = pz.querySelector(".pzhome"), msg = pz.querySelector(".pzmsg");
+    var tiles = {}, done = false;
+    pz.querySelectorAll("button.tile").forEach(function (b) { tiles[b.dataset.x + "," + b.dataset.y] = b; });
+    // yönler: 0 kuzey, 1 doğu, 2 güney, 3 batı. Düz karo 0-2, köşe 0-1; dönüşle kayar.
+    function opens(b) { var r = (+b.dataset.r) % 4, base = b.dataset.k === "s" ? [0, 2] : [0, 1]; return base.map(function (d) { return (d + r) % 4; }); }
+    var DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
+    function walk() { // soldan (0,1)'e batıdan gir, açıklıkları izle
+      var x = 0, y = 1, from = 3, route = [];
+      for (var i = 0; i < 20; i++) {
+        var b = tiles[x + "," + y]; if (!b) return { route: route, ok: false };
+        var o = opens(b); if (o.indexOf(from) < 0) return { route: route, ok: false };
+        route.push(b); var out = o[0] === from ? o[1] : o[0];
+        x += DX[out]; y += DY[out]; from = (out + 2) % 4;
+        if (x === 4 && y === 1) return { route: route, ok: true };
+      }
+      return { route: route, ok: false };
+    }
+    function light() { var w = walk(); grid.querySelectorAll(".tile").forEach(function (t) { t.classList.remove("on"); }); w.route.forEach(function (t) { t.classList.add("on"); }); return w; }
+    function centre(el) { var a = el.getBoundingClientRect(), c = pz.querySelector(".pzboard").getBoundingClientRect(); return [a.left - c.left + a.width / 2, a.top - c.top + a.height / 2]; }
+    function finish(route) {
+      done = true; pz.classList.add("solved");
+      grid.querySelectorAll("button.tile").forEach(function (t) { t.disabled = true; });
+      var h = centre(home), stops = route.map(centre).concat([[h[0] - home.getBoundingClientRect().width * .8, h[1] + 4]]), p0 = centre(pet), i = 0;
+      function step() {
+        if (still || i >= stops.length) { pet.style.transform = "translate(" + (stops[stops.length - 1][0] - p0[0]) + "px," + (stops[stops.length - 1][1] - p0[1]) + "px)"; setTimeout(arrive, still ? 0 : 260); return; }
+        pet.style.transform = "translate(" + (stops[i][0] - p0[0]) + "px," + (stops[i][1] - p0[1]) + "px)"; i++; setTimeout(step, 230);
+      }
+      setTimeout(step, still ? 0 : 250);
+    }
+    function arrive() { pz.classList.add("home"); msg.textContent = pz.dataset.done; var c = pz.querySelector(".pzcta"); if (c) c.hidden = false; }
+    grid.addEventListener("click", function (e) {
+      var b = e.target.closest("button.tile"); if (!b || done) return;
+      b.dataset.r = +b.dataset.r + 1; b.style.setProperty("--r", b.dataset.r);
+      var w = light(); if (w.ok) finish(w.route);
+    });
+    light();
+  }
 })();
