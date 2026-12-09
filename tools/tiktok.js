@@ -50,6 +50,9 @@ async function tapsToSolve(p) {
     return out; });
 }
 async function solve(p, wait) { for (const [x, y] of await tapsToSolve(p)) await tap(p, x, y, wait); }
+// insan gibi sakin çözüm: dokunuşlar arası ~0,45-0,55 sn, her 4 dokunuşta bir kısa "düşünme" molası (sabit desen, her kayıtta aynı)
+const CALM = [460, 420, 520, 850, 480, 440, 500, 760];
+async function solveCalm(p) { await p.step(450); let i = 0; for (const [x, y] of await tapsToSolve(p)) await tap(p, x, y, CALM[i++ % CALM.length]); }
 const go = (p, l) => p.evaluate(l => { hideAll(); startLevel(l); toast = () => {}; }, l);   // bölüm kartı olmadan doğrudan bölüm
 
 // Her video: lang, kayıt (save), adımlar. Süreler milisaniye.
@@ -73,9 +76,8 @@ const VIDEOS = {
     await p.evaluate(() => __end("Homeward Tails", "turn the tiles, bring them home", "Coming soon to Google Play")); await p.step(2600); } },
   // 4) Sesi aç: dört bölgede art arda çözümler (rahatlatıcı, ASMR havası)
   "4-sesi-ac": { best: 100, run: async p => {
-    for (const [l, cap] of [[6, null], [37, null], [91, "Which world is your favorite?"]]) {
-      await go(p, l); if (l === 6) await p.evaluate(() => __cap("Sound on. Relax.")); await p.step(400); if (cap) await p.evaluate(c => __cap(c), cap); else if (l === 37) await p.evaluate(() => __cap(null));
-      await solve(p, 240); await p.step(l === 91 ? 3200 : 1900); }
+    for (const [l, cap] of [[6, "Sound on. Relax."], [91, "Meadow or snow?"]]) {
+      await go(p, l); await p.evaluate(c => __cap(c), cap); await solveCalm(p); await p.step(l === 91 ? 2800 : 1400); }
     await p.evaluate(() => __cap(null));
     await p.evaluate(() => __end("Homeward Tails", "cozy puzzles, 4 worlds", "Coming soon to Google Play")); await p.step(2600); } },
 };
