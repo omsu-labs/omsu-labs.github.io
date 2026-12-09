@@ -56,6 +56,16 @@ async function solveCalm(p) { await p.step(450); let i = 0; for (const [x, y] of
 // bölüm kartı olmadan doğrudan bölüm; geçiş/ipucu yazısı söner diye 0,7 sn kayıtsız bekler (ilk kare temiz olsun)
 const go = async (p, l) => { await p.evaluate(l => { toast = () => {}; hideToast(); hideAll(); startLevel(l); hideToast(); }, l); await p.clock.runFor(700); };
 
+// hikaye sahnesi: oyunun kendi hikaye çizimi (dostlar, arka plan, eşya) ile yeni kısa sahneler; her kare kendi süresinde geçer.
+// Yazı kutusu kayıtta üste alınır (TikTok/Shorts'un alt yazı ve düğmeleri altta, kapatmasın); "Geç" düğmesi ve noktalar gizlenir.
+const STORY_CSS = "#bStorySkip,#storyDots{display:none!important}#storyBox{bottom:auto!important;top:10.5%!important;padding:12px 16px 10px!important;border:3px solid #3d2c1e}#storyCap{font-size:23px!important;margin:0!important}";
+async function story(p, panels, durs) {
+  await p.addStyleTag({ content: STORY_CSS });
+  await p.evaluate(P => { toast = () => {}; hideToast(); hideAll(); playStory({ at: -99, panels: P }, () => {}); }, panels);
+  await p.clock.runFor(450);   // menüden geçiş ve ilk beyaz parlama kayda girmesin
+  for (const d of durs) { await p.step(d); await p.evaluate(() => document.getElementById("storyScr").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))); }
+}
+
 // Her video: lang, kayıt (save), adımlar. Süreler milisaniye.
 const VIDEOS = {
   // 1) "Çözebilir misin?" — bulmaca önce dağınık görünür, sonra çözülür, dost eve koşar
@@ -116,6 +126,38 @@ const VIDEOS = {
     await go(p, 11); await p.evaluate(() => __cap("Every puzzle you solve...")); await solveCalm(p); await p.step(2200);
     await p.evaluate(() => { hideAll(); openVillage(); __cap("...builds their little village", 9); }); await p.step(6500);
     await p.evaluate(() => __cap(null)); await p.evaluate(() => __end("Homeward Tails", "solve, build, relax", "Coming soon to Google Play")); await p.step(2400); } },
+  // ---------- Hafta 3: hikaye videoları (trend "ne yapardın?" senaryosu, sevimli sürümü) ----------
+  // 9) "Dünyanın sonu" (zombi kıyameti trendinin şiddetsiz hali): fırtına yolları dağıtır, Pofuduk'un planı = bulmaca
+  "h3-1-dunyanin-sonu": { best: 30, run: async p => {
+    await story(p, [
+      { bg: "night", prop: "storm", actors: [[0, 0.5, "sleepy"]], en: "POV: the world ends tonight 😱", tr: "POV: bu gece dünyanın sonu geliyor 😱" },
+      { bg: "meadow", prop: "tiles", actors: [[0, 0.3, "surprised"], [1, 0.72, "surprised", 1]], en: "Morning. Every path home is... GONE.", tr: "Sabah oldu. Eve giden bütün yollar... YOK." },
+      { bg: "meadow", actors: [[13, 0.5, "sleepy"]], en: "Snoozy slept through the whole thing.", tr: "Uykucu hiçbir şeyin farkında değil." },
+      { bg: "meadow", prop: "house", actors: [[0, 0.32, "happy"]], en: "Puffy: \"Relax. I have a plan.\"", tr: "Pofuduk: \"Sakin olun. Bir planım var.\"" } ], [2800, 2900, 2500, 2700]);
+    await go(p, 5); await p.evaluate(() => __cap("Step 1: fix the paths")); await solve(p, 420);
+    await p.evaluate(() => __cap("Step 2: everyone gets home 🏡")); await p.step(3600); await p.evaluate(() => __cap(null));
+    await p.evaluate(() => __end("Homeward Tails", "the coziest end of the world", "Coming soon to Google Play")); await p.step(2600); } },
+  // 10) "Sen hangisisin?": dostların kişilikleri; izleyici kendini seçer, yoruma yazar
+  "h3-2-hangisisin": { best: 30, run: async p => {
+    await story(p, [
+      { bg: "night", prop: "storm", actors: [[0, 0.3, "surprised"], [1, 0.7, "surprised"]], en: "The paths home vanished overnight. Which one are you? 👇", tr: "Bir gecede eve giden yollar kayboldu. Sen hangisisin? 👇" },
+      { bg: "meadow", prop: "map", actors: [[0, 0.5, "happy"]], en: "Puffy: already has a plan 📋", tr: "Pofuduk: çoktan plan yaptı 📋" },
+      { bg: "meadow", prop: "tiles", actors: [[1, 0.5, "idle"]], en: "Biscuit: sniffing out the way 👃", tr: "Bıdık: yolu koklayarak buluyor 👃" },
+      { bg: "meadow", actors: [[13, 0.5, "sleepy"]], en: "Snoozy: still asleep 💤", tr: "Uykucu: hâlâ uyuyor 💤" },
+      { bg: "forest", actors: [[9, 0.5, "happy", 1]], en: "Shelly: late. But somehow right on time 🐢", tr: "Kabuk: geç kaldı. Ama yine tam zamanında 🐢" },
+      { bg: "forest", actors: [[4, 0.5, "surprised"]], en: "Rusty: \"Wait... what's behind that bush?\"", tr: "Kızıl: \"Dur... o çalının arkasında ne var?\"" } ], [3200, 2300, 2300, 2200, 2700, 2400]);
+    await go(p, 9); await p.evaluate(() => __cap("Me: turning tiles till they're all home")); await solve(p, 420);
+    await p.step(3000); await p.evaluate(() => __cap(null));
+    await p.evaluate(() => __end("Homeward Tails", "which one are you? 👇", "Coming soon to Google Play")); await p.step(2600); } },
+  // 11) Dizi, 1. bölüm: oyunun gerçek hikayesi (harita parçası), merak bırakan son → takip ettirir
+  "h3-3-harita-1": { best: 40, run: async p => {
+    await story(p, [
+      { bg: "meadow", actors: [[1, 0.35, "idle"], [0, 0.65, "idle"]], en: "Part 1: Biscuit sniffed something on the path... 👀", tr: "1. bölüm: Bıdık yolda bir şey kokladı... 👀" },
+      { bg: "meadow", prop: "map", actors: [[1, 0.2, "surprised"], [0, 0.82, "surprised"]], en: "An old piece of a map! It shows a shining star.", tr: "Eski bir harita parçası! Üstünde parlayan bir yıldız var." },
+      { bg: "meadow", actors: [[0, 0.35, "happy"], [1, 0.62, "happy"], [2, 0.85, "happy", 1]], en: "\"Let's find the star! The trail leads to the woods.\"", tr: "\"Yıldızı bulalım! İz ormana gidiyor.\"" } ], [3000, 3100, 3100]);
+    await go(p, 31); await p.evaluate(() => __cap("Into the Mushroom Woods...")); await solve(p, 420); await p.step(2600);
+    await p.evaluate(() => __cap("Who's waiting in the woods? Part 2 soon 👀")); await p.step(2200); await p.evaluate(() => __cap(null));
+    await p.evaluate(() => __end("Homeward Tails", "a cozy story puzzle", "Coming soon to Google Play")); await p.step(2600); } },
 };
 
 (async () => {
@@ -126,7 +168,9 @@ const VIDEOS = {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, locale: "en-US", hasTouch: false });
     const p = await ctx.newPage(); p.on("pageerror", e => console.log("HATA: " + e.message));
     await p.addInitScript(s => localStorage.setItem("patiyolu_v1", s), SAVE("en", V.best, V.extra)); await p.addInitScript(INIT);
-    await p.clock.install(); await p.goto(FILE); await p.clock.runFor(3600); await p.waitForTimeout(200);
+    // saat DURDURULMUŞ başlar: yalnız runFor ile ilerler. (Durdurulmazsa ekran görüntüsü alınırken gerçek zaman da akar,
+    // animasyonlar videoda ~3 kat hızlı görünür.)
+    const T0 = Date.now(); await p.clock.install({ time: T0 }); await p.clock.pauseAt(T0 + 1000); await p.goto(FILE); await p.clock.runFor(3600); await p.waitForTimeout(200);
     // sahte saatte rAF'nin verdiği zaman performance.now() ile aynı değil; hikaye sahneleri buna bakıyor, eşitle
     await p.evaluate(() => { const raf = window.requestAnimationFrame.bind(window); window.requestAnimationFrame = f => raf(() => f(performance.now())); });
     await p.evaluate(() => { audio(); hideToast(); });   // ses bağlamını şimdi kur (zaman çizelgesi buradan başlar)
