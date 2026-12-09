@@ -18,7 +18,7 @@ const ICON = "data:image/png;base64," + fs.readFileSync(path.join(PATI, "assets"
 
 const SAVE = (lang, best, extra = {}) => JSON.stringify(Object.assign({ v: 7, lang, best, treats: 180, birthYear: 1990, sound: true, music: true, vibrate: false,
   sfxVol: 80, musicVol: 55, seenRegion: 9, stars: Object.fromEntries(Array.from({ length: best - 1 }, (_, i) => [i + 1, 3])), login: { last: 999999, n: 3 },
-  daily: { last: 999999, streak: 4, days: 6, best: 4 }, story: { seen: [0, 10, 30, 60, 90, 120] }, coach: { seen: ["hint", "lantern", "trail"] },
+  daily: { last: 999999, streak: 4, days: 6, best: 4 }, story: { seen: [0, 10, 30, 60, 90, 120] }, coach: { seen: ["hint", "lantern", "trail", "tile_stone", "tile_bridge", "tile_twin", "tile_block", "tile_arrow"] },
   helpers: { trail: 2, lantern: 2, gift: { trail: 1, lantern: 1 } } }, extra));
 
 // sayfaya eklenen yardımcılar: dokunuş halkası, kanca yazısı, kapanış kartı, sahte-saatli ses
@@ -53,7 +53,8 @@ async function solve(p, wait) { for (const [x, y] of await tapsToSolve(p)) await
 // insan gibi sakin çözüm: dokunuşlar arası ~0,45-0,55 sn, her 4 dokunuşta bir kısa "düşünme" molası (sabit desen, her kayıtta aynı)
 const CALM = [460, 420, 520, 850, 480, 440, 500, 760];
 async function solveCalm(p) { await p.step(450); let i = 0; for (const [x, y] of await tapsToSolve(p)) await tap(p, x, y, CALM[i++ % CALM.length]); }
-const go = (p, l) => p.evaluate(l => { hideAll(); startLevel(l); toast = () => {}; }, l);   // bölüm kartı olmadan doğrudan bölüm
+// bölüm kartı olmadan doğrudan bölüm; geçiş/ipucu yazısı söner diye 0,7 sn kayıtsız bekler (ilk kare temiz olsun)
+const go = async (p, l) => { await p.evaluate(l => { toast = () => {}; hideToast(); hideAll(); startLevel(l); hideToast(); }, l); await p.clock.runFor(700); };
 
 // Her video: lang, kayıt (save), adımlar. Süreler milisaniye.
 const VIDEOS = {
@@ -80,6 +81,41 @@ const VIDEOS = {
       await go(p, l); await p.evaluate(c => __cap(c), cap); await solveCalm(p); await p.step(l === 91 ? 2800 : 1400); }
     await p.evaluate(() => __cap(null));
     await p.evaluate(() => __end("Homeward Tails", "cozy puzzles, 4 worlds", "Coming soon to Google Play")); await p.step(2600); } },
+  // ---------- Hafta 2: farklı türler (hangisi tutuyor görmek için) ----------
+  // 5) Gece bölümü + fener: atmosfer ve bulmaca
+  "h2-1-gece-fener": { best: 62, run: async p => {
+    await go(p, 61); await p.evaluate(() => __cap("Can you solve it in the dark?")); await p.step(2300);
+    const b = await p.evaluate(() => { const r = document.getElementById("bLantern").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    await p.evaluate(() => __cap("Lantern on")); await tap(p, b[0], b[1], 700);
+    await p.evaluate(() => __cap(null)); await solveCalm(p); await p.step(3000);
+    await p.evaluate(() => __end("Homeward Tails", "cozy puzzles, day and night", "Coming soon to Google Play")); await p.step(2400); } },
+  // 6) "Son bir dokunuş": neredeyse çözülmüş bulmaca, izleyici tahmin eder (kısa, tekrar izletir)
+  "h2-2-son-dokunus": { best: 23, run: async p => {
+    await go(p, 22);
+    const last = await p.evaluate(() => { const r = cv.getBoundingClientRect(); let lastCell = null;
+      for (const [rr, cc] of L.path) { const t = L.grid[rr][cc]; if (FIXED[t.type]) continue; let k = 0; const s0 = t.k; while (maskOf(t) !== t.sol && k < 4) { t.k++; k++; } t.k = s0; if (k % 4) lastCell = [rr, cc, k % 4]; }
+      // sonuncusu hariç hepsini çöz; sonuncuyu tek dokunuş kalacak hale getir
+      for (const [rr, cc] of L.path) { const t = L.grid[rr][cc]; if (FIXED[t.type]) continue; if (lastCell && rr === lastCell[0] && cc === lastCell[1]) continue; let k = 0; while (maskOf(t) !== t.sol && k < 4) { t.k++; k++; } }
+      const t = L.grid[lastCell[0]][lastCell[1]]; let k = 0; while (maskOf(t) !== t.sol && k < 4) { t.k++; k++; } t.k += 3; L._tr = null; lastConnCount = traceC(L).conn.size;
+      const [x, y] = cellCenter(lastCell[0], lastCell[1]); return [r.left + x, r.top + y]; });
+    // karoların dönme animasyonu kayıttan önce bitsin
+    await p.clock.runFor(900); await p.step(300); await p.evaluate(() => __cap("One tap left. Which tile?")); await p.step(2600);
+    await p.evaluate(() => __cap("3")); await p.step(650); await p.evaluate(() => __cap("2")); await p.step(650); await p.evaluate(() => __cap("1")); await p.step(650);
+    await p.evaluate(() => __cap(null)); await tap(p, last[0], last[1], 300); await p.step(3400);
+    await p.evaluate(() => __end("Homeward Tails", "did you get it right?", "Coming soon to Google Play")); await p.step(2400); } },
+  // 7) Şapka giydirme: sevimli, çocuk-yetişkin herkes
+  "h2-3-sapka": { best: 100, extra: { treats: 300, hats: { owned: ["bow", "flowers", "party", "beanie", "straw", "crown", "winter", "headphones", "wizard"], on: {} } }, run: async p => {
+    await p.evaluate(() => { toast = () => {}; hideToast(); openWardrobe(0); }); await p.clock.runFor(700); await p.evaluate(() => __cap("Which hat suits Puffy?", 4)); await p.step(1400);
+    for (const id of ["bow", "flowers", "party", "straw", "winter", "crown"]) {   // sadece ekranda görünen şapkalar
+      const q = await p.evaluate(id => { const i = HATS.findIndex(h => h.id === id) + 1, b = document.querySelectorAll("#hatGrid .shopItem")[i], r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, id);
+      await tap(p, q[0], q[1], 1250); }
+    await p.evaluate(() => __cap("Tell us in the comments!", 4)); await p.step(1300); await p.evaluate(() => __cap(null));
+    await p.evaluate(() => __end("Homeward Tails", "17 friends, lots of hats", "Coming soon to Google Play")); await p.step(2400); } },
+  // 8) Köy: çözdüğün bulmacalar dostların köyünü kurar (rahat, kurma oyunu hissi)
+  "h2-4-koy": { best: 100, extra: { village: { items: ["fence", "flowers", "mushrooms", "bench", "lamp", "pond", "tree", "swing", "balloon", "windmill", "fountain", "rainbow", "kite"], spent: 0, love: { 0: 5, 1: 3, 2: 2 } } }, run: async p => {
+    await go(p, 11); await p.evaluate(() => __cap("Every puzzle you solve...")); await solveCalm(p); await p.step(2200);
+    await p.evaluate(() => { hideAll(); openVillage(); __cap("...builds their little village", 9); }); await p.step(6500);
+    await p.evaluate(() => __cap(null)); await p.evaluate(() => __end("Homeward Tails", "solve, build, relax", "Coming soon to Google Play")); await p.step(2400); } },
 };
 
 (async () => {

@@ -61,6 +61,36 @@ const ITEMS = [
     <div class="card" style="margin-top:12px;width:280px;padding:10px"><div style="font-weight:900;font-size:18px">Can't wait?</div><div class="s" style="font-size:14px;margin-top:3px">Play free in your browser now.<br>Tap the link below!</div></div>
     <div style="height:62px"></div>`)],
 ];
+// ---------- Hafta 2 (HAFTA=2) ----------
+const Q = (f, crop) => { const o = path.join(TMP, path.basename(path.dirname(f)) + "-" + path.basename(f));
+  execFileSync("convert", [f, "-crop", crop, "+repage", "-quality", "92", o]); return b64(o); };
+const SON = path.join(__dirname, "..", "tmp", "tiktok", "h2-2-son-dokunus", "00040.jpg");
+const quad = ids => SAFE(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%">${ids.map(i => `
+  <div class="card" style="padding:8px 6px 7px;border-radius:16px;box-shadow:0 4px 0 rgba(61,44,30,.22)"><img src="{{P${i}}}" style="height:70px;display:block;margin:0 auto">
+  <div style="font-weight:900;font-size:15px;margin-top:4px">{{N${i}}}</div><div style="font-weight:700;font-size:10.5px;line-height:1.25;margin-top:2px">{{S${i}}}</div></div>`).join("")}</div>`);
+const ITEMS2 = [
+  ["gonderi-dostlar-1-kapak", 360, 450, SAFE(`<span class="tag">SWIPE →</span><div class="h" style="margin-top:10px;font-size:30px">Meet the friends</div>
+    <div class="s" style="margin-top:6px;font-size:14px">17 little friends are waiting<br>for a path home.</div>
+    <div style="margin-top:14px">${pets([0, 1, 2, 3], 62, 2)}</div><div style="margin-top:2px">${pets([4, 5, 16, 10], 62, 2)}</div>`)],
+  ["gonderi-dostlar-2", 360, 450, quad([0, 1, 2, 3])],
+  ["gonderi-dostlar-3", 360, 450, quad([4, 5, 6, 7])],
+  ["gonderi-dostlar-4", 360, 450, quad([8, 9, 10, 11])],
+  ["gonderi-dostlar-5", 360, 450, quad([12, 13, 14, 15])],
+  ["gonderi-dostlar-6-sen", 360, 450, SAFE(`<div class="h" style="font-size:24px">...and Breezy!</div><img src="{{P16}}" style="height:120px;margin-top:10px">
+    <div class="s" style="font-size:13px;margin-top:4px;padding:0 20px">{{S16}}</div>
+    <div class="card" style="margin-top:14px;padding:10px 16px;font-weight:900;font-size:18px">Which one are you?</div><div class="s" style="font-size:13px;margin-top:8px">Tell us in the comments!</div>`)],
+  ["story-h2-1-gece-gunduz", 360, 640, SSAFE(`<div class="h" style="font-size:32px">Day or night?</div><div class="s" style="margin-top:6px">How do you like your puzzles?</div>
+    <div style="display:flex;gap:16px;margin-top:22px"><div class="card" style="width:140px;padding:10px;background:linear-gradient(#bfe9ff,#fff6d0)"><img src="{{P0}}" style="height:90px"><div style="font-weight:900;font-size:16px;margin-top:4px">Sunny day</div></div>
+    <div class="card" style="width:140px;padding:10px;background:linear-gradient(#1f2a4d,#3b4a7a);color:#fff"><img src="{{P6}}" style="height:90px"><div style="font-weight:900;font-size:16px;margin-top:4px">Starry night</div></div></div>
+    <div style="height:110px"></div>`)],
+  ["story-h2-2-bilmece", 360, 640, SSAFE(`<span class="tag">QUIZ</span><div class="h" style="font-size:28px;margin-top:8px">One tap left.<br>Which tile?</div>
+    <img src="${Q(SON, "1080x900+0+600")}" style="width:300px;margin-top:12px;border-radius:18px;border:3px solid #3d2c1e">
+    <div class="s" style="margin-top:8px;font-size:13px">Answer in our latest video!</div><div style="height:70px"></div>`)],
+  ["story-h2-3-yakinda", 360, 640, SSAFE(`<img class="icon" src="${ICON}" style="width:96px;border-radius:24px"><div class="h" style="font-size:30px;margin-top:10px">We're getting close!</div>
+    <div class="s" style="margin-top:6px;padding:0 10px">Homeward Tails is coming to Google Play soon. Follow along!</div>
+    <div style="margin-top:16px">${pets([1, 0, 2], 70, 6)}</div><div style="height:90px"></div>`)],
+];
+const LIST = process.env.HAFTA === "2" ? ITEMS2 : ITEMS;
 // öne çıkan kapakları: 9:16, Instagram ortadaki daireyi gösterir
 const COVERS = [["kapak-oyun", "tile"], ["kapak-dostlar", 0], ["kapak-yakinda", "star"], ["kapak-hikaye", 16]];
 
@@ -75,10 +105,10 @@ const COVERS = [["kapak-oyun", "tile"], ["kapak-dostlar", 0], ["kapak-yakinda", 
     const d = g.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = 0, y1 = 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
     const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1; o.getContext("2d").drawImage(c, -x0, -y0);
-    return { url: o.toDataURL("image/png"), en: pet.en }; }));
-  const fill = h => h.replace(/\{\{P(\d+)\}\}/g, (_, i) => P[i].url).replace(/\{\{N(\d+)\}\}/g, (_, i) => P[i].en);
+    return { url: o.toDataURL("image/png"), en: pet.en, st: pet.storyEn }; }));
+  const fill = h => h.replace(/\{\{P(\d+)\}\}/g, (_, i) => P[i].url).replace(/\{\{N(\d+)\}\}/g, (_, i) => P[i].en).replace(/\{\{S(\d+)\}\}/g, (_, i) => P[i].st);
   await p.addStyleTag({ content: CSS });
-  for (const [name, w, h, html] of ITEMS) {
+  for (const [name, w, h, html] of LIST) {
     await p.setViewportSize({ width: w, height: h });
     await p.evaluate(([html]) => { let d = document.getElementById("art"); if (!d) { d = document.createElement("div"); d.id = "art"; document.body.appendChild(d); } d.innerHTML = html; }, [fill(html)]);
     await p.waitForTimeout(300);
@@ -92,7 +122,7 @@ const COVERS = [["kapak-oyun", "tile"], ["kapak-dostlar", 0], ["kapak-yakinda", 
   }
   // kapaklar: tuval üstünde çizilir
   await p.setViewportSize({ width: 360, height: 640 });
-  for (const [name, what] of COVERS) {
+  for (const [name, what] of (process.env.HAFTA === "2" ? [] : COVERS)) {
     await p.evaluate(([what, pu]) => { const d = document.getElementById("art"); d.innerHTML = ""; d.style.background = "#a8e0bd";
       const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; c.style.cssText = "width:360px;height:640px"; d.appendChild(c); const g = c.getContext("2d");
       const cx = 540, cy = 960, R = 400; g.fillStyle = "#a8e0bd"; g.fillRect(0, 0, 1080, 1920); g.fillStyle = "#fffaf0"; g.strokeStyle = "#3d2c1e"; g.lineWidth = 22;
