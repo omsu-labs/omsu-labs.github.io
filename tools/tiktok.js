@@ -72,7 +72,7 @@ async function story(p, panels, durs) {
 }
 
 // ---------- Sonraki video ipucu + after-credit (13 Ara, ömer) ----------
-// Sıra: asıl video → "sıradaki video" ipucu (logodan önce, ~2 sn) → logo kartı (kısa, altta "bekle" notu) → after-credit (logodan sonra kısa komik an).
+// Sıra (ömer 13 Ara): asıl video → logo kartı (kısa, altta "bekle" notu) → after-credit (kısa komik an) → en sonda "sıradaki video" ipucu (~2 sn).
 // İpucu: sıradaki videonun kendi sahnesinden kısa bir bakış + "Next video:" yazısı (çoğu zaman payoff() ile varış anı).
 // After-credit: logo kartı kalkar, oyunun hikaye çiziminde kısa komik an. Sahne süreleri kısa tutulur (izleyici zaten kaydırmak üzere).
 // Kayıt sayfasına özel iki ek (oyunun dosyası değişmez): "dizzy" eşyası (başın üstünde dönen yıldızlar) ve sallanan dost.
@@ -126,14 +126,14 @@ const VIDEOS = {
     await payoff(p, 83, null, "Breezy made it to the fair! 🎡");
     await go(p, 83); await p.evaluate(() => __cap("Here's how. Could you do it faster? 👇", 13, true)); await p.step(900);
     await solve(p, 330); await stepNoWin(p, 3600); await p.evaluate(() => __cap(null));
-    // sıradaki video ipucu: "Sesi aç" (karlı bölüm, kutlama sesi)
-    await p.evaluate(() => __cap(null)); await payoff(p, 91, null, "Next video: the coziest sound in the game 🔊", 2100);
     await p.evaluate(() => { __cap(null); __end("Homeward Tails", "turn the tiles, bring them home", "Coming soon to Google Play", "wait, there's more 👀"); }); await p.step(2000);
     // after-credit: Rüzgâr lunaparkta dönme dolaba bir kez daha biniyor... başı dönüyor
     await afterCredit(p, [
       { bg: "festival", prop: "wheel", actors: [[16, 0.8, "happy", 1]], en: "Later... Breezy: \"One more ride!\" 🎡", tr: "Sonra... Rüzgâr: \"Bir tur daha!\" 🎡" },
       { bg: "festival", prop: "wheel+dizzy", actors: [[16, 0.8, "sleepy"]], en: "Ride #27. \"I'm fine... which way is home?\" 😵‍💫", tr: "27. tur. \"İyiyim... ev ne tarafta?\" 😵‍💫" } ],
-      [2100, 2600], { dz: [0.8, 0.55], wob: 16 }); } },
+      [2100, 2600], { dz: [0.8, 0.55], wob: 16 });
+    // en sonda sıradaki video ipucu (ömer 13 Ara: önce after-credit, ipucu en son): "Sesi aç" videosunun varış anı + kutlama sesi
+    await payoff(p, 91, null, "Next video: the coziest sound in the game 🔊", 2300); } },
   // 4) Sesi aç: açılışta karlı bölümün varış anı + kutlama sesi, sonra iki bölüm sakin çözülür (rahatlatıcı, ASMR havası)
   "4-sesi-ac": { best: 100, run: async p => {
     await payoff(p, 91, null, "🔊 Sound on. Wait for this sound...", 1900);
