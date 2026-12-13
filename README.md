@@ -27,7 +27,7 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 4. `node tools/ekran.js` ile bak, PR aç.
 
 ## Google Search Console
-`tools/build.js` başındaki `GSC` satırına Search Console'un verdiği "HTML etiketi" doğrulama kodunu (sadece `content="..."` içindeki değeri) yaz, build'i çalıştır, birleştir. Sonra Search Console'da "Doğrula"ya bas ve `https://omsu-labs.github.io/sitemap.xml` adresini site haritası olarak ekle. Bu etiket çerez ya da izleme değildir.
+Doğrulama dosya yöntemiyle yapıldı: kökteki `google8283130e3f50cdf3.html` (silme, taşıma; silinirse Search Console doğrulaması düşer). Diğer yol: `tools/build.js` başındaki `GSC` satırına Search Console'un verdiği "HTML etiketi" doğrulama kodunu (sadece `content="..."` içindeki değeri) yaz, build'i çalıştır, birleştir. Sonra Search Console'da "Doğrula"ya bas ve `https://omsu-labs.github.io/sitemap.xml` adresini site haritası olarak ekle. Bu etiket çerez ya da izleme değildir.
 - Metinler `tools/build.js` içinde (TR + EN). HTML dosyalarını elle düzenleme, build ile üret.
 
 ## Araçlar (oyun deposu yanında: `../pati-yolu`)
