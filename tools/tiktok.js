@@ -29,8 +29,8 @@ const INIT = `(() => {
     d.style.cssText = 'position:fixed;z-index:99998;pointer-events:none;left:50%;top:' + (top || 13) + '%;transform:translateX(-50%) scale(.85);opacity:0;width:86%;text-align:center;font:900 27px/1.15 "Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#fff;background:rgba(61,44,30,.82);border:3px solid #fff;border-radius:22px;padding:12px 14px;box-shadow:0 6px 0 rgba(61,44,30,.35);transition:transform .25s cubic-bezier(.3,1.6,.5,1),opacity .2s';
     d.textContent = txt; if (now) { d.style.transition = 'none'; d.style.opacity = 1; d.style.transform = 'translateX(-50%) scale(1)'; return; }   // now: ilk karede tam görünür (açılış yazısı)
     requestAnimationFrame(() => { d.style.opacity = 1; d.style.transform = 'translateX(-50%) scale(1)'; }); };
-  window.__end = (l1, l2, l3) => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#bfe9cf,#8fd3a8);opacity:0;transition:opacity .35s;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#3d2c1e;text-align:center;padding:0 30px;padding-bottom:90px';
-    d.innerHTML = '<img src="${ICON}" style="width:150px;height:150px;border-radius:34px;border:4px solid #3d2c1e;box-shadow:0 8px 0 rgba(61,44,30,.3);transform:scale(.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1)"><div style="font-weight:900;font-size:36px;margin-top:10px">' + l1 + '</div><div style="font-weight:800;font-size:21px">' + l2 + '</div><div style="font-weight:700;font-size:17px;background:#fff;border:3px solid #3d2c1e;border-radius:16px;padding:8px 14px;margin-top:8px">' + l3 + '</div>';
+  window.__end = (l1, l2, l3, l4) => { const d = document.createElement('div'); d.id = '__endCard'; d.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#bfe9cf,#8fd3a8);opacity:0;transition:opacity .35s;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:#3d2c1e;text-align:center;padding:0 30px;padding-bottom:90px';
+    d.innerHTML = '<img src="${ICON}" style="width:150px;height:150px;border-radius:34px;border:4px solid #3d2c1e;box-shadow:0 8px 0 rgba(61,44,30,.3);transform:scale(.6);transition:transform .45s cubic-bezier(.3,1.6,.5,1)"><div style="font-weight:900;font-size:36px;margin-top:10px">' + l1 + '</div><div style="font-weight:800;font-size:21px">' + l2 + '</div><div style="font-weight:700;font-size:17px;background:#fff;border:3px solid #3d2c1e;border-radius:16px;padding:8px 14px;margin-top:8px">' + l3 + '</div>' + (l4 ? '<div style="font-weight:800;font-size:16px;margin-top:14px;opacity:.85">' + l4 + '</div>' : '');
     document.body.appendChild(d); requestAnimationFrame(() => { d.style.opacity = 1; d.querySelector('img').style.transform = 'scale(1)'; }); };
   // ses: gerçek ses kartı yerine çevrim dışı bağlam; saati sahte saate bağlı
   const Off = window.OfflineAudioContext;
@@ -71,6 +71,27 @@ async function story(p, panels, durs) {
   for (const d of durs) { await p.step(d); await p.evaluate(() => document.getElementById("storyScr").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }))); }
 }
 
+// ---------- Sonraki video ipucu + after-credit (13 Ara, ömer) ----------
+// Sıra: asıl video → "sıradaki video" ipucu (logodan önce, ~2 sn) → logo kartı (kısa, altta "bekle" notu) → after-credit (logodan sonra kısa komik an).
+// İpucu: sıradaki videonun kendi sahnesinden kısa bir bakış + "Next video:" yazısı (çoğu zaman payoff() ile varış anı).
+// After-credit: logo kartı kalkar, oyunun hikaye çiziminde kısa komik an. Sahne süreleri kısa tutulur (izleyici zaten kaydırmak üzere).
+// Kayıt sayfasına özel iki ek (oyunun dosyası değişmez): "dizzy" eşyası (başın üstünde dönen yıldızlar) ve sallanan dost.
+const AC_PATCH = () => { if (window.__acp) return; window.__acp = 1;
+  const prop0 = storyProp; storyProp = function (c, w, h, prop, t, el) {
+    const parts = String(prop || "").split("+"); parts.filter(q => q !== "dizzy").forEach(q => prop0(c, w, h, q, t, el));
+    if (parts.includes("dizzy") && window.__dz) { const [fx, fy] = window.__dz, cx = fx * w, cy = fy * h; c.save(); c.lineWidth = 2; c.strokeStyle = "#3d2c1e";
+      for (let i = 0; i < 4; i++) { const a = t / 260 + i * Math.PI / 2, x = cx + Math.cos(a) * w * 0.085, y = cy + Math.sin(a) * w * 0.03;
+        c.fillStyle = ["#ffd36b", "#ff8fb1", "#6aa9ff", "#fff"][i]; c.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 5.5 : 12, b = -Math.PI / 2 + k * Math.PI / 5; c.lineTo(x + Math.cos(b) * r, y + Math.sin(b) * r); } c.closePath(); c.fill(); c.stroke(); }
+      c.restore(); } };
+  const dc0 = drawCritter; drawCritter = function (c, x, y, size, pet, mood, t, walk, live) {
+    if (window.__wob != null && pet === PETS[window.__wob]) { c.save(); c.translate(x, y); c.rotate(Math.sin(t / 170) * 0.16); dc0(c, 0, 0, size, pet, mood, t, walk, live); c.restore(); return; }
+    return dc0(c, x, y, size, pet, mood, t, walk, live); }; };
+async function afterCredit(p, panels, durs, opt = {}) {
+  await p.evaluate(o => { const e = document.getElementById("__endCard"); if (e) e.remove(); window.__dz = o.dz || null; window.__wob = o.wob != null ? o.wob : null; }, opt);
+  await p.evaluate(AC_PATCH);
+  await story(p, panels, durs);
+}
+
 // bölümü başka bir dostla aç (hikaye kim gerektiriyorsa); bölümün kendisi aynı kalır
 const goPet = async (p, l, pi) => { await p.evaluate(([l, pi]) => { toast = () => {}; clearTimeout(winT); __cap(null); hideToast(); hideAll(); startLevel(l); if (pi != null) L.pet = PETS[pi]; hideToast(); }, [l, pi]); await p.clock.runFor(700); };
 
@@ -104,8 +125,15 @@ const VIDEOS = {
   "3-ruzgar-lunapark": { best: 83, run: async p => {
     await payoff(p, 83, null, "Breezy made it to the fair! 🎡");
     await go(p, 83); await p.evaluate(() => __cap("Here's how. Could you do it faster? 👇", 13, true)); await p.step(900);
-    await solve(p, 330); await stepNoWin(p, 4200); await p.evaluate(() => __cap(null));
-    await p.evaluate(() => __end("Homeward Tails", "turn the tiles, bring them home", "Coming soon to Google Play")); await p.step(2600); } },
+    await solve(p, 330); await stepNoWin(p, 3600); await p.evaluate(() => __cap(null));
+    // sıradaki video ipucu: "Sesi aç" (karlı bölüm, kutlama sesi)
+    await p.evaluate(() => __cap(null)); await payoff(p, 91, null, "Next video: the coziest sound in the game 🔊", 2100);
+    await p.evaluate(() => { __cap(null); __end("Homeward Tails", "turn the tiles, bring them home", "Coming soon to Google Play", "wait, there's more 👀"); }); await p.step(2000);
+    // after-credit: Rüzgâr lunaparkta dönme dolaba bir kez daha biniyor... başı dönüyor
+    await afterCredit(p, [
+      { bg: "festival", prop: "wheel", actors: [[16, 0.8, "happy", 1]], en: "Later... Breezy: \"One more ride!\" 🎡", tr: "Sonra... Rüzgâr: \"Bir tur daha!\" 🎡" },
+      { bg: "festival", prop: "wheel+dizzy", actors: [[16, 0.8, "sleepy"]], en: "Ride #27. \"I'm fine... which way is home?\" 😵‍💫", tr: "27. tur. \"İyiyim... ev ne tarafta?\" 😵‍💫" } ],
+      [2100, 2600], { dz: [0.8, 0.55], wob: 16 }); } },
   // 4) Sesi aç: açılışta karlı bölümün varış anı + kutlama sesi, sonra iki bölüm sakin çözülür (rahatlatıcı, ASMR havası)
   "4-sesi-ac": { best: 100, run: async p => {
     await payoff(p, 91, null, "🔊 Sound on. Wait for this sound...", 1900);
