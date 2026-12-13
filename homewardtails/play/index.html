@@ -20,7 +20,7 @@
   .tierPill{display:inline-block;background:#ff8a3d;color:#fff;border-radius:8px;padding:0 6px;margin-right:4px;font-weight:800}.tierPill.vhard{background:#c2408a}
   .tierPill.easy,.tierPill.relax{background:#3f9a52}.tierPill.special{background:#8a6ad0}.tierPill.normal{background:#4f86c6}
   #cardTier .tierPill{font-size:26px;padding:6px 18px;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
-  .panel>[data-close]{position:sticky;bottom:0;z-index:2;margin-top:8px;box-shadow:0 4px 0 #d9c7a8,0 -10px 16px 8px #fffaf0}   /* uzun listede de "Kapat" hep görünür */
+  .closeBar{position:sticky;bottom:-22px;z-index:2;margin:8px -22px -22px;padding:10px 22px 22px;background:#fffaf0;box-shadow:0 -8px 12px -6px rgba(61,44,30,.12);text-align:center}   /* uzun listede de "Kapat" hep görünür, içeriğin üstüne binmez (düz zemin şeridi) */
   #bar .sub{display:block;font-size:clamp(11px,3.4vw,13px);font-weight:600;opacity:.75;overflow:hidden;text-overflow:ellipsis}
   .btn{border:none;border-radius:16px;background:#fff;color:#3d2c1e;font:inherit;font-weight:800;font-size:18px;padding:10px 14px;box-shadow:0 4px 0 #d9c7a8;cursor:pointer;min-width:48px;min-height:48px}
   .btn{transition:transform .08s ease-out,box-shadow .08s ease-out}
@@ -32,6 +32,7 @@
   #cv{flex:1 1 0;min-height:0;height:0;width:100%;display:block}
   select{font:inherit;font-size:20px;font-weight:700;padding:10px 14px;border-radius:14px;border:3px solid #e3d3b6;background:#fff;color:#3d2c1e;min-width:180px}
   .tog{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:18px}
+  #supCard{background:#fff6d8;box-shadow:0 3px 0 #e8cf86;gap:10px;padding:8px 12px}#supCv{width:56px;height:56px;flex:none}#supInfo{flex:1;text-align:left;line-height:1.2}#supInfo small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
   .tog button{min-width:76px}
   .tog input[type=range]{width:46%;accent-color:#ff8a3d;height:32px}
   .tog button.on{background:#6cc27a;color:#fff;box-shadow:0 4px 0 #4a9a57}
@@ -92,7 +93,7 @@
   h2{margin:0 0 6px;font-size:30px;color:#ff8a3d;text-shadow:0 2px 0 #fff,0 3px 0 rgba(217,130,43,.3)}   /* yazı gölgesi: ince beyaz kenar + yumuşak koyu taban, bulanık değil */
   #menu .btn{position:relative}
   @media (max-height:500px) and (orientation:landscape){.screen{gap:8px;padding:10px 24px;overflow-y:auto}#menu h1{font-size:40px}#menuPet{width:96px;height:72px}#menu p{font-size:15px}
-    .panel{padding:12px 18px;max-height:92vh}#winPet{width:96px;height:62px}#winStars{font-size:34px}#winInfo{margin:2px 0 8px!important}.panel h2{margin:4px 0}}
+    .panel{padding:12px 18px;max-height:92vh}.closeBar{margin:6px -18px -12px;padding:8px 18px 12px;bottom:-12px}#winPet{width:96px;height:62px}#winStars{font-size:34px}#winInfo{margin:2px 0 8px!important}.panel h2{margin:4px 0}}
   @media (min-width:700px) and (min-height:900px){#menu>*,.panel,#bar,#vBar,#shop,#toast{zoom:1.4}}   /* tablet: düğmeler ve yazılar büyür */
   @media (max-width:360px){.screen{padding:24px 12px}.panel{padding:16px 12px}}
   @media (max-width:360px){#bar{gap:5px;padding-left:6px;padding-right:6px}#bar .btn{min-width:38px;min-height:40px;padding:6px 7px}#bar .grow{font-size:15px}}
@@ -141,10 +142,13 @@
   #winStars span{display:inline-block;opacity:0;animation:starPop .45s cubic-bezier(.2,.9,.3,1.3) forwards}
   #winScr.on #winTitle{display:inline-block;animation:stamp .42s ease-out 1.15s both}
   #winPet{width:150px;height:96px;display:block;margin:-6px auto 0}
-  #splash{background:linear-gradient(#b5ecff,#ade9c1 60%);padding:0}
+  #splash{background:linear-gradient(#c9f0ff,#d8f6ec 50%,#bfe9cf);padding:0}
   #splash canvas{position:absolute;inset:0;width:100%;height:100%}
-  #splash h1{position:relative;font-size:clamp(46px,13vw,76px);margin:0 0 34vh;color:#ff8a3d;text-shadow:3px 0 0 #fff,-3px 0 0 #fff,0 3px 0 #fff,0 -3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 7px 0 #e07a2a,3px 6px 0 #e07a2a,-3px 6px 0 #e07a2a,0 12px 14px rgba(61,44,30,.3);animation:logoIn .6s cubic-bezier(.2,.9,.3,1.3) .25s both}
-  @media (prefers-reduced-motion:reduce){.screen.on,.screen.on .panel,#winScr.on #winTitle,#splash h1{animation:none}#winStars span{animation:none;opacity:1}}
+  #splash{z-index:60}#splash.on{animation:none}#splash.out{display:flex;animation:splashOut .32s ease-in forwards;pointer-events:none}
+  @keyframes splashOut{to{opacity:0;transform:scale(1.05)}}
+  #howList{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px;text-align:left}#howList div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:8px 12px;font-weight:700;font-size:16px;line-height:1.3}#howList canvas{flex:none;width:48px;height:48px}
+  #splashBy{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);font:800 15px "Trebuchet MS",system-ui,sans-serif;letter-spacing:.12em;color:#3d2c1e;opacity:0;animation:fadeIn .6s .5s forwards}   /* stüdyo imzası: açılışta küçük, sessiz */
+  @media (prefers-reduced-motion:reduce){.screen.on,.screen.on .panel,#winScr.on #winTitle{animation:none}#winStars span{animation:none;opacity:1}}
   .panel,#shop{touch-action:pan-x pan-y}
   .panel,#shop,#worldScroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}   /* yumuşak kaydırma, arkadaki sayfa kaymaz */
   #shop{scroll-snap-type:x proximity;scroll-padding:10px}.shopItem{scroll-snap-align:start}
@@ -159,7 +163,7 @@
   #villageScr{transition:background .8s}#villageScr.eve{background:linear-gradient(#ffc49a,#e9c7a0 60%)}#villageScr.night{background:linear-gradient(#24305e,#3b4a6e 60%)}
   #villageScr.edit #shop{display:none}#vEditBar{display:none;align-items:center;gap:8px;width:100%;padding:8px 10px calc(env(safe-area-inset-bottom) + 12px);flex:none}
   #villageScr.edit #vEditBar{display:flex}#vEditTip{flex:1;min-width:0;background:#fff;border-radius:14px;padding:8px 10px;font-weight:700;font-size:14px;line-height:1.25;box-shadow:0 3px 0 #d9c7a8}
-  #vEditBar .btn.big{font-size:19px;padding:12px 18px}#bVReset{font-size:15px}#bVReset.ask{background:#ffe0e0}
+  #vEditBar .btn.big{font-size:19px;padding:12px 18px}#bVReset{font-size:15px}#bVReset.ask{background:#ffe0e0}#bResetGo.ask{background:#ffd0d0;color:#a3262a}
   .shopItem.editTile{background:#ffe9a8;box-shadow:0 4px 0 #e0b84a}.shopItem.editTile svg{display:block;margin:4px auto 2px}.shopItem.editTile div{font-size:13px}
   #photoImg{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:6px;box-shadow:0 6px 18px rgba(61,44,30,.25);transform:rotate(-1.5deg)}
   #flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:40}#flash.go{animation:flash .45s ease-out}
@@ -169,12 +173,23 @@
   .shopItem canvas{width:64px;height:52px;display:block;margin:0 auto}
   .shopItem.own{background:#dff5e3;box-shadow:0 4px 0 #9fd0a9}
   .shopItem.poor{opacity:.55}
+  .shopItem.supItem{background:#fff3c4;box-shadow:0 4px 0 #e0c060}.shopItem.supItem div{font-size:12px;white-space:nowrap}
   #loginDays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  #valDays{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+  #valDays button{font:inherit;border:0;background:#fff;border-radius:14px;padding:8px 2px;min-height:64px;font-weight:800;font-size:14px;color:#3d2c1e;box-shadow:0 3px 0 #e3b8c6;cursor:pointer}
+  #valDays button b{display:block;font-size:24px;line-height:28px}
+  #valDays button.got{background:#ffc2d6}
+  #valDays button.now{background:#ffe08a;box-shadow:0 3px 0 #d9a84f;animation:pulse .9s ease-in-out infinite}
+  #valDays button.lock{opacity:.55}
+  #valGoal{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;margin-bottom:8px}#valWreath{width:56px;height:56px}
   #loginDays div{background:#fff;border-radius:14px;padding:8px 2px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #e3d3b6}
   #loginDays div b{display:block;font-size:22px}
   #loginDays div.got{background:#dff5e3;opacity:.7}
   #loginDays div.now{background:#ffe08a;box-shadow:0 3px 0 #d9a84f;animation:pulse .9s ease-in-out infinite}
   #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#fffaf0;padding:12px 18px;border-radius:18px;font-weight:700;box-shadow:0 5px 0 #e3d3b6;width:max-content;max-width:min(90vw,420px);text-align:center;transition:opacity .4s;pointer-events:none;z-index:30}
+  @media (max-height:600px) and (orientation:portrait){#winPet{width:110px;height:70px}#winStars{font-size:34px}#winInfo{font-size:14px;line-height:1.3;margin:4px 0 8px!important}#winDeco{margin-bottom:6px}#winScr .btn.big{padding:12px 24px}}   /* küçük telefonda (320x568) "Sonraki" düğmesi pencerenin altında kalıyordu */
+  @media (max-width:430px){#vBar h2{white-space:normal;line-height:1.05;font-size:clamp(14px,4.2vw,20px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}   /* telefonda köy adı iki satıra iner, "Friends'…" diye kesilmez */
+  @media (max-width:340px){#villageScr #vBar h2{display:none}}   /* 320 genişlikte ada yer kalmıyor (yıldız sayacı öncelikli); alttaki menüde zaten "Köy" yazıyor */
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -197,11 +212,12 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 <div id="toast" style="opacity:0"></div>
 <div id="coach" aria-live="polite"><div id="coachRing"></div><div id="coachTip"></div><svg id="coachHand" width="44" height="54" viewBox="0 0 44 54" aria-hidden="true"><g fill="#fff" stroke="#3d2c1e" stroke-width="3" stroke-linejoin="round"><rect x="13" y="3" width="11" height="26" rx="5.5"/><rect x="8" y="22" width="26" height="26" rx="10"/></g></svg></div>
 
-<div class="screen on" id="menu">
+<div class="screen" id="menu">
   <canvas id="homeCv" aria-hidden="true"></canvas>
   <div id="mTop"><span class="chip" id="mStars"></span><span class="chip" id="menuTreats"></span><span style="flex:1"></span><button class="btn" id="bSet2" data-i18n-aria="settings"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2" fill="#cfe8ff"/><circle cx="12" cy="12" r="2.3" fill="#fff"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(0 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(45 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(90 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(135 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(180 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(225 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(270 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(315 12 12)"/></svg></button></div>
   <div id="mSide"><button class="btn side" id="bDaily"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#ffd45e"/><path d="M12 2.5v2.5" transform="rotate(0 12 12)"/><path d="M12 2.5v2.5" transform="rotate(45 12 12)"/><path d="M12 2.5v2.5" transform="rotate(90 12 12)"/><path d="M12 2.5v2.5" transform="rotate(135 12 12)"/><path d="M12 2.5v2.5" transform="rotate(180 12 12)"/><path d="M12 2.5v2.5" transform="rotate(225 12 12)"/><path d="M12 2.5v2.5" transform="rotate(270 12 12)"/><path d="M12 2.5v2.5" transform="rotate(315 12 12)"/></svg><small data-i18n="dailyShort"></small><span class="badge" id="dailyDot">!</span></button>
-    <button class="btn side" id="bEvent" style="display:none;background:#2f3a66;color:#fff;box-shadow:0 4px 0 #1f2a4d"><b style="font-size:26px;line-height:30px;display:block">✨</b><small data-i18n="eventShort"></small></button></div>
+    <button class="btn side" id="bEvent" style="display:none;background:#2f3a66;color:#fff;box-shadow:0 4px 0 #1f2a4d"><b style="font-size:26px;line-height:30px;display:block">✨</b><small data-i18n="eventShort"></small></button>
+    <button class="btn side" id="bVal" style="display:none;background:#ffd1dc;box-shadow:0 4px 0 #e39ab3"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5.1 5 7.5 5c1.9 0 3.5 1.1 4.5 2.7C13 6.1 14.6 5 16.5 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z" fill="#ff6b9a"/><path d="M7.2 8.4c.4-.9 1.1-1.3 1.9-1.4" stroke="#fff" stroke-linecap="round"/></svg><small data-i18n="valShort"></small><span class="badge" id="valDot">!</span></button></div>
   <div id="mMid"><h1 data-i18n="title"></h1></div>
   <div id="mPlay"><button class="btn big" id="bPlay"><span id="playTxt"></span><span id="playTier"></span></button><div id="mProg"><div id="mProgTxt"></div><div class="bar"><i id="mProgBar"></i></div></div></div>
   <nav id="mNav"><button class="btn nav" id="bLevels"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#bfe9cf"/><path d="M9 4v14M15 6v14"/><circle cx="18" cy="9" r="1.6" fill="#ff6b6b"/></svg><small data-i18n="map"></small></button><button class="btn nav" id="bVillage"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5" fill="#ff8fb1"/><path d="M6 10v9h12v-9" fill="#fff4e0"/><path d="M10.5 19v-4.5h3V19"/></svg><small data-i18n="village"></small><span class="badge" id="villageDot" style="display:none">★</span></button><button class="btn nav" id="bPets"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#ffd1dc"/><circle cx="10" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><circle cx="14" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><path d="M8 8l1-2M16 8l-1-2M10.5 14.5q1.5 1.2 3 0"/></svg><small data-i18n="album"></small></button></nav>
@@ -245,8 +261,10 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 
 <div class="screen" id="ageScr" style="background:linear-gradient(#b5ecff,#ade9c1 60%)">
   <div class="panel">
+    <canvas id="agePet" width="300" height="200" aria-hidden="true" style="width:150px;height:100px;display:block;margin:-6px auto 0"></canvas>
     <h2 data-i18n="hello"></h2>
     <p data-i18n="birthYear"></p>
+    <p data-i18n="ageWhy" style="font-size:14px;opacity:.9;margin-top:-6px"></p>
     <p><select id="ageSel"><option value="" data-i18n="choose"></option></select></p>
     <button class="btn big" id="bAge" data-i18n="continue"></button>
   </div>
@@ -263,10 +281,16 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <div class="tog"><span data-i18n="zen"></span> <button class="btn" data-set="zen"></button></div>
     <div class="tog"><span data-i18n="difficulty"></span> <button class="btn" id="bDiff"></button></div>
     <div class="tog"><span data-i18n="language"></span> <button class="btn" id="bLang"></button></div>
-    <div class="tog"><span data-i18n="noAds"></span> <button class="btn" id="bNoAds"></button></div>
+    <div class="tog" id="supCard"><canvas id="supCv" width="112" height="112" aria-hidden="true"></canvas><span id="supInfo"><b data-i18n="noAds"></b><small data-i18n="supLine"></small></span><button class="btn" id="bNoAds"></button></div>
+    <div class="tog" id="statRow" style="display:none"><span data-i18n="stats"></span> <button class="btn" data-set="stats"></button></div>
+    <div class="tog" id="notifyRow" style="display:none"><span data-i18n="notify"></span> <button class="btn" id="bNotify"></button></div>
+    <p style="margin:10px 0"><button class="btn" id="bHow" data-i18n="howTo"></button></p>
     <p style="margin:10px 0"><button class="btn" id="bPrivacy" data-i18n="privacy"></button></p>
     <p style="margin:10px 0" class="row"><button class="btn" id="bRestore" data-i18n="restore"></button><button class="btn" id="bReAge" data-i18n="reAge"></button></p>
+    <p style="margin:10px 0"><button class="btn" id="bContact" data-i18n="contact"></button></p>
+    <p style="margin:10px 0"><button class="btn" id="bReset" data-i18n="resetProg"></button></p>
     <p style="margin:14px 0" data-i18n="savedHere"></p>
+    <p id="aboutLine" style="margin:-6px 0 8px;font-size:13px;opacity:.6"></p>
     <button class="btn" data-close data-i18n="close"></button>
   </div>
 </div>
@@ -301,10 +325,28 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <p class="row"><button class="btn" id="bHelpNo" data-i18n="cancel"></button><button class="btn big" id="bHelpBuy"></button></p>
   </div>
 </div>
+<div class="screen overlay" id="howScr">
+  <div class="panel">
+    <h2 data-i18n="howTo"></h2>
+    <div id="howList"></div>
+    <button class="btn" id="bHowOk" data-i18n="ok"></button>
+  </div>
+</div>
+
+<div class="screen overlay" id="resetScr">
+  <div class="panel">
+    <h2 data-i18n="resetProg"></h2>
+    <p data-i18n="resetText"></p>
+    <p style="margin:0 0 10px"><button class="btn big" id="bResetGo" data-i18n="resetGo"></button></p>
+    <button class="btn" id="bResetNo" data-i18n="cancel"></button>
+  </div>
+</div>
+
 <div class="screen overlay" id="infoScr">
   <div class="panel">
     <h2 id="infoTitle"></h2>
     <p id="infoText"></p>
+    <p style="margin:0 0 10px"><button class="btn" id="bInfoLink" style="display:none"></button></p>
     <button class="btn" id="bInfoOk" data-i18n="ok"></button>
   </div>
 </div>
@@ -326,7 +368,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 </div>
 
 <div class="screen" id="storyScr"><canvas id="storyCv"></canvas><button class="btn" id="bStorySkip" data-i18n="skip"></button><div id="storyBox"><p id="storyCap"></p><span id="storyDots"></span></div></div>
-<div class="screen" id="splash"><canvas id="splashCv"></canvas><h1 data-i18n="title"></h1></div>
+<div class="screen on" id="splash" role="img" data-i18n-aria="title"><canvas id="splashCv"></canvas><div id="splashBy">Omsu Labs</div></div>
 
 <canvas id="seasonFx"></canvas>
 
@@ -361,6 +403,16 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 </div>
 <div id="flash"></div>
 
+<div class="screen overlay" id="valScr">
+  <div class="panel" style="background:#ffe6ef">
+    <h2 data-i18n="valName"></h2>
+    <p style="margin:0;font-size:15px" data-i18n="valText"></p>
+    <div id="valDays"></div>
+    <div id="valGoal"><canvas id="valWreath" width="112" height="112" aria-hidden="true"></canvas><b id="valGoalTxt"></b></div>
+    <button class="btn" data-close data-i18n="close"></button>
+  </div>
+</div>
+
 <div class="screen" id="loginScr" style="background:linear-gradient(#b5ecff,#ade9c1 60%)">
   <div class="panel">
     <h2 data-i18n="loginTitle"></h2>
@@ -374,7 +426,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 "use strict";
 // ---------- Kayıt ----------
 const SAVE_KEY = "patiyolu_v1";
-const SAVE_VERSION = 8;
+const SAVE_VERSION = 9;
 let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, sound: true, music: true, vibrate: true, treats: 0, hint: { day: "", used: 0 }, birthYear: null };
 // kayıt + yedek kayıt: ana kayıt bozulursa yedekten açılır
 (function load() {
@@ -393,6 +445,7 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   if (save.v < 6) save.v = 6;
   if (save.v < 7) save.v = 7;   // v7: görülen tanıtımlar (aşağıda güvenle tamamlanır)   // v6: izlenen hikaye sahneleri (aşağıda güvenle tamamlanır)
   if (save.v < 8) save.v = 8;   // v8: köy düzeni (save.village.pos); yoksa her şey eski yerinde durur
+  if (save.v < 9) save.v = 9;   // v9: Kalpli Yollar (save.val); yoksa aşağıda boş olarak eklenir, ilerleme kaybolmaz
   // her açılışta temel alanlar denetlenir (bozuk bir alan oyunu kilitlemesin)
   if (!save.stars || typeof save.stars !== "object" || Array.isArray(save.stars)) save.stars = {};
   save.best = Math.max(1, Math.floor(+save.best) || 1, ...Object.keys(save.stars).map(k => +k + 1).filter(n => n > 0 && n < 1e5));
@@ -406,6 +459,7 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   save.login = obj(save.login, { last: -9, n: 0 });
   save.village = obj(save.village, { items: [], spent: 0, love: {} });
   if (!Array.isArray(save.village.items)) save.village.items = [];
+  if (save.noAds && !save.village.items.includes("pawstatue")) save.village.items.push("pawstatue");   // Destekçi paketi sahibinin heykeli hep köyde (sıfırlamadan sonra da)
   if (!save.village.love || typeof save.village.love !== "object") save.village.love = {};
   // köy düzeni: { "tree:0": [x, y, aynalı], "h:3": [...] }. Bozuk kayıt atılır, o şey varsayılan yerine döner.
   { const p = save.village.pos, ok = {}; if (p && typeof p === "object" && !Array.isArray(p)) for (const k in p) { const v = p[k];
@@ -417,7 +471,12 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   save.hats = obj(save.hats, { owned: [], on: {} }); if (!Array.isArray(save.hats.owned)) save.hats.owned = []; if (!save.hats.on || typeof save.hats.on !== "object") save.hats.on = {};
   if (!Array.isArray(save.stickers)) save.stickers = [];
   save.stat = obj(save.stat, { treatsAll: save.treats || 0 });
+  if (!(save.stat.since >= 0)) { const d = new Date(); save.stat.since = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); }   // dayNum() ile aynı hesap   // kurulum günü (sadece cihazda; ölçümde "kaçıncı gün" hesaplamak için)
+  if (save.stats === undefined) save.stats = true;            // kimliksiz istatistik (yalnız 13+, ayarlardan kapanır)
   save.event = obj(save.event, { cycle: 0, done: 0, total: 0 });
+  // v9: Sevgililer etkinliği "Kalpli Yollar": hangi yılın etkinliği ve o yıl biten bulmacalar (0-6)
+  save.val = obj(save.val, { y: 0, done: [] }); if (!(save.val.y >= 0)) save.val.y = 0;
+  save.val.done = Array.isArray(save.val.done) ? [...new Set(save.val.done.filter(i => Number.isInteger(i) && i >= 0 && i < 7))] : [];
   // yardımcılar (Yol izi, Fener): sadece ödülle alınır
   save.helpers = obj(save.helpers, { trail: 0, lantern: 0, gift: {} }); if (!save.helpers.gift || typeof save.helpers.gift !== "object") save.helpers.gift = {};
   ["trail", "lantern"].forEach(k => { if (!(save.helpers[k] >= 0)) save.helpers[k] = 0; });
@@ -428,22 +487,22 @@ persist();
 // ---------- Diller (Türkçe + İngilizce) ----------
 const STR = {
   tr: { title: "Pati Yolu", tagline: "Yol parçalarına dokunup döndür, minik dostunu evine ulaştır!", play: "Oyna", map: "Harita", album: "Albüm",
-    settings: "Ayarlar", backMap: "‹ Harita", newRegion: "Yeni bölge!", start: "Başla", hello: "Merhaba!", birthYear: "Hangi yılda doğdun?",
+    settings: "Ayarlar", backMap: "‹ Harita", newRegion: "Yeni bölge!", start: "Başla", hello: "Merhaba, ben Pofuduk!", birthYear: "Hangi yılda doğdun?", ageWhy: "Sana uygun ayarları seçebilmek için soruyoruz. Bu bilgi sadece cihazında kalır.",
     choose: "Seç", continue: "Devam", sfx: "Ses efektleri", sfxVol: "Efekt sesi", music: "Müzik", musicVol: "Müzik sesi", vibrate: "Titreşim",
-    language: "Dil", langName: "Türkçe", noAds: "Reklamsız", privacy: "Gizlilik politikası", savedHere: "Ayarların bu cihazda saklanır.",
+    language: "Dil", stats: "Kimliksiz istatistik", langName: "Türkçe", noAds: "Destekçi paketi", privacy: "Gizlilik politikası", contact: "✉ Bize yaz", backExit: "Çıkmak için tekrar bas", howTo: "Nasıl oynanır?", how1: "Karoya dokun, döner.", how2: "Yolu dostun evine kadar birleştir.", how3: "Ne kadar az hamle, o kadar çok yıldız.", how4: "Takılırsan ampule dokun: günde 3 ipucu bedava.", how5: "Yıldız ve ödüllerle köyü süsle.", resetProg: "İlerlemeyi sıfırla", resetText: "Bütün bölümler, yıldızlar, ödüller, şapkalar ve köy silinir; oyun en baştan başlar. Ses, dil ve yaş ayarların kalır. Bu geri alınamaz.", resetGo: "Sıfırla", resetSure: "Emin misin? Tekrar bas", resetDone: "İlerleme sıfırlandı", notify: "Günlük hatırlatma", notifyNo: "Bildirim izni verilmedi. Telefon ayarlarından açabilirsin.", notifyOn: "Bir gün oynamazsan akşam tek bir hatırlatma gelir.", notifTitle: "Pati Yolu", notifBody: "Günün bulmacası hazır! Pofuduk seni bekliyor 🐾", notifBody2: "Pofuduk seni bekliyor, yeni bir yol çizelim mi? 🐾", fullText: "Tam metni aç", savedHere: "Ayarların bu cihazda saklanır.",
     albumTitle: "Dost albümü", again: "↺ Tekrar", next: "Sonraki ›", close: "Kapat", menu: "Menü", hint: "İpucu", restart: "Baştan",
     on: "Açık", off: "Kapalı", ok: "Tamam", cancel: "Vazgeç", level: "Bölüm", moves: "Hamle", target: "Hedef",
     gateTitle: "Yetişkin sorusu", gateText: "Devam etmek için bir yetişkinin cevaplaması gerekiyor.", gateQ: "{a} artı {b} kaç eder?", gateWrong: "Olmadı, tekrar dene.",
     pickYear: "Lütfen yılı seç.", tut1: "Parlayan karoya dokun, yolu döndür! {name} evine gitsin.", tut2: "Yoldaki ödülleri de topla, fazladan yıldız kazan!",
     tut3: "Takılırsan 💡 ipucu düğmesine bas.", introStone: "Gri taş karolar dönmez. Yolunu onlara göre kur!", introBridge: "Köprü! İki yol üst üste geçebilir.",
-    introTwin: "Kalpli karolar eş: birini çevirince eşi de döner!", introBlock: "{block} yol geçmez. Etraflarından dolaş!", newPet: "Yeni dost: {name}! Sevdiği: {treat}.",
+    introTwin: "Kalpli karolar eş: birini çevirince eşi de döner!", introBlock: "{block} yol geçmez. Etraflarından dolaş!", introStop: "Hediye paketi! Yol önce ondan geçsin, sonra eve.", stopNeed: "Önce hediyeyi almalı! Yolu paketin üstünden geçir.", giftLevel: "Ödül bölümü! Kısa yol, bol ödül.", mixLevel: "Karışık bölüm: bildiğin iki karo bu kez birlikte!", guestHere: "Bir civciv yolun kenarında bekliyor. İstersen onu da al!", guestGot: "Civciv de geldi! +{n} ödül.", cardGift: "Ödül bölümü", cardMix: "Karışık bölüm", newPet: "Yeni dost: {name}! Sevdiği: {treat}.",
     breather: "Nefes bölümü: biraz daha kolay, keyfini çıkar!", regionText: "Bölüm {a}-{b}. Yeni renkler, yeni müzik!", hintsOut: "Bugünkü ipuçların bitti. Yarın 3 yeni ipucu gelecek!",
     stuck: "Takıldın mı? 💡 ipucu yardım edebilir.", treatsTotal: "Toplanan ödül: {n}", win1: "Oldu!", win2: "Süper!", win3: "Mükemmel!",
     winPlace: "{name} {place} vardı! {got}/{all} ödül topladın.", winPlaceNo: "{name} {place} vardı!", placeIntro: "{name} bugün {place} gidiyor!",
     place_school: "okula", place_fair: "lunaparka", place_bakery: "pastaneye", place_playground: "oyun parkına", place_library: "kütüphaneye",
     winHome: "{name} evine kavuştu! {got}/{all} ödül topladın.", winHomeNo: "{name} evine kavuştu!", dailyLocked: "Günün bulmacası 5. bölümden sonra açılır.", winAllTreats: "Yoldaki tüm ödülleri toplarsan +1 yıldız.", winFast: "{n} hamle veya daha azında bitirirsen +1 yıldız.",
     winNewPet: "Yeni bir dost albümüne katıldı!", levels: "Bölüm {a}-{b}", petCount: "{n}/{all} dost. Her 5 bölümde yeni biri katılıyor!", loves: "Sevdiği: {treat}.",
-    joinsAt: "{n}. bölümde katılıyor.", noAdsTitle: "Reklamsız", noAdsText: "Tek seferlik satın alma, mağaza sürümünde açılacak. Şu an oyunda hiç reklam yok.",
+    joinsAt: "{n}. bölümde katılıyor.", noAdsTitle: "Destekçi paketi", noAdsText: "Tek seferlik, 1,99 $. İçinde: köyün için Altın pati heykeli, Kalp toka şapkası ve ileride gelecek ödüllü reklamları izlemeden ödül. Küçük stüdyomuza destek olur.", supLine: "Altın pati heykeli + Kalp toka. Tek seferlik.", supOnly: "Destekçi", supThanks: "Destek olduğun için teşekkürler! Altın pati heykeli köyünde.", restoreNone: "Bu hesapta geri yüklenecek satın alım bulunamadı.", storeErr: "Google Play'e şu an ulaşılamadı. Biraz sonra tekrar dene.", storePending: "Ödeme onay bekliyor. Onaylanınca paket kendiliğinden gelir.",
     tutCorner: "Köşeli karolar dört yöne döner. Doğru yöne gelene kadar dokun!", tutDecoy: "Her karo yolun parçası değil. Sadece gerekenleri çevir!",
     goldTip: "Altın ödül! Tam 5 ödül değerinde.", tutBranch: "Yan yollardaki ödüller de sayılır. Onları da yola bağla!", friendWaits: "Bir arkadaşın seni evde bekliyor!",
     smile: "Bu yol bir gülümsemeye benziyor mu?", snake: "Upuzun bir yol! Sabırla, adım adım.", stairs: "Merdiven gibi zikzak bir yol.",
@@ -460,37 +519,38 @@ const STR = {
     tabPets: "Dostlar", tabStickers: "Çıkartmalar", tabBadges: "Rozetler", tabStory: "Hikaye", skip: "Geç ›", watch: "İzle", storyLocked: "{n}. bölümden sonra açılır.", wardrobe: "Şapka dolabı", photo: "Fotoğraf", photoSaved: "Köyün fotoğrafı kaydedildi!", photoFail: "Fotoğraf kaydedilemedi.", photoSave: "Galeriye kaydet", photoShare: "Paylaş", photoGallery: "Fotoğraf galerine kaydedildi!", photoHold: "Resme basılı tut, oradan kaydedebilirsin.", photoTaken: "Çek!",
     editVillage: "Köyü düzenle", editTip: "Süsleri ve evleri sürükleyip taşı. Dokununca döner.", editReset: "↺ İlk hâli", editAsk: "Emin misin?", editDone: "✓ Bitti", editShort: "Düzenle", editResetDone: "Köy ilk hâline döndü.",
     difficulty: "Zorluk", diff_relax: "Rahat", diff_normal: "Normal", diff_master: "Usta", diffInfo_relax: "Rahat: tahtalar küçük kalır, keyfine bak.", diffInfo_normal: "Normal: zorluk yavaş yavaş artar.", diffInfo_master: "Usta: 3 yıldız için en az hamle gerekir, ödüller iki kat.",
-    needTreats: "{n} ödül daha gerekiyor.", hatGot: "Yeni şapka: {item}!", hatFrom_season: "Bu şapka kendi mevsiminde hediye geliyor.", hatFrom_sticker: "Bu şapka çıkartma albümünden geliyor.", hatFrom_event: "Bu şapka Ateş Böceği Gecesi'nden geliyor.",
+    needTreats: "{n} ödül daha gerekiyor.", hatGot: "Yeni şapka: {item}!", hatFrom_season: "Bu şapka kendi mevsiminde hediye geliyor.", hatFrom_supporter: "Bu şapka Destekçi paketiyle geliyor (Ayarlar).", hatFrom_sticker: "Bu şapka çıkartma albümünden geliyor.", hatFrom_event: "Bu şapka Ateş Böceği Gecesi'nden geliyor.",
     decoNeed: "{item} için {n} yıldız daha", decoReady: "{item} alabilirsin! Köye bak.", tier_special: "Özel bölüm", tier_specialS: "Özel", seasonHat: "Mevsim hediyesi: {item}! Albümde dostlarına giydir.", stickerGot: "Yeni çıkartma kazandın!", stickerPage: "Sayfa doldu, hediye: {item}!", stickerPageN: "Sayfa {n} · Hediye: {item}",
     statLevels: "bölüm", statStars: "yıldız", statDays: "günlük bulmaca", statStreak: "en uzun seri", statTreats: "toplanan ödül", statFed: "besleme",
     b_lv10: "10 bölüm", b_lv50: "50 bölüm", b_lv100: "100 bölüm", b_lv200: "200 bölüm", b_st50: "50 yıldız", b_st150: "150 yıldız", b_st300: "300 yıldız", b_day3: "3 günlük seri", b_day7: "7 günlük seri", b_day30: "30 günlük seri",
     b_pets: "Bütün dostlar", b_village: "Süslü köy", b_feed: "25 besleme", b_stick: "Dolu albüm", b_hats: "5 şapka", b_treats: "500 ödül", b_event: "10 gece bölümü",
+    valName: "Kalpli Yollar", valShort: "Kalp", valText: "10-16 Şubat: her gün yeni bir kalpli bulmaca açılır ve hafta sonuna kadar bekler. 7 kalbi topla, Kalp çelenk köyüne gelsin!", valIntro: "Kalpli Yollar, gün {n}. Acele yok, bulmacalar 16 Şubat'a kadar açık.", valStep: "Kalp {n}/{all} tamam! +{c} ödül.", valGarland: "Kalp çelenk köyüne geldi!", valAgain: "Bu kalbi zaten almıştın. Yine de çok güzel yol!", valLocked: "Bu bulmaca {d} açılır.", valDate: "{d} Şub", valGoal: "7 kalp = Kalp çelenk", valGot: "Kalp çelenk köyünde!", cardVal: "Gün {n} / 7",
     lockedLevel: "Bu bölüm henüz kilitli. Önceki bölümleri bitir!", eventName: "Ateş Böceği Gecesi", eventIntro: "Ateş Böceği Gecesi: {n}/{all}. Acele yok, ilerlemen saklanır.", eventStep: "Gece bölümü {n}/{all} tamam!", eventFinish: "Etkinlik bitti, harika! Sonraki hafta sonu yenisi var.",
-    privacyTitle: "Gizlilik", privacyText: "Bu oyun kişisel bilgi toplamaz. Doğum yılın ve ilerlemen sadece bu cihazda saklanır. Tam metin mağaza sayfasında. Soruların için: omsulabs@gmail.com", buy: "Satın al",
-    share: "Paylaş", shareText: "{title} · Günün bulmacası {date}\n{stars} · {moves} hamle\nSeri: {s} gün", shareTextZen: "{title} · Günün bulmacası {date}\n{stars} · Zen\nSeri: {s} gün", shareCopied: "Sonuç kopyalandı. İstediğin yere yapıştırabilirsin.", shareFail: "Paylaşılamadı.",
+    privacyTitle: "Gizlilik", privacyText: "Bu oyun kişisel bilgi toplamaz. Doğum yılın ve ilerlemen sadece bu cihazda saklanır. 13 yaş ve üstünde telefon uygulaması, hangi bölümün bitirildiğini kimliksiz sayar (ayarlardan kapatılır; 13 yaş altında hiç gönderilmez). Soruların için: omsulabs@gmail.com", buy: "Satın al",
+    share: "Paylaş", shareText: "{title} · Günün bulmacası {date} ({kind})\n{stars} · {moves} hamle\nSeri: {s} gün", shareTextZen: "{title} · Günün bulmacası {date} ({kind})\n{stars} · Zen\nSeri: {s} gün", shareCopied: "Sonuç kopyalandı. İstediğin yere yapıştırabilirsin.", shareFail: "Paylaşılamadı.",
     zen: "Zen modu", zenTag: "Zen · acele yok", zenInfoOn: "Zen modu açık: hamle sayılmaz, müzik daha sakin. Sadece yolu kur.", zenInfoOff: "Zen modu kapalı: hamle sayacı geri geldi.",
     helper_trail: "Yol izi", helper_lantern: "Fener", helperText_trail: "Doğru yolu 3 saniye gösterir. Karoları yine sen çevirirsin.", helperText_lantern: "Karanlık bölümü 5 saniye aydınlatır.",
     helperBuy: "Al: {n} ödül", helperNeed: "{n} ödül daha gerekiyor. Bölüm oynayarak ödül topla!", helperGot: "+1 {item}!", helperGift_trail: "Yeni yardımcı: Yol izi! Sol alttaki ayak izine dokun. 2 tane hediye!", helperGift_lantern: "Yeni yardımcı: Fener! Karanlıkta sol alttaki fenere dokun. 2 tane hediye!",
     tier_hard: "Zor", tier_vhard: "Çok zor", tier_easy: "Kolay", tier_normal: "Normal", tier_relax: "Rahat", cardGoal: "3 yıldız: en fazla {n} hamle ve tüm ödüller",
-    cardZen: "Zen: hamle sayılmaz, acele yok", cardBest: "En iyin:", cardBonus: "İlk bitirişte +{n} ödül", cardDaily: "Her gün yeni bir bulmaca", dailyShort: "Günlük", eventShort: "Gece", cardEvent: "Gece {n}/{all}",
+    cardZen: "Zen: hamle sayılmaz, acele yok", cardBest: "En iyin:", cardBonus: "İlk bitirişte +{n} ödül", cardDaily: "Bugün herkes aynı bulmacayı çözüyor", dailyShort: "Günlük", eventShort: "Gece", cardEvent: "Gece {n}/{all}",
     introHard: "Zor bölüm! Acele yok, istediğin kadar dene.", introVhard: "Çok zor bölüm! Bitirince fazladan ödül var.", tierBonus: "Zor bölüm ödülü: +{n}!" },
   en: { title: "Homeward Tails", tagline: "Tap the path pieces to turn them and guide your little friend home!", play: "Play", map: "Map", album: "Album",
-    settings: "Settings", backMap: "‹ Map", newRegion: "New area!", start: "Start", hello: "Hello!", birthYear: "What year were you born?",
+    settings: "Settings", backMap: "‹ Map", newRegion: "New area!", start: "Start", hello: "Hi, I'm Puffy!", birthYear: "What year were you born?", ageWhy: "We ask so we can pick the right settings for you. It stays on your device.",
     choose: "Choose", continue: "Continue", sfx: "Sound effects", sfxVol: "Effects volume", music: "Music", musicVol: "Music volume", vibrate: "Vibration",
-    language: "Language", langName: "English", noAds: "No ads", privacy: "Privacy policy", savedHere: "Your settings are saved on this device.",
+    language: "Language", stats: "Anonymous stats", langName: "English", noAds: "Supporter pack", privacy: "Privacy policy", contact: "✉ Contact us", backExit: "Press back again to exit", howTo: "How to play", how1: "Tap a tile to turn it.", how2: "Connect the path to your friend's home.", how3: "Fewer moves, more stars.", how4: "Stuck? Tap the bulb: 3 free hints a day.", how5: "Decorate the village with stars and treats.", resetProg: "Reset progress", resetText: "All levels, stars, treats, hats and the village will be deleted and the game starts over. Your sound, language and age settings stay. This cannot be undone.", resetGo: "Reset", resetSure: "Sure? Tap again", resetDone: "Progress reset", notify: "Daily reminder", notifyNo: "Notifications are not allowed. You can turn them on in your phone settings.", notifyOn: "If you don't play for a day, you get one reminder in the evening.", notifTitle: "Homeward Tails", notifBody: "Today's puzzle is ready! Puffy is waiting 🐾", notifBody2: "Puffy is waiting. Shall we build a new path? 🐾", fullText: "Open full text", savedHere: "Your settings are saved on this device.",
     albumTitle: "Friends album", again: "↺ Again", next: "Next ›", close: "Close", menu: "Menu", hint: "Hint", restart: "Restart",
     on: "On", off: "Off", ok: "OK", cancel: "Cancel", level: "Level", moves: "Moves", target: "Goal",
     gateTitle: "Grown-up question", gateText: "A grown-up needs to answer to continue.", gateQ: "What is {a} plus {b}?", gateWrong: "Not quite, try again.",
     pickYear: "Please choose a year.", tut1: "Tap the glowing tile to turn the path! Help {name} get home.", tut2: "Collect the treats on the path for an extra star!",
     tut3: "Stuck? Tap the 💡 hint button.", introStone: "Grey stone tiles don't turn. Build your path around them!", introBridge: "A bridge! Two paths can cross here.",
-    introTwin: "Heart tiles are twins: turn one and its twin turns too!", introBlock: "Paths can't go through {block}. Find a way around!", newPet: "New friend: {name}! Loves: {treat}.",
+    introTwin: "Heart tiles are twins: turn one and its twin turns too!", introBlock: "Paths can't go through {block}. Find a way around!", introStop: "A gift box! Lead the path through it first, then home.", stopNeed: "Pick up the gift first! Run the path over the box.", giftLevel: "Treat level! Short path, lots of treats.", mixLevel: "Mixed level: two tiles you know, now together!", guestHere: "A chick is waiting by the path. Bring it along if you like!", guestGot: "The chick came too! +{n} treats.", cardGift: "Treat level", cardMix: "Mixed level", newPet: "New friend: {name}! Loves: {treat}.",
     breather: "A breather level: a little easier, enjoy!", regionText: "Levels {a}-{b}. New colors, new music!", hintsOut: "No more hints today. You'll get 3 new ones tomorrow!",
     stuck: "Stuck? A 💡 hint can help.", treatsTotal: "Treats collected: {n}", win1: "Done!", win2: "Great!", win3: "Perfect!",
     winPlace: "{name} made it to {place}! You collected {got}/{all} treats.", winPlaceNo: "{name} made it to {place}!", placeIntro: "Today {name} is off to {place}!",
     place_school: "school", place_fair: "the fair", place_bakery: "the bakery", place_playground: "the playground", place_library: "the library",
     winHome: "{name} made it home! You collected {got}/{all} treats.", winHomeNo: "{name} made it home!", dailyLocked: "The daily puzzle opens after level 5.", winAllTreats: "Collect every treat on the path for +1 star.", winFast: "Finish in {n} moves or fewer for +1 star.",
     winNewPet: "A new friend joined your album!", levels: "Levels {a}-{b}", petCount: "{n}/{all} friends. A new one joins every 5 levels!", loves: "Loves: {treat}.",
-    joinsAt: "Joins at level {n}.", noAdsTitle: "No ads", noAdsText: "A one-time purchase, available in the store version. Right now there are no ads in the game.",
+    joinsAt: "Joins at level {n}.", noAdsTitle: "Supporter pack", noAdsText: "One-time, $1.99. Includes: a Golden Paw Statue for your village, the Heart clip hat and rewards without watching any future rewarded ads. It supports our tiny studio.", supLine: "Golden Paw Statue + Heart clip. One-time.", supOnly: "Supporter", supThanks: "Thank you for your support! The Golden Paw Statue is in your village.", restoreNone: "No purchases to restore on this account.", storeErr: "Couldn't reach Google Play right now. Please try again later.", storePending: "Payment is pending. The pack arrives by itself once it's approved.",
     tutCorner: "Corner tiles turn four ways. Keep tapping until they point the right way!", tutDecoy: "Not every tile is part of the path. Only turn the ones you need!",
     goldTip: "A golden treat! Worth 5 treats.", tutBranch: "Treats on side paths count too. Connect them!", friendWaits: "A friend is waiting for you at home!",
     smile: "Does this path look like a smile?", snake: "A very long path! Step by step.", stairs: "A zigzag path, like stairs.",
@@ -507,19 +567,20 @@ const STR = {
     tabPets: "Friends", tabStickers: "Stickers", tabBadges: "Badges", tabStory: "Story", skip: "Skip ›", watch: "Watch", storyLocked: "Opens after level {n}.", wardrobe: "Hat closet", photo: "Photo", photoSaved: "Village photo saved!", photoFail: "Could not save the photo.", photoSave: "Save to gallery", photoShare: "Share", photoGallery: "Photo saved to your gallery!", photoHold: "Press and hold the picture to save it.", photoTaken: "Snap!",
     editVillage: "Edit village", editTip: "Drag decorations and houses to move them. Tap to flip.", editReset: "↺ Reset", editAsk: "Sure?", editDone: "✓ Done", editShort: "Edit", editResetDone: "The village is back to how it was.",
     difficulty: "Difficulty", diff_relax: "Relaxed", diff_normal: "Normal", diff_master: "Master", diffInfo_relax: "Relaxed: boards stay small, just enjoy.", diffInfo_normal: "Normal: difficulty grows slowly.", diffInfo_master: "Master: 3 stars need the fewest moves, treats are doubled.",
-    needTreats: "You need {n} more treats.", hatGot: "New hat: {item}!", hatFrom_season: "This hat is a gift in its own season.", hatFrom_sticker: "This hat comes from the sticker album.", hatFrom_event: "This hat comes from Firefly Night.",
+    needTreats: "You need {n} more treats.", hatGot: "New hat: {item}!", hatFrom_season: "This hat is a gift in its own season.", hatFrom_supporter: "This hat comes with the Supporter pack (Settings).", hatFrom_sticker: "This hat comes from the sticker album.", hatFrom_event: "This hat comes from Firefly Night.",
     decoNeed: "{n} more stars for the {item}", decoReady: "You can get the {item}! Visit the village.", tier_special: "Special level", tier_specialS: "Special", seasonHat: "Season gift: {item}! Dress your friends in the album.", stickerGot: "You got a new sticker!", stickerPage: "Page complete, gift: {item}!", stickerPageN: "Page {n} · Gift: {item}",
     statLevels: "levels", statStars: "stars", statDays: "daily puzzles", statStreak: "best streak", statTreats: "treats collected", statFed: "treats fed",
     b_lv10: "10 levels", b_lv50: "50 levels", b_lv100: "100 levels", b_lv200: "200 levels", b_st50: "50 stars", b_st150: "150 stars", b_st300: "300 stars", b_day3: "3-day streak", b_day7: "7-day streak", b_day30: "30-day streak",
     b_pets: "All friends", b_village: "Decorated village", b_feed: "25 treats fed", b_stick: "Full album", b_hats: "5 hats", b_treats: "500 treats", b_event: "10 night levels",
+    valName: "Heart Lanes", valShort: "Hearts", valText: "February 10-16: a new heart puzzle opens every day and waits until the week ends. Collect all 7 hearts for a Heart Wreath in your village!", valIntro: "Heart Lanes, day {n}. No rush, the puzzles stay open until February 16.", valStep: "Heart {n}/{all} done! +{c} treats.", valGarland: "The Heart Wreath is in your village!", valAgain: "You already have this heart. Lovely path anyway!", valLocked: "This puzzle opens on {d}.", valDate: "Feb {d}", valGoal: "7 hearts = Heart Wreath", valGot: "The Heart Wreath is in your village!", cardVal: "Day {n} of 7",
     lockedLevel: "This level is still locked. Finish the earlier ones!", eventName: "Firefly Night", eventIntro: "Firefly Night: {n}/{all}. No rush, your progress is saved.", eventStep: "Night level {n}/{all} done!", eventFinish: "Event complete, amazing! A new one comes next weekend.",
-    privacyTitle: "Privacy", privacyText: "This game does not collect personal information. Your birth year and progress are stored only on this device. Full text on the store page. Questions: omsulabs@gmail.com", buy: "Buy",
-    share: "Share", shareText: "{title} · Daily puzzle {date}\n{stars} · {moves} moves\nStreak: {s} days", shareTextZen: "{title} · Daily puzzle {date}\n{stars} · Zen\nStreak: {s} days", shareCopied: "Result copied. Paste it anywhere you like.", shareFail: "Couldn't share.",
+    privacyTitle: "Privacy", privacyText: "This game does not collect personal information. Your birth year and progress are stored only on this device. For players 13+, the phone app counts finished levels anonymously (turn it off in Settings; nothing is sent under 13). Questions: omsulabs@gmail.com", buy: "Buy",
+    share: "Share", shareText: "{title} · Daily puzzle {date} ({kind})\n{stars} · {moves} moves\nStreak: {s} days", shareTextZen: "{title} · Daily puzzle {date} ({kind})\n{stars} · Zen\nStreak: {s} days", shareCopied: "Result copied. Paste it anywhere you like.", shareFail: "Couldn't share.",
     zen: "Zen mode", zenTag: "Zen · no rush", zenInfoOn: "Zen mode on: moves aren't counted and the music is calmer. Just build the path.", zenInfoOff: "Zen mode off: the move counter is back.",
     helper_trail: "Footprints", helper_lantern: "Lantern", helperText_trail: "Shows the right path for 3 seconds. You still turn the tiles yourself.", helperText_lantern: "Lights up a dark level for 5 seconds.",
     helperBuy: "Get: {n} treats", helperNeed: "You need {n} more treats. Play levels to collect treats!", helperGot: "+1 {item}!", helperGift_trail: "New helper: Footprints! Tap the paw prints at the bottom left. 2 free ones!", helperGift_lantern: "New helper: Lantern! In the dark, tap the lantern at the bottom left. 2 free ones!",
     tier_hard: "Hard", tier_vhard: "Super hard", tier_easy: "Easy", tier_normal: "Normal", tier_relax: "Relaxed", cardGoal: "3 stars: at most {n} moves and all treats",
-    cardZen: "Zen: moves aren't counted, no rush", cardBest: "Your best:", cardBonus: "+{n} treats the first time", cardDaily: "A new puzzle every day", dailyShort: "Daily", eventShort: "Night", cardEvent: "Night {n} of {all}",
+    cardZen: "Zen: moves aren't counted, no rush", cardBest: "Your best:", cardBonus: "+{n} treats the first time", cardDaily: "Everyone solves the same puzzle today", dailyShort: "Daily", eventShort: "Night", cardEvent: "Night {n} of {all}",
     introHard: "Hard level! No rush, take as many tries as you like.", introVhard: "Super hard level! Finish it for bonus treats.", tierBonus: "Hard level bonus: +{n}!" },
 };
 let LANG = "tr";
@@ -530,8 +591,9 @@ function applyLang() {
   document.documentElement.lang = LANG;
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
-  document.title = t("title");
+  document.title = t("title"); aboutLine();
 }
+function aboutLine() { try { document.getElementById("aboutLine").textContent = t("title") + " " + APP_VERSION + " · Omsu Labs"; } catch (e) {} }   // sürüm, testçinin hata bildirirken söyleyebilmesi için
 const petName = p => LANG === "en" ? p.en : p.name;
 const petStory = p => LANG === "en" ? p.storyEn : p.story;
 const treatName = k => (LANG === "en" ? TREAT_EN : TREAT_NAMES)[k];
@@ -931,48 +993,67 @@ function vivid(hex, k) { const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 2
   const f = tt => { tt = (tt + 1) % 1; return tt < 1 / 6 ? p + (q - p) * 6 * tt : tt < 0.5 ? q : tt < 2 / 3 ? p + (q - p) * (2 / 3 - tt) * 6 : p; };
   return "#" + [hh / 6 + 1 / 3, hh / 6, hh / 6 - 1 / 3].map(tt => Math.round(f(tt) * 255).toString(16).padStart(2, "0")).join(""); }
 REGIONS.forEach(R => { ["tileA", "tileB", "plate", "plateD"].forEach(k => R[k] = vivid(R[k], 0.3)); R.bg = R.bg.map(c => vivid(c, 0.35)); R.pathOn = vivid(R.pathOn, 0.3); });
+// Kalpli Yollar (Sevgililer etkinliği) görünümü: Papatya Çayırı'nın pembe hali. Yol krem, karolar pembe: renk körlüğünde de yol ile zemin açıkça ayrılır (açık/koyu farkı).
+const VAL_REGION = { ...REGIONS[0], name: "Kalpli Yollar", en: "Heart Lanes", tileA: "#f7b3c9", tileB: "#fbc4d6", plate: "#e88aad", plateD: "#d06f95", bg: ["#ffe1ec", "#ffc9dc"], path: "#fff3e4" };
 const regionNo = l => Math.floor((l - 1) / REGION_LEN);          // 0,1,2,... (sonsuz)
 const regionOf = l => REGIONS[regionNo(l) % REGIONS.length];
 const regionTitle = no => REGIONS[no % REGIONS.length][LANG === "en" ? "en" : "name"] + (no >= REGIONS.length ? " " + (Math.floor(no / REGIONS.length) + 1) : "");
 
 // ---------- Zorluk eğrisi ----------
-// Yeni karo türleri bu bölümlerde tanıtılır (küçük tahta, tek yenilik)
-const FEATURES = { stone: 11, bridge: 21, twin: 36, block: 51, dark: 61, arrow: 81 };
-const INTRO_KEY = { stone: "introStone", bridge: "introBridge", twin: "introTwin", dark: "introDark", arrow: "introArrow" };
+// Yeni karo türleri bu bölümlerde tanıtılır (küçük tahta, tek yenilik). "stop" karo değil, bölüm hedefi: hediye paketi (uğrak noktası).
+const FEATURES = { stone: 11, bridge: 21, twin: 36, stop: 46, block: 51, dark: 61, arrow: 81 };
+const INTRO_KEY = { stone: "introStone", bridge: "introBridge", twin: "introTwin", stop: "introStop", dark: "introDark", arrow: "introArrow" };
 // 31. bölümden sonra 5 bölümlük zorluk ritmi: kolay (yeni dost burada katılır) → normal → normal → zor → çok zor.
 // Zor ve çok zor bölümler başlıkta ve haritada işaretli, ilk bitirişte fazladan ödül verir. Günlük bulmaca ve etkinlik hep "normal".
 const TIERS = ["easy", "normal", "normal", "hard", "vhard"];
 const tierOf = (l, flat) => l <= 30 || flat ? "normal" : TIERS[(l - 1) % 5];
+// karışık bölümler (her 10'un 7.'si, 57'den sonra): bilinen iki karo birlikte, sırayla
+const MIXES = [["bridge", "twin"], ["stop", "stone"], ["twin", "dark"], ["block", "bridge"], ["arrow", "bridge"], ["stop", "arrow"], ["twin", "stop"], ["arrow", "dark"]];   // 57, 67, 77... sırayla; hepsi o bölümde bilinen karolar
 function params(l, diff, flat) {
   diff = diff || save.diff;
   const intro = Object.keys(FEATURES).find(k => FEATURES[k] === l) || null;
   const tier = intro ? "easy" : tierOf(l, flat);
+  const has = f => l >= FEATURES[f];
+  // bölüme özgü ama her cihazda aynı "zar": bölüm numarasının kalanına göre seçim 12 bölümde bir aynı tarifi döndürüyordu
+  const hv = k => rng(l * 7349 + k * 131 + 17)();
+  const gift = !flat && !intro && l > 30 && l % 10 === 1;          // ödül bölümü: zor bölümlerin hemen ardından kısa ve ödül dolu
   const breather = !intro && (l <= 30 ? l > 6 && l % 5 === 4 : tier === "easy");   // nefes bölümü: her 5 bölümde bir kolay bölüm
+  const mix0 = !flat && !intro && l >= 57 && l % 10 === 7 ? MIXES[Math.floor((l - 57) / 10) % MIXES.length] : null, mix = mix0 && mix0.every(has) ? mix0 : null;
   // her 10 bölümde özel bölüm; bölge sonunda (30, 60, 90...) büyük bulmaca
   const special = l > 30 && l % 10 === 0 ? (l % REGION_LEN === 0 ? "big" : ["gold", "petals", "gold"][(l / 10) % 3]) : null;
-  // tahta: 31-40 arası 5x5'ten başlar, 41-80 6x6, sonra 7x7; çok zor bölüm bir boy büyük, kolay bölüm bir boy küçük
-  let n = l <= 3 ? 3 : l <= 10 ? 4 : l <= 30 ? 5 : l <= 40 ? 5 : l <= 80 ? 6 : 7;
-  if (l > 30 && (tier === "vhard" || special === "big")) n = Math.min(8, n + 1);
+  // tahta: 31-40 5x5, sonra 6x6'da kalır (zorluk tahta büyüyerek değil, düşündürerek artar); çok zor bölüm bir boy büyük, kolay bölüm bir boy küçük
+  let n = l <= 3 ? 3 : l <= 10 ? 4 : l <= 40 ? 5 : 6;
+  // zor bölümlerin sertliği yavaş açılır: 31'de %40, 70'te tam. Çocuk oyuncuda (doğum yılına göre 13 altı) zor bölümler bir kademe yumuşak:
+  // tahta büyümez, yol ve hamle farkı daha az. Etiket ("Zor") ve fazladan ödül aynı kalır.
+  const kid = !flat && !!save.birthYear && new Date().getFullYear() - save.birthYear < 13;
+  const soft = Math.min(1, Math.max(0.4, (l - 30) / 40)) * (kid ? 0.6 : 1);
+  if (l > 30 && !kid && ((tier === "vhard" && l > 50) || special === "big")) n = Math.min(7, n + 1);
   if ((breather || intro) && n > 4) n--;
-  // zorluk 40'tan sonra da büyür: yol uzar, bölümlerin "rengi" değişir
-  const lenF = l <= 3 ? 0.5 : breather ? 0.7 : intro ? 0.9 : l <= 30 ? Math.min(2.6, 0.9 + l / 50)
-    : Math.min(2.6, Math.min(2.3, 0.9 + l / 55) + (tier === "hard" ? 0.3 : tier === "vhard" ? 0.4 : 0) + (special === "big" ? 0.3 : 0));
-  const wrongFrac = l <= 2 ? 0 : l <= 6 ? 0.5 : (breather || intro) ? 0.6 : l <= 10 ? 0.7 : 1;
-  const has = f => l >= FEATURES[f];
-  const flavor = l > 40 && !breather && !intro ? ["stone", "bridge", "twin", "block"][l % 4] : null;   // bu bölümde öne çıkan karo
+  if (gift) n = Math.min(n, 5);
+  const lenF = l <= 3 ? 0.5 : gift ? 0.6 : breather ? 0.7 : intro ? 0.9 : l <= 30 ? Math.min(2.6, 0.9 + l / 50)
+    : Math.min(2.2, Math.min(1.9, 0.9 + l / 60) + ((tier === "hard" ? 0.25 : tier === "vhard" ? 0.35 : 0) + (special === "big" ? 0.3 : 0)) * soft);
+  const wrongFrac = l <= 2 ? 0 : l <= 6 ? 0.5 : gift ? 0.3 : (breather || intro) ? 0.6 : l <= 10 ? 0.7 : kid && l > 30 ? 0.8 : 1;   // çocukta yolun beşte biri doğru durur: yön ipucu verir
+  const flavor = l > 40 && !breather && !intro && !mix ? shuf(["stone", "bridge", "twin", "block"], rng(Math.floor(l / 4) * 977 + 3))[l % 4] : null;   // bu bölümde öne çıkan karo (4'lü grupta tekrarsız)
   const plus = f => flavor === f ? (l > 100 ? 2 : 1) : 0;
-  const dark = has("dark") && (intro === "dark" || (!breather && !special && l % 6 === 1));
+  const inMix = f => !!mix && mix.includes(f);
+  const dark = has("dark") && (intro === "dark" || inMix("dark") || (!breather && !special && !mix && !gift && hv(2) < 1 / 6));
+  // hediye paketi (uğrak noktası): yol önce ondan geçmeli. Zor bölümlerde daha sık; karanlıkta yok.
+  const stop = has("stop") && !gift && !dark && (intro === "stop" || inMix("stop") || (!intro && !breather && hv(11) < (tier === "hard" || tier === "vhard" ? 0.5 : 0.3)));
+  // misafir civciv: yolun kenarında, isteğe bağlı; alınırsa fazladan ödül (yıldızı etkilemez)
+  const guest = !flat && l > 31 && !intro && !gift && !dark && hv(12) < 0.25;
   if (diff === "relax" && l > 30) {   // rahat mod: tahta 5x5'te kalır, yol kısa, karanlık yok
-    const p0 = { n: Math.min(n, 5), intro, breather, tier, lenF: Math.min(lenF, 1.3), wrongFrac, special: special === "big" ? null : special, flavor: null, dark: false,
+    const p0 = { n: Math.min(n, 5), intro, breather, tier, lenF: Math.min(lenF, 1.3), wrongFrac, special: special === "big" ? null : special, flavor: null, dark: false, gift, mix: null,
+      stop: has("stop") && !gift && (intro === "stop" || (!intro && !breather && hv(11) < 0.25)), guest,
       stones: !has("stone") ? 0 : intro === "stone" ? 3 : 1, bridges: has("bridge") && l % 4 === 1 ? 1 : 0, twins: has("twin") && l % 3 === 0 ? 1 : 0,
       blocks: !has("block") ? 0 : intro === "block" ? 3 : 1, arrows: has("arrow") && (intro === "arrow" || l % 4 === 1) ? 1 : 0 };
     return p0; }
-  return { n, intro, breather, tier, lenF, wrongFrac, special, flavor, dark,
-    stones: !has("stone") ? 0 : intro === "stone" ? 3 : (breather || intro) ? 0 : 1 + l % 3 + plus("stone"),
-    bridges: !has("bridge") ? 0 : intro === "bridge" ? 1 : breather ? 0 : (l % 4 === 1 ? 1 : 0) + (l >= 70 && l % 3 === 0 ? 1 : 0) + plus("bridge"),
-    twins: !has("twin") ? 0 : intro === "twin" ? 1 : breather ? 0 : (l % 3 === 0 ? 1 : 0) + (l >= 80 && l % 2 === 0 ? 1 : 0) + plus("twin"),
-    blocks: !has("block") ? 0 : intro === "block" ? 3 : 1 + l % 3 + plus("block"),
-    arrows: !has("arrow") ? 0 : intro === "arrow" ? 2 : breather ? 0 : (l % 3 === 1 ? 1 : 0) + (l >= 120 && l % 2 ? 1 : 0) };
+  const calm = breather || intro || gift;
+  return { n, intro, breather: breather || gift, tier, soft, kid, lenF, wrongFrac, special, flavor, dark, gift, mix, stop, guest,
+    stones: !has("stone") ? 0 : intro === "stone" ? 3 : calm ? 0 : inMix("stone") ? 4 : 1 + Math.floor(hv(3) * 3) + plus("stone"),
+    bridges: !has("bridge") ? 0 : intro === "bridge" ? 1 : calm ? 0 : inMix("bridge") ? 2 : (hv(4) < 0.25 ? 1 : 0) + (l >= 70 && hv(5) < 1 / 3 ? 1 : 0) + plus("bridge"),
+    twins: !has("twin") ? 0 : intro === "twin" ? 1 : calm ? 0 : inMix("twin") ? 2 : (hv(6) < 1 / 3 ? 1 : 0) + (l >= 80 && hv(7) < 0.5 ? 1 : 0) + plus("twin"),
+    blocks: !has("block") ? 0 : intro === "block" ? 3 : gift ? 0 : inMix("block") ? 4 : 1 + Math.floor(hv(8) * 3) + plus("block"),
+    arrows: !has("arrow") ? 0 : intro === "arrow" ? 2 : calm ? 0 : inMix("arrow") ? 2 : (hv(9) < 1 / 3 ? 1 : 0) + (l >= 120 && hv(10) < 0.5 ? 1 : 0) };
 }
 
 // ---------- Bölüm üretimi ----------
@@ -1095,17 +1176,74 @@ function buildHand(l, H) {
     par: Math.max(1, par), pet: petForLevel(l), treats, region: regionOf(l), P: { intro: H.intro || null, breather: !!H.easy }, hand: H, sp: H.sp || null };
 }
 
-// zorluk ritminin hissedilmesi için her bölümün en az hamle sayısı kendi aralığına oturtulur:
-// aynı sayıdan birkaç aday üretilir (hep aynı sırayla, her cihazda aynı sonuç), hedefe en yakını seçilir.
-const TIER_MUL = { easy: 0.55, normal: 1, hard: 1.3, vhard: 1.6 };
-const parTarget = (l, tier) => Math.min(40, 16 + (l - 30) * 0.4) * TIER_MUL[tier];
+// ---------- Kalpli Yollar: Sevgililer etkinliğinin bulmacaları (10-16 Şubat, günde biri açılır; 2027 elle, sonraki yıllar yıla göre) ----------
+// Sadece düz ve köşe karolar (6. bölümden sonra açılır, yeni karo öğretmez). Yollar kalbin iki tepesi ve alt ucu gibi kıvrılır.
+// Zorluk yavaşça artar: 4x4'ten 6x6'ya. Biçim HAND ile aynı. Yayından sonra değiştirilmez (oyuncular aynı bulmacayı paylaşır).
+const VAL_HAND = [   // 2027 (ilk yıl) elle hazırlandı
+  /* 10 Şub */ { n: 4, s: 2, m: "URRDR", tr: [2, 4] },
+  /* 11 Şub */ { n: 5, s: 1, m: "DRDRRURU", tr: [2, 5, 7] },
+  /* 12 Şub */ { n: 5, s: 3, m: "UURDRURDDR", tr: [2, 6, 9], ft: 0.3 },
+  /* 13 Şub */ { n: 6, s: 3, m: "URURDRDRUR", tr: [3, 6, 9], ft: 0.3 },
+  /* 14 Şub */ { n: 6, s: 1, m: "DRDRDRURURU", tr: [3, 6, 9], gold: 5, ft: 0.4 },
+  /* 15 Şub */ { n: 6, s: 3, m: "UURRDRURRDD", tr: [3, 6, 10], ft: 0.4 },
+  /* 16 Şub */ { n: 6, s: 3, m: "UURDRURDDDDRUR", tr: [3, 8, 13], gold: 6, ft: 0.5 },
+];
+// 2027'den sonra her yılın 7 bulmacası yıla göre üretilir (ömer 12 Ara: "her sene olsun da değişsin"). Her cihazda aynı yıl aynı bulmaca.
+// Aynı kurallar: sadece düz/köşe karo, günden güne büyüyen tahta ve yol; birkaç aday arasından yol uzunluğu hedefe en yakın ve
+// (ilk iki gün hariç) "eve doğru dümdüz gidince" çözülmeyen seçilir.
+const VAL_GEN = [[4, 6, 2], [5, 8, 3], [5, 10, 3], [6, 11, 3], [6, 12, 4], [6, 12, 3], [6, 14, 4]];   // tahta, yol uzunluğu, ödül
+function valGen(y, i) {
+  const [n, len, nt] = VAL_GEN[i], MV = { "-1,0": "U", "1,0": "D", "0,-1": "L", "0,1": "R" }; let best = null, bestD = 1e9;
+  for (let k = 0; k < 12; k++) { const R = rng(y * 7331 + i * 977 + k * 131 + 3), f = findPath(n, R, len, 0, false); if (!f) continue;
+    const p = f.path, m = p.slice(1).map((q, j) => MV[(q[0] - p[j][0]) + "," + (q[1] - p[j][1])]).join(""), steps = shuf(p.map((_, j) => j).slice(1), R);
+    const H = { n, s: p[0][0], m, tr: steps.slice(0, nt).sort((a, b) => a - b), ft: Math.min(0.5, i * 0.08) };
+    if (i >= 4) H.gold = steps[nt];
+    const L = buildHand(y * 10 + i, H), d = Math.abs(p.length - 1 - len) + (i >= 2 && rushDeadEnds(L) === 0 ? 3 : 0) + (trace(L).route ? 99 : 0);
+    if (d < bestD) { best = H; bestD = d; } if (d === 0) break; }
+  return best;
+}
+function makeVal(i, y) {
+  const H = !y || y <= 2027 ? VAL_HAND[i] : valGen(y, i);
+  const L = buildHand(50000 + i * 101 + (y > 2027 ? y * 1000 : 0), H);
+  L.pet = PETS[(i * 3) % unlockedPets()]; L.region = VAL_REGION; L.sp = "petals"; L.val = true;
+  L.P = { intro: null, breather: false, tier: "normal" }; return L;
+}
+
+// Kalite kapısı: her bölüm için birkaç aday üretilir (hep aynı sırayla, her cihazda aynı sonuç) ve en iyisi seçilir.
+// 1) en az hamle zorluk aralığında mı (gereksiz uzun değil), 2) yol şekli bu bölümün sırası gelen şekli mi
+// (4'lü grupta tırmanan / kıvrılan / geniş / karışık sırayla: art arda bölümler birbirine benzemez),
+// 3) "ezbere" çözülüyor mu: eve doğru dümdüz gidince hiç çıkmaza girmeden bitiyorsa düşündürmüyor demektir.
+const SHAPES = ["climb", "snake", "sweep", "mixed"];
+function shapeOf(L) { const p = L.path, n = L.n; let turns = 0, k = 0;
+  for (let i = 1; i < p.length - 1; i++) { const a = p[i - 1], b = p[i], c = p[i + 1]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) !== 1 || Math.abs(c[0] - b[0]) + Math.abs(c[1] - b[1]) !== 1) continue; k++;
+    if (b[0] - a[0] !== c[0] - b[0] || b[1] - a[1] !== c[1] - b[1]) turns++; }
+  const tr = k ? turns / k : 0; return Math.abs(L.end - L.start) >= n / 2 ? "climb" : tr > 0.58 ? "snake" : tr < 0.42 ? "sweep" : "mixed"; }
+const shapeTarget = l => shuf(SHAPES.slice(), rng(Math.floor(l / 4) * 4721 + 9))[l % 4];
+// eve en yakın yönü seçerek ilerleyen "acele eden oyuncu": kaç kez çıkmaza girdiğini sayar (0 = ezbere çözülüyor)
+function rushDeadEnds(L) { const n = L.n, G = L.grid, used = new Set([L.start * n]); let dead = 0, steps = 0;
+  const go = (r, c, ind) => { if (++steps > 4000) return true; const t = G[r][c];
+    const ms = t.type === "bridge" ? null : FIXED[t.type] ? [maskOf(t)] : [0, 1, 2, 3].map(k => rotN(t.base, k)), outs = new Set();
+    if (!ms) outs.add(opp(ind)); else ms.forEach(m => { if (m & ind) [1, 2, 4, 8].forEach(d => { if (d !== ind && (m & d)) outs.add(d); }); });
+    if (r === L.end && c === n - 1 && outs.has(2)) return true;
+    const cand = [...outs].map(d => { const [, dr, dc] = dirInfo(d); return [d, r + dr, c + dc]; }).filter(([, a, b]) => a >= 0 && b >= 0 && a < n && b < n)
+      .sort((x, y) => (Math.abs(x[1] - L.end) + n - 1 - x[2]) - (Math.abs(y[1] - L.end) + n - 1 - y[2]));
+    for (const [d, a, b] of cand) { const nt = G[a][b], key = a * n + b;
+      if (nt.type === "block" || (nt.type === "arrow" && nt.adir !== d) || (nt.type !== "bridge" && used.has(key)) || (FIXED[nt.type] && nt.type !== "bridge" && !(maskOf(nt) & opp(d)))) continue;
+      used.add(key); if (go(a, b, opp(d))) return true; used.delete(key); dead++; }
+    return false; };
+  go(L.start, 0, 8); return dead; }
+const TIER_MUL = { easy: 0.55, normal: 1, hard: 1.25, vhard: 1.45 };
+// tavan düşük tutulur: zorluk dokunma sayısından değil, hediye paketi, karışım ve yeni karolardan gelir
+const parTarget = (l, tier, soft) => Math.min(30, 16 + (l - 30) * 0.3) * (tier === "easy" ? TIER_MUL.easy : 1 + (TIER_MUL[tier] - 1) * (soft == null ? 1 : soft));
+function levelScore(L, l, P) { const goal = parTarget(l, P.tier, P.soft);
+  return Math.abs(L.par - goal) / goal + (shapeOf(L) === shapeTarget(l) ? 0 : 0.45) + (P.tier !== "easy" && !P.intro && rushDeadEnds(L) === 0 ? 0.5 : 0); }
 function makeLevel(l, opt) {
   if (!opt && l <= HAND.length) return buildHand(l, HAND[l - 1]);
   const P = params(l, null, !!opt);
   if (opt || save.diff === "relax" || l <= 30) return makeLevel0(l, opt, P, 0);
-  const goal = parTarget(l, P.tier); let best = null, bestD = 1e9;
-  for (let salt = 0; salt < 8; salt++) {
-    const L = makeLevel0(l, opt, P, salt), d = Math.abs(L.par - goal) / goal;
+  let best = null, bestD = 1e9;
+  for (let salt = 0; salt < 16; salt++) {
+    const L = makeLevel0(l, opt, P, salt), d = levelScore(L, l, P);
     if (d < bestD) { best = L; bestD = d; }
     if (d <= 0.15) break;
   }
@@ -1130,9 +1268,18 @@ function makeLevel0(l, opt, P, salt) {
     const outD = i === path.length - 1 ? 2 : dirTo(path[i], path[i + 1]);
     t.base = inD | outD; t.sol = t.base; t.onPath = true;
   });
+  // misafir civciv: yol karosundan yana açılan kısa bir çıkmaz; alınması isteğe bağlı
+  let guestCell = null;
+  if (P.guest) { const R2 = rng((opt ? opt.seed : l * 9973 + 12345) + salt * 7919 + 4242), cand = [];
+    path.forEach(([r, c], i) => { if (i === 0 || i === path.length - 1 || grid[r][c].type !== "norm") return;
+      for (const [d, dr, dc] of DIRS) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nc >= 0 && nr < n && nc < n && !grid[nr][nc].onPath) cand.push([r, c, d, nr, nc]); } });
+    if (cand.length) { const [r, c, d, nr, nc] = cand[Math.floor(R2() * cand.length)], g = grid[nr][nc];
+      grid[r][c].sol |= d; grid[r][c].base = grid[r][c].sol; g.sol = g.base = opp(d); g.onPath = true; g.guest = true; guestCell = [nr, nc]; } }
   const shuffle = a => shuf(a, R);
   const pathCells = []; const pk = new Set();
   path.forEach(([r, c]) => { const key = r * n + c; if (!pk.has(key) && grid[r][c].type === "norm") { pk.add(key); pathCells.push([r, c]); } });
+  if (guestCell) pathCells.push(guestCell);
+  const isGuest = ([r, c]) => !!grid[r][c].guest;
   const fillCells = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!grid[r][c].onPath) fillCells.push([r, c]);
   // engeller (yolsuz boş karolar)
   shuffle(fillCells).slice(0, Math.min(P.blocks, fillCells.length)).forEach(([r, c]) => { const t = grid[r][c]; t.type = "block"; t.base = 0; });
@@ -1140,7 +1287,7 @@ function makeLevel0(l, opt, P, salt) {
   fillCells.forEach(([r, c]) => { const t = grid[r][c]; if (t.type === "norm") t.base = rotN(t.base, Math.floor(R() * 4)); });
   // taşlar: yarısı doğru yönde yol üstünde, kalanı yol dışında (yanıltıcı)
   const firstKey = path[0][0] * n + path[0][1];
-  const pathPool = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey));
+  const pathPool = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !grid[r][c].guest));
   const sp = Math.ceil(P.stones / 2);
   pathPool.slice(0, sp).forEach(([r, c]) => grid[r][c].type = "stone");
   shuffle(fillCells.filter(([r, c]) => grid[r][c].type === "norm")).slice(0, P.stones - sp).forEach(([r, c]) => grid[r][c].type = "stone");
@@ -1159,7 +1306,7 @@ function makeLevel0(l, opt, P, salt) {
     if (i < wrongCount) t.base = rotN(t.sol, straight ? 1 : 1 + Math.floor(R() * 3));
     else if (P.wrongFrac === 1) t.base = rotN(t.sol, Math.floor(R() * 4)); });
   // eş karolar: iki köşe karosu, aynı miktarda yanlış döndürülmüş
-  const corners = shuffle(movable.filter(([r, c]) => !(grid[r][c].sol === 5 || grid[r][c].sol === 10)));
+  const corners = shuffle(movable.filter(([r, c]) => !(grid[r][c].sol === 5 || grid[r][c].sol === 10) && !grid[r][c].guest));
   for (let p = 0; p < P.twins && corners.length >= 2; p++) {
     const [a, b] = [corners.pop(), corners.pop()], off = 1 + Math.floor(R() * 3);
     const ta = grid[a[0]][a[1]], tb = grid[b[0]][b[1]];
@@ -1172,39 +1319,49 @@ function makeLevel0(l, opt, P, salt) {
     if (t.type === "twin") { if (counted.has(t.pairId)) return; counted.add(t.pairId); }
     let k = 0; while (rotN(t.base, k) !== t.sol) k++; par += k; });
   // yol üstü ödüller (ilk karoya ve köprüye konmaz)
-  const nTreats = l <= 2 ? 1 : l <= 10 ? 2 : 3;
-  const treatCells = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey)).slice(0, nTreats);
+  // hediye paketi (uğrak noktası): yolun ortalarında, bir karo; ödül bölümünde ödül her yol karosunda
+  let stopKey = null;
+  if (P.stop) { const R3 = rng((opt ? opt.seed : l * 9973 + 12345) + salt * 7919 + 777), lo = Math.floor(path.length * 0.3), hi = Math.max(lo + 1, Math.ceil(path.length * 0.75));
+    const cand = path.slice(lo, hi).filter(([r, c]) => (grid[r][c].type === "norm" || grid[r][c].type === "stone" || grid[r][c].type === "twin") && r * n + c !== firstKey);
+    // paket, dosttan eve giden kestirme çizgiden uzak olanlar arasından seçilir: "eve doğru git" yetmesin, yol sapmak zorunda kalsın
+    const sR = path[0][0], eR = path[path.length - 1][0], detour = ([r, c]) => Math.abs(r - sR) + c + Math.abs(r - eR) + (n - 1 - c) - Math.abs(eR - sR) - (n - 1);
+    cand.sort((x, y) => detour(y) - detour(x));
+    if (cand.length) { const top = cand.slice(0, Math.max(1, Math.ceil(cand.length / 3))), [r, c] = top[Math.floor(R3() * top.length)]; grid[r][c].stop = true; stopKey = r * n + c; } }
+  const nTreats = P.gift ? 99 : l <= 2 ? 1 : l <= 10 ? 2 : 3;
+  const treatCells = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !isGuest([r, c]) && !grid[r][c].stop)).slice(0, nTreats);
   treatCells.forEach(([r, c]) => { grid[r][c].treat = true; if (P.special === "gold") grid[r][c].gold = true; });
   const spec = P.dark ? "night" : P.special === "big" ? "finale" : P.special === "petals" ? "petals" : null;
-  return { n, grid, path, start: path[0][0], end: path[path.length - 1][0], par: Math.max(1, par), pet: opt ? opt.pet : petForLevel(l),
-    treats: treatCells.length, region: opt ? opt.region : regionOf(l), P, sp: opt ? null : spec, dark: !!P.dark && !opt };
+  return { n, grid, path: guestCell ? path.concat([guestCell]) : path, start: path[0][0], end: path[path.length - 1][0], par: Math.max(1, par), pet: opt ? opt.pet : petForLevel(l),
+    treats: treatCells.length, region: opt ? opt.region : regionOf(l), P, sp: opt ? null : spec, dark: !!P.dark && !opt, stopKey, guestKey: guestCell ? guestCell[0] * n + guestCell[1] : null };
 }
 
 function traceC(L) { return L._tr || (L._tr = trace(L)); }   // yol hesabı sadece karo dönünce yenilenir
 function trace(L) {
-  // başlangıçtan bağlı karoları bul; eve ulaşan yolu döndür. Durum = (karo, giriş yönü): köprüde yol düz devam eder.
-  const n = L.n, conn = new Set(), prev = new Map();
+  // başlangıçtan bağlı karoları bul; eve ulaşan yolu döndür. Durum = (karo, giriş yönü, hediye alındı mı): köprüde yol düz devam eder.
+  // Hediye paketi olan bölümde yol eve ancak paketin üstünden geçerek varmış sayılır; paketsiz varış "homeNoStop" olarak bildirilir.
+  const n = L.n, conn = new Set(), prev = new Map(), SK = L.stopKey == null ? -1 : L.stopKey;
   const st = L.grid[L.start][0];
   if (!(maskOf(st) & 8)) return { conn, route: null };
-  const sk = (r, c, d) => (r * n + c) * 16 + d;
-  const q = [[L.start, 0, 8]]; prev.set(sk(L.start, 0, 8), null); conn.add(L.start * n); let goal = null;
+  const sk = (r, c, d, f) => ((r * n + c) * 16 + d) * 2 + f;
+  const f0 = SK < 0 || SK === L.start * n ? 1 : 0;
+  const q = [[L.start, 0, 8, f0]]; prev.set(sk(L.start, 0, 8, f0), null); conn.add(L.start * n); let goal = null, homeNoStop = false;
   while (q.length) {
-    const [r, c, ind] = q.shift(), t = L.grid[r][c], m = maskOf(t);
+    const [r, c, ind, f] = q.shift(), t = L.grid[r][c], m = maskOf(t);
     const outs = t.type === "bridge" ? [opp(ind)] : [1, 2, 4, 8].filter(d => (m & d) && d !== ind);
     for (const d of outs) {
-      if (r === L.end && c === n - 1 && d === 2) { if (!goal) goal = sk(r, c, ind); continue; }
+      if (r === L.end && c === n - 1 && d === 2) { if (f) { if (goal === null) goal = sk(r, c, ind, f); } else homeNoStop = true; continue; }
       const [, dr, dc] = dirInfo(d), nr = r + dr, nc = c + dc;
       if (nr < 0 || nc < 0 || nr >= n || nc >= n) continue;
       const od = opp(d), nt = L.grid[nr][nc]; if (!(maskOf(nt) & od)) continue;
       if (nt.type === "arrow" && nt.adir !== d) continue;              // oklu karoya sadece ok yönünde girilir
-      const key = sk(nr, nc, od); if (prev.has(key)) continue;
-      prev.set(key, sk(r, c, ind)); conn.add(nr * n + nc); q.push([nr, nc, od]);
+      const nf = f || (nr * n + nc === SK ? 1 : 0), key = sk(nr, nc, od, nf); if (prev.has(key)) continue;
+      prev.set(key, sk(r, c, ind, f)); conn.add(nr * n + nc); q.push([nr, nc, od, nf]);
     }
   }
   let route = null;
   if (goal !== null) { route = []; let key = goal;
-    while (key !== null) { const cell = Math.floor(key / 16); route.unshift([Math.floor(cell / n), cell % n]); key = prev.get(key); } }
-  return { conn, route };
+    while (key !== null) { const cell = Math.floor(key / 32); route.unshift([Math.floor(cell / n), cell % n]); key = prev.get(key); } }
+  return { conn, route, homeNoStop: !route && homeNoStop };
 }
 
 // ---------- Ses, müzik, titreşim ----------
@@ -1382,7 +1539,7 @@ let L = null, level = 1, moves = 0, state = "play", walker = null, parts = [], l
 
 let mode = "normal";
 function startLevel(l, m) {
-  petSize = 1.28; mode = m || "normal"; level = Math.max(1, l); L = mode === "daily" ? makeDaily() : mode === "event" ? makeEvent() : makeLevel(level); moves = 0; state = "play"; walker = null; parts = []; got = 0; goldGot = 0; flyers = [];
+  petSize = 1.28; mode = m || "normal"; level = Math.max(1, l); L = mode === "daily" ? makeDaily() : mode === "event" ? makeEvent() : mode === "val" ? makeVal(valIdx, valNow().getFullYear()) : makeLevel(level); moves = 0; state = "play"; walker = null; parts = []; got = 0; goldGot = 0; flyers = [];
   lastConnCount = traceC(L).conn.size; lastMoveAt = performance.now(); idleShown = false; L.t0 = performance.now();
   document.getElementById("bHint").classList.remove("pulse");
   L.place = placeOf(level) && !L.sp && !(L.hand && L.hand.msg) ? placeOf(level) : null;   // bazı bölümlerde varış yeri ev değil
@@ -1400,7 +1557,7 @@ function startLevel(l, m) {
     document.getElementById("regionName").textContent = regionTitle(regionNo(level));
     document.getElementById("regionText").textContent = t("regionText", { a: level, b: level + REGION_LEN - 1 });
     document.getElementById("regionPanel").style.background = L.region.tileB;
-    show("regionBanner");
+    show("regionBanner"); hideToast();   // karşılama açıkken altında ikinci bir yazı balonu görünmesin; balon "Başla"dan sonra gelir
   }
 }
 function startToast() {
@@ -1408,13 +1565,18 @@ function startToast() {
   const tn = treatName(L.pet.treat);
   if (mode === "daily") toast(t("dailyIntro"));
   else if (mode === "event") toast(t("eventIntro", { n: save.event.done + 1, all: EVENT_LEN }));
+  else if (mode === "val") toast(t("valIntro", { n: valIdx + 1 }));
   else if (L.hand && L.hand.msg) toast(t(L.hand.msg, { name: petName(L.pet) }));
   else if (L.hand && L.P.intro) toast(t(INTRO_KEY[L.P.intro]));
   else if (L.P.special && !L.P.intro) toast(t("special_" + L.P.special));
   else if (L.dark && !L.P.intro) toast(t("darkAgain"));
   else if (L.P.intro === "block") toast(t("introBlock", { block: LANG === "en" ? L.region.blockEn : L.region.blockName }));
   else if (L.P.intro) toast(t(INTRO_KEY[L.P.intro]));
-  else if ((level - 1) % 5 === 0) toast(t("newPet", { name: petName(L.pet), treat: tn }));
+  else if ((level - 1) % 5 === 0 && level <= PETS.length * 5) toast(t("newPet", { name: petName(L.pet), treat: tn }));
+  else if (L.P.gift && mode === "normal") toast(t("giftLevel"));
+  else if (L.P.mix && mode === "normal") toast(t("mixLevel"));
+  else if (L.stopKey != null) toast(t("introStop"));
+  else if (L.guestKey != null && mode === "normal") toast(t("guestHere"));
   else if (L.place) toast(t("placeIntro", { name: petName(L.pet), place: t("place_" + L.place) }));
   else if (shownTier() && !L.P.special) toast(t(shownTier() === "vhard" ? "introVhard" : "introHard"));
   else if (L.P.breather && level < 40) toast(t("breather"));
@@ -1422,8 +1584,11 @@ function startToast() {
 let lastMoveAt = 0, idleShown = false, fireflies = [];
 const shownTier = () => mode === "normal" && save.diff !== "relax" && !save.zen && L && L.P && (L.P.tier === "hard" || L.P.tier === "vhard") ? L.P.tier : null;   // rahat modda etiket yok
 // Her bölümün zorluk etiketi (sadece gösterim; bölüm üretimini değiştirmez). Renge ek olarak şekil: ● kolay, ■ normal, ▲ zor, ▲▲ çok zor.
-function tierAt(l) { const P = params(l), tr = P.intro || P.breather ? "easy" : l <= 30 ? "normal" : P.tier; return save.diff === "relax" && (tr === "hard" || tr === "vhard") ? "special" : tr; }
+function tierAt(l) { if (l <= 30) return null; const P = params(l), tr = P.intro || P.breather ? "easy" : l <= 30 ? "normal" : P.tier; return save.diff === "relax" && (tr === "hard" || tr === "vhard") ? "special" : tr; }
 function levelTier() { if (!L || !L.P) return null;   // günün bulmacası ve etkinlik de etiketli (hep Normal ya da Kolay)
+  if (mode === "normal" && level <= 30) return null;   // öğretici ilk 30 bölümde etiket yok (zorluk ritmi 31'de başlar)
+  if (mode === "val") return null;   // Kalpli Yollar: etiket yok, üst çubukta hamle sayısı
+  if (mode === "daily") return dailyKind();   // günün bulmacası: Kolay ya da Normal (herkese aynı)
   const tr = L.P.intro || L.P.breather ? "easy" : level <= 30 ? "normal" : L.P.tier;
   return save.diff === "relax" && (tr === "hard" || tr === "vhard") ? "special" : tr; }   // rahat modda zor yok: o bölümler "Özel bölüm"
 const TIER_MARK = { easy: "● ", relax: "● ", normal: "■ ", hard: "▲ ", vhard: "▲▲ ", special: "⭐ " };
@@ -1431,23 +1596,35 @@ function tierPill(tr, short) { const b = document.createElement("b"); b.classNam
 function updateMoves() { const el = document.getElementById("mvTxt"), tr = levelTier(); el.textContent = "";
   if (tr) el.appendChild(tierPill(tr, true));   // üst çubukta kısa ad (dar ekranda hamle sayısı kesilmesin)
   if (save.zen) { el.appendChild(document.createTextNode(t("zenTag"))); return; }   // Zen: sayaç yok
-  el.appendChild(document.createTextNode((tr ? "" : t("moves") + ": ") + moves + " / " + starLimit() + " ⭐")); }
+  el.appendChild(document.createTextNode((tr ? "" : t("moves") + ": ") + moves + " / " + starLimit() + " ⭐"));
+  // dar telefonda (360 ve altı, İngilizce "Super hard") hamle sayısı kesiliyordu: sığmazsa etiket yalnız işaretine (▲▲) iner, hamle hedefi hep görünür
+  if (tr && el.scrollWidth > el.clientWidth + 1) el.firstChild.textContent = TIER_MARK[tr].trim();
+  const lv = document.getElementById("lvTxt"); if (mode === "daily" && lv.parentElement.scrollWidth > lv.parentElement.clientWidth + 1) lv.textContent = "☀ " + t("dailyShort"); }
 // Bölüm kartı: "Sonraki"den, menüden ya da haritadan gelince bölüm hemen başlamaz; numara, zorluk ve hedef gösterilir.
 function showCard() {
   if (document.getElementById("regionBanner").classList.contains("on")) return;   // yeni bölge karşılaması zaten bir başlangıç kartı
   const tr = levelTier();
   document.getElementById("cardRegion").textContent = mode === "normal" ? regionTitle(regionNo(level)) : "";
-  document.getElementById("cardTitle").textContent = mode === "daily" ? "☀ " + t("daily") : mode === "event" ? "✨ " + t("eventName") : t("level") + " " + level;
+  document.getElementById("cardTitle").textContent = mode === "daily" ? "☀ " + t("daily") : mode === "event" ? "✨ " + t("eventName") : mode === "val" ? "♥ " + t("valName") : t("level") + " " + level;
   const tb = document.getElementById("cardTier"); tb.textContent = ""; if (tr) tb.appendChild(tierPill(tr));
   document.getElementById("cardGoal").textContent = save.zen ? t("cardZen") : t("cardGoal", { n: starLimit() });
   const st = mode === "normal" ? save.stars[level] || 0 : 0, bonus = shownTier() && save.best <= level ? (shownTier() === "vhard" ? 6 : 3) : 0;
-  document.getElementById("cardExtra").textContent = mode === "daily" ? t("cardDaily") : mode === "event" ? t("cardEvent", { n: save.event.done + 1, all: EVENT_LEN })
-    : bonus ? t("cardBonus", { n: bonus }) : st ? t("cardBest") + " " + "★".repeat(st) + "☆".repeat(3 - st) : "";
+  document.getElementById("cardExtra").textContent = mode === "daily" ? t("cardDaily") : mode === "event" ? t("cardEvent", { n: save.event.done + 1, all: EVENT_LEN }) : mode === "val" ? t("cardVal", { n: valIdx + 1 }) + " · " + t("valGoal")
+    : bonus ? t("cardBonus", { n: bonus }) : L.P.gift ? "🎁 " + t("cardGift") : L.P.mix ? "✨ " + t("cardMix") : st ? t("cardBest") + " " + "★".repeat(st) + "☆".repeat(3 - st) : "";
   document.getElementById("cardPanel").style.background = L.sp === "night" ? "#e8ecff" : L.region.tileB;
   hideToast(); show("cardScr");
 }
-// oyuncunun başlattığı bölüm (tekrar ve baştan hariç): ilk bölüm hariç önce kart
-function playLevel(l, m) { hideAll(); startLevel(l, m); if (!(mode === "normal" && level === 1)) showCard(); }
+// oyuncunun başlattığı bölüm (tekrar ve baştan hariç): kart sadece anlamlı anlarda (yol haritası Ö2, ömer onayladı 9 Ara):
+// günün bulmacası, etkinlik, zor/çok zor (rahat modda "özel"), yeni karo, yeni dost, hediye paketi, karışık ve özel bölümler.
+// Diğer bölümler "Sonraki"ye basınca hemen başlar; tanıtım balonu startLevel içinde zaten çıkıyor.
+function needCard() {
+  if (mode !== "normal") return true;
+  if (level === 1) return false;
+  const tr = levelTier();
+  return tr === "hard" || tr === "vhard" || tr === "special" || !!L.P.intro || !!L.P.gift || !!L.P.mix || !!L.P.special
+    || ((level - 1) % 5 === 0 && level <= PETS.length * 5);
+}
+function playLevel(l, m) { hideAll(); startLevel(l, m); if (needCard()) showCard(); }
 document.getElementById("bCardGo").onclick = () => { hideAll(); if (!L) return; L.t0 = lastMoveAt = performance.now(); idleShown = false; startToast(); };   // karolar kart kapanınca düşer
 document.getElementById("bCardMenu").onclick = () => show("menu");
 
@@ -1462,7 +1639,12 @@ function toastPlace() { const el = document.getElementById("toast"), st = el.sty
       st.bottom = "auto"; st.top = Math.round(h1.bottom + 8) + "px"; st.left = "12px"; st.transform = "none"; st.maxWidth = Math.min(420, innerWidth - 112, innerWidth > innerHeight ? document.getElementById("bPlay").getBoundingClientRect().left - 24 : 999) + "px"; return; }   // sağdaki Günlük düğmesi açık kalır
     st.bottom = shop ? (shop.offsetHeight + 10) + "px" : !document.querySelector(".screen.on") && document.querySelector("#helpers .btn.on") ? "calc(env(safe-area-inset-bottom) + 78px)" : ""; } }   // yardımcı düğmeleri kapanmasın
 function hideToast() { const el = document.getElementById("toast"); clearTimeout(toastT); el.style.opacity = 0; }
-function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; toastPlace(); el.style.opacity = 1;
+// çok küçük ekranda (320 genişlik) ya da yatay tarayıcıda balon tahtanın son sırasını kapatıyorsa tahtanın üstüne, çubuğun altına geçer (inceleme C6)
+function toastAvoidBoard(el) { if (!layout || !L || document.querySelector(".screen.on:not(.overlay)") || el.style.left === "12px") return;
+  const cr = cv.getBoundingClientRect(), top = cr.top + layout.y0 - 10, bot = cr.top + layout.y0 + layout.cell * L.n + 10, r = el.getBoundingClientRect();
+  if (r.top >= bot || r.bottom <= top) return;
+  const barB = document.getElementById("bar").getBoundingClientRect().bottom + 6; if (barB + r.height <= top) { el.style.bottom = "auto"; el.style.top = Math.round(barB) + "px"; } }
+function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; toastPlace(); toastAvoidBoard(el); el.style.opacity = 1;
   clearTimeout(toastT); toastT = setTimeout(() => el.style.opacity = 0, 3600); }
 
 function resize() {
@@ -1470,12 +1652,16 @@ function resize() {
   const w = cv.clientWidth, h = cv.clientHeight;
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (!L) return;
-  const cell = Math.floor(Math.min((w - 12) / (L.n + 3.0), (h - 24) / (L.n + 0.6)));   // sağda ev, solda büyük dost sığsın
+  let cell = Math.floor(Math.min((w - 12) / (L.n + 3.0), (h - 24) / (L.n + 0.6)));   // sağda ev, solda büyük dost sığsın
+  // dar telefonda büyük tahta (6x6, 7x7): yan boşluklar daralır, dost tahtaya yaklaşır; karolar parmağa göre büyür (inceleme Y2, ömer onayı 12 Ara).
+  // 360 genişlikte 7x7 karo 34 → 38, 6x6 38 → 43. Sadece ekran düzeni; bölümler aynı.
+  const tightCell = Math.floor(Math.min((w - 12) / (L.n + 2.0), (h - 24) / (L.n + 0.6))), tight = L.n >= 6 && h > w && tightCell > cell;
+  if (tight) cell = tightCell;
   SPR = {};   // karo resimleri yeni boya göre yeniden çizilsin
   const bw = cell * L.n;
-  layout = { cell, x0: Math.round((w - bw) / 2), y0: Math.round((h - bw) / 2), w, h };
+  layout = { cell, x0: Math.round((w - bw) / 2), y0: Math.round((h - bw) / 2), w, h, petX: tight ? -0.8 : -1.25, tight };
 }
-window.addEventListener("resize", () => { resize(); toastPlace(); });
+window.addEventListener("resize", () => { resize(); toastPlace(); if (L) { setLvTxt(); updateMoves(); } });
 
 function cellCenter(r, c) { return [layout.x0 + (c + 0.5) * layout.cell, layout.y0 + (r + 0.5) * layout.cell]; }
 
@@ -1484,6 +1670,9 @@ function afterTurn() {
   if (tr.conn.size > lastConnCount) sfx.link(tr.conn.size);
   lastConnCount = tr.conn.size;
   if (tr.route) win(tr.route, tr.conn);
+  else if (tr.homeNoStop && !L.noStopShown) { L.noStopShown = true; L.stopWarn = performance.now(); toast(t("stopNeed")); sfx.thud(); buzz(20); }   // eve vardı ama paket alınmadı
+  else if (!tr.homeNoStop) L.noStopShown = false;
+  if (L.guestKey != null && !L.chirped && tr.conn.has(L.guestKey)) { L.chirped = true; [0, 0.12].forEach(w => tone(2300, 0.07, { when: w, to: 2900, vol: 0.06 })); }   // civciv yola bağlanınca cik cik
 }
 cv.addEventListener("pointerdown", e => {
   // kutlamayı geçmek: dost yürürken dokununca evine varır, sonra pencere hemen açılır
@@ -1494,7 +1683,7 @@ cv.addEventListener("pointerdown", e => {
   const x = e.clientX - rect.left - layout.x0, y = e.clientY - rect.top - layout.y0;
   const c = Math.floor(x / layout.cell), r = Math.floor(y / layout.cell);
   // dosta dokununca sesini çıkarıp zıplar
-  if (x < 0 && x > -layout.cell * 1.5 && Math.abs(y - (L.start + 0.2) * layout.cell) < layout.cell * 1.0) { petJump = 1; sfx.voice(L.pet.kind, PETS.indexOf(L.pet)); lastMoveAt = performance.now(); return; }
+  if (x < 0 && x > -layout.cell * (layout.tight ? 1.05 : 1.5) && Math.abs(y - (L.start + 0.2) * layout.cell) < layout.cell * 1.0) { petJump = 1; sfx.voice(L.pet.kind, PETS.indexOf(L.pet)); lastMoveAt = performance.now(); return; }
   if (r < 0 || c < 0 || r >= L.n || c >= L.n) { if (x < -layout.cell * 0.3 || y < -14 || x > L.n * layout.cell + 14 || y > L.n * layout.cell + 24) skyTap(e.clientX - rect.left, e.clientY - rect.top); return; }
   if (coachTileOn()) { save.coach.seen.push("tile_" + L.P.intro); persist(); }   // yeni karo tanıtımı ilk dokunuşta biter
   const t = L.grid[r][c]; lastMoveAt = performance.now(); idleShown = false; document.getElementById("bHint").classList.remove("pulse");
@@ -1556,7 +1745,7 @@ document.getElementById("bHint").onclick = () => {
   const w = wrongTile(); if (!w) return;
   const tl = L.grid[w[0]][w[1]]; let g = 0; while (maskOf(tl) !== tl.sol && g++ < 4) turnTile(tl, 1);
   tl.glow = 1; if (tl.type === "twin") L.grid[tl.pair[0]][tl.pair[1]].glow = 1;
-  lastMoveAt = performance.now(); document.getElementById("bHint").classList.remove("pulse"); if (!free) save.hint.used++; persist(); syncHint(); sfx.hint(); buzz(15);
+  lastMoveAt = performance.now(); document.getElementById("bHint").classList.remove("pulse"); L.hintsUsed = (L.hintsUsed || 0) + 1; if (!free) save.hint.used++; persist(); syncHint(); sfx.hint(); buzz(15);
   afterTurn();
 };
 
@@ -1565,7 +1754,12 @@ function win(route, conn) {
   // bağlı yoldaki ödüller toplanır
   L.grid.forEach((row, r) => row.forEach((t, c) => { if (t.treat && conn.has(r * L.n + c)) { t.taken = true; got++; if (t.gold) goldGot++;
     const [x, y] = cellCenter(r, c); flyers.push({ x, y, gold: !!t.gold, delay: flyers.length * 0.15 }); } }));
-  const pts = [cellCenter(route[0][0], -1.25)];
+  if (L.stopKey != null) { const st = L.grid[Math.floor(L.stopKey / L.n)][L.stopKey % L.n]; st.stopTaken = true;
+    const [x, y] = cellCenter(Math.floor(L.stopKey / L.n), L.stopKey % L.n); for (let i = 0; i < 18; i++) parts.push({ x, y, vx: (Math.random() - 0.5) * 6, vy: -Math.random() * 6 - 2, c: ["#ff6b6b", "#ffd45e", "#fff"][i % 3], life: 1, s: 4 + Math.random() * 4, dot: true }); }
+  L.guestGot = L.guestKey != null && conn.has(L.guestKey);
+  if (L.guestGot) { const gr = Math.floor(L.guestKey / L.n), gc = L.guestKey % L.n; L.grid[gr][gc].guestTaken = true; const [x, y] = cellCenter(gr, gc);
+    for (let i = 0; i < 14; i++) parts.push({ x, y, vx: (Math.random() - 0.5) * 5, vy: -Math.random() * 5 - 2, c: ["#ffd54a", "#ff8fb1", "#fff"][i % 3], life: 1, s: 4 + Math.random() * 4, dot: true }); }
+  const pts = [cellCenter(route[0][0], layout.petX)];
   route.forEach(([r, c]) => pts.push(cellCenter(r, c)));
   pts.push(cellCenter(L.end, L.n));
   walker = { pts, i: 0, f: 0 };
@@ -1576,15 +1770,17 @@ function finish() {
   const allTreats = got === L.treats, fast = !!save.zen || moves <= starLimit();   // Zen modda hamle yıldızı hep verilir
   const stars = 1 + (allTreats ? 1 : 0) + (fast ? 1 : 0);
   const prevBest = save.best;
-  const prevSt = mode === "normal" ? save.stars[level] || 0 : 0, starsBefore = totalStars();
+  const prevSt = mode === "normal" ? save.stars[level] || 0 : 0, starsBefore = freeStars();
   let dailyMsg = "";
   const before = save.treats || 0;
-  if (mode === "daily") { dailyMsg = dailyDone(); save.daily.res = { dn: dayNum(), stars, moves, zen: !!save.zen }; }
+  if (mode === "daily") { dailyMsg = dailyDone(); save.daily.res = { dn: dayNum(), stars, moves, zen: !!save.zen }; stat("daily_done", { kind: dailyKind(), stars }); }
   else if (mode === "event") dailyMsg = eventDone();
-  else { save.stars[level] = Math.max(save.stars[level] || 0, stars); dailyMsg = earnSticker(level); }
+  else if (mode === "val") dailyMsg = valDone();
+  else { if (!save.stars[level]) statLevel(level, stars); save.stars[level] = Math.max(save.stars[level] || 0, stars); dailyMsg = earnSticker(level); }
   save.treats = (save.treats || 0) + (got + goldGot * 4) * (save.diff === "master" ? 2 : 1);   // usta modda ödüller iki kat
   const tierB = shownTier() && prevBest <= level ? (shownTier() === "vhard" ? 6 : 3) : 0;   // zor bölüm ilk bitirişte fazladan ödül
   save.treats += tierB;
+  const guestB = L.guestGot ? 3 : 0; save.treats += guestB;   // misafir civciv: fazladan ödül (yıldızı etkilemez)
   save.stat.treatsAll = (save.stat.treatsAll || 0) + Math.max(0, save.treats - before);
   if (L.sp === "petals" || L.sp === "finale") for (let i = 0; i < 60; i++) parts.push({ x: Math.random() * layout.w, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 2, vy: 1 + Math.random() * 2,
     c: ["#ffb3c7", "#ffd1dc", "#fff", "#ffe08a"][i % 4], life: 1.6, s: 6 + Math.random() * 6, petal: true });
@@ -1603,17 +1799,18 @@ function finish() {
     if (!fast) info += " " + t("winFast", { n: starLimit() });
     if (mode === "normal" && prevBest <= level && level % 5 === 0 && level / 5 < PETS.length) { info += " " + t("winNewPet"); sfx.newPet(); }
     if (tierB) info += " " + t("tierBonus", { n: tierB });
+    if (guestB) info += " " + t("guestGot", { n: guestB });
     if (dailyMsg) info = mode === "normal" ? info + " " + dailyMsg : dailyMsg + " " + info;   // çıkartma haberi sonda, günlük/etkinlik haberi başta
     document.getElementById("winInfo").textContent = info;
-    document.getElementById("bNext").textContent = mode === "daily" ? t("toMenu") : t("next");
+    document.getElementById("bNext").textContent = mode === "daily" || (mode === "val" && valNext() < 0) ? t("toMenu") : t("next");
     document.getElementById("bShare").style.display = mode === "daily" ? "" : "none";
     // köydeki sıradaki süse kaç yıldız kaldı (yıldızlar köyde süse dönüşür: kazanmanın bir sonraki adımı görünsün)
     const fs = freeStars(), nx = VITEMS.filter(it => it.cost && !owns(it.id)).sort((a, b) => a.cost - b.cost)[0], wd = document.getElementById("winDeco");
     wd.style.display = nx && mode === "normal" && save.best >= 4 ? "" : "none";   // ilk 3 bölümde köy henüz tanıtılmadı
     if (nx) { document.getElementById("winDecoTxt").textContent = fs >= nx.cost ? t("decoReady", { item: itemName(nx) }) : t("decoNeed", { n: nx.cost - fs, item: itemName(nx) });
-      const bar = document.getElementById("winDecoBar"); bar.style.transition = "none"; bar.style.width = Math.min(100, Math.max(0, fs - stars) / nx.cost * 100) + "%"; void bar.offsetWidth; bar.style.transition = ""; bar.style.width = Math.min(100, fs / nx.cost * 100) + "%"; }
+      const bar = document.getElementById("winDecoBar"); bar.style.transition = "none"; bar.style.width = Math.min(100, starsBefore / nx.cost * 100) + "%"; void bar.offsetWidth; bar.style.transition = ""; bar.style.width = Math.min(100, fs / nx.cost * 100) + "%"; }
     document.getElementById("winScr").classList.remove("skip"); show("winScr"); winPetLoop();
-    lootAnim(starsBefore, totalStars(), stars, before, save.treats || 0);   // kazanılanlar sayaçlara uçar ve dolar
+    lootAnim(starsBefore, freeStars(), stars, before, save.treats || 0);   // kazanılanlar sayaçlara uçar ve dolar
   }, 900);
 }
 
@@ -1738,12 +1935,39 @@ function drawTile0(t, r, c, connected, time) {
   if (!STILL) drawTreatOn(t, r, c, time);
 }
 const RG_deco = () => L.region.deco;
+// hediye paketi (uğrak noktası): kırmızı kutu, sarı kurdele; yol eve gitmeden önce bunun üstünden geçmeli. "Önce hediye" uyarısında sallanır.
+function drawGift(c, x, y, s, time) { const wob = L && L.stopWarn ? Math.max(0, 1 - (performance.now() - L.stopWarn) / 900) : 0;
+  c.save(); c.translate(x, y); c.rotate(Math.sin(time / 60) * 0.25 * wob); c.lineWidth = Math.max(2, s * 0.09); c.strokeStyle = "#3d2c1e"; c.lineJoin = "round";
+  c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.arc(0, 0, s * 0.78, 0, 7); c.fill();
+  c.fillStyle = "#ff6b6b"; c.beginPath(); c.roundRect(-s * 0.42, -s * 0.12, s * 0.84, s * 0.56, s * 0.08); c.fill(); c.stroke();
+  c.fillStyle = "#ff8a8a"; c.beginPath(); c.roundRect(-s * 0.5, -s * 0.3, s, s * 0.22, s * 0.06); c.fill(); c.stroke();
+  c.fillStyle = "#ffd45e"; c.fillRect(-s * 0.08, -s * 0.3, s * 0.16, s * 0.74); c.strokeRect(-s * 0.08, -s * 0.3, s * 0.16, s * 0.74);
+  [-1, 1].forEach(sd => { c.beginPath(); c.ellipse(sd * s * 0.17, -s * 0.4, s * 0.17, s * 0.1, sd * 0.5, 0, 7); c.fill(); c.stroke(); });
+  c.beginPath(); c.arc(0, -s * 0.36, s * 0.07, 0, 7); c.fill(); c.stroke(); c.restore(); }
+// misafir civciv: yolun kenarında bekler; yol ona bağlanınca zıplar ve kalp çıkarır
+function drawChick(c, x, y, s, happy, time) { const hop = happy ? Math.abs(Math.sin(time / 160)) * s * 0.25 : Math.abs(Math.sin(time / 700)) * s * 0.04;
+  c.save(); c.translate(x, y - hop); c.lineWidth = Math.max(2, s * 0.08); c.strokeStyle = "#3d2c1e";
+  c.fillStyle = "rgba(0,0,0,.15)"; c.beginPath(); c.ellipse(0, s * 0.62 + hop, s * 0.45, s * 0.12, 0, 0, 7); c.fill();
+  c.fillStyle = "#ffd54a"; c.beginPath(); c.ellipse(0, s * 0.2, s * 0.5, s * 0.42, 0, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.arc(s * 0.05, -s * 0.28, s * 0.32, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = "#ffc12e"; c.beginPath(); c.ellipse(-s * 0.3, s * 0.2, s * 0.17, s * 0.12, -0.6 + (happy ? Math.sin(time / 90) * 0.5 : 0), 0, 7); c.fill(); c.stroke();
+  c.fillStyle = "#ff8a3d"; c.beginPath(); c.moveTo(s * 0.33, -s * 0.3); c.lineTo(s * 0.52, -s * 0.22); c.lineTo(s * 0.33, -s * 0.15); c.closePath(); c.fill(); c.stroke();
+  c.fillStyle = "#3d2c1e"; c.beginPath(); c.arc(s * 0.15, -s * 0.33, s * 0.055, 0, 7); c.fill();
+  c.fillStyle = "rgba(255,120,150,.55)"; c.beginPath(); c.arc(s * 0.08, -s * 0.16, s * 0.07, 0, 7); c.fill();
+  c.strokeStyle = "#3d2c1e"; c.beginPath(); c.moveTo(-s * 0.05, -s * 0.58); c.quadraticCurveTo(0, -s * 0.72, s * 0.08, -s * 0.6); c.stroke();
+  if (happy) { const hy = -s * 0.9 - (time / 12) % (s * 0.4); c.fillStyle = "#ff6b9a"; c.globalAlpha = 0.85; c.beginPath(); c.moveTo(s * 0.45, hy + s * 0.12);
+    c.bezierCurveTo(s * 0.2, hy - s * 0.02, s * 0.33, hy - s * 0.2, s * 0.45, hy - s * 0.06); c.bezierCurveTo(s * 0.57, hy - s * 0.2, s * 0.7, hy - s * 0.02, s * 0.45, hy + s * 0.12); c.fill(); }
+  c.restore(); }
 // ödüller tahta önbelleğinin üstüne her karede çizilir (hafifçe sallanır)
 function drawTreatOn(t, r, c, time) { const s = layout.cell, [cx, cy] = cellCenter(r, c);
+  if (t.stop && !t.stopTaken) drawGift(ctx, cx, cy - s * 0.04 + Math.sin(time / 300 + r) * 2, s * 0.36, time);
+  if (t.guest && !t.guestTaken) drawChick(ctx, cx, cy, s * 0.34, traceC(L).conn.has(r * L.n + c), time);
   if (t.treat && !t.taken) { const by = cy + Math.sin(time / 350 + r + c) * 2;
     if (t.gold) { const gg = ctx.createRadialGradient(cx, by, 2, cx, by, s * 0.3); gg.addColorStop(0, "#fff6b0"); gg.addColorStop(1, "#ffc107");
       ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(cx, by, s * 0.27, 0, 7); ctx.fill(); ctx.strokeStyle = "#d99a00"; ctx.lineWidth = 2; ctx.stroke();
       const sp = (time / 300) % (Math.PI * 2); ctx.fillStyle = "#fff"; [0, 2.1, 4.2].forEach(a => { ctx.beginPath(); ctx.arc(cx + Math.cos(sp + a) * s * 0.3, by + Math.sin(sp + a) * s * 0.3, 2.2, 0, 7); ctx.fill(); }); }
+    else if (L.val) { const h = s * 0.2; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.strokeStyle = "#ff6b9a"; ctx.lineWidth = Math.max(2, s * 0.04);   // Kalpli Yollar: ödül kalp biçimli zeminde
+      ctx.beginPath(); ctx.moveTo(cx, by + h * 1.35); ctx.bezierCurveTo(cx - h * 2.1, by - h * 0.1, cx - h * 1.1, by - h * 1.75, cx, by - h * 0.7); ctx.bezierCurveTo(cx + h * 1.1, by - h * 1.75, cx + h * 2.1, by - h * 0.1, cx, by + h * 1.35); ctx.fill(); ctx.stroke(); }
     else { ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.arc(cx, by, s * 0.24, 0, 7); ctx.fill(); }
     drawTreat(ctx, cx, by, s * 0.19, L.pet.treat); }
 }
@@ -1819,14 +2043,23 @@ function maybeCoach() {
 }
 // yeni karo tanıtımı: ilk kez görülen karo türünde diğer karolar hafifçe kararır, sadece o karo parlar; ilk dokunuşta açılır
 const coachTileOn = () => mode === "normal" && L && L.P && L.P.intro && L.P.intro !== "dark" && state === "play" && !save.coach.seen.includes("tile_" + L.P.intro);
-function introTarget() { const kind = L.P.intro; for (let r = 0; r < L.n; r++) for (let c = 0; c < L.n; c++) if (L.grid[r][c].type === kind) return [r, c]; return null; }
+function introTarget() { const kind = L.P.intro; for (let r = 0; r < L.n; r++) for (let c = 0; c < L.n; c++) if (kind === "stop" ? L.grid[r][c].stop : L.grid[r][c].type === kind) return [r, c]; return null; }
 function drawCoachTile() { if (!coachTileOn() || !layout || document.querySelector(".screen.on")) return; const tg = introTarget(); if (!tg) return;
   const { cell } = layout, [cx, cy] = cellCenter(tg[0], tg[1]); ctx.save(); ctx.beginPath(); ctx.rect(layout.x0 - 12, layout.y0 - 12, cell * L.n + 24, cell * L.n + 34);
   ctx.roundRect(cx - cell / 2 - 2, cy - cell / 2 - 2, cell + 4, cell + 4, cell * 0.2); ctx.fillStyle = "rgba(40,30,20,.38)"; ctx.fill("evenodd"); ctx.restore(); }
 function drawRuleDemo(time) {
   const kind = L.P.intro, s = layout.cell, ph = (time % 1800) / 1800, press = ph > 0.45 && ph < 0.6 ? 1 : 0;
-  let tgt = null; for (let r = 0; r < L.n && !tgt; r++) for (let c = 0; c < L.n; c++) if (L.grid[r][c].type === (kind === "block" ? "block" : kind)) { tgt = [r, c]; break; }
+  const tgt = introTarget();
   if (!tgt) return; const [cx, cy] = cellCenter(tgt[0], tgt[1]), T = L.grid[tgt[0]][tgt[1]];
+  if (kind === "stop") {                               // önce dosttan pakete, sonra paketten eve: iki kesik çizgi ve kayan nokta
+    const [sx, sy] = cellCenter(L.start, -0.6), [ex, ey] = cellCenter(L.end, L.n - 0.4), q = (time / 1600) % 1;
+    ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.setLineDash([8, 8]); ctx.lineDashOffset = -time / 40;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo((sx + cx) / 2, Math.min(sy, cy) - s * 0.8, cx, cy); ctx.quadraticCurveTo((cx + ex) / 2, Math.min(cy, ey) - s * 0.8, ex, ey); ctx.stroke(); ctx.setLineDash([]);
+    const pt = (a, b, k, t2) => (1 - t2) * (1 - t2) * a + 2 * (1 - t2) * t2 * k + t2 * t2 * b, half = q < 0.5, t2 = half ? q * 2 : (q - 0.5) * 2;
+    const x = half ? pt(sx, cx, (sx + cx) / 2, t2) : pt(cx, ex, (cx + ex) / 2, t2), y = half ? pt(sy, cy, Math.min(sy, cy) - s * 0.8, t2) : pt(cy, ey, Math.min(cy, ey) - s * 0.8, t2);
+    ctx.fillStyle = "#fff"; ctx.strokeStyle = "#3d2c1e"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, s * 0.09, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255," + (0.6 + 0.4 * Math.sin(time / 200)) + ")"; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(cx - s / 2 + 3, cy - s / 2 + 3, s - 6, s - 6, s * 0.18); ctx.stroke();
+    ctx.restore(); return; }
   if (kind === "arrow") { const a = [1, 2, 4, 8].indexOf(T.adir) * Math.PI / 2 - Math.PI / 2, q = (time / 900) % 1, d = (q - 0.5) * s * 1.6;   // nokta sadece ok yönünde akar
     ctx.save(); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#3d2c1e"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, s * 0.08, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
   ctx.save(); ctx.strokeStyle = "rgba(255,255,255," + (0.6 + 0.4 * Math.sin(time / 200)) + ")"; ctx.lineWidth = 5; ctx.setLineDash(kind === "block" ? [8, 7] : []);
@@ -1986,14 +2219,16 @@ function frame(time) {
       ctx = boardCtx; STILL = true; try { drawBoard(liveSet); } finally { ctx = ctxMain; STILL = false; } boardKey = key; }
     ctx.drawImage(boardCv, 0, 0, w, h);
     liveSet.forEach(i => { const r = Math.floor(i / L.n), c = i % L.n; drawTile0(L.grid[r][c], r, c, tr.conn.has(i), time); if (fogged.has(i)) fogAt(r, c); }); }
-  for (let r = 0; r < L.n; r++) for (let c = 0; c < L.n; c++) { const t = L.grid[r][c], i = r * L.n + c; if (t.treat && !t.taken && !moving && !liveSet.has(i) && !fogged.has(i)) drawTreatOn(t, r, c, time); }
+  for (let r = 0; r < L.n; r++) for (let c = 0; c < L.n; c++) { const t = L.grid[r][c], i = r * L.n + c; if (((t.treat && !t.taken) || (t.stop && !t.stopTaken) || (t.guest && !t.guestTaken)) && !moving && !liveSet.has(i) && !fogged.has(i)) drawTreatOn(t, r, c, time); }
   if (L.sp !== "night") { if (!L.region.weather) { const bx0 = layout.x0 - 10, by0 = layout.y0 - 10, bx1 = layout.x0 + cell * L.n + 10; ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, by0);   // güneş ve bulutlar tahtanın arkasından geçer (dikdörtgen kırpma: hızlı)
       if (by0 < 90) { ctx.rect(0, 0, bx0, h); ctx.rect(bx1, 0, w - bx1, h); } ctx.clip();
       drawSky(dt, w, h, time); ctx.restore(); } drawFlutter(dt, w, h, time); }
   if (fog.length) fog.forEach(([r, c]) => { const [fx, fy] = cellCenter(r, c);   // sisli karoda minik ateş böceği
       ctx.fillStyle = "rgba(255,245,150," + (0.25 + 0.2 * Math.sin(time / 500 + r * 3 + c)) + ")"; ctx.beginPath(); ctx.arc(fx, fy, cell * 0.05, 0, 7); ctx.fill(); });
   drawCoachTile(); drawHand(time); drawTrail(time);
-  if (state === "play" && !idleShown && performance.now() - lastMoveAt > 30000) { idleShown = true;
+  // takılınca ipucu önerisi: normalde 30 sn hareketsizlik; zor bölümde 20 sn, çocukta dörtte bir daha erken; zor bölümde en az hamlenin 1,5 katı aşılınca da
+  const idleMs = (shownTier() ? 20000 : 30000) * (L.P && L.P.kid ? 0.75 : 1), lost = shownTier() && moves > L.par * 1.5 + 4 && performance.now() - lastMoveAt > 4000 && !L.lostShown;
+  if (state === "play" && !idleShown && (performance.now() - lastMoveAt > idleMs || lost)) { idleShown = true; if (lost) L.lostShown = true;
     document.getElementById("bHint").classList.add("pulse"); if (hintsLeft() > 0 && !save.zen) toast(t("stuck")); }
   const [sx, sy] = cellCenter(L.start, -0.5), [ex, ey] = cellCenter(L.end, L.n - 0.5);
   { const pw = cell * 0.36, stub = (x0, x1, y) => { ctx.fillStyle = "#6b4c30"; ctx.fillRect(x0, y - pw / 2 - 3, x1 - x0, pw + 6); ctx.fillStyle = shade(L.region.path, -0.12); ctx.fillRect(x0, y - pw / 2, x1 - x0, pw);
@@ -2004,7 +2239,7 @@ function frame(time) {
       gr.addColorStop(0, "rgba(255,240,150," + pu + ")"); gr.addColorStop(1, "rgba(255,240,150,0)"); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(gx, gy, cell * 0.55, 0, 7); ctx.fill(); }); }
   const hx = cellCenter(L.end, L.n + 0.12)[0];
   drawDest(ctx, hx, ey - cell * 0.08, Math.max(cell * 0.72, Math.min(36, cell * 0.95)), L.pet, !!tr.route, time, state === "won");
-  let px = cellCenter(L.start, -1.25)[0], py = sy, now = performance.now();
+  let px = cellCenter(L.start, layout.petX)[0], py = sy, now = performance.now();
   let mood = now < surprisedUntil ? "surprised" : now - lastMoveAt > 15000 && state === "play" ? "sleepy" : "idle";
   if (state === "play" && mood === "idle" && L.path.length > 2 && tr.conn.size >= L.path.length * 0.7) { mood = "happy"; if (petJump < 0.02 && Math.sin(time / 260) > 0.995) petJump = 0.6; }   // yol bitmek üzere: dost heyecanlı
   petJump *= Math.pow(0.9, dt * 60); if (petJump > 0.02) { py -= Math.sin(petJump * Math.PI) * cell * 0.35; mood = "happy"; }
@@ -2024,7 +2259,7 @@ function frame(time) {
       drawCritter(ctx, hx - cell * 0.55, ey + cell * 0.95 - jump, cell * 0.7, petForLevel(Math.max(1, level - 15)), happy, time + 900, false, true); }
   }
   petSize += ((state === "walk" ? 1.02 : 1.28) - petSize) * (1 - Math.pow(0.85, dt * 60));   // dost büyük; tahtada yürürken yolu kapatmasın diye biraz küçülür
-  const petPx = Math.max(cell * petSize, Math.min(60, cell * 1.7) * petSize / 1.28);   // büyük tahtada da dost küçücük kalmasın
+  const petPx = layout.tight ? cell * petSize * 0.85 : Math.max(cell * petSize, Math.min(60, cell * 1.7) * petSize / 1.28);   // büyük tahtada da dost küçücük kalmasın
   if (!(state === "won" && walker && walker.i >= walker.pts.length - 1)) drawCritter(ctx, px, py + cell * 0.36, petPx, L.pet, mood, time, state === "walk", true);
   else drawCritter(ctx, hx - cell * 0.02, ey + cell * 0.4 - Math.abs(Math.sin(time / 150)) * 6, cell * 0.78, L.pet, "happy", time, false, true);
   // toplanan ödüller dosta doğru uçar
@@ -2050,6 +2285,7 @@ requestAnimationFrame(frame);
 const BASES = ["none", "menu", "villageScr", "worldScr"];
 let base = "none", winT = 0, winNow = null;
 function show(id) { const el = document.getElementById(id), ov = !!el && el.classList.contains("overlay");
+  if (id === "ageScr") setTimeout(agePetLoop, 0);   // yaş ekranında Pofuduk el sallar (soğuk bir form gibi durmasın)
   if (BASES.includes(id)) { if (base !== id) hideToast(); base = id; }
   document.querySelectorAll(".screen").forEach(s => { const on = s.id === id || (ov && s.id === base);
     if (!on && s.classList.contains("on") && !REDUCE_MOTION && s.id !== "splash") { s.classList.add("leaving"); clearTimeout(s._lv); s._lv = setTimeout(() => s.classList.remove("leaving"), 230); }   // kapanan ekran birden kaybolmaz, yumuşakça söner
@@ -2058,15 +2294,16 @@ function show(id) { const el = document.getElementById(id), ov = !!el && el.clas
 function hideAll() { show("none"); }
 // her pencere kendi geri dönüş yerini hatırlar (albüm → şapka dolabı → albüm → menü zinciri bozulmasın)
 const backOf = {};
+document.querySelectorAll(".panel>[data-close]").forEach(b => { const w = document.createElement("div"); w.className = "closeBar"; b.replaceWith(w); w.appendChild(b); });
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => { const id = b.closest(".screen").id; show(backOf[id] || "menu"); });
 const open = (id, from) => { backOf[id] = from; show(id); };
 const onMenu = () => document.getElementById("menu").classList.contains("on");
-document.getElementById("bPlay").onclick = () => save.best === 1 ? storyThen(0, () => playLevel(1)) : playLevel(save.best);   // ilk oyunda kısa açılış hikayesi
+document.getElementById("bPlay").onclick = () => playLevel(save.best);   // açılış hikayesi artık 1. bölüm kazanılınca (ilk bulmacaya hızlı varış)
 document.getElementById("bMenu").onclick = () => { if (state !== "walk") show("menu"); };   // dost eve yürürken bölüm yarım kalmasın
-document.getElementById("bRegionGo").onclick = () => hideAll();
+document.getElementById("bRegionGo").onclick = () => { hideAll(); if (!L) return; L.t0 = lastMoveAt = performance.now(); idleShown = false; startToast(); };
 document.getElementById("bRestart").onclick = () => { if (state !== "walk") startLevel(level, mode); };
 document.getElementById("bAgain").onclick = () => { hideAll(); startLevel(level, mode); };
-document.getElementById("bNext").onclick = () => { if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else storyThen(level, () => playLevel(level + 1)); };   // hikaye sahnesi varsa önce o
+document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else storyThen(level, () => playLevel(level + 1)); };   // hikaye sahnesi varsa önce o
 
 // ayarlar
 function syncDiff() { document.getElementById("bDiff").textContent = t("diff_" + save.diff); }
@@ -2078,9 +2315,9 @@ document.querySelectorAll("[data-vol]").forEach(r => { r.value = save[r.dataset.
 document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { save[b.dataset.set] = !save[b.dataset.set]; persist(); syncSettings();
   if (b.dataset.set === "vibrate") buzz(30); if (b.dataset.set === "sound") sfx.turn();
   if (b.dataset.set === "zen") { toast(t(save.zen ? "zenInfoOn" : "zenInfoOff")); if (L) updateMoves(); } });
-document.getElementById("bSet").onclick = () => { syncSettings(); open("setScr", "none"); };
+document.getElementById("bSet").onclick = () => { syncSettings(); syncStatRow(); open("setScr", "none"); };
 document.getElementById("bDiff").onclick = () => { save.diff = DIFFS[(DIFFS.indexOf(save.diff) + 1) % 3]; persist(); syncDiff(); toast(t("diffInfo_" + save.diff)); sfx.turn(); };
-document.getElementById("bSet2").onclick = () => { syncSettings(); open("setScr", "menu"); };
+document.getElementById("bSet2").onclick = () => { syncSettings(); syncStatRow(); open("setScr", "menu"); };
 syncSettings();
 
 let page = 0;
@@ -2133,26 +2370,144 @@ let backAfterAge = "menu";
   document.getElementById("bAge").onclick = () => { if (!sel.value) { toast(t("pickYear")); return; }
     const first = !save.birthYear; save.birthYear = +sel.value;
     if (first && y - save.birthYear < 9) save.diff = "relax";   // 9 yaş altı rahat modla başlar (ayarlardan değişir)
-    persist(); const back = backAfterAge; backAfterAge = "menu"; show(back); };
-  if (!save.birthYear) show("ageScr");
+    persist(); if (first) { stat("first_open"); statOpen(); } const back = backAfterAge; backAfterAge = "menu";
+    if (back === "dailyLink") { playLevel(9999, "daily"); return; }   // paylaşılan bağlantıdan geldi
+    if (first && save.best === 1 && !Object.keys(save.stars).length) { playLevel(1); return; }   // ilk açılış: menü yerine doğrudan ilk bulmaca (yol haritası Ö1)
+    show(back); };   // ilk açılışta yaş sorusunu açılış ekranı bitince runSplash açar (önceden burada açılıp bir an görünüyordu)
 })();
 // İleride reklam/satın alma kararları buna göre verilecek
-const isChild = () => !save.birthYear || new Date().getFullYear() - save.birthYear < 13;
+// Yalnız doğum yılı bilindiği için "yıl farkı 13" olan biri 12 de olabilir: belirsizlikte çocuk tarafında kalınır (inceleme Y6, ömer onayı 12 Ara).
+// Ölçüm, hatırlatma, puan isteme, paylaşım kapısı ve ileride reklam ayarı buna bakar. Bölüm zorluğundaki çocuk yumuşatması (params) ayrı ve aynı kalır.
+const isChild = () => !save.birthYear || new Date().getFullYear() - save.birthYear < 14;
 
 // ---------- Mağaza ve reklam altyapısı ----------
 // Tarayıcı sürümünde reklam ve satın alma yok. Android sürümünde bu nesnenin içi
 // Google Play ödeme ve "Aileler" onaylı reklam aracıyla doldurulacak.
 const Store = {
-  available: false,                                   // mağaza sürümünde true olur
+  // Google Play satın alma (@capgo/native-purchases, ömer onayı 12 Ara). Yalnız Android uygulamasında; tarayıcıda ve iOS'ta kapalı.
+  available: !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android" && window.Capacitor.Plugins && window.Capacitor.Plugins.NativePurchases),
+  PRODUCT: "supporter_pack", price: "", busy: false,
+  P: () => window.Capacitor.Plugins.NativePurchases,
+  // geçerli satın alma mı ("1" = ödendi; "2" = bekliyor, örn. nakit ödeme; eski sürümler alanı boş bırakabilir)
+  paid: tr => !!tr && tr.productIdentifier === "supporter_pack" && (tr.purchaseState == null || String(tr.purchaseState) === "1"),
+  async init() { if (!Store.available) return;
+    try { const r = await Store.P().getProducts({ productIdentifiers: [Store.PRODUCT], productType: "inapp" }); const p = r && r.products && r.products[0]; if (p) { Store.price = p.priceString || ""; syncLang(); } } catch (e) {}
+    try { Store.P().addListener("transactionUpdated", tr => { if (Store.paid(tr)) Store.grantSupporter(); }); } catch (e) {}   // bekleyen ödeme sonradan onaylanınca
+    Store.check(false); },
+  // Google Play'deki satın alımlara bakar; Destekçi paketi varsa verir (onaylanmamışsa onaylar: 3 gün içinde onaylanmayan satış iade edilir)
+  async check(loud) { try { const r = await Store.P().getPurchases({ productType: "inapp" }); let got = false;
+      for (const tr of (r && r.purchases) || []) if (Store.paid(tr)) { got = true; if (tr.isAcknowledged === false && tr.purchaseToken) try { await Store.P().acknowledgePurchase({ purchaseToken: tr.purchaseToken }); } catch (e) {} }
+      if (got) Store.grantSupporter(); if (loud) toast(got ? t("supThanks") : t("restoreNone"));
+    } catch (e) { if (loud) toast(t("storeErr")); } },
   // Reklam kararı: herkese kişiselleştirilmemiş reklam, reklam kimliği izni (AD_ID) yok, tek "Aileler" onaylı reklam aracı.
   adConfig: () => ({ nonPersonalized: true, childDirected: isChild(), maxContentRating: isChild() ? "G" : "PG" }),
   // Satın alma: her açılışta Google Play'e sorulur (kayıttaki işarete güvenilmez), "geri yükle" düğmesi ayarlarda.
+  // Destekçi paketi (yol haritası Ö5, ömer onayladı 9 Ara; tek seferlik 1,99 $). Kayıt anahtarı eski adıyla save.noAds kalır.
+  // İçerik: ödüllü reklam izlemeden ödülü almak (reklam hiç gösterilmez) + "Kalp toka" şapkası.
   noAds: () => !!save.noAds,
-  buyNoAds() { /* Android: Google Play satın alma; başarılıysa save.noAds = true */ },
-  restore() { /* Android: önceki satın alımları geri yükle */ },
+  supporter: () => !!save.noAds,
+  grantSupporter() { const first = !save.noAds; save.noAds = true; giveHat("heart"); if (!owns("pawstatue")) save.village.items.push("pawstatue"); persist();
+    syncLang(); if (document.getElementById("villageScr").classList.contains("on")) { renderShop(); vStarsTxt(); } if (first) { toast(t("supThanks")); sfx.buy(); buzz(20); } },   // satın alma ya da geri yükleme başarılı olunca
+  async buyNoAds() { if (!Store.available || Store.busy || save.noAds) return; Store.busy = true;   // fiyat ve onay Google Play'in kendi penceresinde
+    try { const tr = await Store.P().purchaseProduct({ productIdentifier: Store.PRODUCT, productType: "inapp", quantity: 1 });
+      if (Store.paid(tr)) Store.grantSupporter(); else if (tr && String(tr.purchaseState) === "2") toast(t("storePending"));
+    } catch (e) { if (!quietErr(e) && !/cancel|USER_CANCELED/i.test(String(e && (e.code || "") + (e.message || "")))) toast(t("storeErr")); }
+    Store.busy = false; },
+  async restore() { if (!Store.available) return; try { await Store.P().restorePurchases(); } catch (e) {} Store.check(true); },
   canShowRewarded: () => false,                       // ödüllü reklam hazır mı
   showRewarded(onReward) { /* Android: reklam ayarları isChild() ise "çocuklara yönelik" işaretiyle */ },
 };
+
+// ---------- Kimliksiz ölçüm (yol haritası Ö7, ömer onayladı 9 Ara) ----------
+// Aptabase'e doğrudan istek (kütüphane yok). Kimlik, reklam kimliği, cihaz kimliği, konum, yaş GÖNDERİLMEZ.
+// Sadece: olay adı, bölüm no, yıldız, kurulumdan beri kaçıncı gün (0, 1, 7...), dil, sürüm. Oturum numarası her açılışta rastgele, saklanmaz.
+// Yalnız telefon uygulamasında (sitedeki tarayıcı sürümünde asla), yalnız 13 yaş ve üstü, ayarlardan kapatılabilir. 13 yaş altında hiç istek yok.
+// Aptabase anahtarı (AB bölgesi, 10 Aralık 2026). Herkese açık bir uygulama anahtarıdır, gizli değildir. Boş bırakılırsa hiçbir şey gönderilmez.
+const STAT_KEY = "A-EU-2616674120", APP_VERSION = "1.0.0"; aboutLine();
+const STAT_SID = String(Date.now()) + String(Math.floor(Math.random() * 1e8)).padStart(8, "0");
+const isNativeApp = () => !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const statOn = () => !!STAT_KEY && isNativeApp() && !!save.birthYear && !isChild() && save.stats !== false;
+function stat(name, props) {
+  if (!statOn()) return;
+  const host = /^A-US-/.test(STAT_KEY) ? "https://us.aptabase.com" : "https://eu.aptabase.com";
+  try {
+    fetch(host + "/api/v0/event", { method: "POST", credentials: "omit", keepalive: true, headers: { "Content-Type": "application/json", "App-Key": STAT_KEY },
+      body: JSON.stringify({ timestamp: new Date().toISOString(), sessionId: STAT_SID, eventName: name,
+        systemProps: { locale: LANG, appVersion: APP_VERSION, isDebug: false, sdkVersion: "patiyolu@1" }, props: props || {} }) }).catch(() => {});
+  } catch (e) {}
+}
+// ayarlardaki satır yalnız ölçüm gerçekten açılabilecekken görünür (anahtar var, telefon uygulaması, 13+)
+// ---------- Nasıl oynanır (ömer onayı 12 Ara): Ayarlar'dan her an açılır; her adımın yanında küçük resim (okumadan da anlaşılsın) ----------
+function howIcon(c, k) { const x = c.getContext("2d"); x.setTransform(2, 0, 0, 2, 0, 0); x.clearRect(0, 0, 48, 48); x.lineJoin = x.lineCap = "round";
+  const tile = (cx, cy, s, rot) => { x.save(); x.translate(cx, cy); x.fillStyle = "#9bdcb2"; x.strokeStyle = "#3d2c1e"; x.lineWidth = 2; x.beginPath(); x.roundRect(-s / 2, -s / 2, s, s, s * 0.2); x.fill(); x.stroke();
+    x.rotate(rot); x.strokeStyle = "#6b4c30"; x.lineWidth = s * 0.3; x.beginPath(); x.moveTo(-s / 2 + s * 0.15, 0); x.lineTo(0, 0); x.lineTo(0, s / 2 - s * 0.15); x.stroke();
+    x.strokeStyle = "#f3d9a4"; x.lineWidth = s * 0.18; x.stroke(); x.restore(); };
+  if (k === 1) { tile(20, 26, 26, 0); x.strokeStyle = "#ff8a3d"; x.lineWidth = 3.5; x.beginPath(); x.arc(20, 26, 20, -1.3, 0.2); x.stroke(); x.fillStyle = "#ff8a3d"; x.beginPath(); x.moveTo(45, 25); x.lineTo(34, 27); x.lineTo(41, 35); x.closePath(); x.fill(); }
+  else if (k === 2) { x.strokeStyle = "#6b4c30"; x.lineWidth = 9; x.beginPath(); x.moveTo(6, 34); x.lineTo(40, 34); x.stroke(); x.strokeStyle = "#ffd45e"; x.lineWidth = 3; x.stroke();
+    x.fillStyle = "#ff7b54"; x.strokeStyle = "#3d2c1e"; x.lineWidth = 2; x.beginPath(); x.moveTo(30, 22); x.lineTo(38, 13); x.lineTo(46, 22); x.closePath(); x.fill(); x.stroke(); x.fillStyle = "#fff4e0"; x.fillRect(32, 22, 12, 9); x.strokeRect(32, 22, 12, 9);
+    x.fillStyle = "#ffb067"; x.beginPath(); x.arc(9, 25, 6, 0, 7); x.fill(); x.stroke(); }
+  else if (k === 3) { x.fillStyle = "#ffc107"; x.strokeStyle = "#3d2c1e"; x.lineWidth = 2; [[12, 28, 7], [24, 20, 9], [36, 28, 7]].forEach(([cx, cy, r]) => { x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } x.closePath(); x.fill(); x.stroke(); }); }
+  else if (k === 4) { x.fillStyle = "#ffe27a"; x.strokeStyle = "#3d2c1e"; x.lineWidth = 2; x.beginPath(); x.arc(24, 19, 11, 0.75 * Math.PI, 0.25 * Math.PI); x.lineTo(29, 33); x.lineTo(19, 33); x.closePath(); x.fill(); x.stroke(); x.fillStyle = "#cfd8e3"; x.fillRect(19, 34, 10, 6); x.strokeRect(19, 34, 10, 6);
+    x.fillStyle = "#ff6b6b"; x.beginPath(); x.arc(37, 10, 7, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "bold 10px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("3", 37, 10.5); }
+  else { x.fillStyle = "#ff8fb1"; x.strokeStyle = "#3d2c1e"; x.lineWidth = 2; x.beginPath(); x.moveTo(8, 24); x.lineTo(24, 10); x.lineTo(40, 24); x.closePath(); x.fill(); x.stroke(); x.fillStyle = "#fff4e0"; x.fillRect(12, 24, 24, 16); x.strokeRect(12, 24, 24, 16);
+    x.fillStyle = "#3d2c1e"; x.fillRect(21, 30, 6, 10); x.fillStyle = "#ffc107"; x.beginPath(); x.arc(41, 9, 5, 0, 7); x.fill(); } }
+document.getElementById("bHow").onclick = () => { const box = document.getElementById("howList"); box.innerHTML = "";
+  for (let k = 1; k <= 5; k++) { const d = document.createElement("div"), c = document.createElement("canvas"); c.width = c.height = 96; howIcon(c, k); const sp = document.createElement("span"); sp.textContent = t("how" + k); d.append(c, sp); box.appendChild(d); }
+  show("howScr"); };
+document.getElementById("bHowOk").onclick = () => show("setScr");
+
+// ---------- İlerlemeyi sıfırla (ömer onayı 12 Ara): ebeveyn kapısı + iki kez onay. Ayarlar, yaş ve Destekçi paketi kalır. ----------
+// Silmeden önce eski kayıt ayrı bir anahtara konur (yalnız güvenlik için; oyunda geri getirme düğmesi yok, uzaktan da ulaşılamaz).
+const RESET_KEEP = ["birthYear", "diff", "zen", "sound", "music", "sfxVol", "musicVol", "vibrate", "lang", "stats", "noAds", "gateLock", "review", "notify"];
+document.getElementById("bReset").onclick = () => parentGate(() => { const g = document.getElementById("bResetGo"); g.textContent = t("resetGo"); g.classList.remove("ask"); g._ask = false; show("resetScr"); }, "setScr");
+document.getElementById("bResetGo").onclick = () => { const g = document.getElementById("bResetGo");
+  if (!g._ask) { g._ask = true; g.textContent = t("resetSure"); g.classList.add("ask"); buzz(30); return; }
+  try { localStorage.setItem(SAVE_KEY + "_sifirlama_oncesi", JSON.stringify(save)); } catch (e) {}
+  const fresh = { v: SAVE_VERSION, stars: {}, best: 1, treats: 0, hint: { day: "", used: 0 } }; RESET_KEEP.forEach(k => { if (save[k] !== undefined) fresh[k] = save[k]; });
+  if (save.stat) fresh.stat = { since: save.stat.since, openSent: save.stat.openSent };   // kurulum günü korunur: sıfırlayan oyuncu ölçümde yeni oyuncu gibi sayılmasın (inceleme Y4)
+  if (save.noAds) fresh.hats = { owned: ["heart"], on: {} };   // satın alınan Destekçi şapkası kalır
+  Object.keys(save).forEach(k => delete save[k]); Object.assign(save, fresh); persist();   // bellekteki kayıt da değişir (sayfa kapanırken eskisi geri yazılmasın)
+  try { sessionStorage.setItem("patiyolu_reset", "1"); } catch (e) {} location.reload(); };
+document.getElementById("bResetNo").onclick = () => show("setScr");
+try { if (sessionStorage.getItem("patiyolu_reset")) { sessionStorage.removeItem("patiyolu_reset"); setTimeout(() => toast(t("resetDone")), 3200); } } catch (e) {}
+
+// ---------- Günlük hatırlatma (ömer onayı 12 Ara): yalnız telefon uygulaması, 13+, kapalı başlar ----------
+// Tek bildirim: oyuncu uygulamadan her çıktığında "yarın akşam 7" için yeniden kurulur; her gün oynayan hiç bildirim görmez.
+const LN = () => window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+const notifyAllowed = () => isNativeApp() && !!LN() && !!save.birthYear && !isChild();
+async function scheduleReminder() { const P = LN(); if (!P) return;
+  try { await P.cancel({ notifications: [{ id: 1 }] }); } catch (e) {}
+  if (!save.notify || !notifyAllowed()) return;
+  // son oyundan en az 24 saat sonra, akşam 7 ile 9 arasında (inceleme Y7): her gün akşam 8'de oynayan, oynamadan önce bildirim görmesin
+  let at = new Date(Date.now() + 864e5); const t19 = new Date(); t19.setDate(t19.getDate() + 1); t19.setHours(19, 0, 0, 0);
+  if (at < t19) at = t19; else if (at.getHours() >= 21) { at.setDate(at.getDate() + 1); at.setHours(19, 0, 0, 0); }
+  try { await P.schedule({ notifications: [{ id: 1, title: t("notifTitle"), body: t(save.best >= 6 ? "notifBody" : "notifBody2"), schedule: { at, allowWhileIdle: false } }] }); } catch (e) {} }
+function syncNotify() { const row = document.getElementById("notifyRow"), b = document.getElementById("bNotify"); row.style.display = notifyAllowed() ? "" : "none";
+  b.classList.toggle("on", !!save.notify); b.textContent = save.notify ? t("on") : t("off"); }
+document.getElementById("bNotify").onclick = async () => { const P = LN(); if (!P) return;
+  if (!save.notify) { let ok = false; try { const r = await P.requestPermissions(); ok = r && r.display === "granted"; } catch (e) {}
+    if (!ok) { toast(t("notifyNo")); return; } save.notify = true; toast(t("notifyOn")); } else save.notify = false;
+  persist(); syncNotify(); scheduleReminder(); };
+function syncStatRow() { syncNotify(); document.getElementById("statRow").style.display = STAT_KEY && isNativeApp() && !isChild() ? "" : "none"; }
+const statDay = () => Math.max(0, dayNum() - (save.stat.since || dayNum()));
+// açılış: yalnız 0, 1, 2, 3, 7, 14, 30. günlerde ve o gün bir kez (geri gelme oranı = o günün açılışları / kurulumlar)
+function statOpen() { const d = statDay(); if (![0, 1, 2, 3, 7, 14, 30].includes(d) || save.stat.openSent === dayNum()) return;
+  save.stat.openSent = dayNum(); persist(); stat("app_open", { day: d }); }
+// bölüm bitişi: ilk 30 bölüm hepsi, sonra her 10'da bir (nerede bırakıldığını görmek için yeter, olay kotasını korur)
+// hamle, süre (sn, en çok 1 saat) ve ipucu: hangi bölümde zorlanıldığını görmek için (inceleme Y5). Hâlâ kimliksiz; yeni veri türü değil.
+function statLevel(l, stars) { if (l <= 30 || l % 10 === 0) stat("level_done", { level: l, stars, day: statDay(), moves, secs: Math.min(3600, Math.round((performance.now() - (L.t0 || performance.now())) / 1000)), hints: L.hintsUsed || 0 }); }
+
+// ---------- Puan isteme (yol haritası Ö8) ----------
+// Google'ın kendi penceresi; önünde "sevdin mi?" sorusu yok, ödül yok. Yalnız telefon uygulamasında, 13 yaş ve üstü,
+// 15. bölümden sonra 3 yıldızlı bir kazanmanın ardından "Sonraki"ye basınca; en çok 30 günde bir ve toplam 3 kez. Gerisi Google'ın kotası.
+function maybeAskReview(stars) {
+  if (!isNativeApp() || isChild() || mode !== "normal" || level < 15 || stars < 3) return;
+  const r = save.review && typeof save.review === "object" ? save.review : (save.review = { last: -99, n: 0 });
+  if (r.n >= 3 || dayNum() - r.last < 30) return;
+  const P = window.Capacitor.Plugins; if (!P || !P.Puan) return;
+  r.last = dayNum(); r.n++; persist();
+  setTimeout(() => P.Puan.iste().catch(() => {}), 400);
+}
 
 // ---------- Ebeveyn kapısı ----------
 const NUM_WORDS = { tr: ["", "", "", "", "", "", "", "", "", "", "on", "on bir", "on iki", "on üç", "on dört", "on beş", "on altı", "on yedi", "on sekiz", "on dokuz", "yirmi", "yirmi bir", "yirmi iki", "yirmi üç", "yirmi dört", "yirmi beş", "yirmi altı", "yirmi yedi", "yirmi sekiz", "yirmi dokuz"],
@@ -2174,22 +2529,32 @@ function parentGate(onPass, from) {
   document.getElementById("bGateNo").onclick = () => show(from);
   sync(); show("gateScr");
 }
-function info(title, text, back) { document.getElementById("infoTitle").textContent = title; document.getElementById("infoText").textContent = text;
+function info(title, text, back, link) { document.getElementById("infoTitle").textContent = title; document.getElementById("infoText").textContent = text;
+  const lb = document.getElementById("bInfoLink"); lb.style.display = link ? "" : "none"; if (link) { lb.textContent = link.label; lb.onclick = () => link.fn ? link.fn() : openExternal(link.url); }
   document.getElementById("bInfoOk").onclick = () => show(back); show("infoScr"); }
+// Dış bağlantı (yalnız ebeveyn kapısından sonra çağrılır). Telefon uygulamasında sayfa değişimi Capacitor tarafından
+// tarayıcıya / e-posta uygulamasına yönlendirilir; tarayıcıda oyun kapanmasın diye yeni sekme açılır.
+const PRIVACY_URL = { tr: "https://omsu-labs.github.io/homewardtails/gizlilik/", en: "https://omsu-labs.github.io/homewardtails/privacy/" }, CONTACT_MAIL = "omsulabs@gmail.com";
+function openExternal(url) { const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (native || url.startsWith("mailto:")) location.href = url; else window.open(url, "_blank", "noopener"); }
 // mağaza bağlanmadan (ilk sürüm) satın alma düğmeleri hiç görünmez: çalışmayan "Satın al" düğmesi kafa karıştırır ve mağaza incelemesinde sorun olur
 if (!Store.available) { document.getElementById("bNoAds").parentElement.style.display = "none"; document.getElementById("bRestore").style.display = "none"; }
-document.getElementById("bNoAds").onclick = () => parentGate(() => {
+document.getElementById("bNoAds").onclick = () => save.noAds ? toast(t("supThanks")) : parentGate(() => {
   if (Store.available) Store.buyNoAds(); else info(t("noAdsTitle"), t("noAdsText"), "setScr"); }, "setScr");
-document.getElementById("bPrivacy").onclick = () => parentGate(() => info(t("privacyTitle"), t("privacyText"), "setScr"), "setScr");
+document.getElementById("bPrivacy").onclick = () => parentGate(() => info(t("privacyTitle"), t("privacyText"), "setScr", { label: t("fullText"), url: PRIVACY_URL[LANG] || PRIVACY_URL.en }), "setScr");
+document.getElementById("bContact").onclick = () => parentGate(() => { openExternal("mailto:" + CONTACT_MAIL + "?subject=" + encodeURIComponent("Homeward Tails " + APP_VERSION)); show("setScr"); }, "setScr");
 document.getElementById("bRestore").onclick = () => parentGate(() => { if (Store.available) Store.restore(); else info(t("restore"), t("restoreText"), "setScr"); }, "setScr");
 document.getElementById("bReAge").onclick = () => parentGate(() => { document.getElementById("ageSel").value = ""; backAfterAge = "setScr"; show("ageScr"); }, "setScr");
 
 // ---------- Günün bulmacası ----------
 
+// Günün bulmacası herkese aynı (yol haritası Ö4, Wordle dersi: aynı gün herkes aynı bulmacayı çözer, sonuç karşılaştırılabilir).
+// İki tür: Kolay (rahat mod ya da 31. bölüme gelmemiş oyuncu; yeni karo yok) ve Normal (taş ve köprü var, 5x5).
+// Dost ve bölge sadece görünüm, bulmacayı değiştirmez.
+const dailyKind = () => save.diff === "relax" || save.best < 31 ? "easy" : "normal";
 function makeDaily() {
   const dn = dayNum(), R = rng(dn * 7919 + 4242);
-  let lv = Math.min(80, Math.max(8, save.best - 1));           // oyuncunun seviyesine yakın, ama yeni karo tanıtmaz
-  if (Object.values(FEATURES).includes(lv)) lv++;
+  const lv = dailyKind() === "easy" ? 10 : 35;
   const pet = PETS[Math.floor(R() * unlockedPets())];
   const region = REGIONS[dn % Math.min(REGIONS.length, regionNo(save.best) + 1)];
   return makeLevel(lv, { seed: dn * 104729 + 17, pet, region });
@@ -2203,22 +2568,26 @@ function dailyDone() {
   return t("dailyWin", { n, s: d.streak }) + " " + t("dailyGrace");
 }
 const IC = { cookie: '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="#e9b872"/><circle cx="9" cy="10" r="1" fill="#7a5a3a" stroke="none"/><circle cx="14.5" cy="9.5" r="1" fill="#7a5a3a" stroke="none"/><circle cx="12" cy="14.5" r="1.1" fill="#7a5a3a" stroke="none"/><circle cx="15.5" cy="14" r=".8" fill="#7a5a3a" stroke="none"/></svg>', gift: '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.5" fill="#ff8fb1"/><rect x="3" y="7" width="18" height="4" rx="1" fill="#ffb3c7"/><path d="M12 7v13"/><path d="M12 7c-2-4-6-3-4 0M12 7c2-4 6-3 4 0"/></svg>', star: '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="#ffc107"/></svg>' };
-function setLvTxt() { document.getElementById("lvTxt").textContent = mode === "event" ? "✨ " + (save.event.done + 1) + "/" + EVENT_LEN : mode === "daily" ? "☀ " + t("daily") : level + " · " + regionTitle(regionNo(level)); }   // numara önde: dar ekranda kesilen bölge adı olsun, bölüm numarası değil
+function setLvTxt() { document.getElementById("lvTxt").textContent = mode === "event" ? "✨ " + (save.event.done + 1) + "/" + EVENT_LEN : mode === "val" ? "♥ " + (valIdx + 1) + "/" + VAL_LEN : mode === "daily" ? "☀ " + t("daily") : t("level") + " " + level; }   // numara önde: dar ekranda kesilen bölge adı olsun, bölüm numarası değil
 const totalStars = () => Object.values(save.stars).reduce((a, b) => a + (+b || 0), 0);
 const freeStars = () => Math.max(0, totalStars() - (save.village.spent || 0));
 function syncMenu() {
+  valSync();   // yeni yılın Kalpli Yollar'ı geçen yılın kalpleriyle karışmasın (menüdeki işaret ve sıradaki bulmaca)
   document.getElementById("bEvent").style.display = eventOpen() ? "" : "none";
+  document.getElementById("bVal").style.display = valOpen() ? "" : "none";
   // ilk 3 bölümde hediye yağmuru yok; giriş hediyesi bekliyorsa mevsim şapkası sonraki menü ziyaretine kalır (aynı anda tek haber)
   if (save.best >= 6 && dayNum() <= save.login.last && giveHat(SEASON_HAT[season()])) { persist(); setTimeout(() => onMenu() && !document.querySelector(".screen.overlay.on") && toast(t("seasonHat", { item: hatName(HATS.find(h => h.id === SEASON_HAT[season()])) })), 4200); }
-  document.getElementById("menuTreats").innerHTML = IC.cookie + " " + (save.treats || 0); document.getElementById("mStars").innerHTML = IC.star + " " + totalStars();
+  document.getElementById("menuTreats").innerHTML = IC.cookie + " " + (save.treats || 0); document.getElementById("mStars").innerHTML = IC.star + " " + freeStars();
   // büyük "Bölüm N" düğmesi: sıradaki bölüm ve zorluğu; altında bölgenin ilerlemesi
   const nb = save.best, tb = document.getElementById("playTier"); document.getElementById("playTxt").textContent = nb === 1 ? t("play") : t("level") + " " + nb;
-  tb.textContent = ""; if (nb > 1) tb.appendChild(tierPill(tierAt(nb)));
+  tb.textContent = ""; if (nb > 1 && tierAt(nb)) tb.appendChild(tierPill(tierAt(nb)));
   const rn = regionNo(nb), from = rn * REGION_LEN + 1, done = Math.min(REGION_LEN, nb - from);
   document.getElementById("mProgTxt").textContent = regionTitle(rn) + "  " + done + " / " + REGION_LEN; document.getElementById("mProgBar").style.width = (done / REGION_LEN * 100) + "%";
   const dlock = save.best < 6; document.getElementById("bDaily").classList.toggle("muted", dlock);
   document.getElementById("dailyDot").style.display = dlock || save.daily.last >= dayNum() ? "none" : "";
-  const fs = freeStars(); document.getElementById("villageDot").style.display = save.best >= 4 && VITEMS.some(it => it.cost && !owns(it.id) && it.cost <= fs) ? "" : "none";
+  const fs = freeStars(), dailyOn = document.getElementById("dailyDot").style.display !== "none";   // aynı anda tek işaret: önce günlük, sonra kalpli yollar, sonra köy
+  const valOn = !dailyOn && valOpen() && valNext() >= 0; document.getElementById("valDot").style.display = valOn ? "" : "none";
+  document.getElementById("villageDot").style.display = !dailyOn && !valOn && save.best >= 4 && VITEMS.some(it => it.cost && !owns(it.id) && it.cost <= fs) ? "" : "none";
 }
 document.getElementById("bDaily").onclick = () => { if (save.best < 6) { toast(t("dailyLocked")); sfx.thud(); return; } playLevel(9999, "daily"); };
 
@@ -2237,7 +2606,7 @@ document.getElementById("bClaim").onclick = () => {
   const idx = save.login.n % 7, g = LOGIN_GIFTS[idx];
   save.login.last = dayNum(); save.login.n++; save.treats = (save.treats || 0) + g;
   let msg = t("loginGot", { n: g });
-  if (idx === 6) { const sp = VITEMS.find(it => !it.cost && !owns(it.id));
+  if (idx === 6) { const sp = VITEMS.find(it => !it.cost && !it.ev && !it.sup && !owns(it.id));
     if (sp) { save.village.items.push(sp.id); msg += " " + t("loginSpecial", { item: itemName(sp) }); } else save.treats += 50; }
   persist(); sfx.hint(); buzz(20); show("menu"); toast(msg);
 };
@@ -2295,6 +2664,22 @@ const VART = {
   snowman: c => { vfill(c, "#fff", () => c.arc(0, -10, 11, 0, 7)); vfill(c, "#fff", () => c.arc(0, -27, 8, 0, 7)); c.fillStyle = VO;
     c.beginPath(); c.arc(-3, -29, 1.3, 0, 7); c.arc(3, -29, 1.3, 0, 7); c.fill(); c.fillStyle = "#ff8a3d"; c.beginPath(); c.moveTo(0, -27); c.lineTo(7, -26); c.lineTo(0, -25); c.fill();
     c.fillStyle = "#ff6b6b"; c.fillRect(-8, -21, 16, 3); vfill(c, VO, () => c.rect(-6, -40, 12, 6)); },
+  pawstatue: (c, t) => { c.save(); c.scale(1.3, 1.3); vfill(c, "#d6cfc4", () => c.roundRect(-18, -12, 36, 12, 3)); vfill(c, "#e7e1d6", () => c.roundRect(-13, -22, 26, 11, 3));   // taş kaide üstünde altın pati
+    const g = c.createLinearGradient(-14, -56, 14, -24); g.addColorStop(0, "#fff3a6"); g.addColorStop(0.5, "#ffc93d"); g.addColorStop(1, "#e09a1a");
+    vfill(c, g, () => c.ellipse(0, -32, 11, 9, 0, 0, 7)); [[-12, -45, 4.6], [-4.5, -51, 5], [4.5, -51, 5], [12, -45, 4.6]].forEach(([x, y, r]) => vfill(c, g, () => c.ellipse(x, y, r, r * 1.15, 0, 0, 7)));
+    c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.ellipse(-4, -35, 3.5, 2, -0.5, 0, 7); c.fill();
+    const k = (t / 700) % 1; c.fillStyle = "#fff"; [[-17, -54, 0], [16, -38, 0.5]].forEach(([x, y, o]) => { const a = Math.sin(((k + o) % 1) * Math.PI); if (a > 0.05) { c.save(); c.translate(x, y); c.scale(a, a);
+      c.beginPath(); c.moveTo(0, -4); c.lineTo(1, -1); c.lineTo(4, 0); c.lineTo(1, 1); c.lineTo(0, 4); c.lineTo(-1, 1); c.lineTo(-4, 0); c.lineTo(-1, -1); c.closePath(); c.fill(); c.restore(); } });
+    c.fillStyle = VO; c.font = "800 7px 'Trebuchet MS',sans-serif"; c.textAlign = "center"; c.fillText("♥", 0, -14.5); c.restore(); },
+  garland: (c, t) => { c.fillStyle = "#a8774a"; c.fillRect(-2, -20, 4, 20); c.strokeRect(-2, -20, 4, 20); vfill(c, "#a8774a", () => c.roundRect(-9, -3, 18, 4, 2));   // ayaklı kalp çelenk
+    c.save(); c.translate(0, -36); c.rotate(Math.sin(t / 900) * 0.05); const pts = [];
+    for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 2, sn = Math.sin(a); pts.push([16 * sn * sn * sn, -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 0.95]); }
+    const ring = () => { c.beginPath(); pts.forEach(([x, y], k) => k ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); };
+    c.lineJoin = "round"; c.lineWidth = 9; c.strokeStyle = VO; ring(); c.stroke(); c.lineWidth = 6; c.strokeStyle = "#6cc27a"; ring(); c.stroke();
+    c.fillStyle = "#9be3a0"; pts.forEach(([x, y], k) => { if (k % 4 === 2) { c.beginPath(); c.ellipse(x, y, 2.2, 1.3, k, 0, 7); c.fill(); } });
+    c.lineWidth = 1.2; c.strokeStyle = VO; pts.forEach(([x, y], k) => { if (k % 5 === 0 && k < 40) { c.fillStyle = k % 10 ? "#ff8fb1" : "#ff6b6b"; c.beginPath(); c.arc(x, y, 2.6, 0, 7); c.fill(); c.stroke(); } });
+    c.lineWidth = 2; c.fillStyle = "#ff6b9a"; [-1, 1].forEach(sd => { c.beginPath(); c.moveTo(0, -5); c.lineTo(sd * 7, -9); c.lineTo(sd * 7, -1); c.closePath(); c.fill(); c.stroke(); });   // fiyonk
+    c.beginPath(); c.arc(0, -5, 2.4, 0, 7); c.fill(); c.stroke(); c.restore(); },
   castle: c => { vfill(c, "#f1d39a", () => c.rect(-16, -16, 32, 16)); vfill(c, "#f1d39a", () => c.rect(-7, -30, 14, 14));
     c.fillStyle = "#f1d39a"; [-16, -8, 0, 8].forEach(x => { c.fillRect(x, -20, 6, 4); c.strokeRect(x, -20, 6, 4); });
     vfill(c, "#d9a066", () => { c.moveTo(-4, 0); c.lineTo(-4, -7); c.arc(0, -7, 4, Math.PI, 0); c.lineTo(4, 0); c.closePath(); });
@@ -2317,6 +2702,10 @@ const VITEMS = [
   { id: "kite", cost: 0, tr: "Uçurtma", en: "Kite", h: 40, sky: true, slots: [[310, 80]] },
   { id: "snowman", cost: 0, tr: "Kardan adam", en: "Snowman", h: 42, slots: [[380, 545]] },
   { id: "castle", cost: 0, tr: "Kum kalesi", en: "Sand castle", h: 40, slots: [[22, 470]] },
+  // Kalpli Yollar ödülü: etkinlikte 7 kalple hediye; etkinlik geçtikten sonra kaçıran oyuncu dükkândan yıldızla alır (etkinlik haftasında satılmaz)
+  // Destekçi paketi süsü (ömer seçti 12 Ara): yıldızla alınmaz, sadece paketle gelir; dükkânda mağaza açıkken "Destekçi" kartı olarak durur
+  { id: "pawstatue", sup: 1, cost: 0, tr: "Altın pati heykeli", en: "Golden paw statue", h: 72, icon: 120, slots: [[130, 200]] },
+  { id: "garland", ev: 1, get cost() { return valAfter() ? VAL_COST : 0; }, tr: "Kalp çelenk", en: "Heart wreath", h: 50, icon: 80, slots: [[268, 562]] },
 ];
 const owns = id => save.village.items.includes(id);
 const itemName = it => LANG === "en" ? it.en : it.tr;
@@ -2331,7 +2720,7 @@ function vResize() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = 
   const k = Math.min(w / 400, h / 570); vView = { dpr, k, ox: (w - 400 * k) / 2, oy: (h - 570 * k) / 2, w, h }; }
 function vStarsTxt() { document.getElementById("vStars").innerHTML = IC.star + " " + freeStars() + "  " + IC.cookie + " " + (save.treats || 0); }
 // ---------- Köy düzeni: süsler ve evler sürüklenir, dokununca aynalanır. Kayıtlı yeri olmayan şey eski (varsayılan) yerinde durur. ----------
-const VWID = { fence: 42, flowers: 30, mushrooms: 30, bench: 38, lamp: 18, pond: 62, tree: 42, swing: 34, balloon: 38, windmill: 28, fountain: 50, kite: 28, snowman: 24, castle: 34 };
+const VWID = { fence: 42, flowers: 30, mushrooms: 30, bench: 38, lamp: 18, pond: 62, tree: 42, swing: 34, balloon: 38, windmill: 28, fountain: 50, kite: 28, snowman: 24, castle: 34, garland: 34, pawstatue: 48 };
 function vPos(key, dx, dy) { const p = save.village.pos[key]; return p ? [p[0], p[1], p[2] ? -1 : 1] : [dx, dy, 1]; }
 const vHousePos = i => vPos("h:" + i, HOUSE_SLOTS[i][0], HOUSE_SLOTS[i][1]);
 function vThings() { const out = [];
@@ -2345,7 +2734,7 @@ function vThingAt(x, y) { let best = null; vThings().forEach(o => { if (vHit(o, 
 const vClamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function vBounds(o) { return o.house != null ? [30, 370, 250, 536] : o.it.sky ? [20, 380, 50, 200] : [16, 384, 236, 566]; }
 // dostların uğradığı süsler ve başlarının üstündeki küçük işaret
-const VISIT = { bench: "♪", swing: "★", fountain: "drop", pond: "drop", tree: "apple", flowers: "❤", lamp: "♪", windmill: "♪", mushrooms: "★", snowman: "❤", castle: "★" };
+const VISIT = { bench: "♪", swing: "★", fountain: "drop", pond: "drop", tree: "apple", flowers: "❤", lamp: "♪", windmill: "♪", mushrooms: "★", snowman: "❤", castle: "★", garland: "❤", pawstatue: "★" };
 // gün saati: 0 gündüz, 1 akşam, 2 gece (telefonun saatine göre; güneşe/aya dokununca değişir, kaydedilmez)
 const vPhase = () => vPhaseOv != null ? vPhaseOv : (h => h >= 20 || h < 6 ? 2 : h >= 17 ? 1 : 0)(new Date().getHours());
 function vPhaseCls() { const p = vPhase(), el = document.getElementById("villageScr"); vPhaseNow = p; el.classList.toggle("eve", p === 1); el.classList.toggle("night", p === 2); }
@@ -2353,14 +2742,16 @@ function renderShop() {
   const box = document.getElementById("shop"); box.innerHTML = ""; const fs = freeStars();
   const ed = document.createElement("button"); ed.className = "shopItem editTile"; ed.id = "bVEdit"; ed.setAttribute("aria-label", t("editVillage"));   // ilk kutu: köyü düzenle
   ed.innerHTML = '<svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L15.8 4.8a2.2 2.2 0 0 1 3.1 0l.3.3a2.2 2.2 0 0 1 0 3.1L8.6 18.8z" fill="#ffd45e"/><path d="M14.2 6.4l3.4 3.4"/><path d="M4 20l4.6-1.2" /><path d="M5.2 15.4l3.4 3.4" fill="#ff8fb1"/></svg><div>%s</div>'.replace("%s", t("editShort")); ed.onclick = () => vSetEdit(true); box.appendChild(ed);
-  VITEMS.filter(it => it.cost || owns(it.id)).forEach(it => {
+  VITEMS.filter(it => it.cost || owns(it.id) || (it.sup && Store.available)).forEach(it => {
     const b = document.createElement("button"), c = document.createElement("canvas"), lab = document.createElement("div");
     b.className = "shopItem" + (owns(it.id) ? " own" : it.cost > fs ? " poor" : ""); c.width = 128; c.height = 104;
-    const x = c.getContext("2d"), sc = Math.min(1.6, 80 / it.h, it.id === "rainbow" ? 0.36 : 9);
+    const x = c.getContext("2d"), sc = Math.min(1.6, 80 / (it.icon || it.h), it.id === "rainbow" ? 0.36 : 9);
     x.scale(2, 2); x.translate(32, it.id === "rainbow" ? 44 : 49); x.scale(sc, sc); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART[it.id](x, 1000);
-    lab.textContent = owns(it.id) ? "✓" : "★" + it.cost; b.setAttribute("aria-label", itemName(it));
+    lab.textContent = owns(it.id) ? "✓" : it.sup ? "♥ " + t("supOnly") : "★" + it.cost; b.setAttribute("aria-label", itemName(it));
+    if (it.sup && !owns(it.id)) b.classList.add("supItem");
     b.onclick = () => {
       if (owns(it.id)) { toast(itemName(it)); return; }
+      if (it.sup) { parentGate(() => info(t("noAdsTitle"), t("noAdsText"), "villageScr", { label: Store.price || t("buy"), fn: () => { show("villageScr"); Store.buyNoAds(); } }), "villageScr"); return; }   // Destekçi süsü: yetişkin kapısı, sonra paket kartı (baskı yok)
       const need = it.cost - freeStars(); if (need > 0) { toast(t("needStars", { n: need })); sfx.thud(); return; }
       save.village.items.push(it.id); save.village.spent = (save.village.spent || 0) + it.cost; persist();
       sfx.buy(); buzz(20); toast(t("bought", { item: itemName(it) }));
@@ -2587,6 +2978,13 @@ function lootAnim(st0, st1, won, tr0, tr1) {
     tN = k === steps - 1 ? tr1 : Math.min(tr1, tN + per); set(ct, IC.cookie, tN); bump(ct); sfx.coin(k); }), t0 + k * 110));
   lootT.push(setTimeout(() => { lootEnd && lootEnd(); lootEnd = null; }, t0 + steps * 110 + 800));
 }
+function agePetLoop() {
+  const c = document.getElementById("agePet"), x = c.getContext("2d"), t0 = performance.now(), scr = document.getElementById("ageScr");
+  if (agePetLoop.run) return; agePetLoop.run = true;
+  (function loop() { if (!scr.classList.contains("on")) { agePetLoop.run = false; return; } requestAnimationFrame(loop);
+    const tm = REDUCE_MOTION ? 0 : performance.now() - t0; x.clearRect(0, 0, 300, 200);
+    drawCritter(x, 150, 186 - Math.abs(Math.sin(tm / 260)) * 10, 165, PETS[0], "happy", tm, false, true); })();
+}
 function winPetLoop() {
   const c = document.getElementById("winPet"), x = c.getContext("2d"), pet = L.pet, t0 = performance.now();
   (function loop() { if (!document.getElementById("winScr").classList.contains("on")) return; requestAnimationFrame(loop);
@@ -2598,40 +2996,131 @@ function winPetLoop() {
     x.globalAlpha = 1; })();
 }
 
-// ---------- Açılış: yol karoları düşer, dost yürüyüp evine girer (dokununca geçilir) ----------
+// ---------- Açılış: gökyüzü, harf harf logo, karolar düşer, el yanlış duran karolara dokunup döndürür, yol ışıl ışıl yanar, dost evine koşar ----------
+// Oyunun kendisini bir saniyede anlatır (okumadan). Yeni oyuncu 2,5 sn, geri gelen aynı hikâyeyi hızlı görür (1,55 sn), dokununca hemen geçilir.
+// Bitince arkadaki ekranın üstünden yumuşakça söner (arada boş/yarım ekran görünmez). Ses yalnız cihaz izin veriyorsa ve ayar açıksa çalar.
 function runSplash(next) {
   const scr = document.getElementById("splash"), c = document.getElementById("splashCv"), x = c.getContext("2d");
-  const dpr = Math.min(window.devicePixelRatio || 1, 2.5), w = scr.clientWidth || innerWidth, h = scr.clientHeight || innerHeight;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = scr.clientWidth || innerWidth, h = scr.clientHeight || innerHeight;
   show("splash"); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-  const pet = PETS[0], n = 5, cell = Math.min((w - 40) / (n + 2), 74), x0 = (w - cell * n) / 2, gy = h * 0.6, t0 = performance.now();
-  let ended = false;
-  const end = () => { if (ended) return; ended = true; next(); };
-  scr.onpointerdown = end; setTimeout(end, 2900);
-  (function loop() { if (ended) return; requestAnimationFrame(loop);
-    const tm = (performance.now() - t0) / 1000; x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-    x.fillStyle = "rgba(40,30,20,.15)"; x.beginPath(); x.ellipse(w / 2, gy + cell * 0.75, cell * n * 0.55, 12, 0, 0, 7); x.fill();
-    for (let i = 0; i < n; i++) { const p = Math.min(1, Math.max(0, tm * 3 - i * 0.35)); if (!p) continue;
-      const e = 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2), cx = x0 + (i + 0.5) * cell, cy = gy - (1 - e) * cell * 2;
-      x.save(); x.globalAlpha = Math.min(1, p * 2.5); x.translate(cx, cy);
-      x.fillStyle = "#6fb98a"; x.beginPath(); x.roundRect(-cell / 2 + 2, -cell / 2 + 6, cell - 4, cell - 4, cell * 0.18); x.fill();
-      x.fillStyle = i % 2 ? "#8fd3a8" : "#9bdcb2"; x.beginPath(); x.roundRect(-cell / 2 + 2, -cell / 2 + 2, cell - 4, cell - 6, cell * 0.18); x.fill();
-      const on = tm > 1.0 + i * 0.12;
-      x.fillStyle = "#7a5a3a"; x.fillRect(-cell / 2, -cell * 0.2, cell, cell * 0.4);
-      x.fillStyle = on ? "#ffe08a" : "#f1dcb6"; x.fillRect(-cell / 2, -cell * 0.17, cell, cell * 0.34);
-      x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(-cell / 2, -cell * 0.07, cell, cell * 0.12); x.restore(); }
-    const hx = x0 + cell * n + cell * 0.55, sx = x0 - cell * 0.7, home = tm > 2.15;
-    drawHouse(x, hx, gy - cell * 0.05, cell * 0.62, pet, home);
-    const wp = Math.min(1, Math.max(0, (tm - 1.0) / 1.15)), px = sx + (hx - sx) * wp;
-    if (!home) drawCritter(x, px, gy + cell * 0.36 - (wp > 0 && wp < 1 ? Math.abs(Math.sin(wp * 18)) * cell * 0.1 : 0), cell * 1.0, pet, wp > 0 ? "happy" : "idle", performance.now(), wp > 0 && wp < 1, true);
-    else { x.fillStyle = "#ff6b9a"; x.font = "bold " + Math.round(cell * 0.4) + "px sans-serif"; x.textAlign = "center";
-      for (let i = 0; i < 3; i++) { const q = Math.min(1, (tm - 2.15) * 1.4 + i * 0.15); x.globalAlpha = 1 - q; x.fillText("❤", hx + (i - 1) * cell * 0.4, gy - cell * 0.6 - q * cell); }
-      x.globalAlpha = 1; }
-  })();
+  const back = !!save.birthYear, SP = back ? 1.6 : 1, END = 2.5, ARRIVE = 2.05;
+  const pet = back ? PETS[Math.floor(Math.random() * unlockedPets())] || PETS[0] : PETS[0];   // geri gelen oyuncu kendi dostlarından birini görür
+  const land = w > h, n = 4, cell = Math.min((w - 28) / (n + 2.5), 78, h * (land ? 0.16 : 0.11)), x0 = (w - cell * n) / 2;
+  const gy = h * (land ? 0.7 : 0.62), ly = h * (land ? 0.27 : 0.3), hx = x0 + cell * n + cell * 0.62, sx = x0 - cell * 0.72;
+  const WRONG = { 1: 0.92, 3: 1.12 };   // bu karolar ters düşer; el bu anlarda dokunup döndürür
+  const cl = v => Math.min(1, Math.max(0, v)), backE = p => 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2);
+  // sabit arka plan bir kez çizilir: gökyüzü (telefonun açılış rengiyle başlar), üç kat tepe, çiçekler
+  const bg = document.createElement("canvas"); bg.width = c.width; bg.height = c.height; { const b = bg.getContext("2d"); b.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = b.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#c9f0ff"); g.addColorStop(0.5, "#d8f6ec"); g.addColorStop(1, "#bfe9cf"); b.fillStyle = g; b.fillRect(0, 0, w, h);
+    const hill = (y0, amp, f, ph, c1, c2) => { const hg = b.createLinearGradient(0, y0 - amp, 0, h); hg.addColorStop(0, c1); hg.addColorStop(1, c2); b.fillStyle = hg; b.beginPath(); b.moveTo(0, h);
+      for (let X = 0; X <= w + 6; X += 6) b.lineTo(X, y0 + Math.sin(X / w * f + ph) * amp + Math.sin(X / w * f * 2.3 + ph) * amp * 0.3); b.lineTo(w, h); b.closePath(); b.fill(); };
+    hill(gy - cell * 2.3, cell * 0.35, 3.2, 1.2, "#cdefd6", "#bfe9cf"); hill(gy - cell * 1.15, cell * 0.3, 4.4, 2.6, "#b6e5c2", "#a9dfb8"); hill(gy + cell * 0.32, cell * 0.12, 2.2, 0.4, "#9fdcb1", "#86cc9c");
+    const rr = rng(77); for (let i = 0; i < 26; i++) { const fx = rr() * w, fy = gy + cell * (0.75 + rr() * 2.4); if (fy > h - 8) continue;
+      b.fillStyle = ["#ffffff", "#ffd45e", "#ff8fb1", "#8ec5ff"][i % 4]; for (let j = 0; j < 5; j++) { b.beginPath(); b.arc(fx + Math.cos(j * 1.26) * 3, fy + Math.sin(j * 1.26) * 3, 2.4, 0, 7); b.fill(); }
+      b.fillStyle = "#fff6b0"; b.beginPath(); b.arc(fx, fy, 1.6, 0, 7); b.fill(); } }
+  // logo: her harf ayrı resim (beyaz kenar, turuncu kalınlık, yumuşak gölge, üstten ışık) — menüdeki başlığın aynısı, daha parlak
+  const title = t("title"), FONT = s => "900 " + s + "px 'Trebuchet MS','Segoe UI',system-ui,sans-serif";
+  let fs = Math.min(86, h * (land ? 0.14 : 0.1), w * 0.17); x.font = FONT(fs); const tw0 = x.measureText(title).width; if (tw0 > w * 0.86) fs *= w * 0.86 / tw0; x.font = FONT(fs);
+  const tw = x.measureText(title).width, pad = Math.ceil(fs * 0.3), LH = Math.ceil(fs * 1.7);
+  const letters = [...title].map((ch, i) => { const lx = (w - tw) / 2 + x.measureText(title.slice(0, i)).width, cw = x.measureText(ch).width;
+    if (ch === " ") return null; const im = document.createElement("canvas"); im.width = Math.ceil((cw + pad * 2) * dpr); im.height = Math.ceil(LH * dpr);
+    const g = im.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.font = FONT(fs); g.textBaseline = "middle"; g.lineJoin = "round"; const bx = pad, by = LH * 0.42, dep = fs * 0.09;
+    g.save(); g.shadowColor = "rgba(61,44,30,.3)"; g.shadowBlur = fs * 0.16; g.shadowOffsetY = fs * 0.1; g.fillStyle = "#e07a2a"; g.fillText(ch, bx, by + dep); g.restore();
+    for (let k = dep; k > 0; k -= 1) { g.strokeStyle = k > dep - 1.5 ? "#c9631f" : "#e07a2a"; g.lineWidth = fs * 0.13; g.strokeText(ch, bx, by + k); g.fillStyle = "#e07a2a"; g.fillText(ch, bx, by + k); }
+    g.strokeStyle = "#fff"; g.lineWidth = fs * 0.13; g.strokeText(ch, bx, by);
+    const fg = g.createLinearGradient(0, by - fs * 0.5, 0, by + fs * 0.5); fg.addColorStop(0, "#ffb35c"); fg.addColorStop(0.5, "#ff8a3d"); fg.addColorStop(1, "#f47426"); g.fillStyle = fg; g.fillText(ch, bx, by);
+    g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(255,255,255,.28)"; g.fillRect(0, 0, im.width, by - fs * 0.12); g.restore();   // üst yarıda ışık: yuvarlak, "3D" görünüm
+    return { im, lx: lx - pad, cw, i }; }).filter(Boolean);
+  const LG = document.createElement("canvas"); LG.width = Math.ceil(w * dpr); LG.height = Math.ceil(LH * 2 * dpr); const lg = LG.getContext("2d");
+  const clouds = [[0.16, 0.1, 1], [0.78, 0.17, 0.8], [0.5, 0.05, 0.6]].map(([a, b, k]) => ({ x: a * w, y: b * h + 10, k: k * Math.min(1.3, w / 400) }));
+  const burst = Array.from({ length: 16 }, (_, i) => ({ a: -Math.PI / 2 + (i / 15 - 0.5) * 2.6, v: 0.8 + (i * 37 % 10) / 14, heart: i % 3 === 0, col: ["#ffd45e", "#ff8fb1", "#8ec5ff", "#fff"][i % 4] }));
+  // ses: yalnız ses düzeni gerçekten açıksa (yoksa bekleyen sesler ilk dokunuşta üst üste çalardı)
+  if (save.sound) audio(); const snd = f => { try { if (AC && AC.state === "running" && save.sound) f(); } catch (e) {} };
+  const played = {}; const once = (k, f) => { if (!played[k]) { played[k] = 1; snd(f); } };
+  let ended = false, alive = true, t0 = performance.now();
+  const end = () => { if (ended) return; ended = true; scr.onpointerdown = null; clearTimeout(timer);
+    if (!REDUCE_MOTION) { scr.classList.add("out"); setTimeout(() => { scr.classList.remove("out"); alive = false; }, 340); } else alive = false;
+    next(); };
+  scr.onpointerdown = end; const timer = setTimeout(end, REDUCE_MOTION ? 900 : END / SP * 1000);
+  function tileAt(i, tm) {   // karo: dönmeyen çimen zemin + dönen yol
+    const p = cl((tm - 0.25 - i * 0.07) / 0.36); if (!p) return; const e = 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2);
+    const s = cell, cx = x0 + (i + 0.5) * s, cy = gy - (1 - e) * s * 2.2, dep = Math.max(3, s * 0.09), X = -s / 2 + 2, ww = s - 4, rad = s * 0.18;
+    const ws = WRONG[i], sp = ws ? cl((tm - ws) / 0.2) : 1, ang = ws ? (1 - backE(sp)) * Math.PI / 2 : 0, lit = cl((tm - 1.36 - i * 0.05) / 0.12);
+    const sq = p < 1 ? 1 : 1 + Math.max(0, 0.08 - (tm - 0.61 - i * 0.07) * 0.6) * Math.sin((tm - 0.61 - i * 0.07) * 40);   // inişte minik esneme
+    x.save(); x.globalAlpha = Math.min(1, p * 2.5); x.translate(cx, cy + s / 2); x.scale(2 - sq, sq); x.translate(0, -s / 2);
+    x.fillStyle = "#5ea878"; x.beginPath(); x.roundRect(X, X + 4, ww, ww, rad); x.fill();
+    const tg = x.createLinearGradient(X, X, X + ww * 0.6, X + ww); tg.addColorStop(0, "#bfeacc"); tg.addColorStop(0.55, i % 2 ? "#8fd3a8" : "#9bdcb2"); tg.addColorStop(1, "#86cc9e");
+    x.fillStyle = tg; x.beginPath(); x.roundRect(X, X, ww, ww - dep + 4, rad); x.fill();
+    x.strokeStyle = "rgba(255,255,255,.45)"; x.lineWidth = Math.max(1.5, s * 0.03); x.beginPath(); x.roundRect(X + 2, X + 2, ww - 4, ww - dep, rad * 0.9); x.stroke();
+    x.save(); x.rotate(ang); const pw = s * 0.36;
+    const seg = (col, lw) => { x.strokeStyle = col; x.lineWidth = lw; x.beginPath(); x.moveTo(-s / 2, 0); x.lineTo(s / 2, 0); x.stroke(); };
+    if (lit) { x.globalAlpha = lit; seg("rgba(255,220,90,.6)", pw * 1.5 + 6); x.globalAlpha = 1; }
+    x.save(); x.translate(0, 3); seg("rgba(40,30,20,.22)", pw + 6); x.restore(); seg("#6b4c30", pw + 6);
+    seg(lit > 0.5 ? "#f4c95d" : "#e3cba4", pw); seg(lit > 0.5 ? "#ffe08a" : "#f1dcb6", pw * 0.74); seg("rgba(255,255,255,.35)", pw * 0.2);
+    x.restore();
+    if (ws && sp > 0 && sp < 1) { x.strokeStyle = "rgba(255,255,255," + (1 - sp) + ")"; x.lineWidth = 4; x.beginPath(); x.arc(0, 0, s * (0.35 + sp * 0.5), 0, 7); x.stroke(); }   // dokunma halkası
+    if (lit > 0 && lit < 1) { x.fillStyle = "rgba(255,255,255," + (0.5 * (1 - lit)) + ")"; x.beginPath(); x.roundRect(X, X, ww, ww - dep + 4, rad); x.fill(); }   // yanarken parlama
+    x.restore();
+    if (p >= 1) once("land" + i, () => tone(semi(392, PENTA[i]), 0.09, { vol: 0.035, type: "sine" }));
+    if (ws && sp > 0) once("turn" + i, sfx.turn);
+    if (lit > 0) once("lit" + i, () => sfx.link(i + 1));
+  }
+  function hand(tm) {   // oyundaki yardım eliyle aynı: beyaz, kalın kahve çizgi
+    const a = cl((tm - 0.7) / 0.12) * (1 - cl((tm - 1.3) / 0.15)); if (!a) return;
+    const p1 = x0 + 1.5 * cell, p3 = x0 + 3.5 * cell, mv = cl((tm - 0.98) / 0.12), hx0 = p1 + (p3 - p1) * (mv * mv * (3 - 2 * mv));
+    const tap = Math.max(cl(1 - Math.abs(tm - 0.92) / 0.06), cl(1 - Math.abs(tm - 1.12) / 0.06)), k = cell / 56 * (1 - tap * 0.12);
+    x.save(); x.globalAlpha = a; x.translate(hx0 + cell * 0.08, gy + cell * 0.05 - (1 - tap) * cell * 0.12); x.scale(k, k); x.translate(-18.5, -3);
+    x.fillStyle = "#fff"; x.strokeStyle = "#3d2c1e"; x.lineWidth = 3; x.lineJoin = "round";
+    x.beginPath(); x.roundRect(13, 3, 11, 26, 5.5); x.fill(); x.stroke(); x.beginPath(); x.roundRect(8, 22, 26, 26, 10); x.fill(); x.stroke();
+    x.fillStyle = "#fff"; x.fillRect(14.5, 20, 8, 5); x.restore();
+  }
+  function frame(tm) {
+    const now = performance.now(); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.drawImage(bg, 0, 0, w, h);
+    // güneş ışınları logonun arkasında yavaşça döner
+    const ra = cl(tm / 0.4); x.save(); x.translate(w / 2, ly); x.rotate(REDUCE_MOTION ? 0 : tm * 0.18 / SP);
+    const R = Math.max(gy - ly, fs * 2) * 1.15, rg = x.createRadialGradient(0, 0, fs * 0.5, 0, 0, R); rg.addColorStop(0, "rgba(255,255,255," + (0.3 * ra) + ")"); rg.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = rg;   // ışınlar çimene inmeden söner
+    for (let i = 0; i < 14; i++) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, i * Math.PI / 7, i * Math.PI / 7 + 0.11); x.closePath(); x.fill(); }
+    const sg = x.createRadialGradient(0, 0, 0, 0, 0, fs * 2.6); sg.addColorStop(0, "rgba(255,246,190," + (0.85 * ra) + ")"); sg.addColorStop(1, "rgba(255,246,190,0)"); x.fillStyle = sg; x.beginPath(); x.arc(0, 0, fs * 2.6, 0, 7); x.fill(); x.restore();
+    clouds.forEach((q, i) => { const cx = (q.x + tm / SP * (8 + i * 4)) % (w + 120), cy = q.y; x.save(); x.translate(cx, cy); x.scale(q.k, q.k);
+      x.fillStyle = "rgba(160,200,225,.35)"; [[-26, 6, 16], [0, 4, 22], [26, 6, 16]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b + 4, r, 0, 7); x.fill(); });
+      x.fillStyle = "#fff"; [[-26, 6, 16], [0, -2, 22], [24, 4, 17], [-10, -10, 14]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); x.restore(); });
+    x.fillStyle = "rgba(40,30,20,.14)"; x.beginPath(); x.ellipse(w / 2, gy + cell * 0.74, cell * n * 0.56, cell * 0.14, 0, 0, 7); x.fill();
+    for (let i = 0; i < n; i++) tileAt(i, tm);
+    const home = tm >= ARRIVE, open = home ? 1 : 0;
+    drawHouse(x, hx, gy - cell * 0.05, cell * 0.62, pet, tm > 1.6, now, open);
+    if (!home) { const wp = cl((tm - 1.42) / (ARRIVE - 1.42)), px = sx + (hx - sx) * (wp < 0.5 ? 2 * wp * wp : 1 - Math.pow(-2 * wp + 2, 2) / 2), walking = wp > 0 && wp < 1;
+      const ready = tm > 1.36, hop = ready && !walking ? Math.abs(Math.sin(tm * 9)) * cell * 0.12 : 0;
+      x.save(); x.globalAlpha = cl(tm / 0.25); drawCritter(x, px, gy + cell * 0.36 - hop - (walking ? Math.abs(Math.sin(wp * 18)) * cell * 0.1 : 0), cell, pet, ready ? "happy" : "idle", now, walking, true); x.restore(); }
+    else { const q = cl((tm - ARRIVE) / 0.5), g = q * q;   // varış: kalpler ve yıldızlar evden fışkırır
+      burst.forEach(b => { const d = cell * (0.4 + b.v * 1.5 * q), bx = hx + Math.cos(b.a) * d, by = gy - cell * 0.5 + Math.sin(b.a) * d + g * cell * 0.9; x.globalAlpha = 1 - q;
+        if (b.heart) { x.fillStyle = "#ff6b9a"; x.font = "bold " + Math.round(cell * 0.34) + "px sans-serif"; x.textAlign = "center"; x.fillText("❤", bx, by); }
+        else { x.fillStyle = b.col; x.save(); x.translate(bx, by); x.rotate(q * 3); const r = cell * 0.11; x.beginPath(); for (let j = 0; j < 8; j++) { const rr2 = j % 2 ? r * 0.4 : r; x.lineTo(Math.cos(j * Math.PI / 4) * rr2, Math.sin(j * Math.PI / 4) * rr2); } x.closePath(); x.fill(); x.restore(); } });
+      x.globalAlpha = 1; once("home", () => { sfx.voice(pet.kind, PETS.indexOf(pet)); [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.4, { vol: 0.045, when: 0.12 + i * 0.07, type: "triangle" })); }); }
+    hand(tm);
+    // logo: harfler sırayla düşer, esner, sonra hafifçe dalgalanır; dost varınca üstünden ışık geçer
+    lg.setTransform(dpr, 0, 0, dpr, 0, 0); lg.clearRect(0, 0, w, LH * 2); const oy = LH * 0.5;
+    letters.forEach(L0 => { const st = 0.05 + L0.i * 0.05, p = cl((tm - st) / 0.42); if (!p) return; const e = backE(p);
+      const land2 = tm - st - 0.3, sq = land2 > 0 ? 1 + Math.max(0, 0.12 - land2 * 0.5) * Math.sin(land2 * 34) : 1;
+      const bob = p >= 1 && !REDUCE_MOTION ? Math.sin(tm * 3.2 / SP - L0.i * 0.55) * fs * 0.025 : 0, cx = L0.lx + L0.cw / 2 + pad;
+      lg.save(); lg.globalAlpha = cl(p * 3); lg.translate(cx, oy + LH * 0.75 - (1 - e) * fs * 1.6 + bob); lg.scale(2 - sq, sq); lg.rotate((1 - e) * (L0.i % 2 ? 0.25 : -0.25));
+      lg.drawImage(L0.im, -cx + L0.lx, -LH * 0.75, L0.im.width / dpr, L0.im.height / dpr); lg.restore(); });
+    const sh = (tm - 1.9) / 0.5; if (sh > 0 && sh < 1) { lg.save(); lg.globalCompositeOperation = "source-atop"; const bx = (w - tw) / 2 - fs + (tw + fs * 2) * sh;
+      const gr = lg.createLinearGradient(bx - fs * 0.6, 0, bx + fs * 0.6, 0); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.5, "rgba(255,255,255,.75)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+      lg.fillStyle = gr; lg.fillRect(0, 0, w, LH * 2); lg.restore(); }
+    x.drawImage(LG, 0, ly - oy - LH * 0.42, w, LH * 2);
+    x.globalAlpha = cl((tm - 0.4) / 0.4) * 0.5; x.fillStyle = "#3d2c1e"; x.font = "800 13px 'Trebuchet MS','Segoe UI',system-ui,sans-serif"; x.textAlign = "center"; x.fillText("Omsu Labs", w / 2, h - 26); x.globalAlpha = 1;
+  }
+  if (REDUCE_MOTION) { frame(3); return; }   // hareket azaltılmışsa: tek, son kare
+  (function loop() { if (!alive) return; requestAnimationFrame(loop); frame(Math.min((performance.now() - t0) / 1000 * SP, END + 0.4)); })();
 }
 
 // ---------- Zorluk modu: rahat / normal / usta ----------
 const DIFFS = ["relax", "normal", "master"];
-function starLimit() { return L.par + (save.diff === "master" ? 0 : 3); }
+// 3. yıldızın hamle payı bölüm uzunluğuyla büyür (inceleme Y3, ömer onayı 12 Ara): bir köşe karoyu bir fazla çevirmek 3 dokunuş daha ister,
+// sabit +3 payda tek hata yıldızı götürüyordu. Usta modda pay yok; rahat modda ve 13 yaş altında bir tık cömert. Bölümleri değiştirmez.
+function starLimit() { if (save.diff === "master") return L.par;
+  const soft = save.diff === "relax" || (save.birthYear && new Date().getFullYear() - save.birthYear < 13);
+  return L.par + (soft ? 4 + Math.floor(L.par / 8) : 3 + Math.floor(L.par / 10)); }
 
 // ---------- Şapka dolabı (ödüllerle alınır; mevsim, çıkartma ve etkinlik şapkaları hediye) ----------
 const HATS = [
@@ -2643,6 +3132,7 @@ const HATS = [
   { id: "shades", src: "season", tr: "Güneş gözlüğü", en: "Sunglasses" }, { id: "leaf", src: "season", tr: "Yaprak şapka", en: "Leaf hat" },
   { id: "star", src: "sticker", tr: "Yıldız toka", en: "Star clip" }, { id: "headphones", src: "sticker", tr: "Kulaklık", en: "Headphones" },
   { id: "wizard", src: "sticker", tr: "Büyücü şapkası", en: "Wizard hat" }, { id: "firefly", src: "event", tr: "Ateş böceği tacı", en: "Firefly antennae" },
+  { id: "heart", src: "supporter", tr: "Kalp toka", en: "Heart clip" },   // Destekçi paketiyle gelir (mağaza açılınca listede görünür)
 ];
 const hatName = h => LANG === "en" ? h.en : h.tr;
 function hatOf(pet) { const i = PETS.indexOf(pet); return i >= 0 && save.hats ? save.hats.on[i] || null : null; }
@@ -2652,7 +3142,10 @@ function drawHat(c, x, y, s, id, tm) {
   c.save(); c.translate(x, y); c.strokeStyle = "#3d2c1e"; c.lineWidth = Math.max(1.5, s * 0.08); c.lineJoin = "round";
   const F = (col, f) => { c.fillStyle = col; c.beginPath(); f(); c.fill(); c.stroke(); };
   const pom = (px, py, col) => F(col, () => c.arc(px * s, py * s, s * 0.16, 0, 7));
-  if (id === "bow") { F("#ff8fb1", () => { c.moveTo(0.5 * s, -0.75 * s); c.lineTo(0.2 * s, -1.0 * s); c.lineTo(0.22 * s, -0.5 * s); c.closePath(); });
+  if (id === "heart") { F("#ff6b9a", () => { const hx = 0.5 * s, hy = -0.62 * s, r = 0.26 * s; c.moveTo(hx, hy + r * 1.1); c.bezierCurveTo(hx - r * 2, hy - r * 0.2, hx - r * 0.8, hy - r * 1.9, hx, hy - r * 0.7);
+      c.bezierCurveTo(hx + r * 0.8, hy - r * 1.9, hx + r * 2, hy - r * 0.2, hx, hy + r * 1.1); c.closePath(); });
+    c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.arc(0.42 * s, -0.78 * s, 0.06 * s, 0, 7); c.fill(); }
+  else if (id === "bow") { F("#ff8fb1", () => { c.moveTo(0.5 * s, -0.75 * s); c.lineTo(0.2 * s, -1.0 * s); c.lineTo(0.22 * s, -0.5 * s); c.closePath(); });
     F("#ff8fb1", () => { c.moveTo(0.5 * s, -0.75 * s); c.lineTo(0.82 * s, -0.98 * s); c.lineTo(0.8 * s, -0.5 * s); c.closePath(); }); pom(0.5, -0.75, "#ff6b9a"); }
   else if (id === "flowers") [-0.62, -0.32, 0, 0.32, 0.62].forEach((k, i) => { const fx = k * s, fy = -0.86 * s + Math.abs(k) * 0.3 * s; c.fillStyle = ["#ff8fb1", "#ffd45e", "#8ec5ff", "#ffd45e", "#ff8fb1"][i];
     for (let j = 0; j < 5; j++) { c.beginPath(); c.arc(fx + Math.cos(j * 1.26) * s * 0.1, fy + Math.sin(j * 1.26) * s * 0.1, s * 0.08, 0, 7); c.fill(); } c.fillStyle = "#fff6b0"; c.beginPath(); c.arc(fx, fy, s * 0.06, 0, 7); c.fill(); });
@@ -2687,7 +3180,8 @@ function openWardrobe(pi) {
   const pc = document.getElementById("wardPet"), px = pc.getContext("2d"); px.clearRect(0, 0, 240, 200); drawCritter(px, 120, 192, 170, P, "happy", 1000);
   const none = document.createElement("button"); none.className = "shopItem" + (!save.hats.on[pi] ? " own" : ""); none.textContent = "✕";
   none.onclick = () => { delete save.hats.on[pi]; persist(); openWardrobe(pi); }; box.appendChild(none);
-  HATS.forEach(h => { const owned = ownsHat(h.id), b = document.createElement("button"), cv2 = document.createElement("canvas"), lab = document.createElement("div");
+  HATS.forEach(h => { if (h.src === "supporter" && !ownsHat(h.id) && !Store.available) return;   // satın alma açılmadan kilitli kalp görünmesin
+    const owned = ownsHat(h.id), b = document.createElement("button"), cv2 = document.createElement("canvas"), lab = document.createElement("div");
     b.className = "shopItem" + (save.hats.on[pi] === h.id ? " own" : !owned && h.cost > (save.treats || 0) ? " poor" : "");
     cv2.width = 128; cv2.height = 104; const x = cv2.getContext("2d"); x.scale(2, 2); drawCritter(x, 32, 54, 44, { ...P }, "idle", 1000); drawHat(x, 32, 54 - 44 * 0.62 - 1, 44 * 0.3, h.id, 1000);
     if (owned) lab.textContent = "✓"; else if (h.cost) lab.innerHTML = IC.cookie + h.cost; else lab.textContent = "🔒";
@@ -2784,7 +3278,7 @@ const STORY = [
 ];
 let storyRun = null;
 const storyTxt = o => LANG === "en" ? o.en : o.tr;
-function storyFor(l) { return STORY.find(s => s.at === l && !save.story.seen.includes(s.at)); }
+function storyFor(l) { return STORY.find(s => (s.at === l || (l === 1 && s.at === 0)) && !save.story.seen.includes(s.at)); }   // açılış hikayesi (0) 1. bölümden sonra
 // bölüm bitince (Sonraki) ya da ilk Oyna'da: izlenmemiş sahne varsa önce o, sonra devam
 function storyThen(l, next) { const st = storyFor(l); if (!st) return next(); playStory(st, next); }
 function playStory(st, next) {
@@ -2963,6 +3457,44 @@ function eventDone() {
 }
 document.getElementById("bEvent").onclick = () => playLevel(9999, "event");
 
+// ---------- Kalpli Yollar: Sevgililer etkinliği (her yıl 10-16 Şubat; telefonun tarihine göre, sunucu yok) ----------
+// Her gün bir bulmaca açılır; açılan bulmaca 16 Şubat bitene kadar açık kalır. 7 kalp toplanınca Kalp çelenk köy süsü hediye.
+// Kaçıran ya da bitiremeyen oyuncu etkinlik geçince çelengi köy dükkânından yıldızla alır. Ceza, geri sayım, satın alma yok.
+// Deneme yolu: tarayıcıda adresin sonuna ?tarih=2027-02-12 eklenir (sadece etkinlik o günü görür); telefonda tarihi değiştirmek de yeter.
+const VAL_FROM = 10, VAL_LEN = 7, VAL_COST = 20, VAL_MIN = 6, VAL_FIRST = new Date(2027, 1, 17);
+const TEST_DATE = (() => { const m = /[?&]tarih=(\d{4})-(\d{2})-(\d{2})/.exec(location.search); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null; })();
+const valNow = () => TEST_DATE || new Date();
+// bugün etkinliğin kaçıncı günü (0-6); etkinlik dışında -1
+function valDay() { const d = valNow(); return d.getMonth() === 1 && d.getDate() >= VAL_FROM && d.getDate() < VAL_FROM + VAL_LEN ? d.getDate() - VAL_FROM : -1; }
+const valAfter = () => valNow() >= VAL_FIRST && valDay() < 0;   // ilk etkinlik (2027) geçti ve şu an etkinlik haftası değil: çelenk dükkânda
+const valOpen = () => valDay() >= 0 && save.best >= VAL_MIN;   // günün bulmacasıyla aynı eşik: ilk 5 bölüm bitmiş olsun
+function valSync() { const y = valNow().getFullYear(); if (valDay() >= 0 && save.val.y !== y) { save.val = { y, done: [] }; persist(); } }   // her yılın etkinliği temiz başlar
+const valNext = () => { const d = valDay(); for (let i = 0; i <= d; i++) if (!save.val.done.includes(i)) return i; return -1; };   // açık ve bitmemiş ilk bulmaca
+let valIdx = 0;
+function playVal(i) { valIdx = i; playLevel(9999, "val"); }
+function valDone() {
+  const v = save.val; if (v.done.includes(valIdx)) return t("valAgain");
+  v.done.push(valIdx); save.treats = (save.treats || 0) + 10; let msg = t("valStep", { n: v.done.length, all: VAL_LEN, c: 10 });
+  stat("val_done", { n: v.done.length });
+  if (v.done.length >= VAL_LEN) { if (!owns("garland")) { save.village.items.push("garland"); msg += " " + t("valGarland"); sfx.newPet(); } else { save.treats += 30; msg += " " + t("loginGot", { n: 30 }); } }
+  return msg;
+}
+function openVal() {
+  valSync(); const box = document.getElementById("valDays"), d = valDay(); box.innerHTML = "";
+  for (let i = 0; i < VAL_LEN; i++) { const b = document.createElement("button"), ic = document.createElement("b"), got = save.val.done.includes(i), open = i <= d;
+    ic.textContent = got ? "♥" : open ? "♡" : "🔒"; if (got) ic.style.color = "#e0457a";
+    b.className = got ? "got" : open ? (i === valNext() ? "now" : "") : "lock"; b.append(t("valDate", { d: VAL_FROM + i }), ic);
+    b.setAttribute("aria-label", t("valDate", { d: VAL_FROM + i }) + (got ? " ✓" : ""));
+    b.onclick = () => { if (!open) { toast(t("valLocked", { d: t("valDate", { d: VAL_FROM + i }) })); sfx.thud(); return; } playVal(i); };
+    box.appendChild(b); }
+  const all = save.val.done.length >= VAL_LEN || owns("garland");
+  document.getElementById("valGoalTxt").textContent = all ? t("valGot") : t("valGoal") + "  " + save.val.done.length + " / " + VAL_LEN;
+  const c = document.getElementById("valWreath"), x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 112, 112);
+  x.setTransform(2, 0, 0, 2, 56, 102); x.lineWidth = 2; x.strokeStyle = VO; x.globalAlpha = all ? 1 : 0.55; VART.garland(x, 0); x.globalAlpha = 1;
+  show("valScr");
+}
+document.getElementById("bVal").onclick = () => { if (!valOpen()) { syncMenu(); return; } openVal(); };
+
 // ---------- Fotoğraf: flaş + deklanşör sesi + önizleme. Telefonda galeriye kaydeder; paylaşım (dışarı çıkış) çocukta ebeveyn kapısının arkasında ----------
 const VSKY = [["#b5ecff", "#ade9c1"], ["#ffc49a", "#e9c7a0"], ["#24305e", "#3b4a6e"]];
 let photoUrl = "";
@@ -3015,7 +3547,10 @@ document.getElementById("bPhotoClose").onclick = () => show("villageScr");
 // Sadece yazı: yıldız, hamle, seri. Ad, kimlik, konum yok. Çocukta paylaşım (dışarıya çıkış) ebeveyn kapısının arkasında.
 function dailyShareText() { const r = save.daily.res || {}, d = new Date();
   const date = d.toLocaleDateString(LANG === "en" ? "en-GB" : "tr-TR", { day: "numeric", month: "short" });
-  return t(r.zen ? "shareTextZen" : "shareText", { title: t("title"), date, stars: "⭐".repeat(r.stars || 1) + "☆".repeat(3 - (r.stars || 1)), moves: r.moves || 0, s: save.daily.streak || 1 }); }
+  return t(r.zen ? "shareTextZen" : "shareText", { title: t("title"), date, kind: t(dailyKind() === "easy" ? "tier_easy" : "tier_normal"), stars: "⭐".repeat(r.stars || 1) + "☆".repeat(3 - (r.stars || 1)), moves: r.moves || 0, s: save.daily.streak || 1 })
+    + "\n" + DAILY_URL; }
+// paylaşılan bağlantı sitedeki tarayıcı sürümünde aynı günün bulmacasını açar (kaynak etiketi sadece bağlantıda, oyun ölçmez)
+const DAILY_URL = "https://omsu-labs.github.io/homewardtails/play/?gunluk=1&utm_source=share";
 async function shareDaily() { const text = dailyShareText();
   const P = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() ? window.Capacitor.Plugins : null;
   try {
@@ -3029,7 +3564,7 @@ document.getElementById("bShare").onclick = () => isChild() ? parentGate(() => {
 // ---------- Dil ----------
 LANG = save.lang || ((navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en");
 const bLang = document.getElementById("bLang");
-function syncLang() { applyLang(); bLang.textContent = t("langName"); document.getElementById("bNoAds").textContent = save.noAds ? "✓" : t("buy");
+function syncLang() { applyLang(); bLang.textContent = t("langName"); document.getElementById("bNoAds").textContent = save.noAds ? "✓" : Store.price || t("buy");
   syncSettings(); if (L) { updateMoves(); setLvTxt(); } if (onMenu()) syncMenu(); }
 bLang.onclick = () => { LANG = LANG === "tr" ? "en" : "tr"; save.lang = LANG; persist(); syncLang(); };
 syncLang();
@@ -3038,23 +3573,24 @@ syncLang();
 document.addEventListener("pointerdown", e => { const b = e.target.closest && e.target.closest(".btn"); if (b && !b.disabled) sfx.ui(); }, true);
 
 // ---------- Android "geri" tuşu (sadece telefon uygulamasında) ----------
-// Açık pencereyi kapatır; bölümdeyken menüye döner; menüdeyken uygulamadan çıkar. Tarayıcıda hiçbir şey yapmaz.
+// Açık pencereyi kapatır; bölümdeyken menüye döner; menüdeyken "çıkmak için tekrar bas" der, ikinci basışta çıkar. Tarayıcıda hiçbir şey yapmaz.
 (function () { const C = window.Capacitor, App = C && C.Plugins && C.Plugins.App; if (!App || !App.addListener) return;
   App.addListener("backButton", () => {
     const on = [...document.querySelectorAll(".screen.on")], ov = on.find(e => e.classList.contains("overlay"));
     const top = ov ? ov.id : on.length ? on[on.length - 1].id : null;   // açık pencere (overlay) her zaman en üstte sayılır
     if (!top) { if (state !== "walk") show("menu"); return; }                       // bölüm oynanıyor
-    if (top === "menu") { persist(); App.exitApp(); return; }
+    if (top === "menu") { const now = Date.now(); if (now - (window._backAt || 0) < 2200) { persist(); App.exitApp(); } else { window._backAt = now; toast(t("backExit")); } return; }   // yanlışlıkla çıkmasın: 2 sn içinde ikinci basış
     if (["splash", "ageScr", "loginScr"].includes(top)) return;                      // bu ekranlar kendi düğmesiyle geçilir
     if (top === "winScr" || top === "regionBanner") { show("menu"); return; }
-    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bInfoOk, #" + top + " #bPhotoClose");
+    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bInfoOk, #" + top + " #bResetNo, #" + top + " #bHowOk, #" + top + " #bPhotoClose");
     if (b) b.click(); else show("menu");
   });
-  App.addListener("pause", () => persist());
+  App.addListener("pause", () => { persist(); scheduleReminder(); });
 })();
 
 // ---------- Arka plan: uygulama gizlenince sesi durdur ----------
-document.addEventListener("visibilitychange", () => { try { if (!AC) return; if (document.hidden) AC.suspend(); else AC.resume(); } catch (e) {} if (document.hidden) persist(); });
+document.addEventListener("visibilitychange", () => { try { if (AC) { if (document.hidden) AC.suspend(); else AC.resume(); } } catch (e) {} if (document.hidden) persist();
+  else if (save.birthYear) { statOpen(); if (onMenu() && !document.querySelector(".screen.overlay.on")) syncMenu(); } });   // Android oyunu arka planda canlı tutar: ertesi gün dönen oyuncu da "açıldı" sayılsın, menüdeki günlük işareti yenilensin (inceleme Y4)
 window.addEventListener("pagehide", persist);
 
 // ---------- Ana ekran sahnesi: bölgenin manzarası, dostlar, hafif hareket (eski telefon için durağan katman önbellekte) ----------
@@ -3128,9 +3664,15 @@ hcv.addEventListener("pointerdown", e => { const r = hcv.getBoundingClientRect()
   if (onMenu() && !document.querySelector(".screen.overlay.on")) { homeFrame(t); requestAnimationFrame(homeLoop); }
   else { homeLast = 0; setTimeout(() => requestAnimationFrame(homeLoop), 300); } })(0);
 window.addEventListener("resize", () => { homeKey = ""; });
-runSplash(() => { show(save.birthYear ? "menu" : "ageScr"); if (save.birthYear) maybeLogin(); });
+// paylaşılan bağlantıdan gelen (?gunluk=1): yaş sorusundan sonra doğrudan günün bulmacası, kilit yok
+const FROM_SHARE = /[?&]gunluk=1/.test(location.search);
+if (FROM_SHARE) backAfterAge = "dailyLink";
+if (save.birthYear) statOpen();
+runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); return; } show(save.birthYear ? "menu" : "ageScr"); if (save.birthYear) maybeLogin(); });
+Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
+{ const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 4eda3ce6fa, oyun f13f661) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü e3dfc09def, oyun 1754d2a) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
