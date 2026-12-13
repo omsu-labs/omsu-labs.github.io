@@ -75,4 +75,16 @@
     });
     light();
   }
+
+  // 5) Ekran görüntüleri: dokununca büyük hali açılır (Esc, Kapat ya da boşluğa dokunma kapatır).
+  var lb = document.querySelector(".lightbox");
+  if (lb && lb.showModal) {
+    var big = lb.querySelector("img"), last = null;
+    document.querySelectorAll(".shot").forEach(function (b) {
+      b.addEventListener("click", function () { var i = b.querySelector("img"); big.src = b.getAttribute("data-big"); big.alt = i.alt; last = b; lb.showModal(); });
+    });
+    lb.querySelector(".lbclose").addEventListener("click", function () { lb.close(); });
+    lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener("close", function () { if (last) last.focus(); });
+  }
 })();

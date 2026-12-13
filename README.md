@@ -18,6 +18,16 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 - Çerez yok, ölçüm/izleme yok, dış kaynak (yazı tipi, kütüphane, CDN) yok. Kitle çocuk da içeriyor.
 - Başlık yazı tipi Baloo 2 (SIL OFL lisanslı) sitenin içinde: `assets/fonts/baloo2.woff2` (Latin + Türkçe harfler, ~38 KB) ve lisansı `assets/fonts/OFL-baloo2.txt`. Dışarıdan yüklenmez.
 - Google Play rozeti mağaza sayfası açılınca eklenecek (resmi rozet sadece gerçek bağlantıyla ve değiştirilmeden kullanılabiliyor). O zamana kadar "Yakında Google Play'de" yazısı var.
+- Gizlilik sayfalarının metnine dokunulmaz; `build.js` sadece sitenin üst çubuğunu ve alt bilgisini çevresine sarar (`<!--politika-->` işaretleri arası). Politika değişince yeni HTML'yi (düz hali de olur) iki dosyaya koy, `node tools/build.js` çalıştır.
+
+## Play çıkış günü
+1. `tools/build.js` başındaki `PLAY_URL` satırına mağaza bağlantısını yaz: `https://play.google.com/store/apps/details?id=com.omsulabs.homewardtails`
+2. İstersen resmi rozet: Google'ın rozet sayfasından (play.google.com/intl/tr/badges) Türkçe ve İngilizce rozeti indir, **değiştirmeden** `assets/img/google-play-tr.png` ve `google-play-en.png` olarak koy. Rozet yoksa sitenin kendi "Google Play'den indir" düğmesi çıkar.
+3. `node tools/build.js` → "Yakında" yazan her yer (iki sayfanın düğmeleri, SSS, Android kurulum adımları, basın kiti, açıklamalar, oyun etiketi) Google Play'e döner.
+4. `node tools/ekran.js` ile bak, PR aç.
+
+## Google Search Console
+`tools/build.js` başındaki `GSC` satırına Search Console'un verdiği "HTML etiketi" doğrulama kodunu (sadece `content="..."` içindeki değeri) yaz, build'i çalıştır, birleştir. Sonra Search Console'da "Doğrula"ya bas ve `https://omsu-labs.github.io/sitemap.xml` adresini site haritası olarak ekle. Bu etiket çerez ya da izleme değildir.
 - Metinler `tools/build.js` içinde (TR + EN). HTML dosyalarını elle düzenleme, build ile üret.
 
 ## Araçlar (oyun deposu yanında: `../pati-yolu`)
