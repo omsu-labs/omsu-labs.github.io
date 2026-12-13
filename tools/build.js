@@ -1,10 +1,17 @@
 // Sitenin HTML sayfalarını iki dilde üretir. Metinleri değiştirmek için bu dosyadaki T (çeviriler) kısmını düzenle,
 // sonra çalıştır:  node tools/build.js
 // Üretilenler: index.html, tr/index.html, homewardtails/index.html, homewardtails/tr/index.html, 404.html, sitemap.xml
-// Dokunulmayanlar: homewardtails/privacy/ ve homewardtails/gizlilik/ (Play formlarında kayıtlı adresler, asla taşınmaz).
+// Gizlilik sayfaları (homewardtails/privacy/ ve gizlilik/, Play formlarında kayıtlı, asla taşınmaz): metnine dokunulmaz,
+// sadece sitenin üst çubuğu ve alt bilgisiyle sarılır. Politika metni değişince yeni HTML'yi o iki dosyaya koy (düz hali de olur), build'i çalıştır.
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), SITE = "https://omsu-labs.github.io";
-const V = "7";   // css/js önbellek sürümü: stil değişince artır
+const V = "8";   // css/js önbellek sürümü: stil değişince artır
+// Google Play bağlantısı: mağaza sayfası herkese açılınca buraya yaz ve "node tools/build.js" çalıştır. Boşken sitede "Yakında Google Play'de" yazar.
+// Doluyken: düğmeler, SSS, kurulum adımları, basın kiti ve açıklamalar "Google Play'de" haline geçer (adımlar: README "Play çıkış günü").
+const PLAY_URL = "";
+// Google Search Console doğrulama kodu (sadece content="..." içindeki değer). Çerez ya da izleme değildir, Google'a sitenin bizim olduğunu söyler.
+const GSC = "";
+const LIVE = !!PLAY_URL;
 const PETS = JSON.parse(fs.readFileSync(path.join(__dirname, "dostlar.json"), "utf8"));
 const EMAIL = "omsulabs@gmail.com";
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -74,14 +81,21 @@ const T = {
     feats: ["Endless levels across Daisy Meadow, Mushroom Woods, Seashell Beach and Snowflake Hill",
       "Hand-made first levels that teach one thing at a time", "A daily puzzle with a gentle streak (missing a day won't break it)",
       "Relaxed, Normal or Master difficulty", "3 free hints every day", "Plays offline, no account needed", "Readable without colors alone (shapes and marks too)", "English and Turkish"],
-    shotsK: "Screenshots", shotsH: "Take a peek",
+    shotsK: "Screenshots", shotsH: "Take a peek", shotsTip: "Tap a picture to see it bigger.", close: "Close",
+    shotsAlt: ["A path puzzle in Mushroom Woods: turn the tiles to bring a friend home", "Level complete: three stars and a little celebration", "The Friends' Village with a rainbow, little houses and decorations",
+      "The Seashell Beach map with its level stops", "Puffy trying on hats in the hat wardrobe", "The main menu with Mask the raccoon and the village"],
+    seasonH: "Something new every season", seasonP: "The game changes with the calendar. It's all free, and none of it rushes you.",
+    seasons: [["kis", "Seasons", "Snow in winter, petals in spring, sparkles in summer, leaves in autumn. Every season brings your friends a free hat."],
+      ["gece", "Firefly Night", "A 10-puzzle night adventure every weekend. No countdown: if you don't finish, your progress waits for next weekend."],
+      ["kalp", "Heart Lanes", "Every year from February 10 to 16, a new heart puzzle opens each day. Collect all 7 hearts for a Heart Wreath in your village."]],
+    playGet: "Get it on Google Play", playOn: "On Google Play",
     parentsK: "Fair play", parentsH: "Play at your own pace",
     parentsYes: ["No lives or energy bars", "No pay to continue, no loot boxes", "No personal data collected", "Purchases behind a grown-up question"],
-    parentsP: "Ads, if they ever come, are only ones you choose to watch, and a one-time \"No ads\" purchase turns them off. Never an ad at start-up, never a banner. Younger players only ever see family-safe ads.",
+    parentsP: "Ads, if they ever come, are only ones you choose to watch, and the one-time \"Supporter pack\" lets you skip them. Never an ad at start-up, never a banner. Younger players only ever see family-safe ads.",
     readPrivacy: "Read the privacy policy",
     installK: "Play anywhere", installH: "Put it on your Home Screen",
     iosH: "iPhone and iPad (Safari)",
-    iosSteps: [`Open <a href="play/">the game</a> in <b>Safari</b>.`, `Tap the <b>Share</b> button ${I.share}.`, `Choose <b>Add to Home Screen</b> ${I.add}, then <b>Add</b>.`, `Open Homeward Tails from your Home Screen. It runs full screen and saves your progress.`],
+    iosSteps: [`Open <a href="play/">the game</a> in <b>Safari</b>.`, `Tap the <b>Share</b> button <span class="nw">${I.share}.</span>`, `Choose <b>Add to Home Screen</b> <span class="nw">${I.add},</span> then <b>Add</b>.`, `Open Homeward Tails from your Home Screen. It runs full screen and saves your progress.`],
     andH: "Android and computers (Chrome, Edge)",
     andSteps: [`Open <a href="play/">the game</a>.`, `Tap the menu ${I.dots} and choose <b>Install app</b> or <b>Add to Home screen</b>.`, `The Google Play version is coming soon.`],
     installNote: "Your progress is saved on your device. The Home Screen app keeps its own save, so start playing from the icon.",
@@ -141,14 +155,21 @@ const T = {
     feats: ["Papatya Çayırı, Mantar Ormanı, Deniz Kabuğu Sahili ve Kardan Tepe'de bitmeyen bölümler",
       "Her seferinde tek bir şey öğreten elle yapılmış ilk bölümler", "Cezasız seriyle günün bulmacası (bir gün kaçırmak seriyi bozmaz)",
       "Rahat, Normal ya da Usta zorluk", "Her gün 3 ücretsiz ipucu", "İnternetsiz oynanır, hesap gerekmez", "Sadece renge dayanmaz (şekil ve işaret de var)", "Türkçe ve İngilizce"],
-    shotsK: "Ekran görüntüleri", shotsH: "Bir göz at",
+    shotsK: "Ekran görüntüleri", shotsH: "Bir göz at", shotsTip: "Büyütmek için bir resme dokun.", close: "Kapat",
+    shotsAlt: ["Mantar Ormanı'nda bir yol bulmacası: karoları çevirip dostu evine ulaştır", "Bölüm bitti: üç yıldız ve küçük bir kutlama", "Gökkuşağı, minik evler ve süslerle Dost Köyü",
+      "Deniz Kabuğu Sahili haritası ve bölüm durakları", "Pofuduk şapka dolabında şapka deniyor", "Ana menü: rakun Maske ve köy"],
+    seasonH: "Her mevsim yeni bir sürpriz", seasonP: "Oyun takvimle birlikte değişir. Hepsi ücretsiz, hiçbiri acele ettirmez.",
+    seasons: [["kis", "Mevsimler", "Kışın kar yağar, baharda çiçekler uçuşur, yazın ışıltı, güzün yaprak. Her mevsim dostlarına hediye bir şapka gelir."],
+      ["gece", "Ateş Böceği Gecesi", "Her hafta sonu 10 bulmacalık bir gece macerası. Geri sayım yok; bitiremezsen ilerlemen sonraki hafta sonunu bekler."],
+      ["kalp", "Kalpli Yollar", "Her yıl 10-16 Şubat'ta her gün yeni bir kalpli bulmaca açılır. 7 kalbi topla, Kalp çelenk köyüne gelsin."]],
+    playGet: "Google Play'den indir", playOn: "Google Play'de",
     parentsK: "Adil oyun", parentsH: "Kendi hızında oyna",
     parentsYes: ["Can ya da enerji yok", "Devam etmek için ödeme yok, sürpriz kutu yok", "Kişisel veri toplanmaz", "Satın alma bir büyük sorusunun arkasında"],
-    parentsP: "Reklam gelirse sadece senin seçip izlediğin reklamlar olacak; tek seferlik \"Reklamsız\" satın almayla tamamen kapanır. Açılışta reklam yok, şerit reklam yok. Küçük oyuncular yalnızca aileye uygun reklam görür.",
+    parentsP: "Reklam gelirse sadece senin seçip izlediğin reklamlar olacak; tek seferlik \"Destekçi paketi\" ile izlemeden geçilir. Açılışta reklam yok, şerit reklam yok. Küçük oyuncular yalnızca aileye uygun reklam görür.",
     readPrivacy: "Gizlilik politikasını oku",
     installK: "Her yerde oyna", installH: "Ana Ekran'a ekle",
     iosH: "iPhone ve iPad (Safari)",
-    iosSteps: [`<a href="../play/">Oyunu</a> <b>Safari</b>'de aç.`, `<b>Paylaş</b> düğmesine dokun ${I.share}.`, `<b>Ana Ekrana Ekle</b>'yi seç ${I.add}, sonra <b>Ekle</b>'ye dokun.`, `Pati Yolu'nu Ana Ekran'dan aç. Tam ekran çalışır, ilerlemen kaydedilir.`],
+    iosSteps: [`<a href="../play/">Oyunu</a> <b>Safari</b>'de aç.`, `<b>Paylaş</b> düğmesine dokun <span class="nw">${I.share}.</span>`, `<b>Ana Ekrana Ekle</b>'yi seç <span class="nw">${I.add},</span> sonra <b>Ekle</b>'ye dokun.`, `Pati Yolu'nu Ana Ekran'dan aç. Tam ekran çalışır, ilerlemen kaydedilir.`],
     andH: "Android ve bilgisayar (Chrome, Edge)",
     andSteps: [`<a href="../play/">Oyunu</a> aç.`, `Menüye ${I.dots} dokun, <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.`, `Google Play sürümü yakında geliyor.`],
     installNote: "İlerlemen cihazında saklanır. Ana Ekran uygulamasının kaydı ayrıdır; o yüzden oynamaya simgeden başla.",
@@ -167,6 +188,30 @@ const T = {
   },
 };
 
+// ---------- Play çıkış günü: PLAY_URL doluysa "yakında" yazan her yer değişir ----------
+if (LIVE) {
+  const P = `<a href="${PLAY_URL}">`;
+  Object.assign(T.en, { htMeta: "A relaxing, satisfying path puzzle: turn the tiles and bring 16 cute friends home. No lives, no timers. Play free in your browser or get it on Google Play." });
+  Object.assign(T.tr, { htMeta: "Rahatlatıcı, keyifli bir yol bulmacası: karoları çevir, 16 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna ya da Google Play'den indir." });
+  T.en.andH = "Android: Google Play"; T.tr.andH = "Android: Google Play";
+  T.en.andSteps = [`${P}Get Homeward Tails on Google Play</a> (free).`, `Your progress in the app is saved on your phone.`, `On a computer? <a href="play/">Play in your browser</a> and use <b>Install app</b> in the menu ${I.dots}.`];
+  T.tr.andSteps = [`${P}Pati Yolu'nu Google Play'den indir</a> (ücretsiz).`, `Uygulamadaki ilerlemen telefonunda saklanır.`, `Bilgisayarda mısın? <a href="../play/">Tarayıcıda oyna</a>, menüden ${I.dots} <b>Uygulamayı yükle</b>'yi seç.`];
+  T.en.faq[0][1] = "Yes. You can play the whole game for free in your browser, and the Android app on Google Play is free too.";
+  T.tr.faq[0][1] = "Evet. Oyunun tamamını tarayıcıda ücretsiz oynayabilirsin; Google Play'deki Android uygulaması da ücretsiz.";
+  T.en.faq[3] = ["Is it on Google Play?", `Yes! ${P}Download it free from Google Play</a>. An App Store version will follow later.`];
+  T.tr.faq[3] = ["Google Play'de var mı?", `Evet! ${P}Google Play'den ücretsiz indirebilirsin</a>. App Store sürümü daha sonra gelecek.`];
+  T.en.facts[3][1] = `Web, ${P}Android (Google Play)</a>, iOS (later)`; T.tr.facts[3][1] = `Web, ${P}Android (Google Play)</a>, iOS (sonra)`;
+}
+// "Yakında Google Play'de" etiketi ya da (çıkıştan sonra) Google Play düğmesi.
+// Resmi rozet: Google'ın rozet sayfasından indirilip değiştirilmeden assets/img/google-play-en.png ve -tr.png olarak konursa o kullanılır.
+function playBadge(L, up) {
+  const t = T[L];
+  if (!LIVE) return `<span class="soon">${I.bell} ${t.soonPlay}</span>`;
+  const img = `assets/img/google-play-${L}.png`;
+  if (fs.existsSync(path.join(ROOT, img))) return `<a class="playbadge" href="${PLAY_URL}"><img src="${up}${img}" alt="${esc(t.playGet)}" height="58"></a>`;
+  return `<a class="btn playbtn" href="${PLAY_URL}">${I.play} ${t.playGet}</a>`;
+}
+
 // ---------- ortak parçalar ----------
 // up: sayfanın kökten derinliği ("" , "../", "../../")
 function head(L, o) {
@@ -178,7 +223,7 @@ function head(L, o) {
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(o.title)}</title>
 <meta name="description" content="${esc(o.desc)}">
-<meta name="theme-color" content="#fff7ef">
+<meta name="theme-color" content="#fff7ef">${GSC ? `\n<meta name="google-site-verification" content="${esc(GSC)}">` : ""}
 <link rel="canonical" href="${alt(L, o.paths)}">
 <link rel="alternate" hreflang="en" href="${alt("en", o.paths)}">
 <link rel="alternate" hreflang="tr" href="${alt("tr", o.paths)}">
@@ -261,7 +306,9 @@ function puzzle(L, up) {
 // ---------- stüdyo ana sayfası ----------
 function studio(L) {
   const t = T[L], up = L === "en" ? "" : "../", ht = up + "homewardtails/" + t.dir;
-  const o = { up, paths: { en: "", tr: "tr/" }, title: t.studioTitle, desc: t.studioDesc, og: "studio", otherHref: L === "en" ? "tr/" : "../" };
+  const o = { up, paths: { en: "", tr: "tr/" }, title: t.studioTitle, desc: t.studioDesc, og: "studio", otherHref: L === "en" ? "tr/" : "../",
+    extraHead: `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Omsu Labs", url: SITE + "/",
+      logo: `${SITE}/assets/img/apple-touch-icon.png`, email: EMAIL, description: T.en.studioDesc })}</script>\n` };
   const pets = [1, 3, 6, 12, 2].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("");
   return head(L, o) + topbar(L, o) + `
 <main id="main">
@@ -276,13 +323,13 @@ ${hill("#dff6ea")}
 <section id="games"><div class="wrap">
 <div class="head"><h2>${t.gamesH}</h2></div>
 <article class="card feature" style="margin-top:30px">
-${video(up, L, "cozum", t.how[0][2], "tilt")}
+${video(up, L, "koy", t.how[2][2], "tilt")}
 <div>
 <div class="gameTitle"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h3 style="margin:0">${t.htName}</h3><b>${t.htAlt}</b></div></div>
 <p>${t.htDesc}</p>
 <ul class="chips">${t.chips.map(c => `<li>${c}</li>`).join("")}</ul>
 <div class="btns"><a class="btn go" href="${up}homewardtails/play/">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a></div>
-<span class="soon">${I.bell} ${t.soonPlay}</span>
+${playBadge(L, up)}
 </div>
 </article>
 <div class="card dashed" style="margin-top:28px"><img src="${up}assets/img/dostlar/14.webp" width="240" height="250" alt=""><h3>${t.nextH}</h3><p>${t.nextP}</p></div>
@@ -313,8 +360,8 @@ function game(L) {
   const o = { up, game: true, paths: { en: "homewardtails/", tr: "homewardtails/tr/" }, title: t.htTitle, desc: t.htMeta, og: "homewardtails", otherHref: L === "en" ? "tr/" : "../",
     extraHead: `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "VideoGame", name: "Homeward Tails", alternateName: "Pati Yolu",
       url: `${SITE}/homewardtails/`, genre: "Puzzle", gamePlatform: ["Web browser", "Android"], applicationCategory: "Game", inLanguage: ["en", "tr"],
-      author: { "@type": "Organization", name: "Omsu Labs", url: SITE + "/", email: EMAIL }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } })}</script>\n` };
-  const shots = [1, 2, 3, 4, 5, 6].map(i => `<img src="${up}assets/img/shots/${L}-${i}.webp" width="460" height="818" loading="lazy" alt="${esc(t.shotsH)} ${i}">`).join("");
+      author: { "@type": "Organization", name: "Omsu Labs", url: SITE + "/", email: EMAIL }, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, ...(LIVE ? { sameAs: [PLAY_URL] } : {}) })}</script>\n` };
+  const shots = [1, 2, 3, 4, 5, 6].map(i => `<button type="button" class="shot" data-big="${up}assets/img/shots/b/${L}-${i}.webp"><img src="${up}assets/img/shots/${L}-${i}.webp" width="460" height="818" loading="lazy" alt="${esc(t.shotsAlt[i - 1])}"></button>`).join("");
   const friends = PETS.map(p => { const n = L === "tr" ? p.tr : p.en, s = L === "tr" ? p.storyTr : p.storyEn;
     return `<li><button type="button" aria-pressed="false" data-name="${esc(n)}" data-story="${esc(s)}"><img src="${up}assets/img/dostlar/${p.i + 1}.webp" width="240" height="250" loading="lazy" alt=""><b>${esc(n)}</b></button></li>`; }).join("");
   return head(L, o) + topbar(L, o) + `
@@ -324,7 +371,7 @@ function game(L) {
 <div class="gameTitle"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><strong class="gname">${t.htName}</strong><b>${t.htAlt}</b></div></div>
 <h1>${t.htH1}</h1>
 <p class="lead">${t.htLead}</p>
-<div class="btns"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><span class="soon">${I.bell} ${t.soonPlay}</span></div>
+<div class="btns"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a>${playBadge(L, up)}</div>
 <p class="note">${t.iphoneNote} <a href="#install">${t.howInstall}</a></p>
 </div>
 ${puzzle(L, up)}
@@ -341,11 +388,17 @@ ${hill("#ffe3ec", true)}
 <p class="story" id="story" aria-live="polite"><b>${esc(L === "tr" ? PETS[0].tr : PETS[0].en)}:</b> ${esc(L === "tr" ? PETS[0].storyTr : PETS[0].storyEn)}</p>
 </div></section>
 ${hill("#ffe3ec")}
-<section id="features"><div class="wrap">
+<section id="seasons"><div class="wrap">
+<div class="head"><h2>${t.seasonH}</h2><p>${t.seasonP}</p></div>
+<div class="seasons">${t.seasons.map(([k, h, p]) => `<div class="season"><div class="phone sm"><img src="${up}assets/img/mevsim/${L}-${k}.webp" width="520" height="1040" loading="lazy" alt="${esc(h)}"></div><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
+</div></section>
+<section id="features" style="padding-top:0"><div class="wrap">
 <div class="head"><h2>${t.featH}</h2></div>
 <ul class="ticks" style="margin-top:28px">${t.feats.map(f => `<li>${f}</li>`).join("")}</ul>
 <div class="head" style="margin-top:64px"><h2>${t.shotsH}</h2></div>
+<p class="shotsTip">${t.shotsTip}</p>
 <div class="shots">${shots}</div>
+<dialog class="lightbox" aria-label="${esc(t.shotsH)}"><img src="" alt=""><button type="button" class="btn lbclose">${t.close}</button></dialog>
 </div></section>
 <section id="install"><div class="wrap">
 <div class="head"><h2>${t.installH}</h2></div>
@@ -382,6 +435,25 @@ ${hill("#dff5e6")}
 ` + footer(L, o);
 }
 
+// ---------- gizlilik sayfaları: metin aynen kalır, çevresine site görünümü gelir ----------
+function policy(L) {
+  const rel = L === "tr" ? "homewardtails/gizlilik/index.html" : "homewardtails/privacy/index.html";
+  const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
+  const m = /<!--politika-->([\s\S]*)<!--\/politika-->/.exec(src) || /<main[^>]*>([\s\S]*)<\/main>/.exec(src);
+  if (!m) throw new Error(rel + ": politika metni bulunamadı");
+  const title = (/<title>([\s\S]*?)<\/title>/.exec(src) || [, "Homeward Tails – Privacy Policy"])[1];
+  const up = "../../", t = T[L];
+  const o = { up, game: true, paths: { en: "homewardtails/privacy/", tr: "homewardtails/gizlilik/" }, title: title.replace(/&amp;/g, "&"), og: "homewardtails",
+    desc: L === "tr" ? "Pati Yolu (Homeward Tails) gizlilik politikası: kişisel veri toplanmaz, yaş bilgisi cihazda kalır." : "Homeward Tails (Pati Yolu) privacy policy: no personal data collected, age stays on the device.",
+    otherHref: up + (L === "tr" ? "homewardtails/privacy/" : "homewardtails/gizlilik/") };
+  return head(L, o) + topbar(L, o) + `
+<main id="main" class="policy"><div class="wrap">
+<p class="back"><a href="${up}homewardtails/${t.dir}">← ${L === "tr" ? "Pati Yolu" : "Homeward Tails"}</a></p>
+<!--politika-->${m[1]}<!--/politika-->
+</div></main>
+` + footer(L, o);
+}
+
 function notFound() {
   const t = T.en, o = { up: "/", paths: { en: "", tr: "tr/" }, title: t.nf.title, desc: t.studioDesc, og: "studio", otherHref: "/tr/" };
   return head("en", o).replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, "") + topbar("en", o) + `
@@ -398,6 +470,7 @@ const W = (p, s) => { const f = path.join(ROOT, p); fs.mkdirSync(path.dirname(f)
 W("index.html", studio("en")); W("tr/index.html", studio("tr"));
 W("homewardtails/index.html", game("en")); W("homewardtails/tr/index.html", game("tr"));
 W("404.html", notFound());
+W("homewardtails/privacy/index.html", policy("en")); W("homewardtails/gizlilik/index.html", policy("tr"));
 const urls = ["", "tr/", "homewardtails/", "homewardtails/tr/", "homewardtails/play/", "homewardtails/privacy/", "homewardtails/gizlilik/"];
 W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 W("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
