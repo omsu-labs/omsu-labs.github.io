@@ -203,6 +203,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>/* iPhone Ana Ekran adı: Türkçe cihazda "Pati Yolu", diğerlerinde "Homeward Tails" */
 if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (m) m.content = "Homeward Tails"; }</script>
+<script>window.WEB_TRIAL = {"last":30,"play":""};</script>
 </head>
 <body>
 <div id="app">
@@ -270,9 +271,9 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
   <div class="panel">
     <canvas id="agePet" width="300" height="200" aria-hidden="true" style="width:150px;height:100px;display:block;margin:-6px auto 0"></canvas>
     <h2 data-i18n="hello"></h2>
-    <p data-i18n="birthYear"></p>
+    <p id="ageQ" data-i18n="birthYear"></p>
     <p data-i18n="ageWhy" style="font-size:14px;opacity:.9;margin-top:-6px"></p>
-    <p><select id="ageSel"><option value="" data-i18n="choose"></option></select></p>
+    <p><select id="ageSel" aria-labelledby="ageQ"><option value="" data-i18n="choose"></option></select></p>
     <button class="btn big" id="bAge" data-i18n="continue"></button>
   </div>
 </div>
@@ -352,7 +353,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 <div class="screen overlay" id="infoScr">
   <div class="panel">
     <h2 id="infoTitle"></h2>
-    <p id="infoText"></p>
+    <p id="infoText" style="white-space:pre-line"></p>
     <p style="margin:0 0 10px"><button class="btn" id="bInfoLink" style="display:none"></button></p>
     <button class="btn" id="bInfoOk" data-i18n="ok"></button>
   </div>
@@ -532,6 +533,7 @@ const STR = {
     b_lv10: "10 bölüm", b_lv50: "50 bölüm", b_lv100: "100 bölüm", b_lv200: "200 bölüm", b_st50: "50 yıldız", b_st150: "150 yıldız", b_st300: "300 yıldız", b_day3: "3 günlük seri", b_day7: "7 günlük seri", b_day30: "30 günlük seri",
     b_pets: "Bütün dostlar", b_village: "Süslü köy", b_feed: "25 besleme", b_stick: "Dolu albüm", b_hats: "5 şapka", b_treats: "500 ödül", b_event: "10 gece bölümü",
     valName: "Kalpli Yollar", valShort: "Kalp", valText: "10-16 Şubat: her gün yeni bir kalpli bulmaca açılır ve hafta sonuna kadar bekler. 7 kalbi topla, Kalp çelenk köyüne gelsin!", valIntro: "Kalpli Yollar, gün {n}. Acele yok, bulmacalar 16 Şubat'a kadar açık.", valStep: "Kalp {n}/{all} tamam! +{c} ödül.", valGarland: "Kalp çelenk köyüne geldi!", valAgain: "Bu kalbi zaten almıştın. Yine de çok güzel yol!", valLocked: "Bu bulmaca {d} açılır.", valDate: "{d} Şub", valGoal: "7 kalp = Kalp çelenk", valGot: "Kalp çelenk köyünde!", cardVal: "Gün {n} / 7",
+    trialTitle: "Yolculuk uygulamada sürüyor!", trialText: "İlk {n} bölümü bitirdin, harikasın! Devamı (yeni bölgeler, yeni dostlar ve hikayenin sonu) ücretsiz Pati Yolu uygulamasında. Günün bulmacası burada her gün seni bekliyor.", trialSoon: "Uygulama yakında Google Play'de çıkıyor. Çıkınca bu düğme seni oraya götürecek.", trialSoonBtn: "Yakında Google Play'de", trialIos: "iPhone ve iPad sürümü daha sonra gelecek. O zamana kadar günün bulmacası burada her gün açık.", trialBtn: "Google Play'de devam et",
     lockedLevel: "Bu bölüm henüz kilitli. Önceki bölümleri bitir!", eventName: "Ateş Böceği Gecesi", eventIntro: "Ateş Böceği Gecesi: {n}/{all}. Acele yok, ilerlemen saklanır.", eventStep: "Gece bölümü {n}/{all} tamam!", eventFinish: "Etkinlik bitti, harika! Sonraki hafta sonu yenisi var.",
     privacyTitle: "Gizlilik", privacyText: "Bu oyun kişisel bilgi toplamaz. Doğum yılın ve ilerlemen sadece bu cihazda saklanır. 13 yaş ve üstünde telefon uygulaması, hangi bölümün bitirildiğini kimliksiz sayar (ayarlardan kapatılır; 13 yaş altında hiç gönderilmez). Soruların için: omsulabs@gmail.com", buy: "Satın al",
     share: "Paylaş", shareText: "{title} · Günün bulmacası {date} ({kind})\n{stars} · {moves} hamle\nSeri: {s} gün", shareTextZen: "{title} · Günün bulmacası {date} ({kind})\n{stars} · Zen\nSeri: {s} gün", shareCopied: "Sonuç kopyalandı. İstediğin yere yapıştırabilirsin.", shareFail: "Paylaşılamadı.",
@@ -580,6 +582,7 @@ const STR = {
     b_lv10: "10 levels", b_lv50: "50 levels", b_lv100: "100 levels", b_lv200: "200 levels", b_st50: "50 stars", b_st150: "150 stars", b_st300: "300 stars", b_day3: "3-day streak", b_day7: "7-day streak", b_day30: "30-day streak",
     b_pets: "All friends", b_village: "Decorated village", b_feed: "25 treats fed", b_stick: "Full album", b_hats: "5 hats", b_treats: "500 treats", b_event: "10 night levels",
     valName: "Heart Lanes", valShort: "Hearts", valText: "February 10-16: a new heart puzzle opens every day and waits until the week ends. Collect all 7 hearts for a Heart Wreath in your village!", valIntro: "Heart Lanes, day {n}. No rush, the puzzles stay open until February 16.", valStep: "Heart {n}/{all} done! +{c} treats.", valGarland: "The Heart Wreath is in your village!", valAgain: "You already have this heart. Lovely path anyway!", valLocked: "This puzzle opens on {d}.", valDate: "Feb {d}", valGoal: "7 hearts = Heart Wreath", valGot: "The Heart Wreath is in your village!", cardVal: "Day {n} of 7",
+    trialTitle: "The journey continues in the app!", trialText: "You finished the first {n} levels, amazing! The rest (new places, new friends and the end of the story) is in the free Homeward Tails app. The daily puzzle is waiting for you here every day.", trialSoon: "The app is coming to Google Play soon. Once it's out, this button will take you there.", trialSoonBtn: "Coming soon to Google Play", trialIos: "An iPhone and iPad version will come later. Until then, the daily puzzle is open here every day.", trialBtn: "Continue on Google Play",
     lockedLevel: "This level is still locked. Finish the earlier ones!", eventName: "Firefly Night", eventIntro: "Firefly Night: {n}/{all}. No rush, your progress is saved.", eventStep: "Night level {n}/{all} done!", eventFinish: "Event complete, amazing! A new one comes next weekend.",
     privacyTitle: "Privacy", privacyText: "This game does not collect personal information. Your birth year and progress are stored only on this device. For players 13+, the phone app counts finished levels anonymously (turn it off in Settings; nothing is sent under 13). Questions: omsulabs@gmail.com", buy: "Buy",
     share: "Share", shareText: "{title} · Daily puzzle {date} ({kind})\n{stars} · {moves} moves\nStreak: {s} days", shareTextZen: "{title} · Daily puzzle {date} ({kind})\n{stars} · Zen\nStreak: {s} days", shareCopied: "Result copied. Paste it anywhere you like.", shareFail: "Couldn't share.",
@@ -1631,7 +1634,7 @@ function needCard() {
   return tr === "hard" || tr === "vhard" || tr === "special" || !!L.P.intro || !!L.P.gift || !!L.P.mix || !!L.P.special
     || ((level - 1) % 5 === 0 && level <= PETS.length * 5);
 }
-function playLevel(l, m) { hideAll(); startLevel(l, m); if (needCard()) showCard(); }
+function playLevel(l, m) { if (trialLocked(l, m)) { trialEnd(); return; } hideAll(); startLevel(l, m); if (needCard()) showCard(); }
 document.getElementById("bCardGo").onclick = () => { hideAll(); if (!L) return; L.t0 = lastMoveAt = performance.now(); idleShown = false; startToast(); };   // karolar kart kapanınca düşer
 document.getElementById("bCardMenu").onclick = () => show("menu");
 
@@ -2544,6 +2547,17 @@ function info(title, text, back, link) { document.getElementById("infoTitle").te
 const PRIVACY_URL = { tr: "https://omsu-labs.github.io/homewardtails/gizlilik/", en: "https://omsu-labs.github.io/homewardtails/privacy/" }, CONTACT_MAIL = "omsulabs@gmail.com";
 function openExternal(url) { const native = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   if (native || url.startsWith("mailto:")) location.href = url; else window.open(url, "_blank", "noopener"); }
+// ---------- Web tadımlık sürümü ----------
+// Sınır yalnız sitedeki kopyada: site deposundaki oyunu-guncelle.js sayfaya window.WEB_TRIAL = { last, play } koyar.
+// Telefon uygulamasında bu değer hiç yoktur ve Capacitor içinde ayrıca kapalıdır; uygulama asla etkilenmez.
+// Ana bölümlerde "last"tan sonrası kapalı; günün bulmacası, hafta sonu etkinliği, Kalpli Yollar, köy ve albüm açık kalır.
+const TRIAL = (() => { const w = window.WEB_TRIAL; if (isNativeApp() || !w || !(w.last >= 1)) return null; return { last: Math.floor(w.last), play: typeof w.play === "string" && /^https:\/\/play\.google\.com\//.test(w.play) ? w.play : "" }; })();
+// sınır gelmeden önce zaten ilerisine gitmiş web oyuncusu oynamaya devam eder (bir kez bakılır, save.webFree)
+const trialLocked = (l, m) => !!TRIAL && (m || "normal") === "normal" && l > TRIAL.last && !save.webFree;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function trialEnd() {
+  const ios = isIOS(), txt = t("trialText", { n: TRIAL.last }) + "\n\n" + (ios ? t("trialIos") : TRIAL.play ? "" : t("trialSoon"));
+  info(t("trialTitle"), txt.trim(), "menu", ios ? null : TRIAL.play ? { label: t("trialBtn"), fn: () => parentGate(() => { openExternal(TRIAL.play); show("menu"); }, "menu") } : null); }
 // mağaza bağlanmadan (ilk sürüm) satın alma düğmeleri hiç görünmez: çalışmayan "Satın al" düğmesi kafa karıştırır ve mağaza incelemesinde sorun olur
 if (!Store.available) { document.getElementById("bNoAds").parentElement.style.display = "none"; document.getElementById("bRestore").style.display = "none"; }
 document.getElementById("bNoAds").onclick = () => save.noAds ? toast(t("supThanks")) : parentGate(() => {
@@ -3674,12 +3688,13 @@ window.addEventListener("resize", () => { homeKey = ""; });
 // paylaşılan bağlantıdan gelen (?gunluk=1): yaş sorusundan sonra doğrudan günün bulmacası, kilit yok
 const FROM_SHARE = /[?&]gunluk=1/.test(location.search);
 if (FROM_SHARE) backAfterAge = "dailyLink";
+if (TRIAL && save.webFree === undefined) { save.webFree = save.best > TRIAL.last; persist(); }   // tadımlık sürümden önce ilerisine gitmiş oyuncu kesilmez
 if (save.birthYear) statOpen();
 runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); return; } show(save.birthYear ? "menu" : "ageScr"); if (save.birthYear) maybeLogin(); });
 Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü e3dfc09def, oyun 1754d2a) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü e070d62bcf, oyun ab4fda9) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>

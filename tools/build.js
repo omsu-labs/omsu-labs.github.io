@@ -9,6 +9,8 @@ const V = "8";   // css/js önbellek sürümü: stil değişince artır
 // Google Play bağlantısı: mağaza sayfası herkese açılınca buraya yaz ve "node tools/build.js" çalıştır. Boşken sitede "Yakında Google Play'de" yazar.
 // Doluyken: düğmeler, SSS, kurulum adımları, basın kiti ve açıklamalar "Google Play'de" haline geçer (adımlar: README "Play çıkış günü").
 const PLAY_URL = "";
+// Web oyununda ücretsiz açık ana bölüm sayısı (sonrası için oyun Google Play'e yönlendirir). tools/oyunu-guncelle.js de buradan okur.
+const WEB_LAST = 30;
 // Google Search Console doğrulama kodu (sadece content="..." içindeki değer). Çerez ya da izleme değildir, Google'a sitenin bizim olduğunu söyler.
 const GSC = "";
 const LIVE = !!PLAY_URL;
@@ -100,13 +102,13 @@ const T = {
     andSteps: [`Open <a href="play/">the game</a>.`, `Tap the menu ${I.dots} and choose <b>Install app</b> or <b>Add to Home screen</b>.`, `The Google Play version is coming soon.`],
     installNote: "Your progress is saved on your device. The Home Screen app keeps its own save, so start playing from the icon.",
     faqK: "Questions", faqH: "Good to know",
-    faq: [["Is it free?", "Yes. You can play the whole game for free in your browser. The Android app will also be free to download."],
+    faq: [["Is it free?", `Yes. The first ${WEB_LAST} levels and the daily puzzle are free in your browser, and the full game comes free in the Android app.`],
       ["Will I lose my progress?", "Your progress is saved on your device. On iPhone, the safest place to play is the Home Screen app: Safari may clear website data you haven't opened for a while, but Home Screen apps keep theirs."],
       ["Does it work without internet?", "Yes. After the first visit the game plays offline."],
       ["When is it coming to Google Play?", "Soon! We're in closed testing now. And an App Store version will follow after Android."],
       ["Is it just for kids?", "Not at all! It's a calm puzzle for anyone who likes a cozy break. Try Master difficulty for a real challenge, or Relaxed for pure chill."]],
     pressK: "Press kit", pressH: "For press and creators",
-    facts: [["Developer", "Omsu Labs (Türkiye)"], ["Title", "Homeward Tails (Turkish: Pati Yolu)"], ["Genre", "Cozy puzzle, for everyone"], ["Platforms", "Web (now), Android (coming soon), iOS (later)"], ["Price", "Free"], ["Languages", "English, Turkish"], ["Contact", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
+    facts: [["Developer", "Omsu Labs (Türkiye)"], ["Title", "Homeward Tails (Turkish: Pati Yolu)"], ["Genre", "Cozy puzzle, for everyone"], ["Platforms", `Web (first ${WEB_LAST} levels), Android (coming soon), iOS (later)`], ["Price", "Free"], ["Languages", "English, Turkish"], ["Contact", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
     pressDl: [["presskit/homewardtails-presskit.zip", "Everything in one zip (icon, banner, screenshots, clips, friends)"], ["presskit/icon-1024.png", "App icon (1024 × 1024)"], ["presskit/banner-1024x500.png", "Banner (1024 × 500)"]],
     pressUse: "You're welcome to use these in articles and videos about the game.",
     ctaH: "Ready to bring them home?", ctaP: "It's free, it's cozy, and it takes ten seconds to start.",
@@ -174,13 +176,13 @@ const T = {
     andSteps: [`<a href="../play/">Oyunu</a> aç.`, `Menüye ${I.dots} dokun, <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>'yi seç.`, `Google Play sürümü yakında geliyor.`],
     installNote: "İlerlemen cihazında saklanır. Ana Ekran uygulamasının kaydı ayrıdır; o yüzden oynamaya simgeden başla.",
     faqK: "Sorular", faqH: "Bilmekte fayda var",
-    faq: [["Ücretsiz mi?", "Evet. Oyunun tamamını tarayıcıda ücretsiz oynayabilirsin. Android uygulaması da ücretsiz indirilebilecek."],
+    faq: [["Ücretsiz mi?", `Evet. İlk ${WEB_LAST} bölüm ve günün bulmacası tarayıcıda ücretsiz; oyunun tamamı ücretsiz Android uygulamasında olacak.`],
       ["İlerlemem kaybolur mu?", "İlerlemen cihazında saklanır. iPhone'da en güvenli yer Ana Ekran uygulaması: Safari uzun süre açılmayan sitelerin verisini silebilir, Ana Ekran uygulamalarınınkini silmez."],
       ["İnternetsiz çalışır mı?", "Evet. İlk ziyaretten sonra internetsiz oynanır."],
       ["Google Play'e ne zaman geliyor?", "Yakında! Şu an kapalı testteyiz. App Store sürümü Android'den sonra gelecek."],
       ["Sadece çocuklar için mi?", "Hiç değil! Sakin bir mola isteyen herkes için bir bulmaca. Gerçek bir meydan okuma için Usta, tamamen kafa dinlemek için Rahat zorluğu dene."]],
     pressK: "Basın kiti", pressH: "Basın ve içerik üreticileri için",
-    facts: [["Geliştirici", "Omsu Labs (Türkiye)"], ["Ad", "Pati Yolu (İngilizce: Homeward Tails)"], ["Tür", "Sevimli bulmaca, herkes için"], ["Platformlar", "Web (şimdi), Android (yakında), iOS (sonra)"], ["Fiyat", "Ücretsiz"], ["Diller", "Türkçe, İngilizce"], ["İletişim", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
+    facts: [["Geliştirici", "Omsu Labs (Türkiye)"], ["Ad", "Pati Yolu (İngilizce: Homeward Tails)"], ["Tür", "Sevimli bulmaca, herkes için"], ["Platformlar", `Web (ilk ${WEB_LAST} bölüm), Android (yakında), iOS (sonra)`], ["Fiyat", "Ücretsiz"], ["Diller", "Türkçe, İngilizce"], ["İletişim", `<a href="mailto:${EMAIL}">${EMAIL}</a>`]],
     pressDl: [["../presskit/homewardtails-presskit.zip", "Hepsi tek zip'te (ikon, afiş, ekran görüntüleri, kesitler, dostlar)"], ["../presskit/icon-1024.png", "Uygulama ikonu (1024 × 1024)"], ["../presskit/banner-1024x500.png", "Afiş (1024 × 500)"]],
     pressUse: "Oyunla ilgili yazı ve videolarda gönül rahatlığıyla kullanabilirsin.",
     ctaH: "Dostlarını evine ulaştırmaya hazır mısın?", ctaP: "Ücretsiz, sıcacık ve başlamak on saniye sürüyor.",
@@ -196,11 +198,11 @@ if (LIVE) {
   T.en.andH = "Android: Google Play"; T.tr.andH = "Android: Google Play";
   T.en.andSteps = [`${P}Get Homeward Tails on Google Play</a> (free).`, `Your progress in the app is saved on your phone.`, `On a computer? <a href="play/">Play in your browser</a> and use <b>Install app</b> in the menu ${I.dots}.`];
   T.tr.andSteps = [`${P}Pati Yolu'nu Google Play'den indir</a> (ücretsiz).`, `Uygulamadaki ilerlemen telefonunda saklanır.`, `Bilgisayarda mısın? <a href="../play/">Tarayıcıda oyna</a>, menüden ${I.dots} <b>Uygulamayı yükle</b>'yi seç.`];
-  T.en.faq[0][1] = "Yes. You can play the whole game for free in your browser, and the Android app on Google Play is free too.";
-  T.tr.faq[0][1] = "Evet. Oyunun tamamını tarayıcıda ücretsiz oynayabilirsin; Google Play'deki Android uygulaması da ücretsiz.";
+  T.en.faq[0][1] = `Yes. The first ${WEB_LAST} levels and the daily puzzle are free in your browser, and the full game is free in the Android app on Google Play.`;
+  T.tr.faq[0][1] = `Evet. İlk ${WEB_LAST} bölüm ve günün bulmacası tarayıcıda ücretsiz; oyunun tamamı Google Play'deki ücretsiz Android uygulamasında.`;
   T.en.faq[3] = ["Is it on Google Play?", `Yes! ${P}Download it free from Google Play</a>. An App Store version will follow later.`];
   T.tr.faq[3] = ["Google Play'de var mı?", `Evet! ${P}Google Play'den ücretsiz indirebilirsin</a>. App Store sürümü daha sonra gelecek.`];
-  T.en.facts[3][1] = `Web, ${P}Android (Google Play)</a>, iOS (later)`; T.tr.facts[3][1] = `Web, ${P}Android (Google Play)</a>, iOS (sonra)`;
+  T.en.facts[3][1] = `Web (first ${WEB_LAST} levels), ${P}Android (Google Play)</a>, iOS (later)`; T.tr.facts[3][1] = `Web (ilk ${WEB_LAST} bölüm), ${P}Android (Google Play)</a>, iOS (sonra)`;
 }
 // "Yakında Google Play'de" etiketi ya da (çıkıştan sonra) Google Play düğmesi.
 // Resmi rozet: Google'ın rozet sayfasından indirilip değiştirilmeden assets/img/google-play-en.png ve -tr.png olarak konursa o kullanılır.
@@ -473,4 +475,4 @@ W("404.html", notFound());
 W("homewardtails/privacy/index.html", policy("en")); W("homewardtails/gizlilik/index.html", policy("tr"));
 const urls = ["", "tr/", "homewardtails/", "homewardtails/tr/", "homewardtails/play/", "homewardtails/privacy/", "homewardtails/gizlilik/"];
 W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-W("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+W("robots.txt", `User-agent: *\nAllow: /\nDisallow: /v/\nSitemap: ${SITE}/sitemap.xml\n`);
