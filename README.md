@@ -38,7 +38,7 @@ Doğrulama dosya yöntemiyle yapıldı: kökteki `google8283130e3f50cdf3.html` (
 node tools/build.js                                        # sayfaları üret
 PATI=../pati-yolu node tools/oyunu-guncelle.js             # oyunun yeni sürümünü /homewardtails/play/'e kopyala (oyun her güncellendiğinde)
 PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/kayit.js && sh tools/kesit-isle.sh   # oyundan kesitleri yeniden kaydet
-PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/dostlar.js                          # 16 dostun görselleri (sonra webp'ye çevrilir, bkz. aşağı)
+PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/dostlar.js                          # dostların görselleri (sonra webp'ye çevrilir, bkz. aşağı)
 NODE_PATH=$(npm root -g) node tools/gorseller.js           # paylaşım görselleri (og-*.png) ve küçük ikonlar
 sh tools/basin-kiti.sh                                     # basın kiti zip
 NODE_PATH=$(npm root -g) node tools/ekran.js               # tüm sayfaların ekran görüntüsü + hata kontrolü (tmp/ekran/)

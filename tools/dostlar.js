@@ -1,4 +1,5 @@
-// Oyundaki 16 dostu şeffaf PNG olarak çizer (oyunun kendi çizim kodu kullanılır, kopya çizim yok).
+// Oyundaki tüm dostları şeffaf PNG olarak çizer (oyunun kendi çizim kodu kullanılır, kopya çizim yok).
+// Siteye yeni dost eklerken: convert N.png -trim +repage -resize x240 -background none -gravity south -extent 240x250 -quality 90 N.webp (eski webp'ler aynı kalır, png'ler silinir)
 // Kullanım: PATI=../pati-yolu NODE_PATH=$(npm root -g) node tools/dostlar.js
 const { chromium } = require("playwright"); const path = require("path"), fs = require("fs");
 const PATI = path.resolve(process.env.PATI || path.join(__dirname, "..", "..", "pati-yolu"));
