@@ -81,6 +81,8 @@
   #mNav .btn.nav{flex:1;max-width:120px}
   @media (max-height:620px) and (orientation:portrait){#menu h1{font-size:30px}#menuPet{width:46vw}#bPlay{font-size:24px;padding:8px 24px}}
   .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+  @media (max-height:640px){#trialCv{width:150px!important;height:68px!important}}
+  .xferRow{justify-content:center;gap:8px;flex-wrap:wrap;margin:0}.xferCode{font:800 20px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;text-align:center;width:min(100%,15.5em);padding:10px 8px;border:3px solid #3d2c1e;border-radius:14px;background:#fff;color:#3d2c1e;text-transform:uppercase}
   .panel{background:#fffaf0;border-radius:28px;padding:22px;box-shadow:0 8px 0 #e3d3b6;max-width:520px;width:100%;max-height:80vh;overflow:auto}
   .overlay{background:rgba(60,40,20,.35)}
   #levels{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}
@@ -293,6 +295,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <div class="tog" id="statRow" style="display:none"><span data-i18n="stats"></span> <button class="btn" data-set="stats"></button></div>
     <div class="tog" id="notifyRow" style="display:none"><span data-i18n="notify"></span> <button class="btn" id="bNotify"></button></div>
     <p style="margin:10px 0"><button class="btn" id="bHow" data-i18n="howTo"></button></p>
+    <p style="margin:10px 0"><button class="btn" id="bXfer" data-i18n="xferBtn"></button></p>
     <p style="margin:10px 0"><button class="btn" id="bPrivacy" data-i18n="privacy"></button></p>
     <p style="margin:10px 0" class="row"><button class="btn" id="bRestore" data-i18n="restore"></button><button class="btn" id="bReAge" data-i18n="reAge"></button></p>
     <p style="margin:10px 0"><button class="btn" id="bContact" data-i18n="contact"></button></p>
@@ -300,6 +303,32 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <p style="margin:14px 0" data-i18n="savedHere"></p>
     <p id="aboutLine" style="margin:-6px 0 8px;font-size:13px;opacity:.6"></p>
     <button class="btn" data-close data-i18n="close"></button>
+  </div>
+</div>
+
+<div class="screen overlay" id="xferScr">
+  <div class="panel">
+    <h2 data-i18n="xferBtn"></h2>
+    <p data-i18n="xferText"></p>
+    <p style="margin:12px 0 4px;font-weight:800" id="xferYoursL" data-i18n="xferYours"></p>
+    <p class="row xferRow"><input id="xferMine" class="xferCode" readonly aria-labelledby="xferYoursL"><button class="btn" id="bXferCopy" data-i18n="xferCopy"></button></p>
+    <p style="margin:14px 0 4px;font-weight:800" id="xferEnterL" data-i18n="xferEnter"></p>
+    <p class="row xferRow"><input id="xferIn" class="xferCode" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-labelledby="xferEnterL" placeholder="XXXX-XXXX-XXXX-XX"><button class="btn" id="bXferGo" data-i18n="xferGo"></button></p>
+    <p style="font-size:13px;opacity:.7;margin:10px 0" data-i18n="xferNote"></p>
+    <button class="btn" data-close data-i18n="close"></button>
+  </div>
+</div>
+
+<div class="screen overlay" id="trialScr">
+  <div class="panel">
+    <canvas id="trialCv" width="440" height="200" aria-hidden="true" style="width:220px;height:100px;display:block;margin:0 auto"></canvas>
+    <h2 data-i18n="trialTitle"></h2>
+    <p id="trialText"></p>
+    <p style="margin:10px 0 4px;font-weight:800" id="trialCodeL"></p>
+    <p class="row xferRow"><input id="trialCode" class="xferCode" readonly aria-labelledby="trialCodeL"><button class="btn" id="bTrialCopy" data-i18n="xferCopy"></button></p>
+    <p id="trialMore" style="font-size:14px;opacity:.8;margin:8px 0"></p>
+    <p style="margin:0 0 10px"><button class="btn go" id="bTrialPlay" data-i18n="trialBtn"></button></p>
+    <button class="btn" id="bTrialOk" data-i18n="ok"></button>
   </div>
 </div>
 
@@ -533,7 +562,8 @@ const STR = {
     b_lv10: "10 bölüm", b_lv50: "50 bölüm", b_lv100: "100 bölüm", b_lv200: "200 bölüm", b_st50: "50 yıldız", b_st150: "150 yıldız", b_st300: "300 yıldız", b_day3: "3 günlük seri", b_day7: "7 günlük seri", b_day30: "30 günlük seri",
     b_pets: "Bütün dostlar", b_village: "Süslü köy", b_feed: "25 besleme", b_stick: "Dolu albüm", b_hats: "5 şapka", b_treats: "500 ödül", b_event: "10 gece bölümü",
     valName: "Kalpli Yollar", valShort: "Kalp", valText: "10-16 Şubat: her gün yeni bir kalpli bulmaca açılır ve hafta sonuna kadar bekler. 7 kalbi topla, Kalp çelenk köyüne gelsin!", valIntro: "Kalpli Yollar, gün {n}. Acele yok, bulmacalar 16 Şubat'a kadar açık.", valStep: "Kalp {n}/{all} tamam! +{c} ödül.", valGarland: "Kalp çelenk köyüne geldi!", valAgain: "Bu kalbi zaten almıştın. Yine de çok güzel yol!", valLocked: "Bu bulmaca {d} açılır.", valDate: "{d} Şub", valGoal: "7 kalp = Kalp çelenk", valGot: "Kalp çelenk köyünde!", cardVal: "Gün {n} / 7",
-    trialTitle: "Yolculuk uygulamada sürüyor!", trialText: "İlk {n} bölümü bitirdin, harikasın! Devamı (yeni bölgeler, yeni dostlar ve hikayenin sonu) ücretsiz Pati Yolu uygulamasında. Günün bulmacası burada her gün seni bekliyor.", trialSoon: "Uygulama yakında Google Play'de çıkıyor. Çıkınca bu düğme seni oraya götürecek.", trialSoonBtn: "Yakında Google Play'de", trialIos: "iPhone ve iPad sürümü daha sonra gelecek. O zamana kadar günün bulmacası burada her gün açık.", trialBtn: "Google Play'de devam et",
+    trialTitle: "Yolculuk uygulamada sürüyor!", trialText: "İlk {n} bölümü bitirdin, harikasın! Devamı (yeni bölgeler, yeni dostlar ve hikayenin sonu) ücretsiz Pati Yolu uygulamasında.", trialCode: "Uygulamada Ayarlar > Devam kodu'na bunu yaz, kaldığın yerden devam et:", trialDaily: "Günün bulmacası burada her gün açık.",
+    xferBtn: "Devam kodu", xferText: "Bu kod ilerlemeni taşır: tarayıcıdan uygulamaya ya da yeni bir telefona. Kodu yazınca ilerlemen birleşir, hiçbir şey silinmez.", xferYours: "Senin kodun", xferCopy: "Kopyala", xferCopied: "Kod kopyalandı!", xferEnter: "Başka yerden gelen kodu yaz", xferGo: "Devam et", xferBad: "Bu kod tutmadı. Harfleri bir daha kontrol et.", xferSame: "Bu ilerleme zaten sende.", xferDone: "Hoş geldin! {n}. bölümden devam ediyorsun.", xferNote: "Bölümler, yıldızlar ve ödüller taşınır. Köy süsleri, şapkalar ve çıkartmalar taşınmaz; süsleri yıldızlarınla yeniden alabilirsin.", trialSoon: "Uygulama yakında Google Play'de çıkıyor. Çıkınca bu düğme seni oraya götürecek.", trialSoonBtn: "Yakında Google Play'de", trialIos: "iPhone ve iPad sürümü daha sonra gelecek. O zamana kadar günün bulmacası burada her gün açık.", trialBtn: "Google Play'de devam et",
     lockedLevel: "Bu bölüm henüz kilitli. Önceki bölümleri bitir!", eventName: "Ateş Böceği Gecesi", eventIntro: "Ateş Böceği Gecesi: {n}/{all}. Acele yok, ilerlemen saklanır.", eventStep: "Gece bölümü {n}/{all} tamam!", eventFinish: "Etkinlik bitti, harika! Sonraki hafta sonu yenisi var.",
     privacyTitle: "Gizlilik", privacyText: "Bu oyun kişisel bilgi toplamaz. Doğum yılın ve ilerlemen sadece bu cihazda saklanır. 13 yaş ve üstünde telefon uygulaması, hangi bölümün bitirildiğini kimliksiz sayar (ayarlardan kapatılır; 13 yaş altında hiç gönderilmez). Soruların için: omsulabs@gmail.com", buy: "Satın al",
     share: "Paylaş", shareText: "{title} · Günün bulmacası {date} ({kind})\n{stars} · {moves} hamle\nSeri: {s} gün", shareTextZen: "{title} · Günün bulmacası {date} ({kind})\n{stars} · Zen\nSeri: {s} gün", shareCopied: "Sonuç kopyalandı. İstediğin yere yapıştırabilirsin.", shareFail: "Paylaşılamadı.",
@@ -582,7 +612,8 @@ const STR = {
     b_lv10: "10 levels", b_lv50: "50 levels", b_lv100: "100 levels", b_lv200: "200 levels", b_st50: "50 stars", b_st150: "150 stars", b_st300: "300 stars", b_day3: "3-day streak", b_day7: "7-day streak", b_day30: "30-day streak",
     b_pets: "All friends", b_village: "Decorated village", b_feed: "25 treats fed", b_stick: "Full album", b_hats: "5 hats", b_treats: "500 treats", b_event: "10 night levels",
     valName: "Heart Lanes", valShort: "Hearts", valText: "February 10-16: a new heart puzzle opens every day and waits until the week ends. Collect all 7 hearts for a Heart Wreath in your village!", valIntro: "Heart Lanes, day {n}. No rush, the puzzles stay open until February 16.", valStep: "Heart {n}/{all} done! +{c} treats.", valGarland: "The Heart Wreath is in your village!", valAgain: "You already have this heart. Lovely path anyway!", valLocked: "This puzzle opens on {d}.", valDate: "Feb {d}", valGoal: "7 hearts = Heart Wreath", valGot: "The Heart Wreath is in your village!", cardVal: "Day {n} of 7",
-    trialTitle: "The journey continues in the app!", trialText: "You finished the first {n} levels, amazing! The rest (new places, new friends and the end of the story) is in the free Homeward Tails app. The daily puzzle is waiting for you here every day.", trialSoon: "The app is coming to Google Play soon. Once it's out, this button will take you there.", trialSoonBtn: "Coming soon to Google Play", trialIos: "An iPhone and iPad version will come later. Until then, the daily puzzle is open here every day.", trialBtn: "Continue on Google Play",
+    trialTitle: "The journey continues in the app!", trialText: "You finished the first {n} levels, amazing! The rest (new places, new friends and the end of the story) is in the free Homeward Tails app.", trialCode: "In the app, open Settings > Continue code and enter this to pick up where you left off:", trialDaily: "The daily puzzle is open here every day.",
+    xferBtn: "Continue code", xferText: "This code moves your progress: from the browser to the app, or to a new phone. Entering a code merges progress, nothing is deleted.", xferYours: "Your code", xferCopy: "Copy", xferCopied: "Code copied!", xferEnter: "Enter a code from somewhere else", xferGo: "Continue", xferBad: "That code didn't work. Check the letters once more.", xferSame: "You already have this progress.", xferDone: "Welcome back! You're continuing from level {n}.", xferNote: "Levels, stars and treats move over. Village decorations, hats and stickers don't; you can buy decorations again with your stars.", trialSoon: "The app is coming to Google Play soon. Once it's out, this button will take you there.", trialSoonBtn: "Coming soon to Google Play", trialIos: "An iPhone and iPad version will come later. Until then, the daily puzzle is open here every day.", trialBtn: "Continue on Google Play",
     lockedLevel: "This level is still locked. Finish the earlier ones!", eventName: "Firefly Night", eventIntro: "Firefly Night: {n}/{all}. No rush, your progress is saved.", eventStep: "Night level {n}/{all} done!", eventFinish: "Event complete, amazing! A new one comes next weekend.",
     privacyTitle: "Privacy", privacyText: "This game does not collect personal information. Your birth year and progress are stored only on this device. For players 13+, the phone app counts finished levels anonymously (turn it off in Settings; nothing is sent under 13). Questions: omsulabs@gmail.com", buy: "Buy",
     share: "Share", shareText: "{title} · Daily puzzle {date} ({kind})\n{stars} · {moves} moves\nStreak: {s} days", shareTextZen: "{title} · Daily puzzle {date} ({kind})\n{stars} · Zen\nStreak: {s} days", shareCopied: "Result copied. Paste it anywhere you like.", shareFail: "Couldn't share.",
@@ -2555,9 +2586,56 @@ const TRIAL = (() => { const w = window.WEB_TRIAL; if (isNativeApp() || !w || !(
 // sınır gelmeden önce zaten ilerisine gitmiş web oyuncusu oynamaya devam eder (bir kez bakılır, save.webFree)
 const trialLocked = (l, m) => !!TRIAL && (m || "normal") === "normal" && l > TRIAL.last && !save.webFree;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-function trialEnd() {
-  const ios = isIOS(), txt = t("trialText", { n: TRIAL.last }) + "\n\n" + (ios ? t("trialIos") : TRIAL.play ? "" : t("trialSoon"));
-  info(t("trialTitle"), txt.trim(), "menu", ios ? null : TRIAL.play ? { label: t("trialBtn"), fn: () => parentGate(() => { openExternal(TRIAL.play); show("menu"); }, "menu") } : null); }
+function trialEnd() { hideAll();
+  const ios = isIOS(), code = xferMake();
+  document.getElementById("trialText").textContent = t("trialText", { n: TRIAL.last });
+  document.getElementById("trialCodeL").textContent = t("trialCode"); document.getElementById("trialCode").value = code;
+  document.getElementById("trialMore").textContent = (ios ? t("trialIos") : TRIAL.play ? t("trialDaily") : t("trialSoon"));
+  const pb = document.getElementById("bTrialPlay"); pb.parentElement.style.display = !ios && TRIAL.play ? "" : "none";
+  pb.onclick = () => parentGate(() => { openExternal(TRIAL.play); show("menu"); }, "trialScr");
+  const c = document.getElementById("trialCv"), x = c.getContext("2d"); x.clearRect(0, 0, 440, 200);   // üç dost el sallar: yazıyı okuyamayan çocuk da "dostlar burada değil, başka yerde" anlar
+  drawCritter(x, 90, 190, 120, PETS[1], "happy", 1000, false, false); drawCritter(x, 350, 190, 120, PETS[2], "happy", 1000, false, false); drawCritter(x, 220, 192, 150, PETS[0], "happy", 1300, false, true);
+  show("trialScr"); }
+document.getElementById("bTrialOk").onclick = () => show("menu");
+document.getElementById("bTrialCopy").onclick = () => xferCopy("trialCode");
+
+// ---------- Devam kodu: ilerlemeyi sunucusuz taşır (web -> uygulama, eski telefon -> yeni telefon) ----------
+// 14 harflik kod: en iyi bölüm, kaç bölüm 3 ve 2 yıldızlı, ödül sayısı ve bir denetim. Kod yazılınca ilerleme birleşir (her alanda büyük olan kalır), hiçbir şey silinmez.
+// Yıldızlar bölüm bölüm değil sayı olarak taşınır: 3 yıldızlılar ilk bölümlere, sonra 2'ler, kalanlar 1 yıldız (toplam yıldız aynı kalır).
+const XA = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", XB = [2, 14, 14, 14, 16];   // sürüm, en iyi, 3'lü, 2'li, ödül; sonra 10 bit denetim
+const XM = (() => { const r = rng(5821); let m = ""; for (let i = 0; i < 60; i++) m += r() < 0.5 ? "0" : "1"; return m; })();   // kod hep "0000" gibi görünmesin diye sabit bir maske
+const xmask = b => [...b].map((ch, i) => ch === XM[i] ? "0" : "1").join("");
+const xferSum = bits => { let h = 2166136261; for (let i = 0; i < bits.length; i++) h = Math.imul(h ^ (bits.charCodeAt(i) + i), 16777619); return (h >>> 0) & 1023; };
+function xferMake() {
+  let k3 = 0, k2 = 0; for (const k in save.stars) { const l = +k, st = +save.stars[k] || 0; if (l >= 1 && l < save.best) { if (st >= 3) k3++; else if (st === 2) k2++; } }
+  const vals = [0, Math.min(save.best, 16383), Math.min(k3, 16383), Math.min(k2, 16383), Math.min(Math.max(0, Math.floor(save.treats) || 0), 65535)];
+  let bits = vals.map((v, i) => v.toString(2).padStart(XB[i], "0")).join(""); bits = xmask(bits) + xferSum(bits).toString(2).padStart(10, "0");
+  let out = ""; for (let i = 0; i < bits.length; i += 5) out += XA[parseInt(bits.slice(i, i + 5), 2)];
+  return out.replace(/(.{4})(?=.)/g, "$1-"); }
+function xferRead(code) {
+  const c = String(code || "").toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/[^0-9A-Z]/g, "");
+  if (c.length !== 14 || [...c].some(ch => !XA.includes(ch))) return null;
+  const bits = [...c].map(ch => XA.indexOf(ch).toString(2).padStart(5, "0")).join(""), body = xmask(bits.slice(0, 60));
+  if (parseInt(bits.slice(60), 2) !== xferSum(body)) return null;
+  let p = 0; const v = XB.map(n => { const x = parseInt(body.slice(p, p + n), 2); p += n; return x; });
+  if (v[0] !== 0 || v[1] < 1 || v[2] + v[3] > v[1] - 1) return null;
+  return { best: v[1], k3: v[2], k2: v[3], treats: v[4] }; }
+function xferApply(code) {
+  const d = xferRead(code); if (!d) return "bad";
+  const st = l => l <= d.k3 ? 3 : l <= d.k3 + d.k2 ? 2 : 1;
+  let gain = d.best > save.best || d.treats > (save.treats || 0);
+  for (let l = 1; l < d.best; l++) if ((+save.stars[l] || 0) < st(l)) { save.stars[l] = st(l); gain = true; }
+  if (!gain) return "same";
+  save.best = Math.max(save.best, d.best); save.treats = Math.max(save.treats || 0, d.treats); persist(); return "ok"; }
+async function xferCopy(id) { const el = document.getElementById(id);
+  try { await navigator.clipboard.writeText(el.value); toast(t("xferCopied")); } catch (e) { el.focus(); el.select(); } }
+document.getElementById("bXfer").onclick = () => { document.getElementById("xferMine").value = xferMake(); document.getElementById("xferIn").value = ""; show("xferScr"); };
+backOf.xferScr = "setScr";
+document.getElementById("bXferCopy").onclick = () => xferCopy("xferMine");
+document.getElementById("bXferGo").onclick = () => { const r = xferApply(document.getElementById("xferIn").value);
+  if (r === "bad") { sfx.thud(); toast(t("xferBad")); return; }
+  if (r === "same") { toast(t("xferSame")); return; }
+  sfx.win(); show("menu"); toast(t("xferDone", { n: save.best })); };
 // mağaza bağlanmadan (ilk sürüm) satın alma düğmeleri hiç görünmez: çalışmayan "Satın al" düğmesi kafa karıştırır ve mağaza incelemesinde sorun olur
 if (!Store.available) { document.getElementById("bNoAds").parentElement.style.display = "none"; document.getElementById("bRestore").style.display = "none"; }
 document.getElementById("bNoAds").onclick = () => save.noAds ? toast(t("supThanks")) : parentGate(() => {
@@ -3603,7 +3681,7 @@ document.addEventListener("pointerdown", e => { const b = e.target.closest && e.
     if (top === "menu") { const now = Date.now(); if (now - (window._backAt || 0) < 2200) { persist(); App.exitApp(); } else { window._backAt = now; toast(t("backExit")); } return; }   // yanlışlıkla çıkmasın: 2 sn içinde ikinci basış
     if (["splash", "ageScr", "loginScr"].includes(top)) return;                      // bu ekranlar kendi düğmesiyle geçilir
     if (top === "winScr" || top === "regionBanner") { show("menu"); return; }
-    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bInfoOk, #" + top + " #bResetNo, #" + top + " #bHowOk, #" + top + " #bPhotoClose");
+    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bInfoOk, #" + top + " #bTrialOk, #" + top + " #bResetNo, #" + top + " #bHowOk, #" + top + " #bPhotoClose");
     if (b) b.click(); else show("menu");
   });
   App.addListener("pause", () => { persist(); scheduleReminder(); });
@@ -3694,7 +3772,7 @@ runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); 
 Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü e070d62bcf, oyun ab4fda9) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 6442a5215e, oyun 56f8ec8) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
