@@ -41,13 +41,40 @@ const INIT = `(() => {
   window.AudioContext = Fake; window.webkitAudioContext = Fake;
 })();`;
 
+// Kamera (14 Ara, açılış araştırması: ilk karede dostun yüzü büyük olsun, üst menü görünmesin).
+// #app'e dönüşüm uygulanır; hedefler her karede yeniden hesaplanır, yani yürüyen dostu takip eder. Yazılar ve kapanış kartı #app dışında, etkilenmez.
+const CAM = `(() => {
+  let cur = null, mv = null;
+  const ID = () => ({ s: 1, f: [innerWidth / 2, innerHeight / 2], c: [innerWidth / 2, innerHeight / 2] });
+  const tgt = n => { const r = { left: cv.offsetLeft, top: cv.offsetTop }, Wd = innerWidth, H = innerHeight, c = layout.cell;
+    const petP = () => { let x = cellCenter(L.start, layout.petX)[0], y = cellCenter(L.start, -0.5)[1];
+      if (walker) { const P = walker.pts, i = Math.min(walker.i, P.length - 1), a = P[i], b = P[Math.min(i + 1, P.length - 1)], k = i >= P.length - 1 ? 0 : walker.f; x = a[0] + (b[0] - a[0]) * k; y = a[1] + (b[1] - a[1]) * k; }
+      return [r.left + x, r.top + y + c * 0.15]; };
+    if (n === 'pet') return { s: 2.5, f: petP(), c: [Wd / 2, H * 0.56] };
+    if (n === 'home') { const [ex, ey] = cellCenter(L.end, L.n + 0.12); return { s: 2.3, f: [r.left + ex - c * 0.3, r.top + ey], c: [Wd / 2, H * 0.56] }; }
+    // tahta: ölçek 1 (oyunun dokunuş hesabı yakınlaştırmayı bilmiyor; ölçek 1'de dokunuşlar doğru kareye gider), üst menü gizli
+    return ID(); };
+  const apply = v => { const a = document.getElementById('app'), Wd = innerWidth, H = innerHeight; let tx = v.c[0] - v.s * v.f[0], ty = v.c[1] - v.s * v.f[1];
+    tx = Math.min(0, Math.max(Wd - v.s * Wd, tx)); ty = Math.min(0, Math.max(H - v.s * H, ty));   // #app dışı (boş arka plan) asla görünmesin
+    a.style.transformOrigin = '0 0'; a.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + v.s + ')'; };
+  const lerp = (a, b, k) => ({ s: a.s + (b.s - a.s) * k, f: [a.f[0] + (b.f[0] - a.f[0]) * k, a.f[1] + (b.f[1] - a.f[1]) * k], c: [a.c[0] + (b.c[0] - a.c[0]) * k, a.c[1] + (b.c[1] - a.c[1]) * k] });
+  const loop = () => { if (!mv) return; const k0 = Math.min(1, (performance.now() - mv.t0) / mv.d), k = k0 < 0.5 ? 2 * k0 * k0 : 1 - Math.pow(-2 * k0 + 2, 2) / 2;
+    cur = lerp(mv.from, tgt(mv.n), k); apply(cur); requestAnimationFrame(loop); };
+  // tahtadaki bir hücrenin ekrandaki yeri (kamera yakınlaştırmışsa da doğru: dokunuşlar yanlış kareye gitmesin)
+  window.__cellXY = (r, c) => { const R = cv.getBoundingClientRect(), k = R.width / cv.clientWidth, [x, y] = cellCenter(r, c); return [R.left + x * k, R.top + y * k]; };
+  window.__cam = (n, ms) => { ['bar', 'helpers'].forEach(i => document.getElementById(i).style.visibility = n ? 'hidden' : '');
+    if (!n) { mv = null; cur = null; document.getElementById('app').style.transform = ''; return; }
+    const run = !mv; mv = { n, from: cur || ID(), t0: performance.now(), d: Math.max(1, ms || 0) }; if (!ms) { cur = tgt(n); apply(cur); } if (run) requestAnimationFrame(loop); };
+})();`;
+const cam = (p, n, ms = 0) => p.evaluate(([n, ms]) => window.__cam(n, ms), [n, ms]);
+
 async function tap(p, x, y, wait = 380) { await p.evaluate(([x, y]) => window.__tap(x, y), [x, y]); await p.mouse.click(x, y); await p.step(wait); }
 // bölümdeki yanlış karoları gerçek dokunuşlarla çevirir
 async function tapsToSolve(p) {
   return p.evaluate(() => { const r = cv.getBoundingClientRect(), out = [];
     for (const [rr, cc] of L.path) { const t = L.grid[rr][cc]; if (FIXED[t.type]) continue; let k = 0;
       const save0 = t.k; while (maskOf(t) !== t.sol && k < 4) { t.k++; k++; } t.k = save0; L._tr = null;
-      const [x, y] = cellCenter(rr, cc); for (let i = 0; i < (k % 4); i++) out.push([r.left + x, r.top + y]); }
+      const [x, y] = window.__cellXY(rr, cc); for (let i = 0; i < (k % 4); i++) out.push([x, y]); }
     return out; });
 }
 // İkiz karolar birbirini döndürdüğü için tek tur yetmeyebilir (13 Ara: lunapark videosu 2 karo eksik bitti); bölüm bitene kadar tekrar.
@@ -138,6 +165,15 @@ async function payoff(p, l, pi, cap, ms = 1800) {
   for (let t = 0; t < ms; t += 100) { await p.evaluate(() => clearTimeout(winT)); await p.step(100); }   // kutlama penceresi açılmasın, konfeti görünsün
 }
 
+// Yakın plan varış (14 Ara): payoff gibi, ama kamera yürüyen dostun yüzünde; varınca evle birlikte görünür, sonra tahtaya açılır.
+async function arriveClose(p, l, pi, cap, ms = 1700) {
+  await goPet(p, l, pi);
+  for (let k = 0; k < 4 && await p.evaluate(() => state === "play"); k++) for (const [x, y] of await tapsToSolve(p)) { if (await p.evaluate(() => state !== "play")) break; await p.mouse.click(x, y); await p.clock.runFor(300); }
+  for (let i = 0; i < 300; i++) { const left = await p.evaluate(() => walker ? walker.pts.length - 1 - walker.i : 99); if (left <= 3) break; await p.clock.runFor(50); }
+  await cam(p, "pet"); await p.evaluate(c => __cap(c, 11, true), cap);
+  await stepNoWin(p, 700); await cam(p, "home", 500); await stepNoWin(p, ms - 700);
+}
+
 // Her video: lang, kayıt (save), adımlar. Süreler milisaniye.
 const VIDEOS = {
   // 1) "Çözebilir misin?" — bulmaca önce dağınık görünür, sonra çözülür, dost eve koşar
@@ -170,7 +206,8 @@ const VIDEOS = {
     await p.evaluate(() => document.getElementById("__endCard").remove()); await payoff(p, 91, null, "Next video: the coziest sound in the game 🔊", 2300); } },
   // 4) Sesi aç: açılışta karlı bölümün varış anı + kutlama sesi, sonra iki bölüm sakin çözülür (rahatlatıcı, ASMR havası)
   "4-sesi-ac": { best: 100, run: async p => {
-    await payoff(p, 91, null, "🔊 Sound on. Wait for this sound...", 1900);
+    await arriveClose(p, 91, null, "🔊 Sound on for this", 1900);
+    await cam(p, "board");
     for (const [l, cap] of [[6, "Sound on. Relax."], [91, "Meadow or snow?"]]) {
       await go(p, l); await p.evaluate(c => __cap(c, 13, true), cap); await solveCalm(p, 150); await stepNoWin(p, l === 91 ? 2800 : 1000); }
     await afterCredit(p, [
@@ -193,7 +230,10 @@ const VIDEOS = {
     await go(p, 22);
     const last = await nearlySolved(p);
     // karoların dönme animasyonu kayıttan önce bitsin
-    await p.clock.runFor(900); await p.evaluate(() => __cap("One tap wins. Which tile? 🤔", 13, true)); await p.step(1900);
+    await p.clock.runFor(900);
+    // açılış: dostun heyecanlı yüzü yakın planda (yol neredeyse tamam), sonra tahtaya açılır
+    await cam(p, "pet"); await p.evaluate(() => __cap("ONE tile away... 😬", 11, true)); await p.step(1200);
+    await cam(p, "board", 650); await p.evaluate(() => __cap("One tap wins. Which tile? 🤔", 13, true)); await p.step(1700);
     await p.evaluate(() => __cap("3")); await p.step(650); await p.evaluate(() => __cap("2")); await p.step(650); await p.evaluate(() => __cap("1")); await p.step(650);
     await p.evaluate(() => __cap(null)); await tap(p, last[0], last[1], 300); await stepNoWin(p, 3400);
     await afterCredit(p, [
@@ -266,7 +306,10 @@ const VIDEOS = {
     await p.evaluate(() => __end("Homeward Tails", "a cozy story puzzle", "Coming soon to Google Play")); await p.step(2600); } },
   // ---------- Hafta 4: "Karlı Yollar" dizisi. Trend: "sen" diye anlatılan, bölüm bölüm, merakla biten hikaye; sonuç başta gösterilir ----------
   "h4-1-karli-yollar-gun-1": { best: 120, run: async p => {
-    await goPet(p, 101, 7); await p.evaluate(() => __cap("Day 1: how you got Snowball home ❄️", 13, true)); await solve(p, 170); await stepNoWin(p, 1900);
+    // açılış: Kartopu yakın planda uyukluyor (evini bulamamış), ilk dokunuşta uyanır, kamera tahtaya açılır
+    await goPet(p, 101, 7); await p.evaluate(() => { lastMoveAt = performance.now() - 20000; }); await cam(p, "pet");
+    await p.evaluate(() => __cap("Day 1: Snowball is lost ❄️", 11, true)); await p.step(1100);
+    await cam(p, "board", 700); await p.evaluate(() => __cap("Day 1: how you got Snowball home ❄️", 13, true)); await solve(p, 170); await stepNoWin(p, 1900);
     await story(p, [
       { bg: "snow", prop: "tiles", actors: [[7, 0.5, "surprised"]], en: "But this morning... you woke up and every path was buried in snow.", tr: "Ama bu sabah... uyandın ve bütün yollar karın altındaydı." },
       { bg: "snow", actors: [[7, 0.5, "sleepy"]], en: "Snowball: \"I can't find my house anywhere...\"", tr: "Kartopu: \"Evimi hiçbir yerde bulamıyorum...\"" } ], [3100, 2700]);
@@ -299,7 +342,7 @@ const VIDEOS = {
     const dir = path.join(OUT, name); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, locale: "en-US", hasTouch: false });
     const p = await ctx.newPage(); p.on("pageerror", e => console.log("HATA: " + e.message));
-    await p.addInitScript(s => localStorage.setItem("patiyolu_v1", s), SAVE("en", V.best, V.extra)); await p.addInitScript(INIT);
+    await p.addInitScript(s => localStorage.setItem("patiyolu_v1", s), SAVE("en", V.best, V.extra)); await p.addInitScript(INIT); await p.addInitScript(CAM);
     // saat DURDURULMUŞ başlar: yalnız runFor ile ilerler. (Durdurulmazsa ekran görüntüsü alınırken gerçek zaman da akar,
     // animasyonlar videoda ~3 kat hızlı görünür.)
     const T0 = Date.now(); await p.clock.install({ time: T0 }); await p.clock.pauseAt(T0 + 1000); await p.goto(FILE); await p.clock.runFor(3600); await p.waitForTimeout(200);
