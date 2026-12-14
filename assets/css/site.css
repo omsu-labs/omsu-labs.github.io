@@ -122,9 +122,11 @@ section { padding: 72px 0; position: relative; }
 .clip p { color: var(--ink2); font-size: .98rem; }
 
 /* dostlar */
-.friends { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; list-style: none; padding: 0; margin: 30px 0 0; }
-@media (max-width: 900px) { .friends { grid-template-columns: repeat(4, 1fr); } }
-.friends li { text-align: center; }
+.friends { --n: 9; --g: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); list-style: none; padding: 0; margin: 30px 0 0; }
+@media (max-width: 900px) { .friends { --n: 6; } }
+@media (max-width: 600px) { .friends { --n: 4; } }
+/* 17 dost: satıra 9/6/4 sığar, artan dostlar ortalanır (son satır sola yapışmasın) */
+.friends li { flex: 0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); text-align: center; }
 .friends button { all: unset; box-sizing: border-box; cursor: pointer; display: block; width: 100%; border-radius: 18px; padding: 8px 4px 6px; transition: transform .15s, background .15s; }
 .friends button:hover, .friends button:focus-visible, .friends button[aria-pressed="true"] { background: rgba(255,255,255,.8); transform: translateY(-4px); }
 .friends img { width: 100%; max-width: 110px; margin: 0 auto; }
@@ -201,7 +203,7 @@ footer .small { margin-top: 30px; opacity: .75; font-size: .85rem; }
   .feature .phone { width: min(250px, 100%); }
   .dashed img { width: 80px; }
   .two { gap: 18px; }
-  .friends { gap: 6px; }
+  .friends { --g: 6px; }
   .friends b { font-size: .92rem; }
   .clips { gap: 34px; }
   footer ul a, footer p a { display: inline-block; padding: 5px 0; }
@@ -216,7 +218,7 @@ footer .small { margin-top: 30px; opacity: .75; font-size: .85rem; }
   .btn.go { font-size: 1.06rem; }
   .btns { gap: 12px; }
 }
-@media (max-width: 340px) { .friends { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 340px) { .friends { --n: 3; } }
 @media (max-width: 370px) { .facts { grid-template-columns: 1fr; gap: 0; } .facts dd { margin-bottom: 10px; } }
 /* tablette tek sütunda: tavşan ve köpek telefonun yanında dursun, kenara kaçmasın */
 @media (max-width: 860px) { .heroArt { max-width: 400px; margin: 0 auto; } }

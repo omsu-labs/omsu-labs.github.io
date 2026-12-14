@@ -126,5 +126,13 @@
   "en": "Hazel",
   "storyTr": "Kışa hazırlık için her yere palamut saklar.",
   "storyEn": "Hides acorns everywhere to get ready for winter."
+ },
+ {
+  "i": 16,
+  "kind": "horse",
+  "tr": "Rüzgâr",
+  "en": "Breezy",
+  "storyTr": "Rüzgârla yarışmayı sever. Dörtnala koşarken yelesi uçuşur.",
+  "storyEn": "Loves racing the wind. Its mane flies when it gallops."
  }
 ]
