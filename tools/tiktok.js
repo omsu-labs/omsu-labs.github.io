@@ -211,7 +211,7 @@ const VIDEOS = {
     await arriveClose(p, 91, null, "🔊 Sound on for this", 1900);
     await cam(p, "board");
     for (const [l, cap] of [[6, "Sound on. Relax."], [91, "Meadow or snow?"]]) {
-      await go(p, l); await p.evaluate(c => __cap(c, 13, true), cap); await solveCalm(p, 150); await stepNoWin(p, l === 91 ? 2800 : 1000); }
+      await go(p, l); await p.evaluate(c => __cap(c, 13, true), cap); await solveCalm(p, 150); await stepArrive(p, l === 91 ? 1500 : 700); }   // dost eve varmadan kesilmesin
     await afterCredit(p, [
       { bg: "meadow", actors: [[5, 0.5, "happy", 1]], en: "Later... Honey heard the win sound 🔊", tr: "Sonra... Ballı kazanma sesini duydu 🔊" },
       { bg: "meadow", prop: "tiles", actors: [[5, 0.5, "surprised"]], en: "Now she wants to hear it again. And again. And again. 🔁", tr: "Şimdi yine duymak istiyor. Bir daha. Bir daha. 🔁" } ], [2100, 2700]);
