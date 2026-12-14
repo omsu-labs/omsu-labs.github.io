@@ -8,7 +8,7 @@ const OUT = path.join(__dirname, "..", "homewardtails", "play"); fs.mkdirSync(OU
 let html = fs.readFileSync(path.join(PATI, "index.html"), "utf8");
 const ver = crypto.createHash("sha1").update(html).digest("hex").slice(0, 10);
 let commit = ""; try { commit = execFileSync("git", ["-C", PATI, "rev-parse", "--short", "HEAD"]).toString().trim(); } catch (e) {}
-const HEAD = `<link rel="manifest" href="manifest.webmanifest">
+let HEAD = `<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <meta name="description" content="Homeward Tails (Pati Yolu): turn the path tiles and bring cute friends home. A cozy puzzle by Omsu Labs.">
 <meta property="og:type" content="website">
@@ -25,6 +25,13 @@ const BODY = `<script>/* internetsiz oynama ve kaydın korunması (site sürüm�
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 `;
+// Tadımlık sınır: web'de ilk WEB_LAST bölüm (build.js) oynanır, sonrası için oyun Google Play'e yönlendirir (telefon uygulaması etkilenmez).
+// Play bağlantısı build.js'teki PLAY_URL'den okunur; boşken bitiş ekranı "yakında Google Play'de" der. PLAY_URL değişince bu araç da yeniden çalıştırılır.
+const BUILD = fs.readFileSync(path.join(__dirname, "build.js"), "utf8");
+const WEB_LAST = +(BUILD.match(/^const WEB_LAST = (\d+);/m) || [])[1];
+const PLAY_URL = (BUILD.match(/^const PLAY_URL = "([^"]*)";/m) || [])[1] || "";
+if (!(WEB_LAST >= 1)) throw new Error("build.js içinde WEB_LAST bulunamadı");
+HEAD += `<script>window.WEB_TRIAL = ${JSON.stringify({ last: WEB_LAST, play: PLAY_URL })};</script>\n`;
 if (!html.includes("</head>") || !html.includes("</body>")) throw new Error("index.html beklenen yapıda değil");
 html = html.replace("</head>", HEAD + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, BODY + "</body>");
 fs.writeFileSync(path.join(OUT, "index.html"), html);

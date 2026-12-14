@@ -20,10 +20,13 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 - Google Play rozeti mağaza sayfası açılınca eklenecek (resmi rozet sadece gerçek bağlantıyla ve değiştirilmeden kullanılabiliyor). O zamana kadar "Yakında Google Play'de" yazısı var.
 - Gizlilik sayfalarının metnine dokunulmaz; `build.js` sadece sitenin üst çubuğunu ve alt bilgisini çevresine sarar (`<!--politika-->` işaretleri arası). Politika değişince yeni HTML'yi (düz hali de olur) iki dosyaya koy, `node tools/build.js` çalıştır.
 
+## Web oyununda bölüm sınırı
+Web oyunu (`/homewardtails/play/`) ilk `WEB_LAST` ana bölümü açar (`tools/build.js` başında, şimdi 30). Sonrasında oyun "Yolculuk uygulamada sürüyor" ekranı gösterir; `PLAY_URL` doluysa ebeveyn kapısının arkasında Google Play düğmesi çıkar, boşsa "yakında" der. Günün bulmacası, hafta sonu etkinliği, Kalpli Yollar, köy ve albüm açık kalır. Sınır gelmeden önce ilerisine geçmiş web oyuncuları kesilmez. Telefon uygulaması hiç etkilenmez (değer yalnız `oyunu-guncelle.js` ile site kopyasına konur). Sayıyı değiştirince `build.js` ve `oyunu-guncelle.js` ikisini de çalıştır.
+
 ## Play çıkış günü
 1. `tools/build.js` başındaki `PLAY_URL` satırına mağaza bağlantısını yaz: `https://play.google.com/store/apps/details?id=com.omsulabs.homewardtails`
 2. İstersen resmi rozet: Google'ın rozet sayfasından (play.google.com/intl/tr/badges) Türkçe ve İngilizce rozeti indir, **değiştirmeden** `assets/img/google-play-tr.png` ve `google-play-en.png` olarak koy. Rozet yoksa sitenin kendi "Google Play'den indir" düğmesi çıkar.
-3. `node tools/build.js` → "Yakında" yazan her yer (iki sayfanın düğmeleri, SSS, Android kurulum adımları, basın kiti, açıklamalar, oyun etiketi) Google Play'e döner.
+3. `node tools/build.js` ve `PATI=../pati-yolu node tools/oyunu-guncelle.js` → "Yakında" yazan her yer (iki sayfanın düğmeleri, SSS, Android kurulum adımları, basın kiti, açıklamalar, oyun etiketi) Google Play'e döner; web oyununun bitiş ekranındaki düğme de Play'e gider.
 4. `node tools/ekran.js` ile bak, PR aç.
 
 ## Google Search Console
