@@ -37,6 +37,20 @@
   @media (max-height:500px){#supBigCv{width:70px;height:60px;margin-bottom:-2px}#supList{margin:2px auto 4px}#supList li{padding:1px 0;font-size:15px}#supList b{font-size:18px}#supNote{font-size:13px;margin:2px 0 6px}}
   #supCard{background:#fff6d8;box-shadow:0 3px 0 #e8cf86;gap:10px;padding:8px 12px}#supCv{width:56px;height:56px;flex:none}#supInfo{flex:1;text-align:left;line-height:1.2}#supInfo small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
   .tog button{min-width:76px}
+  /* Dükkân (16 Ara): gerçek para ve oyun parası ayrı başlıklarda; fiyat yazıyla ve simgeyle, renge bağlı değil */
+  #shopScr .panel{max-width:460px}#shopTreats{display:inline-flex;align-items:center;gap:4px;margin:0 0 4px}
+  .shopH{display:flex;align-items:center;gap:8px;font-size:16px;margin:14px 2px 4px;text-align:left}.shopH .ic{flex:none}
+  .packRow{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px 10px;margin:10px 0;box-shadow:0 3px 0 #e3d3b6;text-align:left;position:relative}
+  .packRow canvas{width:56px;height:52px;flex:none}.packRow .pTx{flex:1;min-width:0;line-height:1.2}.packRow .pTx b{display:block;font-size:17px}.packRow .pTx small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:2px}
+  .packRow .btn{flex:none;min-width:74px;font-size:16px;padding:8px 10px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px}
+  .packRow.gold{background:#fff3c4;box-shadow:0 3px 0 #e0c060}.packRow.lock{opacity:.55}
+  .packRow .tag{position:absolute;top:-9px;left:12px;background:#4f86c6;color:#fff;border-radius:8px;font-size:11px;font-weight:800;padding:1px 7px}
+  #shopNote{font-size:13px;opacity:.8;margin:10px 0 4px}
+  #packCv{width:150px;height:125px;display:block;margin:0 auto -4px}#packList{list-style:none;padding:0;margin:6px auto 8px;max-width:340px;text-align:left}#packList li{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;padding:4px 0}#packList b{font-size:22px;width:30px;text-align:center;flex:none}
+  #packNote{font-size:14px;opacity:.85;margin:4px 0 10px}#packBtns,#hoBtns,#naBtns{justify-content:center;gap:10px;margin:0;flex-wrap:nowrap}#packBtns .btn,#hoBtns .btn,#naBtns .btn{padding-left:18px;padding-right:18px;white-space:nowrap}#packHi{font-weight:800;color:#e0762a;margin:0 0 2px;font-size:16px}
+  #hoCv,#naCv{width:120px;height:100px;display:block;margin:0 auto}
+  @media (max-height:500px){#packCv{width:70px;height:60px}#packList li{padding:1px 0;font-size:15px}#packNote{font-size:13px;margin:2px 0 6px}#hoCv,#naCv{width:70px;height:58px}}
+  @media (max-width:360px){#packBtns .btn,#hoBtns .btn,#naBtns .btn{padding-left:10px;padding-right:10px;font-size:16px}.packRow .btn{min-width:74px;font-size:15px}}
   .tog input[type=range]{width:46%;accent-color:#ff8a3d;height:32px}
   .tog button.on{background:#6cc27a;color:#fff;box-shadow:0 4px 0 #4a9a57}
   .petRow{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px;margin:8px 0;text-align:left}
@@ -239,7 +253,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <button class="btn side" id="bSup" style="display:none"><canvas id="supSideCv" width="60" height="60" aria-hidden="true"></canvas><small data-i18n="supShort"></small><span class="badge" id="supOk" style="display:none">✓</span></button></div>
   <div id="mMid"><h1 data-i18n="title"></h1></div>
   <div id="mPlay"><button class="btn big" id="bPlay"><span id="playTxt"></span><span id="playTier"></span></button><div id="mProg"><div id="mProgTxt"></div><div class="bar"><i id="mProgBar"></i></div></div></div>
-  <nav id="mNav"><button class="btn nav" id="bLevels"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#bfe9cf"/><path d="M9 4v14M15 6v14"/><circle cx="18" cy="9" r="1.6" fill="#ff6b6b"/></svg><small data-i18n="map"></small></button><button class="btn nav" id="bVillage"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5" fill="#ff8fb1"/><path d="M6 10v9h12v-9" fill="#fff4e0"/><path d="M10.5 19v-4.5h3V19"/></svg><small data-i18n="village"></small><span class="badge" id="villageDot" style="display:none">★</span></button><button class="btn nav" id="bPets"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#ffd1dc"/><circle cx="10" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><circle cx="14" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><path d="M8 8l1-2M16 8l-1-2M10.5 14.5q1.5 1.2 3 0"/></svg><small data-i18n="album"></small></button></nav>
+  <nav id="mNav"><button class="btn nav" id="bLevels"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#bfe9cf"/><path d="M9 4v14M15 6v14"/><circle cx="18" cy="9" r="1.6" fill="#ff6b6b"/></svg><small data-i18n="map"></small></button><button class="btn nav" id="bVillage"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5" fill="#ff8fb1"/><path d="M6 10v9h12v-9" fill="#fff4e0"/><path d="M10.5 19v-4.5h3V19"/></svg><small data-i18n="village"></small><span class="badge" id="villageDot" style="display:none">★</span></button><button class="btn nav" id="bPets"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#ffd1dc"/><circle cx="10" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><circle cx="14" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><path d="M8 8l1-2M16 8l-1-2M10.5 14.5q1.5 1.2 3 0"/></svg><small data-i18n="album"></small></button><button class="btn nav" id="bShop"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11v9h14v-9" fill="#fff4e0"/><path d="M3.5 6.5L5 3h14l1.5 3.5v1.2a2.4 2.4 0 0 1-4.25 1.5 2.4 2.4 0 0 1-4.25 0 2.4 2.4 0 0 1-4.25 0A2.4 2.4 0 0 1 3.5 7.7z" fill="#8ec5ff"/><path d="M10 20v-5h4v5"/></svg><small data-i18n="shopShort"></small></button></nav>
 </div>
 
 <div class="screen overlay" id="mapScr">
@@ -407,6 +421,49 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
   </div>
 </div>
 
+<div class="screen overlay" id="shopScr">
+  <div class="panel">
+    <h2 data-i18n="shopTitle"></h2>
+    <span class="chip" id="shopTreats"></span>
+    <div id="shopPaid"><h3 class="shopH" id="shopMoneyH"></h3><div id="shopPacks"></div></div>
+    <h3 class="shopH" id="shopTreatH"></h3>
+    <div id="shopHelpers"></div>
+    <p id="shopNote"></p>
+    <button class="btn" data-close data-i18n="close"></button>
+  </div>
+</div>
+
+<div class="screen overlay" id="packScr">
+  <div class="panel">
+    <p id="packHi" style="display:none"></p>
+    <canvas id="packCv" width="240" height="200" aria-hidden="true"></canvas>
+    <h2 data-i18n="starterTitle"></h2>
+    <ul id="packList"><li><b>💡</b><span data-i18n="starterI1"></span></li><li><b>🐾</b><span data-i18n="starterI2"></span></li><li><b>🎩</b><span data-i18n="starterI3"></span></li><li><b>🍪</b><span data-i18n="starterI4"></span></li></ul>
+    <p id="packNote"></p>
+    <p class="row" id="packBtns"><button class="btn" id="bPackNo"></button><button class="btn big" id="bPackBuy"></button></p>
+  </div>
+</div>
+
+<div class="screen overlay" id="hintOutScr">
+  <div class="panel">
+    <canvas id="hoCv" width="240" height="200" aria-hidden="true"></canvas>
+    <h2 data-i18n="hoTitle"></h2>
+    <p data-i18n="hoText" style="margin-bottom:4px"></p>
+    <p id="hoOffer" style="font-weight:800;font-size:20px;margin:0 0 12px"></p>
+    <p class="row" id="hoBtns"><button class="btn" id="bHoNo" data-i18n="supLater"></button><button class="btn big" id="bHoBuy"></button></p>
+    <p style="margin:12px 0 0"><button class="btn" id="bHoShop" data-i18n="hoShop"></button></p>
+  </div>
+</div>
+
+<div class="screen overlay" id="notifAskScr">
+  <div class="panel">
+    <canvas id="naCv" width="240" height="200" aria-hidden="true"></canvas>
+    <h2 data-i18n="naTitle"></h2>
+    <p data-i18n="naText"></p>
+    <p class="row" id="naBtns"><button class="btn" id="bNaNo" data-i18n="naNo"></button><button class="btn big" id="bNaYes" data-i18n="naYes"></button></p>
+  </div>
+</div>
+
 <div class="screen overlay" id="infoScr">
   <div class="panel">
     <h2 id="infoTitle"></h2>
@@ -492,7 +549,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 "use strict";
 // ---------- Kayıt ----------
 const SAVE_KEY = "patiyolu_v1";
-const SAVE_VERSION = 9;
+const SAVE_VERSION = 10;
 let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, sound: true, music: true, vibrate: true, treats: 0, hint: { day: "", used: 0 }, birthYear: null };
 // kayıt + yedek kayıt: ana kayıt bozulursa yedekten açılır
 (function load() {
@@ -512,6 +569,7 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   if (save.v < 7) save.v = 7;   // v7: görülen tanıtımlar (aşağıda güvenle tamamlanır)   // v6: izlenen hikaye sahneleri (aşağıda güvenle tamamlanır)
   if (save.v < 8) save.v = 8;   // v8: köy düzeni (save.village.pos); yoksa her şey eski yerinde durur
   if (save.v < 9) save.v = 9;   // v9: Kalpli Yollar (save.val); yoksa aşağıda boş olarak eklenir, ilerleme kaybolmaz
+  if (save.v < 10) save.v = 10;   // v10: dükkân (save.iap: satın alınan ipuçları, işlenen satın almalar); yoksa aşağıda boş olarak eklenir
   // her açılışta temel alanlar denetlenir (bozuk bir alan oyunu kilitlemesin)
   if (!save.stars || typeof save.stars !== "object" || Array.isArray(save.stars)) save.stars = {};
   save.best = Math.max(1, Math.floor(+save.best) || 1, ...Object.keys(save.stars).map(k => +k + 1).filter(n => n > 0 && n < 1e5));
@@ -546,6 +604,10 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   // yardımcılar (Yol izi, Fener): sadece ödülle alınır
   save.helpers = obj(save.helpers, { trail: 0, lantern: 0, gift: {} }); if (!save.helpers.gift || typeof save.helpers.gift !== "object") save.helpers.gift = {};
   ["trail", "lantern"].forEach(k => { if (!(save.helpers[k] >= 0)) save.helpers[k] = 0; });
+  // v10: dükkân. hints: parayla alınan ipuçları (süresi dolmaz, günlük 3 bedavadan sonra harcanır); done: işlenmiş satın alma jetonları (iki kez verilmesin);
+  // starter: Başlangıç paketi alındı mı; starterSeen: tek seferlik teklif penceresi gösterildi mi
+  save.iap = obj(save.iap, { hints: 0, done: [], starter: false, starterSeen: false });
+  save.iap.hints = Math.max(0, Math.floor(+save.iap.hints) || 0); if (!Array.isArray(save.iap.done)) save.iap.done = [];
 })();
 function persist() { try { const d = JSON.stringify(save); localStorage.setItem(SAVE_KEY, d); localStorage.setItem(SAVE_KEY + "_yedek", d); } catch (e) {} }
 persist();
@@ -578,6 +640,13 @@ const STR = {
     toMenu: "Menü ›", needStars: "{n} yıldız daha gerekiyor. Bölüm oynayarak yıldız topla!", bought: "{item} köye eklendi!", buyAsk: "{item} alınsın mı?", buyYes: "Al", noTreats: "Hiç ödülün kalmadı. Bölüm oynayıp ödül topla!",
     fed: "{name} çok mutlu! ❤", lockedHouse: "Bu ev yeni bir dost bekliyor.", loginTitle: "Hoş geldin!", loginText: "Her gün bir hediye seni bekliyor. Bir gün gelmezsen de sorun yok, kaldığın yerden devam!",
     claim: "Hediyeni al", day: "Gün {n}", loginGot: "+{n} ödül!", loginSpecial: "Özel süs: {item}! Köyüne bak.", love: "Sevgi", special: "Hediye",
+    shopShort: "Dükkân", shopTitle: "Dükkân", shopMoney: "Gerçek parayla (Google Play)", shopTreatsH: "Ödülle (oyunda kazanılır)", shopNote: "Gerçek parayla alınanlar Google Play'de ödenir. Ödül ve yıldızlar yalnız oynayarak kazanılır, parayla satılmaz.", shopWeb: "İpucu paketleri Google Play'deki uygulamada alınabilir.",
+    hintsName: "{n} ipucu", hintsLine: "Doğru karoyu döndürür. Süresi dolmaz.", bestValue: "En avantajlı", gotHints: "+{n} ipucu geldi! Süresi dolmaz.", hintBankLine: "Dükkândan alınan ipuçların: {n}",
+    starterTitle: "Başlangıç paketi", starterLine: "20 ipucu, 5 Yol izi, şapka, 50 ödül", starterI1: "20 ipucu (süresi dolmaz)", starterI2: "5 Yol izi", starterI3: "Kaşif şapkası", starterI4: "50 ödül", starterHi: "Yolun açık olsun! 🐾", starterOnce: "Tek seferlik ödeme, abonelik değil. Yalnız bir kez alınabilir.", starterOwn: "Başlangıç paketin alındı, teşekkürler!", starterThanks: "Başlangıç paketi geldi! Kaşif şapkası dolapta.", supOpen: "Bak",
+    helperHave: "Sende: {n}", helperLock: "{n}. bölümde açılır", restoreOk: "Satın alımların geri yüklendi.",
+    hoTitle: "Bugünkü bedava ipuçların bitti", hoText: "Yarın 3 yeni ipucu gelecek. Hemen lazımsa:", hoShop: "Dükkâna bak",
+    naTitle: "Haber verelim mi?", naText: "Bir gün oynamazsan akşam tek bir hatırlatma gönderelim. Günün bulmacası ve hediyen seni bekler.", naYes: "Evet", naNo: "Şimdi değil", helperShort_trail: "Yolu 3 sn gösterir", helperShort_lantern: "Karanlığı 5 sn açar", hoOffer: "{n} ipucu: {p}",
+    hatFrom_starter: "Bu şapka Başlangıç paketiyle geliyor (Dükkân).",
     gateWait: "Biraz bekle: {n} saniye sonra tekrar deneyebilirsin.", restore: "Satın alımı geri yükle", reAge: "Yaşı yeniden sor", restoreText: "Mağaza sürümünde, daha önce aldığın paketler Google Play'den geri yüklenecek.",
     introDark: "Karanlık bölüm! Sadece yolunun yanındaki karolar görünür. Yolu uzattıkça ışık açılır.", introArrow: "Oklu karolar dönmez. Dostun onlardan sadece ok yönünde geçebilir!",
     special_gold: "Altın bölüm! Bütün ödüller altın.", special_petals: "Çiçek bölümü! Bitirince çiçek yağacak.", special_big: "Büyük bulmaca! Bölgenin en büyük tahtası, herkes evde bekliyor.", darkAgain: "Karanlık bölüm: yolu uzattıkça ışık açılır.",
@@ -628,6 +697,13 @@ const STR = {
     toMenu: "Menu ›", needStars: "You need {n} more stars. Play levels to earn stars!", bought: "{item} added to the village!", buyAsk: "Get {item}?", buyYes: "Get it", noTreats: "No treats left. Play levels to collect more!",
     fed: "{name} is so happy! ❤", lockedHouse: "This house is waiting for a new friend.", loginTitle: "Welcome!", loginText: "A gift waits for you every day. Missed a day? No problem, you pick up where you left off!",
     claim: "Get your gift", day: "Day {n}", loginGot: "+{n} treats!", loginSpecial: "Special decoration: {item}! Check your village.", love: "Love", special: "Gift",
+    shopShort: "Shop", shopTitle: "Shop", shopMoney: "With real money (Google Play)", shopTreatsH: "With treats (earned by playing)", shopNote: "Real-money items are paid through Google Play. Treats and stars are only earned by playing and are never sold for money.", shopWeb: "Hint packs are available in the Google Play app.",
+    hintsName: "{n} hints", hintsLine: "Turns the right tile. Never expire.", bestValue: "Best value", gotHints: "+{n} hints! They never expire.", hintBankLine: "Hints from the shop: {n}",
+    starterTitle: "Starter pack", starterLine: "20 hints, 5 Footprints, hat, 50 treats", starterI1: "20 hints (never expire)", starterI2: "5 Footprints", starterI3: "Explorer hat", starterI4: "50 treats", starterHi: "Happy trails! 🐾", starterOnce: "One-time payment, not a subscription. Can only be bought once.", starterOwn: "You have the Starter pack, thank you!", starterThanks: "Starter pack arrived! The Explorer hat is in your closet.", supOpen: "View",
+    helperHave: "You have: {n}", helperLock: "Unlocks at level {n}", restoreOk: "Your purchases were restored.",
+    hoTitle: "No free hints left today", hoText: "3 new hints arrive tomorrow. Need one now?", hoShop: "Visit the shop",
+    naTitle: "Shall we remind you?", naText: "If you skip a day, we'll send one reminder in the evening. Today's puzzle and your gift will be waiting.", naYes: "Yes", naNo: "Not now", helperShort_trail: "Shows the path for 3 s", helperShort_lantern: "Lights the dark for 5 s", hoOffer: "{n} hints: {p}",
+    hatFrom_starter: "This hat comes with the Starter pack (Shop).",
     gateWait: "Please wait: you can try again in {n} seconds.", restore: "Restore purchases", reAge: "Ask age again", restoreText: "In the store version, your earlier purchases will be restored from Google Play.",
     introDark: "A dark level! Only tiles next to your path can be seen. Extend the path to light the way.", introArrow: "Arrow tiles don't turn. Your friend can only cross them in the arrow's direction!",
     special_gold: "Golden level! Every treat is gold.", special_petals: "Flower level! Petals fall when you finish.", special_big: "Big puzzle! The largest board of the area, and everyone is waiting at home.", darkAgain: "Dark level: extend the path to light the way.",
@@ -1594,7 +1670,11 @@ function dayNum() { const d = new Date(); return Math.floor((d.getTime() - d.get
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
 const HINTS_PER_DAY = 3;
 // saat geri alınırsa yeni ipucu verilmez (sadece ileri giden gün yeniler)
-function hintsLeft() { const dn = dayNum(); if (!(save.hint.dn >= dn)) { save.hint = { day: today(), dn, used: 0 }; persist(); } return Math.max(0, HINTS_PER_DAY - save.hint.used); }
+function freeHintsLeft() { const dn = dayNum(); if (!(save.hint.dn >= dn)) { save.hint = { day: today(), dn, used: 0 }; persist(); } return Math.max(0, HINTS_PER_DAY - save.hint.used); }
+// dükkândan alınan ipuçları (süresi dolmaz). Önce günün bedava ipuçları harcanır, sonra bunlar.
+const hintBank = () => Math.max(0, Math.floor(+save.iap.hints) || 0);
+function hintsLeft() { return freeHintsLeft() + hintBank(); }
+function spendHint() { if (freeHintsLeft() > 0) save.hint.used++; else if (hintBank() > 0) save.iap.hints = hintBank() - 1; }
 function syncHint() { const n = hintsLeft(), b = document.getElementById("hintN"); b.textContent = n; b.style.background = n ? "#ff6b6b" : "#bbb"; }
 function wrongTile() { for (const [r, c] of L.path) { const t = L.grid[r][c]; if (!FIXED[t.type] && maskOf(t) !== t.sol) return [r, c]; } return null; }
 function turnTile(t, n) { if (L) L._tr = null; t.k += n; t.pop = 1; if (t.type === "twin") { const u = L.grid[t.pair[0]][t.pair[1]]; u.k += n; u.pop = 1; } }
@@ -1811,11 +1891,11 @@ function drawTrail(time) {
 document.getElementById("bHint").onclick = () => {
   if (state !== "play") return;
   const free = takeFree("hint");   // tanıtımdaki ilk ipucu günlük hakkı harcamaz
-  if (hintsLeft() <= 0 && !free) { toast(t("hintsOut")); return; }
+  if (hintsLeft() <= 0 && !free) { hintOut(); return; }
   const w = wrongTile(); if (!w) return;
   const tl = L.grid[w[0]][w[1]]; let g = 0; while (maskOf(tl) !== tl.sol && g++ < 4) turnTile(tl, 1);
   tl.glow = 1; if (tl.type === "twin") L.grid[tl.pair[0]][tl.pair[1]].glow = 1;
-  lastMoveAt = performance.now(); document.getElementById("bHint").classList.remove("pulse"); L.hintsUsed = (L.hintsUsed || 0) + 1; if (!free) save.hint.used++; persist(); syncHint(); sfx.hint(); buzz(15);
+  lastMoveAt = performance.now(); document.getElementById("bHint").classList.remove("pulse"); L.hintsUsed = (L.hintsUsed || 0) + 1; if (!free) spendHint(); persist(); syncHint(); sfx.hint(); buzz(15);
   afterTurn();
 };
 
@@ -2399,7 +2479,7 @@ document.getElementById("bRestart").onclick = () => { if (state !== "walk") star
 document.getElementById("bAgain").onclick = () => { hideAll(); startLevel(level, mode); };
 { const v = document.getElementById("bWinVillage"); v.innerHTML = document.querySelector("#bVillage svg").outerHTML.replace(/width="30" height="30"/, 'width="20" height="20"') + "<span></span>"; v.lastChild.setAttribute("data-i18n", "toVillage"); v.lastChild.textContent = t("toVillage"); v.removeAttribute("data-i18n");
   v.onclick = () => { clearTimeout(winT); openVillage(); }; }   // köy düğmesi: alttaki menüdeki ev simgesiyle aynı
-document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else { const go = () => storyThen(level, () => playLevel(level + 1)); if (supPromoDue()) openSup("winScr", go); else go(); } };   // hikaye sahnesi varsa önce o; ara sıra önce Destekçi penceresi
+document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else { const go = () => storyThen(level, () => playLevel(level + 1)); if (notifAskDue()) openNotifAsk(go); else if (starterDue()) openStarter("winScr", go); else if (supPromoDue()) openSup("winScr", go); else go(); } };   // hikaye sahnesi varsa önce o; araya en çok bir pencere (bildirim sorusu, Başlangıç ya da Destekçi)
 
 // ayarlar
 function syncDiff() { document.getElementById("bDiff").textContent = t("diff_" + save.diff); }
@@ -2483,18 +2563,32 @@ const Store = {
   // Google Play satın alma (@capgo/native-purchases, ömer onayı 12 Ara). Yalnız Android uygulamasında; tarayıcıda ve iOS'ta kapalı.
   available: !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android" && window.Capacitor.Plugins && window.Capacitor.Plugins.NativePurchases),
   PRODUCT: "supporter_pack", price: "", busy: false,
+  // Dükkân ürünleri (16 Ara, yayın planı P3-P4). Play Console'da aynı kimliklerle "tek seferlik ürün" olarak açılır (docs/play-adimlari.md).
+  // İpucu paketleri tüketilir (tekrar alınabilir); Başlangıç ve Destekçi paketi bir kez alınır. Console'da açılmamış ürün dükkânda hiç görünmez.
+  IDS: ["supporter_pack", "starter_pack", "hints_5", "hints_15", "hints_40"], HINTS: { hints_5: 5, hints_15: 15, hints_40: 40 }, prices: {},
   P: () => window.Capacitor.Plugins.NativePurchases,
   // geçerli satın alma mı ("1" = ödendi; "2" = bekliyor, örn. nakit ödeme; eski sürümler alanı boş bırakabilir)
-  paid: tr => !!tr && tr.productIdentifier === "supporter_pack" && (tr.purchaseState == null || String(tr.purchaseState) === "1"),
+  paid: tr => !!tr && Store.IDS.includes(tr.productIdentifier) && (tr.purchaseState == null || String(tr.purchaseState) === "1"),
   async init() { if (!Store.available) return;
-    try { const r = await Store.P().getProducts({ productIdentifiers: [Store.PRODUCT], productType: "inapp" }); const p = r && r.products && r.products[0]; if (p) { Store.price = p.priceString || ""; syncLang(); } } catch (e) {}
-    try { Store.P().addListener("transactionUpdated", tr => { if (Store.paid(tr)) Store.grantSupporter(); }); } catch (e) {}   // bekleyen ödeme sonradan onaylanınca
+    try { const r = await Store.P().getProducts({ productIdentifiers: Store.IDS, productType: "inapp" });
+      for (const p of (r && r.products) || []) if (p && Store.IDS.includes(p.identifier) && p.priceString) Store.prices[p.identifier] = p.priceString;
+      Store.price = Store.prices[Store.PRODUCT] || ""; syncLang(); } catch (e) {}
+    try { Store.P().addListener("transactionUpdated", tr => { if (Store.paid(tr)) Store.handle(tr); }); } catch (e) {}   // bekleyen ödeme sonradan onaylanınca
     Store.check(false); },
   // Google Play'deki satın alımlara bakar; Destekçi paketi varsa verir (onaylanmamışsa onaylar: 3 gün içinde onaylanmayan satış iade edilir)
+  // İpucu paketi ödenip verilmeden uygulama kapandıysa burada verilir ve tüketilir (tüketilen satın alma bir daha listelenmez).
   async check(loud) { try { const r = await Store.P().getPurchases({ productType: "inapp" }); let got = false;
-      for (const tr of (r && r.purchases) || []) if (Store.paid(tr)) { got = true; if (tr.isAcknowledged === false && tr.purchaseToken) try { await Store.P().acknowledgePurchase({ purchaseToken: tr.purchaseToken }); } catch (e) {} }
-      if (got) Store.grantSupporter(); if (loud) toast(got ? t("supThanks") : t("restoreNone"));
+      for (const tr of (r && r.purchases) || []) if (Store.paid(tr)) { if (!Store.HINTS[tr.productIdentifier]) got = true; await Store.handle(tr); }
+      if (loud) toast(got ? t("restoreOk") : t("restoreNone"));
     } catch (e) { if (loud) toast(t("storeErr")); } },
+  // Ödenmiş bir satın almayı oyuna işler. Aynı satın alma iki yoldan gelebilir (satın alma cevabı + dinleyici): jetonla bir kez verilir.
+  async handle(tr) { const id = tr.productIdentifier, tok = tr.purchaseToken || tr.transactionId || "";
+    if (Store.HINTS[id]) { const d = save.iap.done;
+      if (!tok || !d.includes(tok)) { if (tok) { d.push(tok); if (d.length > 60) d.splice(0, d.length - 60); } grantHints(Store.HINTS[id]); }
+      if (tok) try { await Store.P().consumePurchase({ purchaseToken: tok }); } catch (e) {}   // tüketilince Google Play'de tekrar alınabilir (3 gün içinde onay da sayılır)
+      return; }
+    if (id === "starter_pack") grantStarter(); else if (id === Store.PRODUCT) Store.grantSupporter();
+    if (tr.isAcknowledged === false && tok) try { await Store.P().acknowledgePurchase({ purchaseToken: tok }); } catch (e) {} },
   // Reklam kararı: herkese kişiselleştirilmemiş reklam, reklam kimliği izni (AD_ID) yok, tek "Aileler" onaylı reklam aracı.
   adConfig: () => ({ nonPersonalized: true, childDirected: isChild(), maxContentRating: isChild() ? "G" : "PG" }),
   // Satın alma: her açılışta Google Play'e sorulur (kayıttaki işarete güvenilmez), "geri yükle" düğmesi ayarlarda.
@@ -2503,11 +2597,17 @@ const Store = {
   noAds: () => !!save.noAds,
   supporter: () => !!save.noAds,
   grantSupporter() { const first = !save.noAds; save.noAds = true; giveHat("heart"); if (!owns("pawstatue")) save.village.items.push("pawstatue"); persist(); document.getElementById("bSup").style.display = ""; document.getElementById("supOk").style.display = "";
-    syncLang(); if (document.getElementById("villageScr").classList.contains("on")) { renderShop(); vStarsTxt(); } if (first) { toast(t("supThanks")); sfx.buy(); buzz(20); } },   // satın alma ya da geri yükleme başarılı olunca
-  async buyNoAds() { if (!Store.available || Store.busy || save.noAds) return; Store.busy = true;   // fiyat ve onay Google Play'in kendi penceresinde
-    try { const tr = await Store.P().purchaseProduct({ productIdentifier: Store.PRODUCT, productType: "inapp", quantity: 1 });
-      if (Store.paid(tr)) Store.grantSupporter(); else if (tr && String(tr.purchaseState) === "2") toast(t("storePending"));
-    } catch (e) { if (!quietErr(e) && !/cancel|USER_CANCELED/i.test(String(e && (e.code || "") + (e.message || "")))) toast(t("storeErr")); }
+    syncLang(); if (document.getElementById("villageScr").classList.contains("on")) { renderShop(); vStarsTxt(); } shopRefresh(); if (first) { toast(t("supThanks")); sfx.buy(); buzz(20); } },   // satın alma ya da geri yükleme başarılı olunca
+  buyNoAds() { return Store.buy(Store.PRODUCT); },
+  // Satın alma: fiyat ve onay Google Play'in kendi penceresinde. İpucu paketi önce oyuna verilir, sonra tüketilir (arada kapanırsa check() tamamlar).
+  // Ölçüm (kimliksiz, yalnız 13+): buy_tap, buy_ok, buy_fail (vazgeçti / bekliyor / hata). Fiyat, hesap, kimlik gönderilmez.
+  async buy(id) { if (!Store.available || Store.busy || (id === Store.PRODUCT && save.noAds) || (id === "starter_pack" && save.iap.starter)) return;
+    Store.busy = true; const cons = !!Store.HINTS[id]; stat("buy_tap", { item: id });
+    try { const tr = await Store.P().purchaseProduct({ productIdentifier: id, productType: "inapp", quantity: 1, isConsumable: cons, autoAcknowledgePurchases: !cons });
+      if (Store.paid(tr)) { await Store.handle(tr); stat("buy_ok", { item: id }); }
+      else if (tr && String(tr.purchaseState) === "2") { toast(t("storePending")); stat("buy_fail", { item: id, why: "pending" }); }
+    } catch (e) { const m = String(e && (e.code || "") + " " + (e.message || "")), cancel = quietErr(e) || /cancel|USER_CANCELED/i.test(m), pend = /pending/i.test(m);
+      if (pend) toast(t("storePending")); else if (!cancel) toast(t("storeErr")); stat("buy_fail", { item: id, why: pend ? "pending" : cancel ? "cancel" : "error" }); }
     Store.busy = false; },
   async restore() { if (!Store.available) return; try { await Store.P().restorePurchases(); } catch (e) {} Store.check(true); },
   canShowRewarded: () => false,                       // ödüllü reklam hazır mı
@@ -2554,14 +2654,14 @@ document.getElementById("bHowOk").onclick = () => show("setScr");
 
 // ---------- İlerlemeyi sıfırla (ömer onayı 12 Ara): ebeveyn kapısı + iki kez onay. Ayarlar, yaş ve Destekçi paketi kalır. ----------
 // Silmeden önce eski kayıt ayrı bir anahtara konur (yalnız güvenlik için; oyunda geri getirme düğmesi yok, uzaktan da ulaşılamaz).
-const RESET_KEEP = ["birthYear", "diff", "zen", "sound", "music", "sfxVol", "musicVol", "vibrate", "lang", "stats", "noAds", "gateLock", "review", "notify"];
+const RESET_KEEP = ["birthYear", "diff", "zen", "sound", "music", "sfxVol", "musicVol", "vibrate", "lang", "stats", "noAds", "gateLock", "review", "notify", "notifAsk", "iap"];
 document.getElementById("bReset").onclick = () => parentGate(() => { const g = document.getElementById("bResetGo"); g.textContent = t("resetGo"); g.classList.remove("ask"); g._ask = false; show("resetScr"); }, "setScr");
 document.getElementById("bResetGo").onclick = () => { const g = document.getElementById("bResetGo");
   if (!g._ask) { g._ask = true; g.textContent = t("resetSure"); g.classList.add("ask"); buzz(30); return; }
   try { localStorage.setItem(SAVE_KEY + "_sifirlama_oncesi", JSON.stringify(save)); } catch (e) {}
   const fresh = { v: SAVE_VERSION, stars: {}, best: 1, treats: 0, hint: { day: "", used: 0 } }; RESET_KEEP.forEach(k => { if (save[k] !== undefined) fresh[k] = save[k]; });
   if (save.stat) fresh.stat = { since: save.stat.since, openSent: save.stat.openSent };   // kurulum günü korunur: sıfırlayan oyuncu ölçümde yeni oyuncu gibi sayılmasın (inceleme Y4)
-  if (save.noAds) fresh.hats = { owned: ["heart"], on: {} };   // satın alınan Destekçi şapkası kalır
+  fresh.hats = { owned: [...(save.noAds ? ["heart"] : []), ...(save.iap && save.iap.starter ? ["explorer"] : [])], on: {} };   // parayla alınan şapkalar (Destekçi, Başlangıç) kalır
   Object.keys(save).forEach(k => delete save[k]); Object.assign(save, fresh); persist();   // bellekteki kayıt da değişir (sayfa kapanırken eskisi geri yazılmasın)
   try { sessionStorage.setItem("patiyolu_reset", "1"); } catch (e) {} location.reload(); };
 document.getElementById("bResetNo").onclick = () => show("setScr");
@@ -2697,7 +2797,7 @@ document.getElementById("bNoAds").onclick = () => openSup("setScr");
 // Destekçi paketi penceresi (ömer 16 Ara: "ana ekranda olmalı"). Herkes görür, baskı yok: "Kapat" ile fiyat düğmesi yan yana, sayaç/kırmızı işaret yok.
 // Satın almadan önce yetişkin sorusu yalnız 13 altı ve yaşı bilinmeyen oyuncuya sorulur (isChild); 13+ doğrudan Google Play'in kendi onay penceresine gider.
 // then: verilirse pencere bir moladan açılmıştır (bölüm sonu); kapatınca ya da satın almaya geçince oyun kaldığı yerden sürer.
-function openSup(from, then) { const own = !!save.noAds; document.getElementById("supScr").classList.toggle("own", own);
+function openSup(from, then) { const own = !!save.noAds; document.getElementById("supScr").classList.toggle("own", own); if (!own) stat("offer_seen", { offer: then ? "sup_pop" : "sup" });
   const hi = document.getElementById("supHi"); hi.style.display = then ? "" : "none"; hi.textContent = t("supHi");
   const no = document.getElementById("bSupNo"); no.textContent = then ? t("supLater") : t("close"); no.onclick = () => then ? then() : show(from);
   document.getElementById("supNote").textContent = own ? t("supOwn") : t("supOnce") + (isChild() ? " " + t("supKid") : "");
@@ -2713,6 +2813,101 @@ function supPromoDue() { if (!Store.available || save.noAds || isChild() || mode
   if (a.w < 12 || dayNum() - a.d < 2 || (save.review && save.review.last === dayNum())) return false;
   a.w = 0; a.d = dayNum(); persist(); return true; }
 document.getElementById("bSup").onclick = () => openSup("menu");
+// ---------- Dükkân (16 Ara, yayın planı P3-P4, G3; ömer kararı) ----------
+// Gerçek parayla (Google Play) ve ödülle alınanlar ayrı başlıklarda; fiyat Google Play'den gelir, yazıyla gösterilir. Geri sayım, "son şans", kırmızı uyarı yok.
+// Yetişkin sorusu yalnız 13 altı ve yaşı bilinmeyende (isChild, openSup ile aynı kural); 13+ doğrudan Google Play'in kendi onay penceresine gider.
+// 13 altına satış penceresi kendiliğinden açılmaz (ipucu bitince ya da bölüm arasında); dükkân onlara da açık, ödemeden önce yetişkin sorusu.
+function drawBulb(x, cx, cy, s) { x.save(); x.translate(cx, cy); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round";
+  x.fillStyle = "#ffe08a"; x.beginPath(); x.arc(0, -s * 0.2, s * 0.55, 0.8 * Math.PI, 0.2 * Math.PI); x.lineTo(s * 0.24, s * 0.48); x.lineTo(-s * 0.24, s * 0.48); x.closePath(); x.fill(); x.stroke();
+  x.fillStyle = "#cfd8e3"; x.beginPath(); x.roundRect(-s * 0.26, s * 0.5, s * 0.52, s * 0.26, s * 0.06); x.fill(); x.stroke();
+  x.fillStyle = "rgba(255,255,255,.75)"; x.beginPath(); x.arc(-s * 0.2, -s * 0.42, s * 0.1, 0, 7); x.fill(); x.restore(); }
+function drawCount(x, cx, cy, r, n) { x.save(); x.fillStyle = "#ff6b6b"; x.strokeStyle = VO; x.lineWidth = 2; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = "#fff"; x.font = "bold " + Math.round(r * 1.15) + "px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(n, cx, cy + 1); x.restore(); }
+function drawBulbs(x, k, n) {   // paket büyüdükçe daha çok ampul: okumayan çocuk da farkı görür (renge bağlı değil, sayıyla da yazılı)
+  if (k === 1) drawBulb(x, 26, 27, 30); else if (k === 2) { drawBulb(x, 18, 29, 24); drawBulb(x, 34, 25, 26); } else { drawBulb(x, 13, 31, 20); drawBulb(x, 43, 31, 20); drawBulb(x, 28, 23, 24); }
+  drawCount(x, 44, 12, 10, n); }
+function drawHelperIc(x, k, cx, cy, s) { x.save(); x.translate(cx, cy); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round";
+  if (k === "trail") { x.fillStyle = "#e8913a"; [[-0.35, 0.3], [0.35, -0.3]].forEach(([a, b]) => { const px = a * s, py = b * s;
+      x.beginPath(); x.ellipse(px, py + s * 0.12, s * 0.26, s * 0.21, 0, 0, 7); x.fill(); x.stroke();
+      [[-0.22, -0.16], [0, -0.24], [0.22, -0.16]].forEach(([u, v]) => { x.beginPath(); x.arc(px + u * s, py + v * s, s * 0.09, 0, 7); x.fill(); x.stroke(); }); }); }
+  else { x.beginPath(); x.moveTo(-s * 0.2, -s * 0.62); x.lineTo(s * 0.2, -s * 0.62); x.moveTo(0, -s * 0.75); x.lineTo(0, -s * 0.62); x.stroke();
+    x.fillStyle = "#ffe08a"; x.beginPath(); x.moveTo(-s * 0.42, -s * 0.5); x.lineTo(s * 0.42, -s * 0.5); x.lineTo(s * 0.34, s * 0.5); x.lineTo(-s * 0.34, s * 0.5); x.closePath(); x.fill(); x.stroke();
+    x.fillStyle = "#ffb347"; x.beginPath(); x.arc(0, 0, s * 0.18, 0, 7); x.fill(); x.beginPath(); x.moveTo(-s * 0.5, s * 0.52); x.lineTo(s * 0.5, s * 0.52); x.stroke(); }
+  x.restore(); }
+function drawStarterIc(x, cx, cy, sz) { drawCritter(x, cx, cy, sz, PETS[0], "happy", 1000); drawHat(x, cx, cy - sz * 0.62 - 1, sz * 0.3, "explorer", 1000); }
+function grantHints(n) { save.iap.hints = hintBank() + n; persist(); syncHint(); toast(t("gotHints", { n })); sfx.buy(); buzz(20); shopRefresh(); }
+// Başlangıç paketi: 20 ipucu + 5 Yol izi + Kaşif şapkası + 50 ödül. Bir kez verilir (geri yüklemede yalnız şapka tekrar gelir).
+function grantStarter() { const first = !save.iap.starter; save.iap.starter = true; giveHat("explorer");
+  if (first) { save.iap.hints = hintBank() + 20; save.helpers.trail = (save.helpers.trail || 0) + 5; save.treats = (save.treats || 0) + 50; save.stat.treatsAll = (save.stat.treatsAll || 0) + 50; }
+  persist(); syncHint(); syncWallet(); if (first) { toast(t("starterThanks")); sfx.buy(); buzz(20); } shopRefresh(); }
+const shopOn = () => document.getElementById("shopScr").classList.contains("on");
+function shopRefresh() { if (shopOn()) renderShopScr(); }
+function shopRow(box, o) {   // o: { draw(ctx 56x52), title, line, btn (yazı) ya da btnHtml, gold, lock, tag, onBuy }
+  const d = document.createElement("div"); d.className = "packRow" + (o.gold ? " gold" : "") + (o.lock ? " lock" : "");
+  const c = document.createElement("canvas"); c.width = 112; c.height = 104; const x = c.getContext("2d"); x.scale(2, 2); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; o.draw(x); c.setAttribute("aria-hidden", "true");
+  const tx = document.createElement("div"); tx.className = "pTx"; const b = document.createElement("b"); b.textContent = o.title; const sm = document.createElement("small"); sm.textContent = o.line; tx.append(b, sm); d.append(c, tx);
+  const bt = document.createElement("button"); bt.className = "btn"; if (o.btnHtml) bt.innerHTML = o.btnHtml; else bt.textContent = o.btn; bt.setAttribute("aria-label", o.title + ": " + bt.textContent.trim()); bt.onclick = o.onBuy; d.appendChild(bt);
+  if (o.tag) { const g = document.createElement("span"); g.className = "tag"; g.textContent = o.tag; d.appendChild(g); }
+  box.appendChild(d); }
+const payGo = fn => isChild() ? parentGate(fn, "shopScr") : fn();
+function renderShopScr() { const P = Store.prices, paid = document.getElementById("shopPacks"), hb = document.getElementById("shopHelpers");
+  document.getElementById("shopTreats").innerHTML = IC.cookie + " " + (save.treats || 0);
+  document.getElementById("shopMoneyH").innerHTML = '<span aria-hidden="true">💳</span><span></span>'; document.getElementById("shopMoneyH").lastChild.textContent = t("shopMoney");
+  document.getElementById("shopTreatH").innerHTML = IC.cookie + "<span></span>"; document.getElementById("shopTreatH").lastChild.textContent = t("shopTreatsH");
+  paid.innerHTML = ""; hb.innerHTML = "";
+  if (Store.available) {
+    if (P.starter_pack && !save.iap.starter) shopRow(paid, { gold: true, title: t("starterTitle"), line: t("starterLine"), btn: P.starter_pack, draw: x => drawStarterIc(x, 28, 50, 40), onBuy: () => openStarter("shopScr") });
+    [["hints_5", 5, 1], ["hints_15", 15, 2], ["hints_40", 40, 3]].forEach(([id, n, k]) => { if (P[id]) shopRow(paid, { title: t("hintsName", { n }), line: t("hintsLine"), btn: P[id], tag: id === "hints_40" ? t("bestValue") : "",
+      draw: x => drawBulbs(x, k, n), onBuy: () => payGo(() => { show("shopScr"); Store.buy(id); }) }); });
+    if (P[Store.PRODUCT] || save.noAds) shopRow(paid, { gold: true, title: t("noAdsTitle"), line: save.noAds ? t("supThanks") : t("supLine"), btn: save.noAds ? "✓" : t("supOpen"),
+      draw: x => { x.save(); x.translate(28, 50); x.scale(0.6, 0.6); VART.pawstatue(x, 350); x.restore(); }, onBuy: () => openSup("shopScr") });
+  }
+  document.getElementById("shopPaid").style.display = paid.children.length ? "" : "none";
+  ["trail", "lantern"].forEach(k => { const H = HELPERS[k], lock = save.best < H.from, have = save.helpers[k] || 0;
+    shopRow(hb, { lock, title: t("helper_" + k), line: lock ? t("helperLock", { n: H.from }) : t("helperShort_" + k) + " · " + t("helperHave", { n: have }),
+      btnHtml: lock ? "🔒" : IC.cookie + " " + H.cost, draw: x => drawHelperIc(x, k, 28, 27, 34), onBuy: () => lock ? toast(t("helperLock", { n: H.from })) : buyHelper(k) }); });
+  const bank = hintBank();
+  document.getElementById("shopNote").textContent = (paid.children.length ? t("shopNote") : t("shopWeb")) + (bank ? " " + t("hintBankLine", { n: bank }) : "") + (paid.children.length && isChild() ? " " + t("supKid") : ""); }
+function buyHelper(k) { const cost = HELPERS[k].cost, have = save.treats || 0;
+  if (have < cost) { toast(t("helperNeed", { n: cost - have })); sfx.thud(); return; }
+  sfx.ui(); askBuy({ name: t("helper_" + k), cost, cur: "cookie", have, draw: g => drawHelperIc(g, k, 32, 30, 40), no: () => show("shopScr"),
+    yes: () => { if ((save.treats || 0) >= cost) { save.treats -= cost; save.helpers[k] = (save.helpers[k] || 0) + 1; persist(); sfx.buy(); toast(t("helperGot", { item: t("helper_" + k) })); }
+      show("shopScr"); renderShopScr(); } }); }
+function openShop(from, src) { stat("shop_open", { from: src || from }); renderShopScr(); open("shopScr", from); }
+document.getElementById("bShop").onclick = () => openShop("menu");
+// Başlangıç paketi penceresi: dükkândan ya da 15. bölümden sonra bir kez (yalnız 13+), "Oyuna dön" ile fiyat yan yana
+function openStarter(from, then) { const own = !!save.iap.starter; if (!own) stat("offer_seen", { offer: then ? "starter_pop" : "starter" });
+  const hi = document.getElementById("packHi"); hi.style.display = then ? "" : "none"; hi.textContent = t("starterHi");
+  const no = document.getElementById("bPackNo"); no.textContent = then ? t("supLater") : t("close"); no.onclick = () => then ? then() : show(from);
+  document.getElementById("packNote").textContent = own ? t("starterOwn") : t("starterOnce") + (isChild() ? " " + t("supKid") : "");
+  const b = document.getElementById("bPackBuy"); b.style.display = own ? "none" : ""; b.textContent = Store.prices.starter_pack || t("buy");
+  b.onclick = () => { if (!Store.available) { toast(t("shopWeb")); return; }
+    const go = () => { if (then) then(); else show(from); Store.buy("starter_pack"); };
+    if (isChild()) parentGate(go, "packScr"); else go(); };
+  const c = document.getElementById("packCv"), x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 240, 200); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round";
+  drawStarterIc(x, 120, 192, 150); drawBulb(x, 205, 70, 34); drawCount(x, 222, 44, 14, 20);
+  open("packScr", from); }
+function starterDue() { if (!Store.available || !Store.prices.starter_pack || save.iap.starter || save.iap.starterSeen || isChild() || mode !== "normal" || level < 15) return false;
+  if (save.review && save.review.last === dayNum()) return false;   // puan isteği çıktığı gün araya ikinci pencere girmez
+  save.iap.starterSeen = true; persist(); return true; }
+// İpucu bitince: 13+ ve satın alma açıksa küçük pencere (Oyuna dön / 5 ipucu / Dükkân); değilse eski yazı. Ödüllü reklam (2. hafta) buraya eklenecek.
+function hintOut() { const p5 = Store.prices.hints_5;
+  if (!Store.available || isChild() || !p5) { toast(t("hintsOut")); return; }
+  stat("offer_seen", { offer: "hintout" });
+  document.getElementById("hoOffer").textContent = "💡 " + t("hoOffer", { n: 5, p: p5 }); const b = document.getElementById("bHoBuy"); b.textContent = t("buy"); b.onclick = () => { hideAll(); Store.buy("hints_5"); };
+  document.getElementById("bHoNo").onclick = () => hideAll(); document.getElementById("bHoShop").onclick = () => openShop("none", "hintout");
+  show("hintOutScr"); }
+// Bildirim izni doğru anda (yayın planı G3): 5. bölümü kazanıp "Sonraki"ye basınca bir kez sorulur; yalnız telefon uygulaması ve 13+ (notifyAllowed).
+// "Şimdi değil" denirse bir daha sorulmaz; Ayarlar'daki "Günlük hatırlatma" satırı her zaman orada.
+function notifAskDue() { if (!notifyAllowed() || save.notify || save.notifAsk || mode !== "normal" || level < 5) return false;
+  if (save.review && save.review.last === dayNum()) return false;
+  save.notifAsk = true; persist(); return true; }
+function openNotifAsk(then) { stat("offer_seen", { offer: "notify" }); let done = false;
+  document.getElementById("bNaNo").onclick = () => { if (done) return; done = true; stat("notify_ask", { ok: 0 }); then(); };
+  document.getElementById("bNaYes").onclick = async () => { if (done) return; done = true; const P = LN(); let ok = false;
+    try { const r = await P.requestPermissions(); ok = !!r && r.display === "granted"; } catch (e) {}
+    stat("notify_ask", { ok: ok ? 1 : 0 }); if (ok) { save.notify = true; persist(); syncNotify(); toast(t("notifyOn")); } else toast(t("notifyNo")); then(); };
+  show("notifAskScr"); }
 document.getElementById("bPrivacy").onclick = () => parentGate(() => info(t("privacyTitle"), t("privacyText"), "setScr", { label: t("fullText"), url: PRIVACY_URL[LANG] || PRIVACY_URL.en }), "setScr");
 document.getElementById("bContact").onclick = () => parentGate(() => { openExternal("mailto:" + CONTACT_MAIL + "?subject=" + encodeURIComponent("Homeward Tails " + APP_VERSION)); show("setScr"); }, "setScr");
 document.getElementById("bRestore").onclick = () => parentGate(() => { if (Store.available) Store.restore(); else info(t("restore"), t("restoreText"), "setScr"); }, "setScr");
@@ -3326,6 +3521,7 @@ const HATS = [
   { id: "star", src: "sticker", tr: "Yıldız toka", en: "Star clip" }, { id: "headphones", src: "sticker", tr: "Kulaklık", en: "Headphones" },
   { id: "wizard", src: "sticker", tr: "Büyücü şapkası", en: "Wizard hat" }, { id: "firefly", src: "event", tr: "Ateş böceği tacı", en: "Firefly antennae" },
   { id: "heart", src: "supporter", tr: "Kalp toka", en: "Heart clip" },   // Destekçi paketiyle gelir (mağaza açılınca listede görünür)
+  { id: "explorer", src: "starter", tr: "Kaşif şapkası", en: "Explorer hat" },   // Başlangıç paketiyle gelir
 ];
 const hatName = h => LANG === "en" ? h.en : h.tr;
 function hatOf(pet) { const i = PETS.indexOf(pet); return i >= 0 && save.hats ? save.hats.on[i] || null : null; }
@@ -3338,6 +3534,9 @@ function drawHat(c, x, y, s, id, tm) {
   if (id === "heart") { F("#ff6b9a", () => { const hx = 0.5 * s, hy = -0.62 * s, r = 0.26 * s; c.moveTo(hx, hy + r * 1.1); c.bezierCurveTo(hx - r * 2, hy - r * 0.2, hx - r * 0.8, hy - r * 1.9, hx, hy - r * 0.7);
       c.bezierCurveTo(hx + r * 0.8, hy - r * 1.9, hx + r * 2, hy - r * 0.2, hx, hy + r * 1.1); c.closePath(); });
     c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.arc(0.42 * s, -0.78 * s, 0.06 * s, 0, 7); c.fill(); }
+  else if (id === "explorer") { F("#d9b77a", () => c.ellipse(0, -0.74 * s, 1.05 * s, 0.22 * s, 0, 0, 7)); F("#e6c98f", () => { c.ellipse(0, -0.8 * s, 0.6 * s, 0.55 * s, 0, Math.PI, 0); c.closePath(); });
+    c.fillStyle = "#8a5a35"; c.fillRect(-0.6 * s, -0.98 * s, 1.2 * s, 0.16 * s); c.fillStyle = "#3d2c1e"; c.beginPath(); c.ellipse(0.3 * s, -0.9 * s, 0.08 * s, 0.065 * s, 0, 0, 7); c.fill();
+    [[-0.07, -0.13], [0.04, -0.17], [0.15, -0.13]].forEach(([a, b]) => { c.beginPath(); c.arc(0.3 * s + a * s * 0.9, -0.9 * s + b * s * 0.6, 0.03 * s, 0, 7); c.fill(); }); }   // geniş kenarlı kaşif şapkası, bandında küçük pati
   else if (id === "bow") { F("#ff8fb1", () => { c.moveTo(0.5 * s, -0.75 * s); c.lineTo(0.2 * s, -1.0 * s); c.lineTo(0.22 * s, -0.5 * s); c.closePath(); });
     F("#ff8fb1", () => { c.moveTo(0.5 * s, -0.75 * s); c.lineTo(0.82 * s, -0.98 * s); c.lineTo(0.8 * s, -0.5 * s); c.closePath(); }); pom(0.5, -0.75, "#ff6b9a"); }
   else if (id === "flowers") [-0.62, -0.32, 0, 0.32, 0.62].forEach((k, i) => { const fx = k * s, fy = -0.86 * s + Math.abs(k) * 0.3 * s; c.fillStyle = ["#ff8fb1", "#ffd45e", "#8ec5ff", "#ffd45e", "#ff8fb1"][i];
@@ -3373,7 +3572,7 @@ function openWardrobe(pi) {
   const pc = document.getElementById("wardPet"), px = pc.getContext("2d"); px.clearRect(0, 0, 240, 200); drawCritter(px, 120, 192, 170, P, "happy", 1000);
   const none = document.createElement("button"); none.className = "shopItem" + (!save.hats.on[pi] ? " own" : ""); none.textContent = "✕";
   none.onclick = () => { delete save.hats.on[pi]; persist(); openWardrobe(pi); }; box.appendChild(none);
-  HATS.forEach(h => { if (h.src === "supporter" && !ownsHat(h.id) && !Store.available) return;   // satın alma açılmadan kilitli kalp görünmesin
+  HATS.forEach(h => { if ((h.src === "supporter" || h.src === "starter") && !ownsHat(h.id) && !Store.available) return;   // satın alma açılmadan kilitli paket şapkaları görünmesin
     const owned = ownsHat(h.id), b = document.createElement("button"), cv2 = document.createElement("canvas"), lab = document.createElement("div");
     b.className = "shopItem" + (save.hats.on[pi] === h.id ? " own" : !owned && h.cost > (save.treats || 0) ? " poor" : "");
     cv2.width = 128; cv2.height = 104; const x = cv2.getContext("2d"); x.scale(2, 2); drawCritter(x, 32, 54, 44, { ...P }, "idle", 1000); drawHat(x, 32, 54 - 44 * 0.62 - 1, 44 * 0.3, h.id, 1000);
@@ -3780,7 +3979,7 @@ document.addEventListener("pointerdown", e => { const b = e.target.closest && e.
     if (top === "menu") { const now = Date.now(); if (now - (window._backAt || 0) < 2200) { persist(); App.exitApp(); } else { window._backAt = now; toast(t("backExit")); } return; }   // yanlışlıkla çıkmasın: 2 sn içinde ikinci basış
     if (["splash", "ageScr", "loginScr"].includes(top)) return;                      // bu ekranlar kendi düğmesiyle geçilir
     if (top === "winScr" || top === "regionBanner") { show("menu"); return; }
-    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bBuyNo, #" + top + " #bInfoOk, #" + top + " #bTrialOk, #" + top + " #bResetNo, #" + top + " #bHowOk, #" + top + " #bPhotoClose");
+    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bPackNo, #" + top + " #bHoNo, #" + top + " #bNaNo, #" + top + " #bBuyNo, #" + top + " #bInfoOk, #" + top + " #bTrialOk, #" + top + " #bResetNo, #" + top + " #bHowOk, #" + top + " #bPhotoClose");
     if (b) b.click(); else show("menu");
   });
   App.addListener("pause", () => { persist(); scheduleReminder(); });
@@ -3872,8 +4071,15 @@ Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satı
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 { const c = document.getElementById("supSideCv"), x = c.getContext("2d"); x.setTransform(0.82, 0, 0, 0.82, 30, 59); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // menüdeki Destekçi düğmesi
 { const c = document.getElementById("supBigCv"), x = c.getContext("2d"); x.setTransform(2.1, 0, 0, 2.1, 100, 160); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // paket penceresindeki heykel
+// ipucu bitti ve bildirim sorusu pencerelerinin resimleri (çizgi rengi VO burada tanımlı)
+{ const c = document.getElementById("hoCv"), x = c.getContext("2d"); drawBulb(x, 120, 100, 110); }
+{ const c = document.getElementById("naCv"), x = c.getContext("2d"); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; drawCritter(x, 95, 192, 150, PETS[0], "happy", 1000);
+  x.save(); x.translate(190, 70); x.rotate(0.25); x.lineWidth = 3; x.fillStyle = "#ffd45e";   // zil
+  x.beginPath(); x.moveTo(-30, 26); x.quadraticCurveTo(-26, -30, 0, -32); x.quadraticCurveTo(26, -30, 30, 26); x.closePath(); x.fill(); x.stroke();
+  x.beginPath(); x.arc(0, 32, 8, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-36, 26); x.lineTo(36, 26); x.stroke();
+  x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-12, -10, 5, 10, 0.3, 0, 7); x.fill(); x.restore(); }
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 181c908d8a, oyun 5b1a4e7) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü f4012d77f8, oyun 2c1bd9d) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
