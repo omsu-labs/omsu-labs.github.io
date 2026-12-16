@@ -1,0 +1,13 @@
+{
+  "adsTest": true,
+  "rwCap": 8,
+  "rwHint": true,
+  "rwWin": true,
+  "rwLogin": true,
+  "inOn": true,
+  "inFrom": 21,
+  "inEvery": 4,
+  "inMin": 180,
+  "starterFrom": 15,
+  "supFrom": 15
+}
