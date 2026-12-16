@@ -44,3 +44,11 @@ sh tools/basin-kiti.sh                                     # basın kiti zip
 NODE_PATH=$(npm root -g) node tools/ekran.js               # tüm sayfaların ekran görüntüsü + hata kontrolü (tmp/ekran/)
 ```
 `tmp/` klasörü depoya girmez.
+
+## Oyunun uzaktan ayarı (`homewardtails/ayar.json`)
+Homeward Tails telefon uygulaması açılışta bu dosyayı indirir (kimliksiz, çerezsiz) ve **sonraki açılışta** uygular. Güncelleme yayınlamadan reklam sıklığı ve teklif eşikleri buradan değişir. Oyun her değeri sınırlar; yanlış ya da eksik değer yok sayılır, varsayılan kalır (`index.html` içinde `CFG_DEF`, `CFG_LIM`).
+- `adsTest`: `true` iken Google'ın deneme reklamı gelir. AdMob uygulamayı mağazada onaylayınca `false` yapılır (gerçek reklam).
+- `rwCap` (0-20): günde en çok ödüllü reklam. `rwHint`, `rwWin`, `rwLogin`: ipucu, kazanınca 2 kat, giriş hediyesi 2 kat düğmeleri açık mı.
+- `inOn`: 13+ bölüm arası reklam açık mı. `inFrom` (en az 21): kaçıncı bölümden sonra. `inEvery` (3-30): en az kaç bölümde bir. `inMin` (120-3600 sn): iki reklam arası en az süre.
+- `starterFrom`, `supFrom` (en az 10): Başlangıç paketi ve Destekçi molası penceresinin çıkabileceği ilk bölüm.
+Çocuklara (13 altı) bölüm arası reklam hiçbir ayarla açılmaz.
