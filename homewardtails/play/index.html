@@ -32,6 +32,9 @@
   #cv{flex:1 1 0;min-height:0;height:0;width:100%;display:block}
   select{font:inherit;font-size:20px;font-weight:700;padding:10px 14px;border-radius:14px;border:3px solid #e3d3b6;background:#fff;color:#3d2c1e;min-width:180px}
   .tog{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:16px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:18px}
+  #bSup{background:#ffe7a0;box-shadow:0 4px 0 #d9b24a}#supSideCv{width:30px;height:30px;display:block}#supOk{background:#4caf6a}
+  #supBigCv{width:150px;height:128px;display:block;margin:0 auto -4px}#supList{list-style:none;padding:0;margin:6px auto 8px;max-width:340px;text-align:left}#supList li{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px;padding:5px 0}#supList b{font-size:22px;width:30px;text-align:center;flex:none}#supNote{font-size:14px;opacity:.85;margin:4px 0 10px}#supBtns{justify-content:center;gap:10px;margin:0;flex-wrap:nowrap}#supBtns .btn{padding-left:18px;padding-right:18px;white-space:nowrap}#supScr.own #supList{opacity:.75}#supHi{font-weight:800;color:#e0762a;margin:0 0 2px;font-size:16px}
+  @media (max-height:500px){#supBigCv{width:70px;height:60px;margin-bottom:-2px}#supList{margin:2px auto 4px}#supList li{padding:1px 0;font-size:15px}#supList b{font-size:18px}#supNote{font-size:13px;margin:2px 0 6px}}
   #supCard{background:#fff6d8;box-shadow:0 3px 0 #e8cf86;gap:10px;padding:8px 12px}#supCv{width:56px;height:56px;flex:none}#supInfo{flex:1;text-align:left;line-height:1.2}#supInfo small{display:block;font-size:13px;font-weight:600;opacity:.85;margin-top:2px}
   .tog button{min-width:76px}
   .tog input[type=range]{width:46%;accent-color:#ff8a3d;height:32px}
@@ -232,7 +235,8 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
   <div id="mTop"><span class="chip" id="mStars"></span><span class="chip" id="menuTreats"></span><span style="flex:1"></span><button class="btn" id="bSet2" data-i18n-aria="settings"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2" fill="#cfe8ff"/><circle cx="12" cy="12" r="2.3" fill="#fff"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(0 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(45 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(90 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(135 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(180 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(225 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(270 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(315 12 12)"/></svg></button></div>
   <div id="mSide"><button class="btn side" id="bDaily"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#ffd45e"/><path d="M12 2.5v2.5" transform="rotate(0 12 12)"/><path d="M12 2.5v2.5" transform="rotate(45 12 12)"/><path d="M12 2.5v2.5" transform="rotate(90 12 12)"/><path d="M12 2.5v2.5" transform="rotate(135 12 12)"/><path d="M12 2.5v2.5" transform="rotate(180 12 12)"/><path d="M12 2.5v2.5" transform="rotate(225 12 12)"/><path d="M12 2.5v2.5" transform="rotate(270 12 12)"/><path d="M12 2.5v2.5" transform="rotate(315 12 12)"/></svg><small data-i18n="dailyShort"></small><span class="badge" id="dailyDot">!</span></button>
     <button class="btn side" id="bEvent" style="display:none;background:#2f3a66;color:#fff;box-shadow:0 4px 0 #1f2a4d"><b style="font-size:26px;line-height:30px;display:block">✨</b><small data-i18n="eventShort"></small></button>
-    <button class="btn side" id="bVal" style="display:none;background:#ffd1dc;box-shadow:0 4px 0 #e39ab3"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5.1 5 7.5 5c1.9 0 3.5 1.1 4.5 2.7C13 6.1 14.6 5 16.5 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z" fill="#ff6b9a"/><path d="M7.2 8.4c.4-.9 1.1-1.3 1.9-1.4" stroke="#fff" stroke-linecap="round"/></svg><small data-i18n="valShort"></small><span class="badge" id="valDot">!</span></button></div>
+    <button class="btn side" id="bVal" style="display:none;background:#ffd1dc;box-shadow:0 4px 0 #e39ab3"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5.1 5 7.5 5c1.9 0 3.5 1.1 4.5 2.7C13 6.1 14.6 5 16.5 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z" fill="#ff6b9a"/><path d="M7.2 8.4c.4-.9 1.1-1.3 1.9-1.4" stroke="#fff" stroke-linecap="round"/></svg><small data-i18n="valShort"></small><span class="badge" id="valDot">!</span></button>
+    <button class="btn side" id="bSup" style="display:none"><canvas id="supSideCv" width="60" height="60" aria-hidden="true"></canvas><small data-i18n="supShort"></small><span class="badge" id="supOk" style="display:none">✓</span></button></div>
   <div id="mMid"><h1 data-i18n="title"></h1></div>
   <div id="mPlay"><button class="btn big" id="bPlay"><span id="playTxt"></span><span id="playTier"></span></button><div id="mProg"><div id="mProgTxt"></div><div class="bar"><i id="mProgBar"></i></div></div></div>
   <nav id="mNav"><button class="btn nav" id="bLevels"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#bfe9cf"/><path d="M9 4v14M15 6v14"/><circle cx="18" cy="9" r="1.6" fill="#ff6b6b"/></svg><small data-i18n="map"></small></button><button class="btn nav" id="bVillage"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-6.5 8 6.5" fill="#ff8fb1"/><path d="M6 10v9h12v-9" fill="#fff4e0"/><path d="M10.5 19v-4.5h3V19"/></svg><small data-i18n="village"></small><span class="badge" id="villageDot" style="display:none">★</span></button><button class="btn nav" id="bPets"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5" fill="#ffd1dc"/><circle cx="10" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><circle cx="14" cy="11" r="1.4" fill="#3d2c1e" stroke="none"/><path d="M8 8l1-2M16 8l-1-2M10.5 14.5q1.5 1.2 3 0"/></svg><small data-i18n="album"></small></button></nav>
@@ -389,6 +393,17 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <p data-i18n="resetText"></p>
     <p style="margin:0 0 10px"><button class="btn big" id="bResetGo" data-i18n="resetGo"></button></p>
     <button class="btn" id="bResetNo" data-i18n="cancel"></button>
+  </div>
+</div>
+
+<div class="screen overlay" id="supScr">
+  <div class="panel">
+    <p id="supHi" style="display:none"></p>
+    <canvas id="supBigCv" width="200" height="170" aria-hidden="true"></canvas>
+    <h2 data-i18n="noAdsTitle"></h2>
+    <ul id="supList"><li><b>🏆</b><span data-i18n="supI1"></span></li><li><b>🎀</b><span data-i18n="supI2"></span></li><li><b>🎬</b><span data-i18n="supI3"></span></li></ul>
+    <p id="supNote"></p>
+    <p class="row" id="supBtns"><button class="btn" id="bSupNo" data-close></button><button class="btn big" id="bSupBuy"></button></p>
   </div>
 </div>
 
@@ -553,7 +568,7 @@ const STR = {
     place_school: "okula", place_fair: "lunaparka", place_bakery: "pastaneye", place_playground: "oyun parkına", place_library: "kütüphaneye",
     winHome: "{name} evine kavuştu! {got}/{all} ödül topladın.", winHomeNo: "{name} evine kavuştu!", dailyLocked: "Günün bulmacası 5. bölümden sonra açılır.", winAllTreats: "Yoldaki tüm ödülleri toplarsan +1 yıldız.", winFast: "{n} hamle veya daha azında bitirirsen +1 yıldız.",
     winNewPet: "Yeni bir dost albümüne katıldı!", levels: "Bölüm {a}-{b}", petCount: "{n}/{all} dost. Her 5 bölümde yeni biri katılıyor!", loves: "Sevdiği: {treat}.",
-    joinsAt: "{n}. bölümde katılıyor.", noAdsTitle: "Destekçi paketi", noAdsText: "Tek seferlik, 1,99 $. İçinde: köyün için Altın pati heykeli, Kalp toka şapkası ve ileride gelecek ödüllü reklamları izlemeden ödül. Küçük stüdyomuza destek olur.", supLine: "Altın pati heykeli + Kalp toka. Tek seferlik.", supOnly: "Destekçi", supThanks: "Destek olduğun için teşekkürler! Altın pati heykeli köyünde.", restoreNone: "Bu hesapta geri yüklenecek satın alım bulunamadı.", storeErr: "Google Play'e şu an ulaşılamadı. Biraz sonra tekrar dene.", storePending: "Ödeme onay bekliyor. Onaylanınca paket kendiliğinden gelir.",
+    joinsAt: "{n}. bölümde katılıyor.", noAdsTitle: "Destekçi paketi", noAdsText: "Tek seferlik, 1,99 $. İçinde: köyün için Altın pati heykeli, Kalp toka şapkası ve ileride gelecek ödüllü reklamları izlemeden ödül. Küçük stüdyomuza destek olur.", supLine: "Altın pati heykeli + Kalp toka. Tek seferlik.", supShort: "Destekçi", supHi: "Pati Yolu'nu sevdiysen 🐾", supLater: "Oyuna dön", supI1: "Köyün için Altın pati heykeli", supI2: "Kalp toka şapkası", supI3: "İleride gelecek reklamları izlemeden ödül", supOnce: "Tek seferlik ödeme, abonelik değil. Küçük stüdyomuza destek olur; oyunun tamamı zaten ücretsiz.", supKid: "Ödemeden önce bir büyüğün kısa bir soruyu cevaplaması gerekir.", supOwn: "Destekçimizsin, çok teşekkürler! Heykel köyünde, Kalp toka şapka dolabında.", supWeb: "Destekçi paketi Google Play'deki uygulamada alınabilir.", supOnly: "Destekçi", supThanks: "Destek olduğun için teşekkürler! Altın pati heykeli köyünde.", restoreNone: "Bu hesapta geri yüklenecek satın alım bulunamadı.", storeErr: "Google Play'e şu an ulaşılamadı. Biraz sonra tekrar dene.", storePending: "Ödeme onay bekliyor. Onaylanınca paket kendiliğinden gelir.",
     tutCorner: "Köşeli karolar dört yöne döner. Doğru yöne gelene kadar dokun!", tutDecoy: "Her karo yolun parçası değil. Sadece gerekenleri çevir!",
     goldTip: "Altın ödül! Tam 5 ödül değerinde.", tutBranch: "Yan yollardaki ödüller de sayılır. Onları da yola bağla!", friendWaits: "Bir arkadaşın seni evde bekliyor!",
     smile: "Bu yol bir gülümsemeye benziyor mu?", snake: "Upuzun bir yol! Sabırla, adım adım.", stairs: "Merdiven gibi zikzak bir yol.",
@@ -570,7 +585,7 @@ const STR = {
     tabPets: "Dostlar", tabStickers: "Çıkartmalar", tabBadges: "Rozetler", tabStory: "Hikaye", skip: "Geç ›", watch: "İzle", storyLocked: "{n}. bölümden sonra açılır.", wardrobe: "Şapka dolabı", photo: "Fotoğraf", photoSaved: "Köyün fotoğrafı kaydedildi!", photoFail: "Fotoğraf kaydedilemedi.", photoSave: "Galeriye kaydet", photoShare: "Paylaş", photoGallery: "Fotoğraf galerine kaydedildi!", photoHold: "Resme basılı tut, oradan kaydedebilirsin.", photoTaken: "Çek!",
     editVillage: "Köyü düzenle", editTip: "Süsleri ve evleri sürükleyip taşı. Dokununca döner.", editReset: "↺ İlk hâli", editAsk: "Emin misin?", editDone: "✓ Bitti", editShort: "Düzenle", editResetDone: "Köy ilk hâline döndü.",
     difficulty: "Zorluk", diff_relax: "Rahat", diff_normal: "Normal", diff_master: "Usta", diffInfo_relax: "Rahat: tahtalar küçük kalır, keyfine bak.", diffInfo_normal: "Normal: zorluk yavaş yavaş artar.", diffInfo_master: "Usta: 3 yıldız için en az hamle gerekir, ödüller iki kat.",
-    needTreats: "{n} ödül daha gerekiyor.", hatGot: "Yeni şapka: {item}!", hatFrom_season: "Bu şapka kendi mevsiminde hediye geliyor.", hatFrom_supporter: "Bu şapka Destekçi paketiyle geliyor (Ayarlar).", hatFrom_sticker: "Bu şapka çıkartma albümünden geliyor.", hatFrom_event: "Bu şapka Ateş Böceği Gecesi'nden geliyor.",
+    needTreats: "{n} ödül daha gerekiyor.", hatGot: "Yeni şapka: {item}!", hatFrom_season: "Bu şapka kendi mevsiminde hediye geliyor.", hatFrom_supporter: "Bu şapka Destekçi paketiyle geliyor (ana ekrandaki Destekçi düğmesi).", hatFrom_sticker: "Bu şapka çıkartma albümünden geliyor.", hatFrom_event: "Bu şapka Ateş Böceği Gecesi'nden geliyor.",
     decoNeed: "{item} için {n} yıldız daha", decoReady: "{item} alabilirsin!", toVillage: "Köye git", tier_special: "Özel bölüm", tier_specialS: "Özel", seasonHat: "Mevsim hediyesi: {item}! Albümde dostlarına giydir.", stickerGot: "Yeni çıkartma kazandın!", stickerPage: "Sayfa doldu, hediye: {item}!", stickerPageN: "Sayfa {n} · Hediye: {item}",
     statLevels: "bölüm", statStars: "yıldız", statDays: "günlük bulmaca", statStreak: "en uzun seri", statTreats: "toplanan ödül", statFed: "besleme",
     b_lv10: "10 bölüm", b_lv50: "50 bölüm", b_lv100: "100 bölüm", b_lv200: "200 bölüm", b_st50: "50 yıldız", b_st150: "150 yıldız", b_st300: "300 yıldız", b_day3: "3 günlük seri", b_day7: "7 günlük seri", b_day30: "30 günlük seri",
@@ -603,7 +618,7 @@ const STR = {
     place_school: "school", place_fair: "the fair", place_bakery: "the bakery", place_playground: "the playground", place_library: "the library",
     winHome: "{name} made it home! You collected {got}/{all} treats.", winHomeNo: "{name} made it home!", dailyLocked: "The daily puzzle opens after level 5.", winAllTreats: "Collect every treat on the path for +1 star.", winFast: "Finish in {n} moves or fewer for +1 star.",
     winNewPet: "A new friend joined your album!", levels: "Levels {a}-{b}", petCount: "{n}/{all} friends. A new one joins every 5 levels!", loves: "Loves: {treat}.",
-    joinsAt: "Joins at level {n}.", noAdsTitle: "Supporter pack", noAdsText: "One-time, $1.99. Includes: a Golden Paw Statue for your village, the Heart clip hat and rewards without watching any future rewarded ads. It supports our tiny studio.", supLine: "Golden Paw Statue + Heart clip. One-time.", supOnly: "Supporter", supThanks: "Thank you for your support! The Golden Paw Statue is in your village.", restoreNone: "No purchases to restore on this account.", storeErr: "Couldn't reach Google Play right now. Please try again later.", storePending: "Payment is pending. The pack arrives by itself once it's approved.",
+    joinsAt: "Joins at level {n}.", noAdsTitle: "Supporter pack", noAdsText: "One-time, $1.99. Includes: a Golden Paw Statue for your village, the Heart clip hat and rewards without watching any future rewarded ads. It supports our tiny studio.", supLine: "Golden Paw Statue + Heart clip. One-time.", supShort: "Supporter", supHi: "Enjoying Homeward Tails? 🐾", supLater: "Back to game", supI1: "Golden Paw Statue for your village", supI2: "Heart clip hat", supI3: "Rewards without watching any future ads", supOnce: "One-time payment, not a subscription. It supports our tiny studio; the whole game is already free.", supKid: "A grown-up needs to answer a quick question before paying.", supOwn: "You're a supporter, thank you so much! The statue is in your village, the Heart clip in your hat closet.", supWeb: "The Supporter pack is available in the Google Play app.", supOnly: "Supporter", supThanks: "Thank you for your support! The Golden Paw Statue is in your village.", restoreNone: "No purchases to restore on this account.", storeErr: "Couldn't reach Google Play right now. Please try again later.", storePending: "Payment is pending. The pack arrives by itself once it's approved.",
     tutCorner: "Corner tiles turn four ways. Keep tapping until they point the right way!", tutDecoy: "Not every tile is part of the path. Only turn the ones you need!",
     goldTip: "A golden treat! Worth 5 treats.", tutBranch: "Treats on side paths count too. Connect them!", friendWaits: "A friend is waiting for you at home!",
     smile: "Does this path look like a smile?", snake: "A very long path! Step by step.", stairs: "A zigzag path, like stairs.",
@@ -620,7 +635,7 @@ const STR = {
     tabPets: "Friends", tabStickers: "Stickers", tabBadges: "Badges", tabStory: "Story", skip: "Skip ›", watch: "Watch", storyLocked: "Opens after level {n}.", wardrobe: "Hat closet", photo: "Photo", photoSaved: "Village photo saved!", photoFail: "Could not save the photo.", photoSave: "Save to gallery", photoShare: "Share", photoGallery: "Photo saved to your gallery!", photoHold: "Press and hold the picture to save it.", photoTaken: "Snap!",
     editVillage: "Edit village", editTip: "Drag decorations and houses to move them. Tap to flip.", editReset: "↺ Reset", editAsk: "Sure?", editDone: "✓ Done", editShort: "Edit", editResetDone: "The village is back to how it was.",
     difficulty: "Difficulty", diff_relax: "Relaxed", diff_normal: "Normal", diff_master: "Master", diffInfo_relax: "Relaxed: boards stay small, just enjoy.", diffInfo_normal: "Normal: difficulty grows slowly.", diffInfo_master: "Master: 3 stars need the fewest moves, treats are doubled.",
-    needTreats: "You need {n} more treats.", hatGot: "New hat: {item}!", hatFrom_season: "This hat is a gift in its own season.", hatFrom_supporter: "This hat comes with the Supporter pack (Settings).", hatFrom_sticker: "This hat comes from the sticker album.", hatFrom_event: "This hat comes from Firefly Night.",
+    needTreats: "You need {n} more treats.", hatGot: "New hat: {item}!", hatFrom_season: "This hat is a gift in its own season.", hatFrom_supporter: "This hat comes with the Supporter pack (Supporter button on the home screen).", hatFrom_sticker: "This hat comes from the sticker album.", hatFrom_event: "This hat comes from Firefly Night.",
     decoNeed: "{n} more stars for the {item}", decoReady: "You can get the {item}!", toVillage: "Go to the village", tier_special: "Special level", tier_specialS: "Special", seasonHat: "Season gift: {item}! Dress your friends in the album.", stickerGot: "You got a new sticker!", stickerPage: "Page complete, gift: {item}!", stickerPageN: "Page {n} · Gift: {item}",
     statLevels: "levels", statStars: "stars", statDays: "daily puzzles", statStreak: "best streak", statTreats: "treats collected", statFed: "treats fed",
     b_lv10: "10 levels", b_lv50: "50 levels", b_lv100: "100 levels", b_lv200: "200 levels", b_st50: "50 stars", b_st150: "150 stars", b_st300: "300 stars", b_day3: "3-day streak", b_day7: "7-day streak", b_day30: "30-day streak",
@@ -2384,7 +2399,7 @@ document.getElementById("bRestart").onclick = () => { if (state !== "walk") star
 document.getElementById("bAgain").onclick = () => { hideAll(); startLevel(level, mode); };
 { const v = document.getElementById("bWinVillage"); v.innerHTML = document.querySelector("#bVillage svg").outerHTML.replace(/width="30" height="30"/, 'width="20" height="20"') + "<span></span>"; v.lastChild.setAttribute("data-i18n", "toVillage"); v.lastChild.textContent = t("toVillage"); v.removeAttribute("data-i18n");
   v.onclick = () => { clearTimeout(winT); openVillage(); }; }   // köy düğmesi: alttaki menüdeki ev simgesiyle aynı
-document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else storyThen(level, () => playLevel(level + 1)); };   // hikaye sahnesi varsa önce o
+document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else { const go = () => storyThen(level, () => playLevel(level + 1)); if (supPromoDue()) openSup("winScr", go); else go(); } };   // hikaye sahnesi varsa önce o; ara sıra önce Destekçi penceresi
 
 // ayarlar
 function syncDiff() { document.getElementById("bDiff").textContent = t("diff_" + save.diff); }
@@ -2487,7 +2502,7 @@ const Store = {
   // İçerik: ödüllü reklam izlemeden ödülü almak (reklam hiç gösterilmez) + "Kalp toka" şapkası.
   noAds: () => !!save.noAds,
   supporter: () => !!save.noAds,
-  grantSupporter() { const first = !save.noAds; save.noAds = true; giveHat("heart"); if (!owns("pawstatue")) save.village.items.push("pawstatue"); persist();
+  grantSupporter() { const first = !save.noAds; save.noAds = true; giveHat("heart"); if (!owns("pawstatue")) save.village.items.push("pawstatue"); persist(); document.getElementById("bSup").style.display = ""; document.getElementById("supOk").style.display = "";
     syncLang(); if (document.getElementById("villageScr").classList.contains("on")) { renderShop(); vStarsTxt(); } if (first) { toast(t("supThanks")); sfx.buy(); buzz(20); } },   // satın alma ya da geri yükleme başarılı olunca
   async buyNoAds() { if (!Store.available || Store.busy || save.noAds) return; Store.busy = true;   // fiyat ve onay Google Play'in kendi penceresinde
     try { const tr = await Store.P().purchaseProduct({ productIdentifier: Store.PRODUCT, productType: "inapp", quantity: 1 });
@@ -2678,8 +2693,26 @@ document.getElementById("bXferGo").onclick = () => { const r = xferApply(documen
   sfx.win(); show("menu"); toast(t("xferDone", { n: save.best })); };
 // mağaza bağlanmadan (ilk sürüm) satın alma düğmeleri hiç görünmez: çalışmayan "Satın al" düğmesi kafa karıştırır ve mağaza incelemesinde sorun olur
 if (!Store.available) { document.getElementById("bNoAds").parentElement.style.display = "none"; document.getElementById("bRestore").style.display = "none"; }
-document.getElementById("bNoAds").onclick = () => save.noAds ? toast(t("supThanks")) : parentGate(() => {
-  if (Store.available) Store.buyNoAds(); else info(t("noAdsTitle"), t("noAdsText"), "setScr"); }, "setScr");
+document.getElementById("bNoAds").onclick = () => openSup("setScr");
+// Destekçi paketi penceresi (ömer 16 Ara: "ana ekranda olmalı"). Herkes görür, baskı yok: "Kapat" ile fiyat düğmesi yan yana, sayaç/kırmızı işaret yok.
+// Satın almadan önce yetişkin sorusu yalnız 13 altı ve yaşı bilinmeyen oyuncuya sorulur (isChild); 13+ doğrudan Google Play'in kendi onay penceresine gider.
+// then: verilirse pencere bir moladan açılmıştır (bölüm sonu); kapatınca ya da satın almaya geçince oyun kaldığı yerden sürer.
+function openSup(from, then) { const own = !!save.noAds; document.getElementById("supScr").classList.toggle("own", own);
+  const hi = document.getElementById("supHi"); hi.style.display = then ? "" : "none"; hi.textContent = t("supHi");
+  const no = document.getElementById("bSupNo"); no.textContent = then ? t("supLater") : t("close"); no.onclick = () => then ? then() : show(from);
+  document.getElementById("supNote").textContent = own ? t("supOwn") : t("supOnce") + (isChild() ? " " + t("supKid") : "");
+  const b = document.getElementById("bSupBuy"); b.style.display = own ? "none" : ""; b.textContent = Store.price || t("buy");
+  b.onclick = () => { if (!Store.available) { toast(t("supWeb")); return; }
+    const go = () => { if (then) then(); else show(from); Store.buyNoAds(); };
+    if (isChild()) parentGate(go, "supScr"); else go(); };
+  open("supScr", from); }
+// Ara sıra hatırlatma (ömer 16 Ara: "oynarken de karşısına çıksın"). Yalnız 13+ (isChild değil), yalnız Android uygulamasında, alınmadıysa;
+// bulmacanın ortasında değil, bölüm kazanıp "Sonraki"ye basınca; 15. bölümden sonra, en az 12 bölümde ve 2 günde bir; puan isteği çıktığı gün çıkmaz.
+function supPromoDue() { if (!Store.available || save.noAds || isChild() || mode !== "normal" || level < 15) return false;
+  const a = save.supAsk && typeof save.supAsk === "object" ? save.supAsk : (save.supAsk = { w: 0, d: -99 }); a.w++; persist();
+  if (a.w < 12 || dayNum() - a.d < 2 || (save.review && save.review.last === dayNum())) return false;
+  a.w = 0; a.d = dayNum(); persist(); return true; }
+document.getElementById("bSup").onclick = () => openSup("menu");
 document.getElementById("bPrivacy").onclick = () => parentGate(() => info(t("privacyTitle"), t("privacyText"), "setScr", { label: t("fullText"), url: PRIVACY_URL[LANG] || PRIVACY_URL.en }), "setScr");
 document.getElementById("bContact").onclick = () => parentGate(() => { openExternal("mailto:" + CONTACT_MAIL + "?subject=" + encodeURIComponent("Homeward Tails " + APP_VERSION)); show("setScr"); }, "setScr");
 document.getElementById("bRestore").onclick = () => parentGate(() => { if (Store.available) Store.restore(); else info(t("restore"), t("restoreText"), "setScr"); }, "setScr");
@@ -2714,6 +2747,7 @@ function syncMenu() {
   valSync();   // yeni yılın Kalpli Yollar'ı geçen yılın kalpleriyle karışmasın (menüdeki işaret ve sıradaki bulmaca)
   document.getElementById("bEvent").style.display = eventOpen() ? "" : "none";
   document.getElementById("bVal").style.display = valOpen() ? "" : "none";
+  document.getElementById("bSup").style.display = Store.available || save.noAds ? "" : "none"; document.getElementById("supOk").style.display = save.noAds ? "" : "none";   // satın alma yalnız Android uygulamasında
   // ilk 3 bölümde hediye yağmuru yok; giriş hediyesi bekliyorsa mevsim şapkası sonraki menü ziyaretine kalır (aynı anda tek haber)
   if (save.best >= 6 && dayNum() <= save.login.last && giveHat(SEASON_HAT[season()])) { persist(); setTimeout(() => onMenu() && !document.querySelector(".screen.overlay.on") && toast(t("seasonHat", { item: hatName(HATS.find(h => h.id === SEASON_HAT[season()])) })), 4200); }
   document.getElementById("menuTreats").innerHTML = IC.cookie + " " + (save.treats || 0); document.getElementById("mStars").innerHTML = IC.star + " " + freeStars();
@@ -2890,7 +2924,7 @@ function renderShop() {
     if (it.sup && !owns(it.id)) b.classList.add("supItem");
     b.onclick = () => {
       if (owns(it.id)) { toast(itemName(it)); return; }
-      if (it.sup) { parentGate(() => info(t("noAdsTitle"), t("noAdsText"), "villageScr", { label: Store.price || t("buy"), fn: () => { show("villageScr"); Store.buyNoAds(); } }), "villageScr"); return; }   // Destekçi süsü: yetişkin kapısı, sonra paket kartı (baskı yok)
+      if (it.sup) { openSup("villageScr"); return; }   // Destekçi süsü: paket penceresi (yetişkin sorusu çocuğa satın almadan önce)
       const need = it.cost - freeStars(); if (need > 0) { toast(t("needStars", { n: need })); sfx.thud(); return; }
       sfx.ui(); askBuy({ name: itemName(it), cost: it.cost, cur: "star", have: freeStars(), no: () => show("villageScr"),
         draw: g => { g.translate(32, it.id === "rainbow" ? 44 : 49); g.scale(sc, sc); VART[it.id](g, 1000); },
@@ -3836,8 +3870,10 @@ if (save.birthYear) statOpen();
 runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); return; } show(save.birthYear ? "menu" : "ageScr"); if (save.birthYear) maybeLogin(); });
 Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
+{ const c = document.getElementById("supSideCv"), x = c.getContext("2d"); x.setTransform(0.82, 0, 0, 0.82, 30, 59); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // menüdeki Destekçi düğmesi
+{ const c = document.getElementById("supBigCv"), x = c.getContext("2d"); x.setTransform(2.1, 0, 0, 2.1, 100, 160); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // paket penceresindeki heykel
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 5d11752873, oyun c9145b5) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 181c908d8a, oyun 5b1a4e7) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
