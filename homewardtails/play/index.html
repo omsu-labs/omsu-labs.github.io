@@ -152,8 +152,10 @@
   #splash{z-index:60}#splash.on{animation:none}#splash.out{display:flex;animation:splashOut .32s ease-in forwards;pointer-events:none}
   @keyframes splashOut{to{opacity:0;transform:scale(1.05)}}
   #howList{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px;text-align:left}#howList div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:8px 12px;font-weight:700;font-size:16px;line-height:1.3}#howList canvas{flex:none;width:48px;height:48px}
-  #splashBy{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);font:800 15px "Trebuchet MS",system-ui,sans-serif;letter-spacing:.12em;color:#3d2c1e;opacity:0;animation:fadeIn .6s .5s forwards}   /* stüdyo imzası: açılışta küçük, sessiz */
-  @media (prefers-reduced-motion:reduce){.screen.on,.screen.on .panel,#winScr.on #winTitle{animation:none}#winStars span{animation:none;opacity:1}}
+  #splashBy{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:rgba(255,247,239,.78);box-shadow:0 2px 10px rgba(61,44,30,.12);opacity:0;animation:fadeIn .6s .4s forwards}   /* stüdyo imzası: gerçek Omsu Labs logosu (omsu-labs-logo/son/svg/omsu-labs-yatay.svg), krem zeminde, açılışta sessizce belirir */
+  @media (orientation:landscape) and (max-height:500px){#splashBy{bottom:calc(env(safe-area-inset-bottom) + 8px);padding:6px 14px}}   /* yatay telefonda karoların gölgesine değmesin */
+  #splashBy svg{display:block;width:clamp(124px,min(36vw,30vh),180px);height:auto}   /* logo kuralı: yatay logo 120 px altına inmez */
+  @media (prefers-reduced-motion:reduce){#splashBy{animation:none;opacity:1}.screen.on,.screen.on .panel,#winScr.on #winTitle{animation:none}#winStars span{animation:none;opacity:1}}
   .panel,#shop{touch-action:pan-x pan-y}
   .panel,#shop,#worldScroll{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}   /* yumuşak kaydırma, arkadaki sayfa kaymaz */
   #shop{scroll-snap-type:x proximity;scroll-padding:10px}.shopItem{scroll-snap-align:start}
@@ -416,7 +418,8 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 </div>
 
 <div class="screen" id="storyScr"><canvas id="storyCv"></canvas><button class="btn" id="bStorySkip" data-i18n="skip"></button><div id="storyBox"><p id="storyCap"></p><span id="storyDots"></span></div></div>
-<div class="screen on" id="splash" role="img" data-i18n-aria="title"><canvas id="splashCv"></canvas><div id="splashBy">Omsu Labs</div></div>
+<div class="screen on" id="splash" role="img" data-i18n-aria="title"><canvas id="splashCv"></canvas><div id="splashBy" aria-label="Omsu Labs"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 72 375 80" aria-hidden="true"><circle cx="36" cy="112" r="28.5" fill="#ff8fb1" stroke="#3d2c1e" stroke-width="7"/><circle cx="27.45" cy="108.58" r="3.42" fill="#3d2c1e"/><circle cx="44.55" cy="108.58" r="3.42" fill="#3d2c1e"/><path d="M31.43,115.99 q4.56,5.01 9.12,0" fill="none" stroke="#3d2c1e" stroke-width="2.56" stroke-linecap="round"/><ellipse cx="23.17" cy="97.75" rx="6.27" ry="3.42" fill="#fff" opacity=".55" transform="rotate(-35 23.17 97.75)"/><path d="M84,136 V102 A14,14 0 0 1 112,102 V136 M112,102 A14,14 0 0 1 140,102 V136" fill="none" stroke="#3d2c1e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M191,95 C188,90 183,88 177,88 C169,88 163,92 163,99 C163,106 169,109 177,111 C186,113 192,117 192,125 C192,132 185,136 177,136 C170,136 164,133 162,128" fill="none" stroke="#3d2c1e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M216,88 V122 A14,14 0 0 0 244,122 V88 V136" fill="none" stroke="#3d2c1e" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M272,88 V136 M301,126 A10,10 0 1 0 281,126 A10,10 0 1 0 301,126 M301,116 V136 M313,88 V136 M313,126 A10,10 0 1 1 333,126 A10,10 0 1 1 313,126 M364,120 C362,117 359,116 355,116 C350,116 346,118 346,121 C346,124 349,125 355,126 C361,127 365,128.5 365,131 C365,134.5 360,136 355,136 C350,136 346,135 345,132" fill="none" stroke="#a0846b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div></div>
 
 <canvas id="seasonFx"></canvas>
 
@@ -3262,7 +3265,6 @@ function runSplash(next) {
       const gr = lg.createLinearGradient(bx - fs * 0.6, 0, bx + fs * 0.6, 0); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.5, "rgba(255,255,255,.75)"); gr.addColorStop(1, "rgba(255,255,255,0)");
       lg.fillStyle = gr; lg.fillRect(0, 0, w, LH * 2); lg.restore(); }
     x.drawImage(LG, 0, ly - oy - LH * 0.42, w, LH * 2);
-    x.globalAlpha = cl((tm - 0.4) / 0.4) * 0.5; x.fillStyle = "#3d2c1e"; x.font = "800 13px 'Trebuchet MS','Segoe UI',system-ui,sans-serif"; x.textAlign = "center"; x.fillText("Omsu Labs", w / 2, h - 26); x.globalAlpha = 1;
   }
   if (REDUCE_MOTION) { frame(3); return; }   // hareket azaltılmışsa: tek, son kare
   // bir kare en çok 60 ms ilerletir: takılan kare hikâyeyi atlatmaz (yavaş telefon da gerçek hızda görür); ilk kare ekrana çıkınca saat başlar
@@ -3835,7 +3837,7 @@ runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); 
 Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 7279160d7e, oyun 1234785) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 5d11752873, oyun c9145b5) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
