@@ -70,7 +70,7 @@
   #bPlay{display:flex;flex-direction:column;align-items:center;min-width:min(78vw,320px);padding:12px 30px;font-size:30px;line-height:1.1}
   #playTier .tierPill{font-size:15px;text-shadow:none;margin:4px 0 0;border:2px solid #fff}
   #mProg{width:min(78vw,320px);font-weight:800;font-size:14px}#mProg .bar{height:12px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.08);margin-top:3px}
-  #winDeco{margin:0 auto 14px;max-width:300px;font-weight:800;font-size:14px}#winDeco .bar{height:12px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.08);margin-top:3px}
+  #winDeco{margin:0 auto 14px;max-width:300px;font-weight:800;font-size:14px}#bWinVillage{margin-top:8px;font-size:15px;padding:6px 14px;min-height:40px;background:#fff3c4;box-shadow:0 4px 0 #e6cf7a;display:inline-flex;align-items:center;gap:6px}#winDeco .bar{height:12px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:inset 0 2px 0 rgba(0,0,0,.08);margin-top:3px}
   #winDecoBar{display:block;height:100%;background:linear-gradient(#ffd45e,#ffb347);border-radius:8px;transition:width 1s ease-out 1.7s}
   #winLoot{display:flex;justify-content:center;gap:10px;margin:4px 0 2px}#winLoot .chip{box-shadow:0 3px 0 #e3d3b6}#winLoot b{display:inline-block;min-width:2.2ch;text-align:left}
   @keyframes bump{40%{transform:scale(1.3)}100%{transform:none}}.bump{animation:bump .28s ease-out}
@@ -95,7 +95,7 @@
   h2{margin:0 0 6px;font-size:30px;color:#ff8a3d;text-shadow:0 2px 0 #fff,0 3px 0 rgba(217,130,43,.3)}   /* yazı gölgesi: ince beyaz kenar + yumuşak koyu taban, bulanık değil */
   #menu .btn{position:relative}
   @media (max-height:500px) and (orientation:landscape){.screen{gap:8px;padding:10px 24px;overflow-y:auto}#menu h1{font-size:40px}#menuPet{width:96px;height:72px}#menu p{font-size:15px}
-    .panel{padding:12px 18px;max-height:92vh}.closeBar{margin:6px -18px -12px;padding:8px 18px 12px;bottom:-12px}#winPet{width:96px;height:62px}#winStars{font-size:34px}#winInfo{margin:2px 0 8px!important}.panel h2{margin:4px 0}}
+    .panel{padding:12px 18px;max-height:92vh}.closeBar{margin:6px -18px -12px;padding:8px 18px 12px;bottom:-12px}#winPet,#agePet{display:none!important}#winStars{font-size:34px}#winInfo{margin:2px 0 8px!important}.panel h2{margin:4px 0}}
   @media (min-width:700px) and (min-height:900px){#menu>*,.panel,#bar,#vBar,#shop,#toast{zoom:1.4}}   /* tablet: düğmeler ve yazılar büyür */
   @media (max-width:360px){.screen{padding:24px 12px}.panel{padding:16px 12px}}
   @media (max-width:360px){#bar{gap:5px;padding-left:6px;padding-right:6px}#bar .btn{min-width:38px;min-height:40px;padding:6px 7px}#bar .grow{font-size:15px}}
@@ -114,6 +114,7 @@
   #worldScroll{flex:1;width:100%;overflow-y:auto;touch-action:pan-y;display:flex;justify-content:center}
   .tabs{display:flex;gap:6px;justify-content:center;margin:8px 0}
   .tabs .btn{font-size:15px;padding:8px 10px}
+  @media (max-width:480px){.tabs{display:grid;grid-template-columns:1fr 1fr}}   /* telefonda 4 sekme 3+1 dağılıyordu ("Hikaye" tek başına alt satırda): 2x2 düzgün dizilir */
   .tabs .btn.on{background:#ff8a3d;color:#fff;box-shadow:0 4px 0 #d9822b}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
   .stats div,.badgeGrid div{background:#fff;border-radius:14px;padding:8px 4px;font-size:13px;font-weight:700;box-shadow:0 3px 0 #e3d3b6}
@@ -146,6 +147,7 @@
   #winPet{width:150px;height:96px;display:block;margin:-6px auto 0}
   #splash{background:linear-gradient(#c9f0ff,#d8f6ec 50%,#bfe9cf);padding:0}
   #splash canvas{position:absolute;inset:0;width:100%;height:100%}
+  #buyScr{z-index:8}   /* köyün ve şapka dolabının üstünde açılır */
   #splash{z-index:60}#splash.on{animation:none}#splash.out{display:flex;animation:splashOut .32s ease-in forwards;pointer-events:none}
   @keyframes splashOut{to{opacity:0;transform:scale(1.05)}}
   #howList{display:flex;flex-direction:column;gap:10px;margin:6px 0 14px;text-align:left}#howList div{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:8px 12px;font-weight:700;font-size:16px;line-height:1.3}#howList canvas{flex:none;width:48px;height:48px}
@@ -362,6 +364,14 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <p class="row"><button class="btn" id="bHelpNo" data-i18n="cancel"></button><button class="btn big" id="bHelpBuy"></button></p>
   </div>
 </div>
+<div class="screen overlay" id="buyScr">
+  <div class="panel">
+    <canvas id="buyCv" width="256" height="240" aria-hidden="true" style="width:128px;height:120px;display:block;margin:0 auto"></canvas>
+    <h2 id="buyTitle"></h2>
+    <p id="buyLeft" style="font-weight:800;font-size:20px;display:flex;justify-content:center;align-items:center;gap:6px;margin:4px 0 12px"></p>
+    <p class="row"><button class="btn" id="bBuyNo" data-i18n="cancel"></button><button class="btn big" id="bBuyYes"></button></p>
+  </div>
+</div>
 <div class="screen overlay" id="howScr">
   <div class="panel">
     <h2 data-i18n="howTo"></h2>
@@ -395,7 +405,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <div id="winStars"></div>
     <div id="winLoot"><span class="chip" id="lootStar"></span><span class="chip" id="lootTreat"></span></div>
     <p id="winInfo" style="margin:6px 0 10px"></p>
-    <div id="winDeco"><div id="winDecoTxt"></div><div class="bar"><i id="winDecoBar"></i></div></div>
+    <div id="winDeco"><div id="winDecoTxt"></div><div class="bar"><i id="winDecoBar"></i></div><button class="btn" id="bWinVillage" style="display:none" data-i18n="toVillage"></button></div>
     <div class="row">
       <button class="btn" id="bAgain" data-i18n="again"></button>
       <button class="btn" id="bShare" data-i18n="share" style="display:none"></button>
@@ -546,7 +556,7 @@ const STR = {
     night: "Gece oldu. Ateş böcekleri yolunu aydınlatıyor.", finale: "Çayır'ın son bölümü! Herkes seni evde bekliyor.",
     daily: "Günün bulmacası", village: "Köy", villageTitle: "Dost Köyü", dailyIntro: "Bugünün özel bulmacası! Her gün yeni bir tane gelir.",
     dailyWin: "Günün bulmacası tamam! +{n} ödül. Seri: {s} gün.", dailyAgain: "Bugünkü bulmacayı zaten çözdün. Yarın yenisi gelecek!", dailyGrace: "Bir gün kaçırsan da serin bozulmaz.",
-    toMenu: "Menü ›", needStars: "{n} yıldız daha gerekiyor. Bölüm oynayarak yıldız topla!", bought: "{item} köye eklendi!", noTreats: "Hiç ödülün kalmadı. Bölüm oynayıp ödül topla!",
+    toMenu: "Menü ›", needStars: "{n} yıldız daha gerekiyor. Bölüm oynayarak yıldız topla!", bought: "{item} köye eklendi!", buyAsk: "{item} alınsın mı?", buyYes: "Al", noTreats: "Hiç ödülün kalmadı. Bölüm oynayıp ödül topla!",
     fed: "{name} çok mutlu! ❤", lockedHouse: "Bu ev yeni bir dost bekliyor.", loginTitle: "Hoş geldin!", loginText: "Her gün bir hediye seni bekliyor. Bir gün gelmezsen de sorun yok, kaldığın yerden devam!",
     claim: "Hediyeni al", day: "Gün {n}", loginGot: "+{n} ödül!", loginSpecial: "Özel süs: {item}! Köyüne bak.", love: "Sevgi", special: "Hediye",
     gateWait: "Biraz bekle: {n} saniye sonra tekrar deneyebilirsin.", restore: "Satın alımı geri yükle", reAge: "Yaşı yeniden sor", restoreText: "Mağaza sürümünde, daha önce aldığın paketler Google Play'den geri yüklenecek.",
@@ -557,7 +567,7 @@ const STR = {
     editVillage: "Köyü düzenle", editTip: "Süsleri ve evleri sürükleyip taşı. Dokununca döner.", editReset: "↺ İlk hâli", editAsk: "Emin misin?", editDone: "✓ Bitti", editShort: "Düzenle", editResetDone: "Köy ilk hâline döndü.",
     difficulty: "Zorluk", diff_relax: "Rahat", diff_normal: "Normal", diff_master: "Usta", diffInfo_relax: "Rahat: tahtalar küçük kalır, keyfine bak.", diffInfo_normal: "Normal: zorluk yavaş yavaş artar.", diffInfo_master: "Usta: 3 yıldız için en az hamle gerekir, ödüller iki kat.",
     needTreats: "{n} ödül daha gerekiyor.", hatGot: "Yeni şapka: {item}!", hatFrom_season: "Bu şapka kendi mevsiminde hediye geliyor.", hatFrom_supporter: "Bu şapka Destekçi paketiyle geliyor (Ayarlar).", hatFrom_sticker: "Bu şapka çıkartma albümünden geliyor.", hatFrom_event: "Bu şapka Ateş Böceği Gecesi'nden geliyor.",
-    decoNeed: "{item} için {n} yıldız daha", decoReady: "{item} alabilirsin! Köye bak.", tier_special: "Özel bölüm", tier_specialS: "Özel", seasonHat: "Mevsim hediyesi: {item}! Albümde dostlarına giydir.", stickerGot: "Yeni çıkartma kazandın!", stickerPage: "Sayfa doldu, hediye: {item}!", stickerPageN: "Sayfa {n} · Hediye: {item}",
+    decoNeed: "{item} için {n} yıldız daha", decoReady: "{item} alabilirsin!", toVillage: "Köye git", tier_special: "Özel bölüm", tier_specialS: "Özel", seasonHat: "Mevsim hediyesi: {item}! Albümde dostlarına giydir.", stickerGot: "Yeni çıkartma kazandın!", stickerPage: "Sayfa doldu, hediye: {item}!", stickerPageN: "Sayfa {n} · Hediye: {item}",
     statLevels: "bölüm", statStars: "yıldız", statDays: "günlük bulmaca", statStreak: "en uzun seri", statTreats: "toplanan ödül", statFed: "besleme",
     b_lv10: "10 bölüm", b_lv50: "50 bölüm", b_lv100: "100 bölüm", b_lv200: "200 bölüm", b_st50: "50 yıldız", b_st150: "150 yıldız", b_st300: "300 yıldız", b_day3: "3 günlük seri", b_day7: "7 günlük seri", b_day30: "30 günlük seri",
     b_pets: "Bütün dostlar", b_village: "Süslü köy", b_feed: "25 besleme", b_stick: "Dolu albüm", b_hats: "5 şapka", b_treats: "500 ödül", b_event: "10 gece bölümü",
@@ -596,7 +606,7 @@ const STR = {
     night: "Night has fallen. Fireflies light your way.", finale: "The last level of the Meadow! Everyone is waiting at home.",
     daily: "Daily puzzle", village: "Village", villageTitle: "Friends' Village", dailyIntro: "Today's special puzzle! A new one comes every day.",
     dailyWin: "Daily puzzle done! +{n} treats. Streak: {s} days.", dailyAgain: "You already solved today's puzzle. A new one comes tomorrow!", dailyGrace: "Missing one day won't break your streak.",
-    toMenu: "Menu ›", needStars: "You need {n} more stars. Play levels to earn stars!", bought: "{item} added to the village!", noTreats: "No treats left. Play levels to collect more!",
+    toMenu: "Menu ›", needStars: "You need {n} more stars. Play levels to earn stars!", bought: "{item} added to the village!", buyAsk: "Get {item}?", buyYes: "Get it", noTreats: "No treats left. Play levels to collect more!",
     fed: "{name} is so happy! ❤", lockedHouse: "This house is waiting for a new friend.", loginTitle: "Welcome!", loginText: "A gift waits for you every day. Missed a day? No problem, you pick up where you left off!",
     claim: "Get your gift", day: "Day {n}", loginGot: "+{n} treats!", loginSpecial: "Special decoration: {item}! Check your village.", love: "Love", special: "Gift",
     gateWait: "Please wait: you can try again in {n} seconds.", restore: "Restore purchases", reAge: "Ask age again", restoreText: "In the store version, your earlier purchases will be restored from Google Play.",
@@ -607,7 +617,7 @@ const STR = {
     editVillage: "Edit village", editTip: "Drag decorations and houses to move them. Tap to flip.", editReset: "↺ Reset", editAsk: "Sure?", editDone: "✓ Done", editShort: "Edit", editResetDone: "The village is back to how it was.",
     difficulty: "Difficulty", diff_relax: "Relaxed", diff_normal: "Normal", diff_master: "Master", diffInfo_relax: "Relaxed: boards stay small, just enjoy.", diffInfo_normal: "Normal: difficulty grows slowly.", diffInfo_master: "Master: 3 stars need the fewest moves, treats are doubled.",
     needTreats: "You need {n} more treats.", hatGot: "New hat: {item}!", hatFrom_season: "This hat is a gift in its own season.", hatFrom_supporter: "This hat comes with the Supporter pack (Settings).", hatFrom_sticker: "This hat comes from the sticker album.", hatFrom_event: "This hat comes from Firefly Night.",
-    decoNeed: "{n} more stars for the {item}", decoReady: "You can get the {item}! Visit the village.", tier_special: "Special level", tier_specialS: "Special", seasonHat: "Season gift: {item}! Dress your friends in the album.", stickerGot: "You got a new sticker!", stickerPage: "Page complete, gift: {item}!", stickerPageN: "Page {n} · Gift: {item}",
+    decoNeed: "{n} more stars for the {item}", decoReady: "You can get the {item}!", toVillage: "Go to the village", tier_special: "Special level", tier_specialS: "Special", seasonHat: "Season gift: {item}! Dress your friends in the album.", stickerGot: "You got a new sticker!", stickerPage: "Page complete, gift: {item}!", stickerPageN: "Page {n} · Gift: {item}",
     statLevels: "levels", statStars: "stars", statDays: "daily puzzles", statStreak: "best streak", statTreats: "treats collected", statFed: "treats fed",
     b_lv10: "10 levels", b_lv50: "50 levels", b_lv100: "100 levels", b_lv200: "200 levels", b_st50: "50 stars", b_st150: "150 stars", b_st300: "300 stars", b_day3: "3-day streak", b_day7: "7-day streak", b_day30: "30-day streak",
     b_pets: "All friends", b_village: "Decorated village", b_feed: "25 treats fed", b_stick: "Full album", b_hats: "5 hats", b_treats: "500 treats", b_event: "10 night levels",
@@ -1756,7 +1766,7 @@ function useHelper(k) {
     document.getElementById("helpText").textContent = t("helperText_" + k);
     const buy = document.getElementById("bHelpBuy"), cost = HELPERS[k].cost; buy.textContent = t("helperBuy", { n: cost });
     buy.onclick = () => { if ((save.treats || 0) < cost) { toast(t("helperNeed", { n: cost - (save.treats || 0) })); sfx.thud(); return; }
-      save.treats -= cost; h[k]++; persist(); sfx.buy(); toast(t("helperGot", { item: t("helper_" + k) })); hideAll(); syncHelpers(); };
+      save.treats -= cost; h[k]++; persist(); sfx.buy(); toast(t("helperGot", { item: t("helper_" + k) })); hideAll(); syncHelpers(); syncWallet(); };
     document.getElementById("bHelpNo").onclick = () => hideAll();
     show("helpScr"); return; }
   const now = performance.now();
@@ -1848,6 +1858,7 @@ function finish() {
     // köydeki sıradaki süse kaç yıldız kaldı (yıldızlar köyde süse dönüşür: kazanmanın bir sonraki adımı görünsün)
     const fs = freeStars(), nx = VITEMS.filter(it => it.cost && !owns(it.id)).sort((a, b) => a.cost - b.cost)[0], wd = document.getElementById("winDeco");
     wd.style.display = nx && mode === "normal" && save.best >= 4 ? "" : "none";   // ilk 3 bölümde köy henüz tanıtılmadı
+    document.getElementById("bWinVillage").style.display = nx && fs >= nx.cost ? "" : "none";   // "Çit alabilirsin!" yazıp köye götürmüyordu: tek dokunuşla köy (ömer 16 Ara, akış testi)
     if (nx) { document.getElementById("winDecoTxt").textContent = fs >= nx.cost ? t("decoReady", { item: itemName(nx) }) : t("decoNeed", { n: nx.cost - fs, item: itemName(nx) });
       const bar = document.getElementById("winDecoBar"); bar.style.transition = "none"; bar.style.width = Math.min(100, starsBefore / nx.cost * 100) + "%"; void bar.offsetWidth; bar.style.transition = ""; bar.style.width = Math.min(100, fs / nx.cost * 100) + "%"; }
     document.getElementById("winScr").classList.remove("skip"); show("winScr"); winPetLoop();
@@ -2338,12 +2349,29 @@ const backOf = {};
 document.querySelectorAll(".panel>[data-close]").forEach(b => { const w = document.createElement("div"); w.className = "closeBar"; b.replaceWith(w); w.appendChild(b); });
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => { const id = b.closest(".screen").id; show(backOf[id] || "menu"); });
 const open = (id, from) => { backOf[id] = from; show(id); };
+// Ödül/yıldız sayaçları: bir şey alınınca arkada görünen tüm sayaçlar hemen yenilenir (menüdeki sayaç pencere arkasında eski kalıyordu, ömer 16 Ara)
+function syncWallet() { const tr = IC.cookie + " " + (save.treats || 0), st = IC.star + " " + freeStars();
+  document.getElementById("menuTreats").innerHTML = tr; document.getElementById("mStars").innerHTML = st;
+  if (document.getElementById("villageScr").classList.contains("on")) vStarsTxt(); }
+// Oyun içi parayla almadan önce sor (ömer 16 Ara: "emin misin diye sorsun"). Okumadan anlaşılır: resim, sende olan → kalan, ✓ fiyatlı düğme.
+// Baskı yok: iki düğme eşit yakın, geri sayım yok; Vazgeç ve Android geri tuşu geldiği yere döner.
+function askBuy(o) {   // o: { name, cost, cur: "star"|"cookie", have, draw(ctx), yes(), no() }
+  const ic = o.cur === "star" ? IC.star : IC.cookie, cv = document.getElementById("buyCv"), x = cv.getContext("2d");
+  x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.save(); x.scale(4, 4); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; o.draw(x); x.restore();
+  document.getElementById("buyTitle").textContent = t("buyAsk", { item: o.name });
+  document.getElementById("buyLeft").innerHTML = ic + " " + o.have + ' <span aria-hidden="true">→</span> ' + ic + " " + (o.have - o.cost);
+  const y = document.getElementById("bBuyYes"); y.innerHTML = t("buyYes") + " " + ic + " " + o.cost;
+  let done = false; y.onclick = () => { if (done) return; done = true; o.yes(); syncWallet(); };
+  document.getElementById("bBuyNo").onclick = () => { if (done) return; done = true; o.no(); };
+  show("buyScr"); }
 const onMenu = () => document.getElementById("menu").classList.contains("on");
 document.getElementById("bPlay").onclick = () => playLevel(save.best);   // açılış hikayesi artık 1. bölüm kazanılınca (ilk bulmacaya hızlı varış)
 document.getElementById("bMenu").onclick = () => { if (state !== "walk") show("menu"); };   // dost eve yürürken bölüm yarım kalmasın
 document.getElementById("bRegionGo").onclick = () => { hideAll(); if (!L) return; L.t0 = lastMoveAt = performance.now(); idleShown = false; startToast(); };
 document.getElementById("bRestart").onclick = () => { if (state !== "walk") startLevel(level, mode); };
 document.getElementById("bAgain").onclick = () => { hideAll(); startLevel(level, mode); };
+{ const v = document.getElementById("bWinVillage"); v.innerHTML = document.querySelector("#bVillage svg").outerHTML.replace(/width="30" height="30"/, 'width="20" height="20"') + "<span></span>"; v.lastChild.setAttribute("data-i18n", "toVillage"); v.lastChild.textContent = t("toVillage"); v.removeAttribute("data-i18n");
+  v.onclick = () => { clearTimeout(winT); openVillage(); }; }   // köy düğmesi: alttaki menüdeki ev simgesiyle aynı
 document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else storyThen(level, () => playLevel(level + 1)); };   // hikaye sahnesi varsa önce o
 
 // ayarlar
@@ -2852,11 +2880,17 @@ function renderShop() {
       if (owns(it.id)) { toast(itemName(it)); return; }
       if (it.sup) { parentGate(() => info(t("noAdsTitle"), t("noAdsText"), "villageScr", { label: Store.price || t("buy"), fn: () => { show("villageScr"); Store.buyNoAds(); } }), "villageScr"); return; }   // Destekçi süsü: yetişkin kapısı, sonra paket kartı (baskı yok)
       const need = it.cost - freeStars(); if (need > 0) { toast(t("needStars", { n: need })); sfx.thud(); return; }
-      save.village.items.push(it.id); save.village.spent = (save.village.spent || 0) + it.cost; persist();
-      sfx.buy(); buzz(20); toast(t("bought", { item: itemName(it) }));
-      vThings().filter(o => o.it === it).forEach(o => { vBump[o.key] = performance.now(); for (let i = 0; i < 10; i++) vHearts.push({ x: o.x, y: o.y - 14, vx: (Math.random() - 0.5) * 60, vy: -40 - Math.random() * 50, life: 1, star: true }); });
-      renderShop(); vStarsTxt(); };
+      sfx.ui(); askBuy({ name: itemName(it), cost: it.cost, cur: "star", have: freeStars(), no: () => show("villageScr"),
+        draw: g => { g.translate(32, it.id === "rainbow" ? 44 : 49); g.scale(sc, sc); VART[it.id](g, 1000); },
+        yes: () => { show("villageScr"); buyItem(it); } }); };
     b.append(c, lab); box.appendChild(b); });
+}
+function buyItem(it) {   // onaydan sonra: yıldızı düş, süsü köye koy, sevinç
+  if (owns(it.id) || it.cost > freeStars()) return;
+  save.village.items.push(it.id); save.village.spent = (save.village.spent || 0) + it.cost; persist();
+  sfx.buy(); buzz(20); toast(t("bought", { item: itemName(it) }));
+  vThings().filter(o => o.it === it).forEach(o => { vBump[o.key] = performance.now(); for (let i = 0; i < 10; i++) vHearts.push({ x: o.x, y: o.y - 14, vx: (Math.random() - 0.5) * 60, vy: -40 - Math.random() * 50, life: 1, star: true }); });
+  renderShop(); vStarsTxt();
 }
 function vSetEdit(on) {
   vEdit = on; vSel = ""; document.getElementById("villageScr").classList.toggle("edit", on);
@@ -3096,13 +3130,18 @@ function winPetLoop() {
 }
 
 // ---------- Açılış: gökyüzü, harf harf logo, karolar düşer, el yanlış duran karolara dokunup döndürür, yol ışıl ışıl yanar, dost evine koşar ----------
-// Oyunun kendisini bir saniyede anlatır (okumadan). Yeni oyuncu 2,5 sn, geri gelen aynı hikâyeyi hızlı görür (1,55 sn), dokununca hemen geçilir.
+// Oyunun kendisini birkaç saniyede anlatır (okumadan). Yeni oyuncu ~3,5 sn, geri gelen aynı hikâyeyi biraz hızlı görür (~2,3 sn), dokununca hemen geçilir.
+// Zaman gerçek saatle değil çizilen karelerle ilerler: telefon açılışta takılırsa hikâye atlanmaz, kaldığı yerden akar (ömer 16 Ara: "kasıyor, aşırı hızlı geçiyor").
 // Bitince arkadaki ekranın üstünden yumuşakça söner (arada boş/yarım ekran görünmez). Ses yalnız cihaz izin veriyorsa ve ayar açıksa çalar.
+// Bir ekranı dokunarak geçince aynı dokunuşun "tıklaması" yeni açılan ekrana düşmesin (Android'de yaş ekranında "yıl seç" uyarısı ya da yıl listesi kendiliğinden açılıyordu)
+function swallowTap(ms = 450) { const until = performance.now() + ms, stop = e => { if (performance.now() < until) { e.stopPropagation(); e.preventDefault(); } };
+  ["click", "pointerup", "mousedown", "touchend"].forEach(k => document.addEventListener(k, stop, true));
+  setTimeout(() => ["click", "pointerup", "mousedown", "touchend"].forEach(k => document.removeEventListener(k, stop, true)), ms + 50); }
 function runSplash(next) {
   const scr = document.getElementById("splash"), c = document.getElementById("splashCv"), x = c.getContext("2d");
   const dpr = Math.min(window.devicePixelRatio || 1, 2), w = scr.clientWidth || innerWidth, h = scr.clientHeight || innerHeight;
   show("splash"); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-  const back = !!save.birthYear, SP = back ? 1.6 : 1, END = 2.5, ARRIVE = 2.05;
+  const back = !!save.birthYear, SP = back ? 1.35 : 0.9, END = 3.1, ARRIVE = 2.05;   // END: varıştan sonra logo ve dost biraz ekranda kalır
   const pet = back ? PETS[Math.floor(Math.random() * unlockedPets())] || PETS[0] : PETS[0];   // geri gelen oyuncu kendi dostlarından birini görür
   const land = w > h, n = 4, cell = Math.min((w - 28) / (n + 2.5), 78, h * (land ? 0.16 : 0.11)), x0 = (w - cell * n) / 2;
   const gy = h * (land ? 0.7 : 0.62), ly = h * (land ? 0.27 : 0.3), hx = x0 + cell * n + cell * 0.62, sx = x0 - cell * 0.72;
@@ -3130,17 +3169,25 @@ function runSplash(next) {
     const fg = g.createLinearGradient(0, by - fs * 0.5, 0, by + fs * 0.5); fg.addColorStop(0, "#ffb35c"); fg.addColorStop(0.5, "#ff8a3d"); fg.addColorStop(1, "#f47426"); g.fillStyle = fg; g.fillText(ch, bx, by);
     g.save(); g.globalCompositeOperation = "source-atop"; g.fillStyle = "rgba(255,255,255,.28)"; g.fillRect(0, 0, im.width, by - fs * 0.12); g.restore();   // üst yarıda ışık: yuvarlak, "3D" görünüm
     return { im, lx: lx - pad, cw, i }; }).filter(Boolean);
+  const R = Math.max(gy - ly, fs * 2) * 1.15, GR = fs * 2.6, RD = Math.min(dpr, 1.5);   // ışınlar yumuşak: yarı çözünürlük farkı görünmez
+  const RAYS = document.createElement("canvas"); RAYS.width = RAYS.height = Math.ceil(R * 2 * RD); { const r = RAYS.getContext("2d"); r.setTransform(RD, 0, 0, RD, R * RD, R * RD);
+    const rg = r.createRadialGradient(0, 0, fs * 0.5, 0, 0, R); rg.addColorStop(0, "rgba(255,255,255,.3)"); rg.addColorStop(1, "rgba(255,255,255,0)"); r.fillStyle = rg;   // ışınlar çimene inmeden söner
+    for (let i = 0; i < 14; i++) { r.beginPath(); r.moveTo(0, 0); r.arc(0, 0, R, i * Math.PI / 7, i * Math.PI / 7 + 0.11); r.closePath(); r.fill(); } }
+  const GLOW = document.createElement("canvas"); GLOW.width = GLOW.height = Math.ceil(GR * 2 * RD); { const r = GLOW.getContext("2d"); r.setTransform(RD, 0, 0, RD, GR * RD, GR * RD);
+    const sg = r.createRadialGradient(0, 0, 0, 0, 0, GR); sg.addColorStop(0, "rgba(255,246,190,.85)"); sg.addColorStop(1, "rgba(255,246,190,0)"); r.fillStyle = sg; r.beginPath(); r.arc(0, 0, GR, 0, 7); r.fill(); }
   const LG = document.createElement("canvas"); LG.width = Math.ceil(w * dpr); LG.height = Math.ceil(LH * 2 * dpr); const lg = LG.getContext("2d");
   const clouds = [[0.16, 0.1, 1], [0.78, 0.17, 0.8], [0.5, 0.05, 0.6]].map(([a, b, k]) => ({ x: a * w, y: b * h + 10, k: k * Math.min(1.3, w / 400) }));
   const burst = Array.from({ length: 16 }, (_, i) => ({ a: -Math.PI / 2 + (i / 15 - 0.5) * 2.6, v: 0.8 + (i * 37 % 10) / 14, heart: i % 3 === 0, col: ["#ffd45e", "#ff8fb1", "#8ec5ff", "#fff"][i % 4] }));
   // ses: yalnız ses düzeni gerçekten açıksa (yoksa bekleyen sesler ilk dokunuşta üst üste çalardı)
   if (save.sound) audio(); const snd = f => { try { if (AC && AC.state === "running" && save.sound) f(); } catch (e) {} };
   const played = {}; const once = (k, f) => { if (!played[k]) { played[k] = 1; snd(f); } };
-  let ended = false, alive = true, t0 = performance.now();
-  const end = () => { if (ended) return; ended = true; scr.onpointerdown = null; clearTimeout(timer);
+  let ended = false, alive = true, tm = 0, last = 0;
+  const end = tapped => { if (ended) return; ended = true; scr.onpointerdown = null; clearTimeout(timer);
+    if (tapped) swallowTap();   // geçmek için yapılan dokunuş alttaki ekrana (yaş sorusu düğmesi, yıl listesi) düşmesin
     if (!REDUCE_MOTION) { scr.classList.add("out"); setTimeout(() => { scr.classList.remove("out"); alive = false; }, 340); } else alive = false;
     next(); };
-  scr.onpointerdown = end; const timer = setTimeout(end, REDUCE_MOTION ? 900 : END / SP * 1000);
+  scr.onpointerdown = () => end(true);
+  const timer = setTimeout(end, REDUCE_MOTION ? 900 : 7000);   // güvenlik: kareler hiç gelmezse (arka plana alındı vb.) yine de geçer
   function tileAt(i, tm) {   // karo: dönmeyen çimen zemin + dönen yol
     const p = cl((tm - 0.25 - i * 0.07) / 0.36); if (!p) return; const e = 1 + 2.2 * Math.pow(p - 1, 3) + 1.2 * Math.pow(p - 1, 2);
     const s = cell, cx = x0 + (i + 0.5) * s, cy = gy - (1 - e) * s * 2.2, dep = Math.max(3, s * 0.09), X = -s / 2 + 2, ww = s - 4, rad = s * 0.18;
@@ -3176,10 +3223,9 @@ function runSplash(next) {
   function frame(tm) {
     const now = performance.now(); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.drawImage(bg, 0, 0, w, h);
     // güneş ışınları logonun arkasında yavaşça döner
-    const ra = cl(tm / 0.4); x.save(); x.translate(w / 2, ly); x.rotate(REDUCE_MOTION ? 0 : tm * 0.18 / SP);
-    const R = Math.max(gy - ly, fs * 2) * 1.15, rg = x.createRadialGradient(0, 0, fs * 0.5, 0, 0, R); rg.addColorStop(0, "rgba(255,255,255," + (0.3 * ra) + ")"); rg.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = rg;   // ışınlar çimene inmeden söner
-    for (let i = 0; i < 14; i++) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, R, i * Math.PI / 7, i * Math.PI / 7 + 0.11); x.closePath(); x.fill(); }
-    const sg = x.createRadialGradient(0, 0, 0, 0, 0, fs * 2.6); sg.addColorStop(0, "rgba(255,246,190," + (0.85 * ra) + ")"); sg.addColorStop(1, "rgba(255,246,190,0)"); x.fillStyle = sg; x.beginPath(); x.arc(0, 0, fs * 2.6, 0, 7); x.fill(); x.restore();
+    const ra = cl(tm / 0.4); x.save(); x.translate(w / 2, ly); x.globalAlpha = ra;   // ışınlar ve güneş parıltısı bir kez çizilmiş resimden (her karede 14 dilim boyamak eski telefonu yoruyordu)
+    x.save(); x.rotate(REDUCE_MOTION ? 0 : tm * 0.18 / SP); x.drawImage(RAYS, -R, -R, R * 2, R * 2); x.restore();
+    x.drawImage(GLOW, -GR, -GR, GR * 2, GR * 2); x.restore();
     clouds.forEach((q, i) => { const cx = (q.x + tm / SP * (8 + i * 4)) % (w + 120), cy = q.y; x.save(); x.translate(cx, cy); x.scale(q.k, q.k);
       x.fillStyle = "rgba(160,200,225,.35)"; [[-26, 6, 16], [0, 4, 22], [26, 6, 16]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b + 4, r, 0, 7); x.fill(); });
       x.fillStyle = "#fff"; [[-26, 6, 16], [0, -2, 22], [24, 4, 17], [-10, -10, 14]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); }); x.restore(); });
@@ -3210,7 +3256,10 @@ function runSplash(next) {
     x.globalAlpha = cl((tm - 0.4) / 0.4) * 0.5; x.fillStyle = "#3d2c1e"; x.font = "800 13px 'Trebuchet MS','Segoe UI',system-ui,sans-serif"; x.textAlign = "center"; x.fillText("Omsu Labs", w / 2, h - 26); x.globalAlpha = 1;
   }
   if (REDUCE_MOTION) { frame(3); return; }   // hareket azaltılmışsa: tek, son kare
-  (function loop() { if (!alive) return; requestAnimationFrame(loop); frame(Math.min((performance.now() - t0) / 1000 * SP, END + 0.4)); })();
+  // bir kare en çok 60 ms ilerletir: takılan kare hikâyeyi atlatmaz (yavaş telefon da gerçek hızda görür); ilk kare ekrana çıkınca saat başlar
+  (function loop(now) { if (!alive) return; requestAnimationFrame(loop);
+    if (now != null && !document.hidden) { if (last) tm += Math.min(now - last, 60) / 1000 * SP; last = now; }
+    frame(Math.min(tm, END + 0.4)); if (tm >= END && !ended) end(); })();
 }
 
 // ---------- Zorluk modu: rahat / normal / usta ----------
@@ -3289,7 +3338,11 @@ function openWardrobe(pi) {
       if (owned) { save.hats.on[pi] = h.id; persist(); sfx.voice(P.kind, pi); openWardrobe(pi); return; }
       if (!h.cost) { toast(t("hatFrom_" + h.src)); return; }
       if ((save.treats || 0) < h.cost) { toast(t("needTreats", { n: h.cost - (save.treats || 0) })); sfx.thud(); return; }
-      save.treats -= h.cost; giveHat(h.id); save.hats.on[pi] = h.id; persist(); sfx.buy(); toast(t("hatGot", { item: hatName(h) })); openWardrobe(pi); };
+      sfx.ui(); askBuy({ name: hatName(h), cost: h.cost, cur: "cookie", have: save.treats || 0,
+        draw: g => { drawCritter(g, 32, 54, 44, { ...P }, "idle", 1000); drawHat(g, 32, 54 - 44 * 0.62 - 1, 44 * 0.3, h.id, 1000); },
+        no: () => openWardrobe(pi),
+        yes: () => { if ((save.treats || 0) < h.cost) { openWardrobe(pi); return; }
+          save.treats -= h.cost; giveHat(h.id); save.hats.on[pi] = h.id; persist(); sfx.buy(); toast(t("hatGot", { item: hatName(h) })); openWardrobe(pi); } }); };
     b.append(cv2, lab); box.appendChild(b); });
   open("wardScr", "petScr");
 }
@@ -3681,7 +3734,7 @@ document.addEventListener("pointerdown", e => { const b = e.target.closest && e.
     if (top === "menu") { const now = Date.now(); if (now - (window._backAt || 0) < 2200) { persist(); App.exitApp(); } else { window._backAt = now; toast(t("backExit")); } return; }   // yanlışlıkla çıkmasın: 2 sn içinde ikinci basış
     if (["splash", "ageScr", "loginScr"].includes(top)) return;                      // bu ekranlar kendi düğmesiyle geçilir
     if (top === "winScr" || top === "regionBanner") { show("menu"); return; }
-    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bInfoOk, #" + top + " #bTrialOk, #" + top + " #bResetNo, #" + top + " #bHowOk, #" + top + " #bPhotoClose");
+    const b = document.querySelector("#" + top + " [data-close], #" + top + " #bGateNo, #" + top + " #bVBack, #" + top + " #wBack, #" + top + " #bBackMap, #" + top + " #bHelpNo, #" + top + " #bBuyNo, #" + top + " #bInfoOk, #" + top + " #bTrialOk, #" + top + " #bResetNo, #" + top + " #bHowOk, #" + top + " #bPhotoClose");
     if (b) b.click(); else show("menu");
   });
   App.addListener("pause", () => { persist(); scheduleReminder(); });
@@ -3772,7 +3825,7 @@ runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); 
 Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 6442a5215e, oyun 56f8ec8) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü e408d6b95d, oyun 0d63504) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
