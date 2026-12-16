@@ -208,6 +208,12 @@
   #valGoal{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;margin-bottom:8px}#valWreath{width:56px;height:56px}
   #loginDays div{background:#fff;border-radius:14px;padding:8px 2px;font-weight:800;font-size:14px;box-shadow:0 3px 0 #e3d3b6}
   #loginDays div b{display:block;font-size:22px}
+  #launchBox{background:#fff3c4;border-radius:16px;padding:8px 10px;margin:0 0 12px;box-shadow:0 3px 0 #e8d08a}#launchBox b{font-size:16px}
+  #launchDays{display:flex;justify-content:center;gap:5px;margin:6px 0 2px}#launchDays i{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #3d2c1e;font-style:normal;font-weight:800;line-height:26px;font-size:15px}
+  #launchDays i.got{background:#6cc27a;color:#fff}#launchDays i.now{background:#ffd45e}#launchBox small{display:block;font-weight:700;font-size:13px}
+  #questList{display:flex;flex-direction:column;gap:10px;margin:12px 0}#questList>div{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:8px 10px;box-shadow:0 3px 0 #e3d3b6;text-align:left}
+  #questList>div>b{font-size:28px;line-height:1;flex:none}#questList>div>span{flex:1;min-width:0;font-weight:800;font-size:15px}#questList .bar{height:10px;background:#f1e6d2;border-radius:8px;overflow:hidden;margin-top:4px}#questList .bar i{display:block;height:100%;background:linear-gradient(#9be3a8,#6cc27a);border-radius:8px}#questList>div.done{background:#e3f6e7}
+  #questList em{font-style:normal;font-weight:800;flex:none}#questChest{font-size:54px;line-height:1;margin:4px 0}#questChest.ready{animation:pulse 1.2s ease-in-out infinite}
   #loginDays div.got{background:#dff5e3;opacity:.7}
   #loginDays div.now{background:#ffe08a;box-shadow:0 3px 0 #d9a84f;animation:pulse .9s ease-in-out infinite}
   #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#fffaf0;padding:12px 18px;border-radius:18px;font-weight:700;box-shadow:0 5px 0 #e3d3b6;width:max-content;max-width:min(90vw,420px);text-align:center;transition:opacity .4s;pointer-events:none;z-index:30}
@@ -248,6 +254,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
   <canvas id="homeCv" aria-hidden="true"></canvas>
   <div id="mTop"><span class="chip" id="mStars"></span><span class="chip" id="menuTreats"></span><span style="flex:1"></span><button class="btn" id="bSet2" data-i18n-aria="settings"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.2" fill="#cfe8ff"/><circle cx="12" cy="12" r="2.3" fill="#fff"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(0 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(45 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(90 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(135 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(180 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(225 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(270 12 12)"/><rect x="10.6" y="1.8" width="2.8" height="4" rx="1" fill="#cfe8ff" transform="rotate(315 12 12)"/></svg></button></div>
   <div id="mSide"><button class="btn side" id="bDaily"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="#ffd45e"/><path d="M12 2.5v2.5" transform="rotate(0 12 12)"/><path d="M12 2.5v2.5" transform="rotate(45 12 12)"/><path d="M12 2.5v2.5" transform="rotate(90 12 12)"/><path d="M12 2.5v2.5" transform="rotate(135 12 12)"/><path d="M12 2.5v2.5" transform="rotate(180 12 12)"/><path d="M12 2.5v2.5" transform="rotate(225 12 12)"/><path d="M12 2.5v2.5" transform="rotate(270 12 12)"/><path d="M12 2.5v2.5" transform="rotate(315 12 12)"/></svg><small data-i18n="dailyShort"></small><span class="badge" id="dailyDot">!</span></button>
+    <button class="btn side" id="bQuest" style="display:none"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" fill="#fff4e0"/><rect x="9" y="2.5" width="6" height="3" rx="1" fill="#ffd45e"/><path d="M8.5 10.5l1.5 1.5 3-3M8.5 16l1.5 1.5 3-3" stroke="#6cc27a"/></svg><small data-i18n="questShort"></small><span class="badge" id="questDot" style="display:none">!</span></button>
     <button class="btn side" id="bEvent" style="display:none;background:#2f3a66;color:#fff;box-shadow:0 4px 0 #1f2a4d"><b style="font-size:26px;line-height:30px;display:block">✨</b><small data-i18n="eventShort"></small></button>
     <button class="btn side" id="bVal" style="display:none;background:#ffd1dc;box-shadow:0 4px 0 #e39ab3"><svg class="ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5.1 5 7.5 5c1.9 0 3.5 1.1 4.5 2.7C13 6.1 14.6 5 16.5 5 18.9 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z" fill="#ff6b9a"/><path d="M7.2 8.4c.4-.9 1.1-1.3 1.9-1.4" stroke="#fff" stroke-linecap="round"/></svg><small data-i18n="valShort"></small><span class="badge" id="valDot">!</span></button>
     <button class="btn side" id="bSup" style="display:none"><canvas id="supSideCv" width="60" height="60" aria-hidden="true"></canvas><small data-i18n="supShort"></small><span class="badge" id="supOk" style="display:none">✓</span></button></div>
@@ -320,6 +327,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <p style="margin:10px 0"><button class="btn" id="bHow" data-i18n="howTo"></button></p>
     <p style="margin:10px 0"><button class="btn" id="bXfer" data-i18n="xferBtn"></button></p>
     <p style="margin:10px 0"><button class="btn" id="bPrivacy" data-i18n="privacy"></button></p>
+    <p style="margin:10px 0;display:none" id="adPrivRow"><button class="btn" id="bAdPriv" data-i18n="adPriv"></button></p>
     <p style="margin:10px 0" class="row"><button class="btn" id="bRestore" data-i18n="restore"></button><button class="btn" id="bReAge" data-i18n="reAge"></button></p>
     <p style="margin:10px 0"><button class="btn" id="bContact" data-i18n="contact"></button></p>
     <p style="margin:10px 0"><button class="btn" id="bReset" data-i18n="resetProg"></button></p>
@@ -450,6 +458,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <h2 data-i18n="hoTitle"></h2>
     <p data-i18n="hoText" style="margin-bottom:4px"></p>
     <p id="hoOffer" style="font-weight:800;font-size:20px;margin:0 0 12px"></p>
+    <p id="hoAdRow" style="display:none;margin:0 0 12px"><button class="btn big" id="bHoAd"></button></p>
     <p class="row" id="hoBtns"><button class="btn" id="bHoNo" data-i18n="supLater"></button><button class="btn big" id="bHoBuy"></button></p>
     <p style="margin:12px 0 0"><button class="btn" id="bHoShop" data-i18n="hoShop"></button></p>
   </div>
@@ -480,6 +489,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
     <div id="winStars"></div>
     <div id="winLoot"><span class="chip" id="lootStar"></span><span class="chip" id="lootTreat"></span></div>
     <p id="winInfo" style="margin:6px 0 10px"></p>
+    <p id="winAdRow" style="display:none;margin:0 0 10px"><button class="btn" id="bWinAd"></button></p>
     <div id="winDeco"><div id="winDecoTxt"></div><div class="bar"><i id="winDecoBar"></i></div><button class="btn" id="bWinVillage" style="display:none" data-i18n="toVillage"></button></div>
     <div class="row">
       <button class="btn" id="bAgain" data-i18n="again"></button>
@@ -536,12 +546,25 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
   </div>
 </div>
 
+<div class="screen overlay" id="questScr">
+  <div class="panel">
+    <h2 data-i18n="questTitle"></h2>
+    <p style="margin:0" id="questText"></p>
+    <div id="questList"></div>
+    <div id="questChest" aria-hidden="true">🎁</div>
+    <p style="margin:0 0 10px"><button class="btn big" id="bQuestOpen" data-i18n="questOpen"></button></p>
+    <button class="btn" data-close data-i18n="close"></button>
+  </div>
+</div>
+
 <div class="screen" id="loginScr" style="background:linear-gradient(#b5ecff,#ade9c1 60%)">
   <div class="panel">
     <h2 data-i18n="loginTitle"></h2>
+    <div id="launchBox" style="display:none"><b data-i18n="launchTitle"></b><div id="launchDays"></div><small id="launchGoal"></small></div>
     <p style="margin:0" data-i18n="loginText"></p>
     <div id="loginDays"></div>
     <button class="btn big" id="bClaim" data-i18n="claim"></button>
+    <p id="claimAdRow" style="display:none;margin:10px 0 0"><button class="btn" id="bClaimAd"></button></p>
   </div>
 </div>
 
@@ -549,7 +572,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 "use strict";
 // ---------- Kayıt ----------
 const SAVE_KEY = "patiyolu_v1";
-const SAVE_VERSION = 10;
+const SAVE_VERSION = 11;
 let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, sound: true, music: true, vibrate: true, treats: 0, hint: { day: "", used: 0 }, birthYear: null };
 // kayıt + yedek kayıt: ana kayıt bozulursa yedekten açılır
 (function load() {
@@ -570,6 +593,7 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   if (save.v < 8) save.v = 8;   // v8: köy düzeni (save.village.pos); yoksa her şey eski yerinde durur
   if (save.v < 9) save.v = 9;   // v9: Kalpli Yollar (save.val); yoksa aşağıda boş olarak eklenir, ilerleme kaybolmaz
   if (save.v < 10) save.v = 10;   // v10: dükkân (save.iap: satın alınan ipuçları, işlenen satın almalar); yoksa aşağıda boş olarak eklenir
+  if (save.v < 11) save.v = 11;   // v11: reklam sayaçları (save.ads), günlük görevler (save.quest), açılış haftası (save.launch); yoksa aşağıda boş eklenir
   // her açılışta temel alanlar denetlenir (bozuk bir alan oyunu kilitlemesin)
   if (!save.stars || typeof save.stars !== "object" || Array.isArray(save.stars)) save.stars = {};
   save.best = Math.max(1, Math.floor(+save.best) || 1, ...Object.keys(save.stars).map(k => +k + 1).filter(n => n > 0 && n < 1e5));
@@ -608,6 +632,13 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   // starter: Başlangıç paketi alındı mı; starterSeen: tek seferlik teklif penceresi gösterildi mi
   save.iap = obj(save.iap, { hints: 0, done: [], starter: false, starterSeen: false });
   save.iap.hints = Math.max(0, Math.floor(+save.iap.hints) || 0); if (!Array.isArray(save.iap.done)) save.iap.done = [];
+  // v11: reklam. day/rw: bugün izlenen ödüllü reklam; since: son bölüm arası reklamdan beri biten bölüm; lastIn: son bölüm arası reklam zamanı;
+  // firstDay: oyunun ilk açıldığı gün (o gün bölüm arası reklam yok)
+  save.ads = obj(save.ads, { day: -1, rw: 0, since: 0, lastIn: 0, firstDay: save.stat.since });
+  ["rw", "since", "lastIn"].forEach(k => { if (!(save.ads[k] >= 0)) save.ads[k] = 0; });
+  // v11: günlük görevler (dn: gün, k: görev türleri, p: ilerleme, got: sandık açıldı mı) ve açılış haftası (gelinen günler 0-6)
+  save.quest = obj(save.quest, { dn: -1, k: [], p: [], got: false }); if (!Array.isArray(save.quest.k) || !Array.isArray(save.quest.p)) save.quest = { dn: -1, k: [], p: [], got: false };
+  save.launch = obj(save.launch, { days: [] }); save.launch.days = Array.isArray(save.launch.days) ? save.launch.days.filter(i => Number.isInteger(i) && i >= 0 && i < 7) : [];
 })();
 function persist() { try { const d = JSON.stringify(save); localStorage.setItem(SAVE_KEY, d); localStorage.setItem(SAVE_KEY + "_yedek", d); } catch (e) {} }
 persist();
@@ -630,7 +661,7 @@ const STR = {
     place_school: "okula", place_fair: "lunaparka", place_bakery: "pastaneye", place_playground: "oyun parkına", place_library: "kütüphaneye",
     winHome: "{name} evine kavuştu! {got}/{all} ödül topladın.", winHomeNo: "{name} evine kavuştu!", dailyLocked: "Günün bulmacası 5. bölümden sonra açılır.", winAllTreats: "Yoldaki tüm ödülleri toplarsan +1 yıldız.", winFast: "{n} hamle veya daha azında bitirirsen +1 yıldız.",
     winNewPet: "Yeni bir dost albümüne katıldı!", levels: "Bölüm {a}-{b}", petCount: "{n}/{all} dost. Her 5 bölümde yeni biri katılıyor!", loves: "Sevdiği: {treat}.",
-    joinsAt: "{n}. bölümde katılıyor.", noAdsTitle: "Destekçi paketi", noAdsText: "Tek seferlik, 1,99 $. İçinde: köyün için Altın pati heykeli, Kalp toka şapkası ve ileride gelecek ödüllü reklamları izlemeden ödül. Küçük stüdyomuza destek olur.", supLine: "Altın pati heykeli + Kalp toka. Tek seferlik.", supShort: "Destekçi", supHi: "Pati Yolu'nu sevdiysen 🐾", supLater: "Oyuna dön", supI1: "Köyün için Altın pati heykeli", supI2: "Kalp toka şapkası", supI3: "İleride gelecek reklamları izlemeden ödül", supOnce: "Tek seferlik ödeme, abonelik değil. Küçük stüdyomuza destek olur; oyunun tamamı zaten ücretsiz.", supKid: "Ödemeden önce bir büyüğün kısa bir soruyu cevaplaması gerekir.", supOwn: "Destekçimizsin, çok teşekkürler! Heykel köyünde, Kalp toka şapka dolabında.", supWeb: "Destekçi paketi Google Play'deki uygulamada alınabilir.", supOnly: "Destekçi", supThanks: "Destek olduğun için teşekkürler! Altın pati heykeli köyünde.", restoreNone: "Bu hesapta geri yüklenecek satın alım bulunamadı.", storeErr: "Google Play'e şu an ulaşılamadı. Biraz sonra tekrar dene.", storePending: "Ödeme onay bekliyor. Onaylanınca paket kendiliğinden gelir.",
+    joinsAt: "{n}. bölümde katılıyor.", noAdsTitle: "Destekçi paketi", noAdsText: "Tek seferlik, 1,99 $. İçinde: köyün için Altın pati heykeli, Kalp toka şapkası ve reklamsız oyun: ödüller reklam izlemeden gelir, bölüm arasında reklam çıkmaz. Küçük stüdyomuza destek olur.", supLine: "Altın pati heykeli + Kalp toka. Tek seferlik.", supShort: "Destekçi", supHi: "Pati Yolu'nu sevdiysen 🐾", supLater: "Oyuna dön", supI1: "Köyün için Altın pati heykeli", supI2: "Kalp toka şapkası", supI3: "Reklamsız: ödül reklam izlemeden gelir, bölüm arasında reklam yok", supOnce: "Tek seferlik ödeme, abonelik değil. Küçük stüdyomuza destek olur; oyunun tamamı zaten ücretsiz.", supKid: "Ödemeden önce bir büyüğün kısa bir soruyu cevaplaması gerekir.", supOwn: "Destekçimizsin, çok teşekkürler! Heykel köyünde, Kalp toka şapka dolabında.", supWeb: "Destekçi paketi Google Play'deki uygulamada alınabilir.", supOnly: "Destekçi", supThanks: "Destek olduğun için teşekkürler! Altın pati heykeli köyünde.", restoreNone: "Bu hesapta geri yüklenecek satın alım bulunamadı.", storeErr: "Google Play'e şu an ulaşılamadı. Biraz sonra tekrar dene.", storePending: "Ödeme onay bekliyor. Onaylanınca paket kendiliğinden gelir.",
     tutCorner: "Köşeli karolar dört yöne döner. Doğru yöne gelene kadar dokun!", tutDecoy: "Her karo yolun parçası değil. Sadece gerekenleri çevir!",
     goldTip: "Altın ödül! Tam 5 ödül değerinde.", tutBranch: "Yan yollardaki ödüller de sayılır. Onları da yola bağla!", friendWaits: "Bir arkadaşın seni evde bekliyor!",
     smile: "Bu yol bir gülümsemeye benziyor mu?", snake: "Upuzun bir yol! Sabırla, adım adım.", stairs: "Merdiven gibi zikzak bir yol.",
@@ -645,8 +676,12 @@ const STR = {
     starterTitle: "Başlangıç paketi", starterLine: "20 ipucu, 5 Yol izi, şapka, 50 ödül", starterI1: "20 ipucu (süresi dolmaz)", starterI2: "5 Yol izi", starterI3: "Kaşif şapkası", starterI4: "50 ödül", starterHi: "Yolun açık olsun! 🐾", starterOnce: "Tek seferlik ödeme, abonelik değil. Yalnız bir kez alınabilir.", starterOwn: "Başlangıç paketin alındı, teşekkürler!", starterThanks: "Başlangıç paketi geldi! Kaşif şapkası dolapta.", supOpen: "Bak",
     helperHave: "Sende: {n}", helperLock: "{n}. bölümde açılır", restoreOk: "Satın alımların geri yüklendi.",
     hoTitle: "Bugünkü bedava ipuçların bitti", hoText: "Yarın 3 yeni ipucu gelecek. Hemen lazımsa:", hoShop: "Dükkâna bak",
-    naTitle: "Haber verelim mi?", naText: "Bir gün oynamazsan akşam tek bir hatırlatma gönderelim. Günün bulmacası ve hediyen seni bekler.", naYes: "Evet", naNo: "Şimdi değil", helperShort_trail: "Yolu 3 sn gösterir", helperShort_lantern: "Karanlığı 5 sn açar", hoOffer: "{n} ipucu: {p}",
-    hatFrom_starter: "Bu şapka Başlangıç paketiyle geliyor (Dükkân).",
+    naTitle: "Haber verelim mi?", naText: "Bir gün oynamazsan akşam tek bir hatırlatma gönderelim. Günün bulmacası ve hediyen seni bekler.", naYes: "Evet", naNo: "Şimdi değil", helperShort_trail: "Yolu 3 sn gösterir", helperShort_lantern: "Karanlığı 5 sn açar", hoOffer: "{n} ipucu: {p}", adHint: "🎬 Kısa reklam izle: +1 ipucu", supHint: "🎁 +1 ipucu (Destekçi)", adDouble: "🎬 Kısa reklam izle: ödülü 2 katla", supDouble: "🎁 Ödülü 2 katla (Destekçi)", adClaim: "🎬 Kısa reklam izle: 2 kat al", supClaim: "🎁 2 kat al (Destekçi)", adGotHint: "+1 ipucu geldi!", adDoubled: "+{n} ödül daha!", adNone: "Şu an reklam yok. Biraz sonra tekrar dene.", adCap: "Bugünlük bu kadar. Yarın yine izleyebilirsin.", adPriv: "Reklam gizlilik seçenekleri", hoTextKid: "Yarın 3 yeni ipucu gelecek.",
+    questShort: "Görev", questTitle: "Günlük görevler", questText: "Üçünü bitir, sandığı aç!", questOpen: "Sandığı aç", questGot: "Sandıktan +{n} ödül ve 1 Yol izi çıktı!", questGotNo: "Sandıktan +{n} ödül çıktı!",
+    questAll: "Bugünkü görevlerin hepsi bitti. Yarın yenileri gelir!", questDone: "Görev tamam! ({d}/3)", questLocked: "Görevler 6. bölümden sonra açılır.",
+    q_lv: "{n} bölüm bitir", q_star3: "Bir bölümü 3 yıldızla bitir", q_treat: "{n} ödül topla", q_daily: "Günün bulmacasını çöz", q_branch: "Bir dal ödülü al", q_feed: "Köyde bir dosta ödül ver",
+    launchTitle: "🎉 Açılış haftası", launchGoal: "Bu hafta 5 gün gel, İlk hafta rozetini al!", launchGot: "İlk hafta rozeti senin! Şapka dolabına bak.", launchHas: "İlk hafta rozeti senin 🎉", launchPlus: "Açılış haftası: +{n} ödül!",
+    hatFrom_starter: "Bu şapka Başlangıç paketiyle geliyor (Dükkân).", hatFrom_launch: "Bu rozet Açılış haftasından geliyor.",
     gateWait: "Biraz bekle: {n} saniye sonra tekrar deneyebilirsin.", restore: "Satın alımı geri yükle", reAge: "Yaşı yeniden sor", restoreText: "Mağaza sürümünde, daha önce aldığın paketler Google Play'den geri yüklenecek.",
     introDark: "Karanlık bölüm! Sadece yolunun yanındaki karolar görünür. Yolu uzattıkça ışık açılır.", introArrow: "Oklu karolar dönmez. Dostun onlardan sadece ok yönünde geçebilir!",
     special_gold: "Altın bölüm! Bütün ödüller altın.", special_petals: "Çiçek bölümü! Bitirince çiçek yağacak.", special_big: "Büyük bulmaca! Bölgenin en büyük tahtası, herkes evde bekliyor.", darkAgain: "Karanlık bölüm: yolu uzattıkça ışık açılır.",
@@ -663,7 +698,7 @@ const STR = {
     trialTitle: "Yolculuk uygulamada sürüyor!", trialText: "İlk {n} bölümü bitirdin, harikasın! Devamı (yeni bölgeler, yeni dostlar ve hikayenin sonu) ücretsiz Pati Yolu uygulamasında.", trialCode: "Uygulamada Ayarlar > Devam kodu'na bunu yaz, kaldığın yerden devam et:", trialDaily: "Günün bulmacası burada her gün açık.",
     xferBtn: "Devam kodu", xferText: "Bu kod ilerlemeni taşır: tarayıcıdan uygulamaya ya da yeni bir telefona. Kodu yazınca ilerlemen birleşir, hiçbir şey silinmez.", xferYours: "Senin kodun", xferCopy: "Kopyala", xferCopied: "Kod kopyalandı!", xferEnter: "Başka yerden gelen kodu yaz", xferGo: "Devam et", xferBad: "Bu kod tutmadı. Harfleri bir daha kontrol et.", xferSame: "Bu ilerleme zaten sende.", xferDone: "Hoş geldin! {n}. bölümden devam ediyorsun.", xferNote: "Bölümler, yıldızlar ve ödüller taşınır. Köy süsleri, şapkalar ve çıkartmalar taşınmaz; süsleri yıldızlarınla yeniden alabilirsin.", trialSoon: "Uygulama yakında Google Play'de çıkıyor. Çıkınca bu düğme seni oraya götürecek.", trialSoonBtn: "Yakında Google Play'de", trialIos: "iPhone ve iPad sürümü daha sonra gelecek. O zamana kadar günün bulmacası burada her gün açık.", trialBtn: "Google Play'de devam et",
     lockedLevel: "Bu bölüm henüz kilitli. Önceki bölümleri bitir!", eventName: "Ateş Böceği Gecesi", eventIntro: "Ateş Böceği Gecesi: {n}/{all}. Acele yok, ilerlemen saklanır.", eventStep: "Gece bölümü {n}/{all} tamam!", eventFinish: "Etkinlik bitti, harika! Sonraki hafta sonu yenisi var.",
-    privacyTitle: "Gizlilik", privacyText: "Bu oyun kişisel bilgi toplamaz. Doğum yılın ve ilerlemen sadece bu cihazda saklanır. 13 yaş ve üstünde telefon uygulaması, hangi bölümün bitirildiğini kimliksiz sayar (ayarlardan kapatılır; 13 yaş altında hiç gönderilmez). Soruların için: omsulabs@gmail.com", buy: "Satın al",
+    privacyTitle: "Gizlilik", privacyText: "Bu oyun kişisel bilgi toplamaz. Doğum yılın ve ilerlemen sadece bu cihazda saklanır. 13 yaş ve üstünde telefon uygulaması, hangi bölümün bitirildiğini kimliksiz sayar (ayarlardan kapatılır; 13 yaş altında hiç gönderilmez). Telefon uygulamasında reklam Google AdMob'dan gelir: herkese kişiye özel olmayan, Aileler kuralına uygun reklam; reklam kimliği kullanılmaz. Soruların için: omsulabs@gmail.com", buy: "Satın al",
     share: "Paylaş", shareText: "{title} · Günün bulmacası {date} ({kind})\n{stars} · {moves} hamle\nSeri: {s} gün", shareTextZen: "{title} · Günün bulmacası {date} ({kind})\n{stars} · Zen\nSeri: {s} gün", shareCopied: "Sonuç kopyalandı. İstediğin yere yapıştırabilirsin.", shareFail: "Paylaşılamadı.",
     zen: "Zen modu", zenTag: "Zen · acele yok", zenInfoOn: "Zen modu açık: hamle sayılmaz, müzik daha sakin. Sadece yolu kur.", zenInfoOff: "Zen modu kapalı: hamle sayacı geri geldi.",
     helper_trail: "Yol izi", helper_lantern: "Fener", helperText_trail: "Doğru yolu 3 saniye gösterir. Karoları yine sen çevirirsin.", helperText_lantern: "Karanlık bölümü 5 saniye aydınlatır.",
@@ -687,7 +722,7 @@ const STR = {
     place_school: "school", place_fair: "the fair", place_bakery: "the bakery", place_playground: "the playground", place_library: "the library",
     winHome: "{name} made it home! You collected {got}/{all} treats.", winHomeNo: "{name} made it home!", dailyLocked: "The daily puzzle opens after level 5.", winAllTreats: "Collect every treat on the path for +1 star.", winFast: "Finish in {n} moves or fewer for +1 star.",
     winNewPet: "A new friend joined your album!", levels: "Levels {a}-{b}", petCount: "{n}/{all} friends. A new one joins every 5 levels!", loves: "Loves: {treat}.",
-    joinsAt: "Joins at level {n}.", noAdsTitle: "Supporter pack", noAdsText: "One-time, $1.99. Includes: a Golden Paw Statue for your village, the Heart clip hat and rewards without watching any future rewarded ads. It supports our tiny studio.", supLine: "Golden Paw Statue + Heart clip. One-time.", supShort: "Supporter", supHi: "Enjoying Homeward Tails? 🐾", supLater: "Back to game", supI1: "Golden Paw Statue for your village", supI2: "Heart clip hat", supI3: "Rewards without watching any future ads", supOnce: "One-time payment, not a subscription. It supports our tiny studio; the whole game is already free.", supKid: "A grown-up needs to answer a quick question before paying.", supOwn: "You're a supporter, thank you so much! The statue is in your village, the Heart clip in your hat closet.", supWeb: "The Supporter pack is available in the Google Play app.", supOnly: "Supporter", supThanks: "Thank you for your support! The Golden Paw Statue is in your village.", restoreNone: "No purchases to restore on this account.", storeErr: "Couldn't reach Google Play right now. Please try again later.", storePending: "Payment is pending. The pack arrives by itself once it's approved.",
+    joinsAt: "Joins at level {n}.", noAdsTitle: "Supporter pack", noAdsText: "One-time, $1.99. Includes: a Golden Paw Statue for your village, the Heart clip hat and no ads: rewards come without watching an ad and no ads appear between levels. It supports our tiny studio.", supLine: "Golden Paw Statue + Heart clip. One-time.", supShort: "Supporter", supHi: "Enjoying Homeward Tails? 🐾", supLater: "Back to game", supI1: "Golden Paw Statue for your village", supI2: "Heart clip hat", supI3: "No ads: rewards without watching, no ads between levels", supOnce: "One-time payment, not a subscription. It supports our tiny studio; the whole game is already free.", supKid: "A grown-up needs to answer a quick question before paying.", supOwn: "You're a supporter, thank you so much! The statue is in your village, the Heart clip in your hat closet.", supWeb: "The Supporter pack is available in the Google Play app.", supOnly: "Supporter", supThanks: "Thank you for your support! The Golden Paw Statue is in your village.", restoreNone: "No purchases to restore on this account.", storeErr: "Couldn't reach Google Play right now. Please try again later.", storePending: "Payment is pending. The pack arrives by itself once it's approved.",
     tutCorner: "Corner tiles turn four ways. Keep tapping until they point the right way!", tutDecoy: "Not every tile is part of the path. Only turn the ones you need!",
     goldTip: "A golden treat! Worth 5 treats.", tutBranch: "Treats on side paths count too. Connect them!", friendWaits: "A friend is waiting for you at home!",
     smile: "Does this path look like a smile?", snake: "A very long path! Step by step.", stairs: "A zigzag path, like stairs.",
@@ -702,8 +737,12 @@ const STR = {
     starterTitle: "Starter pack", starterLine: "20 hints, 5 Footprints, hat, 50 treats", starterI1: "20 hints (never expire)", starterI2: "5 Footprints", starterI3: "Explorer hat", starterI4: "50 treats", starterHi: "Happy trails! 🐾", starterOnce: "One-time payment, not a subscription. Can only be bought once.", starterOwn: "You have the Starter pack, thank you!", starterThanks: "Starter pack arrived! The Explorer hat is in your closet.", supOpen: "View",
     helperHave: "You have: {n}", helperLock: "Unlocks at level {n}", restoreOk: "Your purchases were restored.",
     hoTitle: "No free hints left today", hoText: "3 new hints arrive tomorrow. Need one now?", hoShop: "Visit the shop",
-    naTitle: "Shall we remind you?", naText: "If you skip a day, we'll send one reminder in the evening. Today's puzzle and your gift will be waiting.", naYes: "Yes", naNo: "Not now", helperShort_trail: "Shows the path for 3 s", helperShort_lantern: "Lights the dark for 5 s", hoOffer: "{n} hints: {p}",
-    hatFrom_starter: "This hat comes with the Starter pack (Shop).",
+    naTitle: "Shall we remind you?", naText: "If you skip a day, we'll send one reminder in the evening. Today's puzzle and your gift will be waiting.", naYes: "Yes", naNo: "Not now", helperShort_trail: "Shows the path for 3 s", helperShort_lantern: "Lights the dark for 5 s", hoOffer: "{n} hints: {p}", adHint: "🎬 Watch a short ad: +1 hint", supHint: "🎁 +1 hint (Supporter)", adDouble: "🎬 Watch a short ad: double treats", supDouble: "🎁 Double treats (Supporter)", adClaim: "🎬 Watch a short ad: get double", supClaim: "🎁 Get double (Supporter)", adGotHint: "+1 hint!", adDoubled: "+{n} more treats!", adNone: "No ad right now. Try again in a bit.", adCap: "That's all for today. You can watch again tomorrow.", adPriv: "Ad privacy options", hoTextKid: "3 new hints arrive tomorrow.",
+    questShort: "Tasks", questTitle: "Daily tasks", questText: "Finish all three, open the chest!", questOpen: "Open the chest", questGot: "The chest had +{n} treats and 1 Footprints!", questGotNo: "The chest had +{n} treats!",
+    questAll: "All of today's tasks are done. New ones come tomorrow!", questDone: "Task done! ({d}/3)", questLocked: "Tasks open after level 5.",
+    q_lv: "Finish {n} levels", q_star3: "Finish a level with 3 stars", q_treat: "Collect {n} treats", q_daily: "Solve the daily puzzle", q_branch: "Grab a treat from a side path", q_feed: "Give a treat to a friend in the village",
+    launchTitle: "🎉 Launch week", launchGoal: "Visit on 5 days this week to get the First Week badge!", launchGot: "The First Week badge is yours! Check the hat closet.", launchHas: "The First Week badge is yours 🎉", launchPlus: "Launch week: +{n} treats!",
+    hatFrom_starter: "This hat comes with the Starter pack (Shop).", hatFrom_launch: "This badge comes from Launch week.",
     gateWait: "Please wait: you can try again in {n} seconds.", restore: "Restore purchases", reAge: "Ask age again", restoreText: "In the store version, your earlier purchases will be restored from Google Play.",
     introDark: "A dark level! Only tiles next to your path can be seen. Extend the path to light the way.", introArrow: "Arrow tiles don't turn. Your friend can only cross them in the arrow's direction!",
     special_gold: "Golden level! Every treat is gold.", special_petals: "Flower level! Petals fall when you finish.", special_big: "Big puzzle! The largest board of the area, and everyone is waiting at home.", darkAgain: "Dark level: extend the path to light the way.",
@@ -720,7 +759,7 @@ const STR = {
     trialTitle: "The journey continues in the app!", trialText: "You finished the first {n} levels, amazing! The rest (new places, new friends and the end of the story) is in the free Homeward Tails app.", trialCode: "In the app, open Settings > Continue code and enter this to pick up where you left off:", trialDaily: "The daily puzzle is open here every day.",
     xferBtn: "Continue code", xferText: "This code moves your progress: from the browser to the app, or to a new phone. Entering a code merges progress, nothing is deleted.", xferYours: "Your code", xferCopy: "Copy", xferCopied: "Code copied!", xferEnter: "Enter a code from somewhere else", xferGo: "Continue", xferBad: "That code didn't work. Check the letters once more.", xferSame: "You already have this progress.", xferDone: "Welcome back! You're continuing from level {n}.", xferNote: "Levels, stars and treats move over. Village decorations, hats and stickers don't; you can buy decorations again with your stars.", trialSoon: "The app is coming to Google Play soon. Once it's out, this button will take you there.", trialSoonBtn: "Coming soon to Google Play", trialIos: "An iPhone and iPad version will come later. Until then, the daily puzzle is open here every day.", trialBtn: "Continue on Google Play",
     lockedLevel: "This level is still locked. Finish the earlier ones!", eventName: "Firefly Night", eventIntro: "Firefly Night: {n}/{all}. No rush, your progress is saved.", eventStep: "Night level {n}/{all} done!", eventFinish: "Event complete, amazing! A new one comes next weekend.",
-    privacyTitle: "Privacy", privacyText: "This game does not collect personal information. Your birth year and progress are stored only on this device. For players 13+, the phone app counts finished levels anonymously (turn it off in Settings; nothing is sent under 13). Questions: omsulabs@gmail.com", buy: "Buy",
+    privacyTitle: "Privacy", privacyText: "This game does not collect personal information. Your birth year and progress are stored only on this device. For players 13+, the phone app counts finished levels anonymously (turn it off in Settings; nothing is sent under 13). In the phone app, ads come from Google AdMob: non-personalized, family-friendly ads for everyone; the advertising ID is not used. Questions: omsulabs@gmail.com", buy: "Buy",
     share: "Share", shareText: "{title} · Daily puzzle {date} ({kind})\n{stars} · {moves} moves\nStreak: {s} days", shareTextZen: "{title} · Daily puzzle {date} ({kind})\n{stars} · Zen\nStreak: {s} days", shareCopied: "Result copied. Paste it anywhere you like.", shareFail: "Couldn't share.",
     zen: "Zen mode", zenTag: "Zen · no rush", zenInfoOn: "Zen mode on: moves aren't counted and the music is calmer. Just build the path.", zenInfoOff: "Zen mode off: the move counter is back.",
     helper_trail: "Footprints", helper_lantern: "Lantern", helperText_trail: "Shows the right path for 3 seconds. You still turn the tiles yourself.", helperText_lantern: "Lights up a dark level for 5 seconds.",
@@ -1187,14 +1226,17 @@ function params(l, diff, flat) {
   const stop = has("stop") && !gift && !dark && (intro === "stop" || inMix("stop") || (!intro && !breather && hv(11) < (tier === "hard" || tier === "vhard" ? 0.5 : 0.3)));
   // misafir civciv: yolun kenarında, isteğe bağlı; alınırsa fazladan ödül (yıldızı etkilemez)
   const guest = !flat && l > 31 && !intro && !gift && !dark && hv(12) < 0.25;
+  // ödül dalları (yayın planı I2, ömer kararı 16 Ara): ödüllerin bir kısmı yoldan ayrılan kısa, isteğe bağlı çıkmazların ucunda.
+  // Eve varmak için gerekmez; almak ek hamle ister. Bölümlerin %70'inde bir dal, 60'tan sonra zor bölümlerin yarısında iki dal.
+  const branches = flat || intro || gift || l <= 30 ? 0 : hv(13) < 0.7 ? 1 + ((tier === "hard" || tier === "vhard") && l > 60 && hv(14) < 0.5 ? 1 : 0) : 0;
   if (diff === "relax" && l > 30) {   // rahat mod: tahta 5x5'te kalır, yol kısa, karanlık yok
     const p0 = { n: Math.min(n, 5), intro, breather, tier, lenF: Math.min(lenF, 1.3), wrongFrac, special: special === "big" ? null : special, flavor: null, dark: false, gift, mix: null,
-      stop: has("stop") && !gift && (intro === "stop" || (!intro && !breather && hv(11) < 0.25)), guest,
+      stop: has("stop") && !gift && (intro === "stop" || (!intro && !breather && hv(11) < 0.25)), guest, branches: Math.min(1, branches),
       stones: !has("stone") ? 0 : intro === "stone" ? 3 : 1, bridges: has("bridge") && l % 4 === 1 ? 1 : 0, twins: has("twin") && l % 3 === 0 ? 1 : 0,
       blocks: !has("block") ? 0 : intro === "block" ? 3 : 1, arrows: has("arrow") && (intro === "arrow" || l % 4 === 1) ? 1 : 0 };
     return p0; }
   const calm = breather || intro || gift;
-  return { n, intro, breather: breather || gift, tier, soft, kid, lenF, wrongFrac, special, flavor, dark, gift, mix, stop, guest,
+  return { n, intro, breather: breather || gift, tier, soft, kid, lenF, wrongFrac, special, flavor, dark, gift, mix, stop, guest, branches,
     stones: !has("stone") ? 0 : intro === "stone" ? 3 : calm ? 0 : inMix("stone") ? 4 : 1 + Math.floor(hv(3) * 3) + plus("stone"),
     bridges: !has("bridge") ? 0 : intro === "bridge" ? 1 : calm ? 0 : inMix("bridge") ? 2 : (hv(4) < 0.25 ? 1 : 0) + (l >= 70 && hv(5) < 1 / 3 ? 1 : 0) + plus("bridge"),
     twins: !has("twin") ? 0 : intro === "twin" ? 1 : calm ? 0 : inMix("twin") ? 2 : (hv(6) < 1 / 3 ? 1 : 0) + (l >= 80 && hv(7) < 0.5 ? 1 : 0) + plus("twin"),
@@ -1360,7 +1402,7 @@ function makeVal(i, y) {
 // (4'lü grupta tırmanan / kıvrılan / geniş / karışık sırayla: art arda bölümler birbirine benzemez),
 // 3) "ezbere" çözülüyor mu: eve doğru dümdüz gidince hiç çıkmaza girmeden bitiyorsa düşündürmüyor demektir.
 const SHAPES = ["climb", "snake", "sweep", "mixed"];
-function shapeOf(L) { const p = L.path, n = L.n; let turns = 0, k = 0;
+function shapeOf(L) { const p = L.main || L.path, n = L.n; let turns = 0, k = 0;
   for (let i = 1; i < p.length - 1; i++) { const a = p[i - 1], b = p[i], c = p[i + 1]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) !== 1 || Math.abs(c[0] - b[0]) + Math.abs(c[1] - b[1]) !== 1) continue; k++;
     if (b[0] - a[0] !== c[0] - b[0] || b[1] - a[1] !== c[1] - b[1]) turns++; }
   const tr = k ? turns / k : 0; return Math.abs(L.end - L.start) >= n / 2 ? "climb" : tr > 0.58 ? "snake" : tr < 0.42 ? "sweep" : "mixed"; }
@@ -1421,11 +1463,26 @@ function makeLevel0(l, opt, P, salt) {
       for (const [d, dr, dc] of DIRS) { const nr = r + dr, nc = c + dc; if (nr >= 0 && nc >= 0 && nr < n && nc < n && !grid[nr][nc].onPath) cand.push([r, c, d, nr, nc]); } });
     if (cand.length) { const [r, c, d, nr, nc] = cand[Math.floor(R2() * cand.length)], g = grid[nr][nc];
       grid[r][c].sol |= d; grid[r][c].base = grid[r][c].sol; g.sol = g.base = opp(d); g.onPath = true; g.guest = true; guestCell = [nr, nc]; } }
+  // ödül dalları: yol karosundan yana açılan 1-2 karoluk çıkmaz, ucunda ödül. Kavşak karosu T olur (dala da, dala sırt çevirerek de yol bağlanır).
+  // Dal karoları "en az hamle"ye sayılır: 3. yıldızın hamle sınırı dalları da kapsar. Ayrı zar: ana yol ve civciv yerleri değişmez.
+  const branchCells = [], tips = [], bit = m => (m & 1) + (m >> 1 & 1) + (m >> 2 & 1) + (m >> 3 & 1);
+  if (P.branches) { const R4 = rng((opt ? opt.seed : l * 9973 + 12345) + salt * 7919 + 9191), free = (r, c) => r >= 0 && c >= 0 && r < n && c < n && !grid[r][c].onPath;
+    for (let b = 0; b < P.branches; b++) { const cand = [];
+      path.forEach(([r, c], i) => { const t = grid[r][c]; if (i < 2 || i >= path.length - 1 || t.type !== "norm" || bit(t.sol) !== 2) return;
+        for (const [d, dr, dc] of DIRS) if (free(r + dr, c + dc)) cand.push([r, c, d, r + dr, c + dc]); });
+      if (!cand.length) break;
+      const [r, c, d, nr, nc] = cand[Math.floor(R4() * cand.length)], j = grid[r][c]; j.sol |= d; j.base = j.sol; j.junction = true;
+      let tr = nr, tc = nc, ind = opp(d);
+      if (R4() < 0.4) { const ext = DIRS.filter(([d2, dr2, dc2]) => d2 !== ind && free(nr + dr2, nc + dc2));   // iki karoluk dal: ortadaki düz ya da köşe
+        if (ext.length) { const [d2, dr2, dc2] = ext[Math.floor(R4() * ext.length)], m = grid[nr][nc]; m.sol = m.base = ind | d2; m.onPath = true; m.branch = true; branchCells.push([nr, nc]);
+          tr = nr + dr2; tc = nc + dc2; ind = opp(d2); } }
+      const tp = grid[tr][tc]; tp.sol = tp.base = ind; tp.onPath = true; tp.branch = true; tp.tip = true; branchCells.push([tr, tc]); tips.push([tr, tc]); } }
   const shuffle = a => shuf(a, R);
   const pathCells = []; const pk = new Set();
   path.forEach(([r, c]) => { const key = r * n + c; if (!pk.has(key) && grid[r][c].type === "norm") { pk.add(key); pathCells.push([r, c]); } });
   if (guestCell) pathCells.push(guestCell);
-  const isGuest = ([r, c]) => !!grid[r][c].guest;
+  branchCells.forEach(q => pathCells.push(q));
+  const isGuest = ([r, c]) => !!grid[r][c].guest || !!grid[r][c].branch || !!grid[r][c].junction;   // taş, eş ve yol ödülü bunlara konmaz
   const fillCells = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!grid[r][c].onPath) fillCells.push([r, c]);
   // engeller (yolsuz boş karolar)
   shuffle(fillCells).slice(0, Math.min(P.blocks, fillCells.length)).forEach(([r, c]) => { const t = grid[r][c]; t.type = "block"; t.base = 0; });
@@ -1433,14 +1490,14 @@ function makeLevel0(l, opt, P, salt) {
   fillCells.forEach(([r, c]) => { const t = grid[r][c]; if (t.type === "norm") t.base = rotN(t.base, Math.floor(R() * 4)); });
   // taşlar: yarısı doğru yönde yol üstünde, kalanı yol dışında (yanıltıcı)
   const firstKey = path[0][0] * n + path[0][1];
-  const pathPool = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !grid[r][c].guest));
+  const pathPool = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !isGuest([r, c])));
   const sp = Math.ceil(P.stones / 2);
   pathPool.slice(0, sp).forEach(([r, c]) => grid[r][c].type = "stone");
   shuffle(fillCells.filter(([r, c]) => grid[r][c].type === "norm")).slice(0, P.stones - sp).forEach(([r, c]) => grid[r][c].type = "stone");
   // oklu karolar: dönmez, sadece ok yönünde geçilir (yol üstündekiler doğru yönde, biri yanıltıcı)
   if (P.arrows) {
     const dirAt = new Map(); path.forEach(([r, c], i) => { if (i > 0) dirAt.set(r * n + c, i === path.length - 1 ? 2 : dirTo(path[i], path[i + 1])); });
-    const straightOn = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && grid[r][c].type === "norm" && (grid[r][c].sol === 5 || grid[r][c].sol === 10)));
+    const straightOn = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && grid[r][c].type === "norm" && !isGuest([r, c]) && (grid[r][c].sol === 5 || grid[r][c].sol === 10)));
     straightOn.slice(0, P.arrows).forEach(([r, c]) => { const t = grid[r][c]; t.type = "arrow"; t.base = t.sol; t.adir = dirAt.get(r * n + c); });
     const decoy = shuffle(fillCells.filter(([r, c]) => grid[r][c].type === "norm" && (grid[r][c].base === 5 || grid[r][c].base === 10)))[0];
     if (decoy && P.arrows > 1) { const t = grid[decoy[0]][decoy[1]]; t.type = "arrow"; t.adir = t.base === 5 ? (R() < 0.5 ? 1 : 4) : (R() < 0.5 ? 2 : 8); }
@@ -1451,8 +1508,9 @@ function makeLevel0(l, opt, P, salt) {
   shuffle(movable).forEach(([r, c], i) => { const t = grid[r][c], straight = t.sol === 5 || t.sol === 10;
     if (i < wrongCount) t.base = rotN(t.sol, straight ? 1 : 1 + Math.floor(R() * 3));
     else if (P.wrongFrac === 1) t.base = rotN(t.sol, Math.floor(R() * 4)); });
+  tips.forEach(([r, c]) => { const t = grid[r][c]; if (t.base === t.sol) t.base = rotN(t.sol, 1 + Math.floor(R() * 3)); });   // dal ucu hep ters: ödül bedavaya gelmesin
   // eş karolar: iki köşe karosu, aynı miktarda yanlış döndürülmüş
-  const corners = shuffle(movable.filter(([r, c]) => !(grid[r][c].sol === 5 || grid[r][c].sol === 10) && !grid[r][c].guest));
+  const corners = shuffle(movable.filter(([r, c]) => !(grid[r][c].sol === 5 || grid[r][c].sol === 10) && !isGuest([r, c])));
   for (let p = 0; p < P.twins && corners.length >= 2; p++) {
     const [a, b] = [corners.pop(), corners.pop()], off = 1 + Math.floor(R() * 3);
     const ta = grid[a[0]][a[1]], tb = grid[b[0]][b[1]];
@@ -1474,10 +1532,10 @@ function makeLevel0(l, opt, P, salt) {
     cand.sort((x, y) => detour(y) - detour(x));
     if (cand.length) { const top = cand.slice(0, Math.max(1, Math.ceil(cand.length / 3))), [r, c] = top[Math.floor(R3() * top.length)]; grid[r][c].stop = true; stopKey = r * n + c; } }
   const nTreats = P.gift ? 99 : l <= 2 ? 1 : l <= 10 ? 2 : 3;
-  const treatCells = shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !isGuest([r, c]) && !grid[r][c].stop)).slice(0, nTreats);
+  const treatCells = tips.concat(shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !isGuest([r, c]) && !grid[r][c].stop)).slice(0, Math.max(1, nTreats - tips.length)));
   treatCells.forEach(([r, c]) => { grid[r][c].treat = true; if (P.special === "gold") grid[r][c].gold = true; });
   const spec = P.dark ? "night" : P.special === "big" ? "finale" : P.special === "petals" ? "petals" : null;
-  return { n, grid, path: guestCell ? path.concat([guestCell]) : path, start: path[0][0], end: path[path.length - 1][0], par: Math.max(1, par), pet: opt ? opt.pet : petForLevel(l),
+  return { n, grid, path: path.concat(guestCell ? [guestCell] : [], branchCells), main: path, tips, start: path[0][0], end: path[path.length - 1][0], par: Math.max(1, par), pet: opt ? opt.pet : petForLevel(l),
     treats: treatCells.length, region: opt ? opt.region : regionOf(l), P, sp: opt ? null : spec, dark: !!P.dark && !opt, stopKey, guestKey: guestCell ? guestCell[0] * n + guestCell[1] : null };
 }
 
@@ -1927,11 +1985,15 @@ function finish() {
   else if (mode === "event") dailyMsg = eventDone();
   else if (mode === "val") dailyMsg = valDone();
   else { if (!save.stars[level]) statLevel(level, stars); save.stars[level] = Math.max(save.stars[level] || 0, stars); dailyMsg = earnSticker(level); }
-  save.treats = (save.treats || 0) + (got + goldGot * 4) * (save.diff === "master" ? 2 : 1);   // usta modda ödüller iki kat
+  const earned = (got + goldGot * 4) * (save.diff === "master" ? 2 : 1); save.treats = (save.treats || 0) + earned;   // usta modda ödüller iki kat
+  if (mode === "normal") save.ads.since++;   // bölüm arası reklam sayacı (yalnız normal bölümler)
+  const tipGot = (L.tips || []).some(([r, c]) => L.grid[r][c].taken);
   const tierB = shownTier() && prevBest <= level ? (shownTier() === "vhard" ? 6 : 3) : 0;   // zor bölüm ilk bitirişte fazladan ödül
   save.treats += tierB;
   const guestB = L.guestGot ? 3 : 0; save.treats += guestB;   // misafir civciv: fazladan ödül (yıldızı etkilemez)
   save.stat.treatsAll = (save.stat.treatsAll || 0) + Math.max(0, save.treats - before);
+  // günlük görevler (yalnız biri haber verir: kazanma yazısı kısa kalsın)
+  const qm = [mode === "normal" ? questAdd("lv") : "", stars === 3 ? questAdd("star3") : "", questAdd("treat", Math.max(0, save.treats - before)), mode === "daily" ? questAdd("daily") : "", tipGot ? questAdd("branch") : ""].filter(Boolean).pop() || "";
   if (L.sp === "petals" || L.sp === "finale") for (let i = 0; i < 60; i++) parts.push({ x: Math.random() * layout.w, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 2, vy: 1 + Math.random() * 2,
     c: ["#ffb3c7", "#ffd1dc", "#fff", "#ffe08a"][i % 4], life: 1.6, s: 6 + Math.random() * 6, petal: true });
   if (mode === "normal") save.best = Math.max(save.best, level + 1); persist();
@@ -1950,8 +2012,14 @@ function finish() {
     if (mode === "normal" && prevBest <= level && level % 5 === 0 && level / 5 < PETS.length) { info += " " + t("winNewPet"); sfx.newPet(); }
     if (tierB) info += " " + t("tierBonus", { n: tierB });
     if (guestB) info += " " + t("guestGot", { n: guestB });
-    if (dailyMsg) info = mode === "normal" ? info + " " + dailyMsg : dailyMsg + " " + info;   // çıkartma haberi sonda, günlük/etkinlik haberi başta
+    if (dailyMsg) info = mode === "normal" ? info + " " + dailyMsg : dailyMsg + " " + info;
+    if (qm) info += " " + qm;   // çıkartma haberi sonda, günlük/etkinlik haberi başta
     document.getElementById("winInfo").textContent = info;
+    // ödüllü reklam: yoldaki ödülleri 2 katla (zor bölüm ve civciv ödülü hariç); oyuncu isterse
+    const wa = document.getElementById("winAdRow"), wb = document.getElementById("bWinAd"); wa.style.display = earned > 0 && Ads.canReward("rwWin") ? "" : "none";
+    wb.textContent = t(save.noAds ? "supDouble" : "adDouble"); wb.disabled = false;
+    wb.onclick = () => { wb.disabled = true; Ads.reward("rwWin", () => { if (L !== Lw) return; save.treats = (save.treats || 0) + earned; persist(); wa.style.display = "none"; syncWallet();
+      lootFinish(); document.getElementById("lootTreat").innerHTML = IC.cookie + " <b>" + save.treats + "</b>"; toast(t("adDoubled", { n: earned })); sfx.buy(); buzz(20); }); setTimeout(() => { wb.disabled = false; }, 1500); };
     document.getElementById("bNext").textContent = mode === "daily" || (mode === "val" && valNext() < 0) ? t("toMenu") : t("next");
     document.getElementById("bShare").style.display = mode === "daily" ? "" : "none";
     // köydeki sıradaki süse kaç yıldız kaldı (yıldızlar köyde süse dönüşür: kazanmanın bir sonraki adımı görünsün)
@@ -2479,7 +2547,7 @@ document.getElementById("bRestart").onclick = () => { if (state !== "walk") star
 document.getElementById("bAgain").onclick = () => { hideAll(); startLevel(level, mode); };
 { const v = document.getElementById("bWinVillage"); v.innerHTML = document.querySelector("#bVillage svg").outerHTML.replace(/width="30" height="30"/, 'width="20" height="20"') + "<span></span>"; v.lastChild.setAttribute("data-i18n", "toVillage"); v.lastChild.textContent = t("toVillage"); v.removeAttribute("data-i18n");
   v.onclick = () => { clearTimeout(winT); openVillage(); }; }   // köy düğmesi: alttaki menüdeki ev simgesiyle aynı
-document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else { const go = () => storyThen(level, () => playLevel(level + 1)); if (notifAskDue()) openNotifAsk(go); else if (starterDue()) openStarter("winScr", go); else if (supPromoDue()) openSup("winScr", go); else go(); } };   // hikaye sahnesi varsa önce o; araya en çok bir pencere (bildirim sorusu, Başlangıç ya da Destekçi)
+document.getElementById("bNext").onclick = () => { maybeAskReview(mode === "normal" ? save.stars[level] || 0 : 0); if (mode === "daily") show("menu"); else if (mode === "event") playLevel(9999, "event"); else if (mode === "val") { const nx = valNext(); if (nx >= 0) playVal(nx); else openVal(); } else { const go = () => storyThen(level, () => playLevel(level + 1)); if (notifAskDue()) openNotifAsk(go); else if (starterDue()) openStarter("winScr", go); else if (supPromoDue()) openSup("winScr", go); else if (Ads.inDue()) { hideAll(); Ads.interstitial(go); } else go(); } };   // hikaye sahnesi varsa önce o; araya en çok bir pencere (bildirim sorusu, Başlangıç ya da Destekçi) ya da 13+ seyrek bölüm arası reklam
 
 // ayarlar
 function syncDiff() { document.getElementById("bDiff").textContent = t("diff_" + save.diff); }
@@ -2546,7 +2614,7 @@ let backAfterAge = "menu";
   document.getElementById("bAge").onclick = () => { if (!sel.value) { toast(t("pickYear")); return; }
     const first = !save.birthYear; save.birthYear = +sel.value;
     if (first && y - save.birthYear < 9) save.diff = "relax";   // 9 yaş altı rahat modla başlar (ayarlardan değişir)
-    persist(); if (first) { stat("first_open"); statOpen(); } const back = backAfterAge; backAfterAge = "menu";
+    persist(); if (first) { stat("first_open"); statOpen(); Ads.init(); } const back = backAfterAge; backAfterAge = "menu";
     if (back === "dailyLink") { playLevel(9999, "daily"); return; }   // paylaşılan bağlantıdan geldi
     if (first && save.best === 1 && !Object.keys(save.stars).length) { playLevel(1); return; }   // ilk açılış: menü yerine doğrudan ilk bulmaca (yol haritası Ö1)
     show(back); };   // ilk açılışta yaş sorusunu açılış ekranı bitince runSplash açar (önceden burada açılıp bir an görünüyordu)
@@ -2589,8 +2657,6 @@ const Store = {
       return; }
     if (id === "starter_pack") grantStarter(); else if (id === Store.PRODUCT) Store.grantSupporter();
     if (tr.isAcknowledged === false && tok) try { await Store.P().acknowledgePurchase({ purchaseToken: tok }); } catch (e) {} },
-  // Reklam kararı: herkese kişiselleştirilmemiş reklam, reklam kimliği izni (AD_ID) yok, tek "Aileler" onaylı reklam aracı.
-  adConfig: () => ({ nonPersonalized: true, childDirected: isChild(), maxContentRating: isChild() ? "G" : "PG" }),
   // Satın alma: her açılışta Google Play'e sorulur (kayıttaki işarete güvenilmez), "geri yükle" düğmesi ayarlarda.
   // Destekçi paketi (yol haritası Ö5, ömer onayladı 9 Ara; tek seferlik 1,99 $). Kayıt anahtarı eski adıyla save.noAds kalır.
   // İçerik: ödüllü reklam izlemeden ödülü almak (reklam hiç gösterilmez) + "Kalp toka" şapkası.
@@ -2610,9 +2676,88 @@ const Store = {
       if (pend) toast(t("storePending")); else if (!cancel) toast(t("storeErr")); stat("buy_fail", { item: id, why: pend ? "pending" : cancel ? "cancel" : "error" }); }
     Store.busy = false; },
   async restore() { if (!Store.available) return; try { await Store.P().restorePurchases(); } catch (e) {} Store.check(true); },
-  canShowRewarded: () => false,                       // ödüllü reklam hazır mı
-  showRewarded(onReward) { /* Android: reklam ayarları isChild() ise "çocuklara yönelik" işaretiyle */ },
 };
+
+// ---------- Uzaktan ayar (yayın planı, ömer kararı 16 Ara: "uzaktan ayar eklensin") ----------
+// Reklam sıklığı ve teklif eşikleri güncelleme yapmadan değişsin diye: sitedeki tek bir dosya (homewardtails/ayar.json).
+// Firebase yerine bu yol seçildi (17 Ara): yeni araç, hesap ve cihaz kimliği yok; istek kimliksiz ve çerezsiz, sadece dosya iner.
+// Yalnız telefon uygulamasında, açılışta bir kez. Gelen değer cihazda saklanır, sonraki açılışta geçerli olur (oyun ortasında kurallar değişmez).
+// Her değer sınırlı: dosya bozuk ya da yanlışsa varsayılan kalır; bölüm arası reklam hiçbir ayarla 21. bölümden öne ya da 13 yaş altına gelmez.
+const CFG_URL = "https://omsu-labs.github.io/homewardtails/ayar.json", CFG_KEY = "patiyolu_ayar";
+const CFG_DEF = { adsTest: true, rwCap: 8, rwHint: true, rwWin: true, rwLogin: true, inOn: true, inFrom: 21, inEvery: 4, inMin: 180, starterFrom: 15, supFrom: 15 };
+const CFG_LIM = { rwCap: [0, 20], inFrom: [21, 999], inEvery: [3, 30], inMin: [120, 3600], starterFrom: [10, 999], supFrom: [10, 999] };
+function cfgClean(d) { const o = {}; if (!d || typeof d !== "object") return o;
+  for (const k in CFG_DEF) { const v = d[k], def = CFG_DEF[k];
+    if (typeof def === "boolean" && typeof v === "boolean") o[k] = v;
+    else if (typeof def === "number" && typeof v === "number" && isFinite(v)) o[k] = Math.max(CFG_LIM[k][0], Math.min(CFG_LIM[k][1], Math.round(v))); }
+  return o; }
+const CFG = (() => { let d = {}; try { d = JSON.parse(localStorage.getItem(CFG_KEY) || "{}"); } catch (e) {} return Object.assign({}, CFG_DEF, cfgClean(d)); })();
+function cfgFetch() { if (!isNativeApp()) return;
+  try { fetch(CFG_URL, { credentials: "omit", cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => { const c = cfgClean(d); if (Object.keys(c).length) try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {} }).catch(() => {}); } catch (e) {} }
+
+// ---------- Reklam (yayın planı P1-P2, ömer kararı 16 Ara; AdMob, @capacitor-community/admob) ----------
+// Herkese: kişiye özel olmayan reklam (npa), içerik sınırı G (Genel Kitleler; Play kuralı 3+ oyunda zorunlu), reklam kimliği izni yok (AndroidManifest).
+// 13 altı ve yaşı bilinmeyen: "çocuklara yönelik" işareti + AB'de "rıza yaşı altında" işareti; yalnız oyuncunun kendi seçtiği ödüllü reklam.
+// 13+: ayrıca seyrek bölüm arası reklam (21. bölümden, en az 4 bölüm ve 3 dakikada bir, ilk açılış gününde değil). Destekçi paketi: reklam hiç yok, ödül doğrudan.
+// Ödüllü reklam günde en çok 8 (ödül türleri: +1 ipucu, kazanınca ödülü 2 katla, giriş hediyesini 2 katla). Tarayıcı sürümünde reklam yok.
+// Gerçek reklam AdMob uygulamayı mağazada inceleyince gelir; o güne kadar Google'ın deneme reklamı (adsTest). Kapatma: ayar.json'da "adsTest": false.
+const Ads = {
+  available: !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android" && window.Capacitor.Plugins && window.Capacitor.Plugins.AdMob),
+  RW: "ca-app-pub-3008698262322134/9512275816", IN: "ca-app-pub-3008698262322134/6886112471",
+  P: () => window.Capacitor.Plugins.AdMob,
+  ready: false, kid: null, rw: false, inl: false, busy: false, privReq: false, loadingRw: false, loadingIn: false, rwT: 0, inT: 0,
+  opts: id => ({ adId: id, isTesting: !!CFG.adsTest, npa: true, immersiveMode: true }),
+  async init() { if (!Ads.available || Ads.ready || Ads.busy || !save.birthYear) return; Ads.busy = true; const kid = isChild(), P = Ads.P();
+    try {   // önce AB izin penceresi (AdMob'daki "Homeward Tails AB izni"); çocukta gösterilmez
+      const ci = await P.requestConsentInfo({ tagForUnderAgeOfConsent: kid });
+      if (!kid && ci && ci.isConsentFormAvailable && ci.status === "REQUIRED") await P.showConsentForm();
+      const c2 = await P.requestConsentInfo({ tagForUnderAgeOfConsent: kid }); Ads.privReq = !kid && !!c2 && c2.privacyOptionsRequirementStatus === "REQUIRED"; syncAdPriv();
+    } catch (e) {}
+    try { await P.initialize({ tagForChildDirectedTreatment: kid, tagForUnderAgeOfConsent: kid, maxAdContentRating: "General" });
+      Ads.kid = kid; Ads.ready = true;
+      P.addListener("onRewardedVideoAdReward", () => { Ads.earned = true; });
+      P.addListener("onRewardedVideoAdShowed", () => Ads.pause(true));
+      P.addListener("onRewardedVideoAdDismissed", () => Ads.rwEnd(false));
+      P.addListener("onRewardedVideoAdFailedToShow", () => Ads.rwEnd(true));
+      P.addListener("interstitialAdShowed", () => Ads.pause(true));
+      P.addListener("interstitialAdDismissed", () => Ads.inEnd());
+      P.addListener("interstitialAdFailedToShow", () => Ads.inEnd());
+      Ads.loadRw(); Ads.loadIn();
+    } catch (e) {}
+    Ads.busy = false; },
+  // yaş sonradan değiştiyse (ayarlardan) eski işaretle reklam istenmez; doğru işaret bir sonraki açılışta kurulur
+  ok: () => Ads.available && Ads.ready && Ads.kid === isChild(),
+  async loadRw() { if (!Ads.ok() || Ads.rw || Ads.loadingRw) return; Ads.loadingRw = true;
+    try { await Ads.P().prepareRewardVideoAd(Ads.opts(Ads.RW)); Ads.rw = true; } catch (e) { clearTimeout(Ads.rwT); Ads.rwT = setTimeout(() => Ads.loadRw(), 60000); }
+    Ads.loadingRw = false; },
+  async loadIn() { if (!Ads.ok() || isChild() || save.noAds || !CFG.inOn || Ads.inl || Ads.loadingIn) return; Ads.loadingIn = true;
+    try { await Ads.P().prepareInterstitial(Ads.opts(Ads.IN)); Ads.inl = true; } catch (e) { clearTimeout(Ads.inT); Ads.inT = setTimeout(() => Ads.loadIn(), 90000); }
+    Ads.loadingIn = false; },
+  // reklam açıkken oyunun sesi kısılır
+  pause(on) { try { if (AC) on ? AC.suspend() : AC.resume(); } catch (e) {} },
+  day() { const a = save.ads; if (a.day !== dayNum()) { a.day = dayNum(); a.rw = 0; } return a; },
+  rwLeft: () => Math.max(0, CFG.rwCap - Ads.day().rw),
+  // ödüllü düğme gösterilsin mi: Destekçide reklamsız ödül; diğerlerinde reklam yüklü olmalı
+  canReward: kind => !!CFG[kind] && Ads.rwLeft() > 0 && (save.noAds ? Ads.available || Store.available : Ads.ok() && Ads.rw),
+  // kind: rwHint | rwWin | rwLogin. Ödül yalnız reklam sonuna kadar izlenince (ya da Destekçide hemen) verilir.
+  reward(kind, give) { if (Ads.rwLeft() <= 0) { toast(t("adCap")); return; }
+    if (save.noAds) { Ads.day().rw++; persist(); stat("ad_reward", { kind, sup: 1 }); give(); return; }
+    if (!Ads.ok() || !Ads.rw || Ads.showing) { toast(t("adNone")); Ads.loadRw(); return; }
+    Ads.showing = true; Ads.earned = false; Ads.give = () => { Ads.day().rw++; Ads.lastRw = Date.now(); persist(); stat("ad_reward", { kind }); give(); };
+    stat("ad_show", { kind }); Ads.rw = false;
+    Ads.P().showRewardVideoAd().catch(() => Ads.rwEnd(true)); },
+  rwEnd(fail) { if (!Ads.showing) return; Ads.showing = false; Ads.pause(false); const g = Ads.give; Ads.give = null;
+    if (Ads.earned && g) g(); else if (fail) toast(t("adNone"));
+    Ads.earned = false; setTimeout(() => Ads.loadRw(), 1500); },
+  // bölüm arası reklam (yalnız 13+, Destekçi değil). Sayaç bölüm bitince artar (finish). then: reklamdan sonra ya da reklam yoksa hemen.
+  inDue() { const a = save.ads; return Ads.ok() && !isChild() && !save.noAds && CFG.inOn && Ads.inl && !Ads.showing && mode === "normal" && level + 1 >= CFG.inFrom
+    && a.since >= CFG.inEvery && Date.now() - (a.lastIn || 0) >= CFG.inMin * 1000 && Date.now() - (Ads.lastRw || 0) >= 60000 && a.firstDay !== dayNum(); },
+  interstitial(then) { Ads.inThen = then; Ads.showing = true; Ads.inl = false; const a = save.ads; a.since = 0; a.lastIn = Date.now(); persist(); stat("ad_inter", { level });
+    Ads.P().showInterstitial().catch(() => Ads.inEnd()); },
+  inEnd() { if (!Ads.showing) return; Ads.showing = false; Ads.pause(false); const f = Ads.inThen; Ads.inThen = null; if (f) f(); setTimeout(() => Ads.loadIn(), 1500); },
+};
+function syncAdPriv() { const r = document.getElementById("adPrivRow"); if (r) r.style.display = Ads.privReq ? "" : "none"; }
+document.getElementById("bAdPriv").onclick = () => { if (Ads.available) Ads.P().showPrivacyOptionsForm().catch(() => {}); };
 
 // ---------- Kimliksiz ölçüm (yol haritası Ö7, ömer onayladı 9 Ara) ----------
 // Aptabase'e doğrudan istek (kütüphane yok). Kimlik, reklam kimliği, cihaz kimliği, konum, yaş GÖNDERİLMEZ.
@@ -2654,14 +2799,14 @@ document.getElementById("bHowOk").onclick = () => show("setScr");
 
 // ---------- İlerlemeyi sıfırla (ömer onayı 12 Ara): ebeveyn kapısı + iki kez onay. Ayarlar, yaş ve Destekçi paketi kalır. ----------
 // Silmeden önce eski kayıt ayrı bir anahtara konur (yalnız güvenlik için; oyunda geri getirme düğmesi yok, uzaktan da ulaşılamaz).
-const RESET_KEEP = ["birthYear", "diff", "zen", "sound", "music", "sfxVol", "musicVol", "vibrate", "lang", "stats", "noAds", "gateLock", "review", "notify", "notifAsk", "iap"];
+const RESET_KEEP = ["birthYear", "diff", "zen", "sound", "music", "sfxVol", "musicVol", "vibrate", "lang", "stats", "noAds", "gateLock", "review", "notify", "notifAsk", "iap", "ads", "launch"];
 document.getElementById("bReset").onclick = () => parentGate(() => { const g = document.getElementById("bResetGo"); g.textContent = t("resetGo"); g.classList.remove("ask"); g._ask = false; show("resetScr"); }, "setScr");
 document.getElementById("bResetGo").onclick = () => { const g = document.getElementById("bResetGo");
   if (!g._ask) { g._ask = true; g.textContent = t("resetSure"); g.classList.add("ask"); buzz(30); return; }
   try { localStorage.setItem(SAVE_KEY + "_sifirlama_oncesi", JSON.stringify(save)); } catch (e) {}
   const fresh = { v: SAVE_VERSION, stars: {}, best: 1, treats: 0, hint: { day: "", used: 0 } }; RESET_KEEP.forEach(k => { if (save[k] !== undefined) fresh[k] = save[k]; });
   if (save.stat) fresh.stat = { since: save.stat.since, openSent: save.stat.openSent };   // kurulum günü korunur: sıfırlayan oyuncu ölçümde yeni oyuncu gibi sayılmasın (inceleme Y4)
-  fresh.hats = { owned: [...(save.noAds ? ["heart"] : []), ...(save.iap && save.iap.starter ? ["explorer"] : [])], on: {} };   // parayla alınan şapkalar (Destekçi, Başlangıç) kalır
+  fresh.hats = { owned: [...(save.noAds ? ["heart"] : []), ...(save.iap && save.iap.starter ? ["explorer"] : []), ...(ownsHat("firstweek") ? ["firstweek"] : [])], on: {} };   // açılış rozeti de geri gelmez, kalır   // parayla alınan şapkalar (Destekçi, Başlangıç) kalır
   Object.keys(save).forEach(k => delete save[k]); Object.assign(save, fresh); persist();   // bellekteki kayıt da değişir (sayfa kapanırken eskisi geri yazılmasın)
   try { sessionStorage.setItem("patiyolu_reset", "1"); } catch (e) {} location.reload(); };
 document.getElementById("bResetNo").onclick = () => show("setScr");
@@ -2808,7 +2953,7 @@ function openSup(from, then) { const own = !!save.noAds; document.getElementById
   open("supScr", from); }
 // Ara sıra hatırlatma (ömer 16 Ara: "oynarken de karşısına çıksın"). Yalnız 13+ (isChild değil), yalnız Android uygulamasında, alınmadıysa;
 // bulmacanın ortasında değil, bölüm kazanıp "Sonraki"ye basınca; 15. bölümden sonra, en az 12 bölümde ve 2 günde bir; puan isteği çıktığı gün çıkmaz.
-function supPromoDue() { if (!Store.available || save.noAds || isChild() || mode !== "normal" || level < 15) return false;
+function supPromoDue() { if (!Store.available || save.noAds || isChild() || mode !== "normal" || level < CFG.supFrom) return false;
   const a = save.supAsk && typeof save.supAsk === "object" ? save.supAsk : (save.supAsk = { w: 0, d: -99 }); a.w++; persist();
   if (a.w < 12 || dayNum() - a.d < 2 || (save.review && save.review.last === dayNum())) return false;
   a.w = 0; a.d = dayNum(); persist(); return true; }
@@ -2887,14 +3032,19 @@ function openStarter(from, then) { const own = !!save.iap.starter; if (!own) sta
   const c = document.getElementById("packCv"), x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, 240, 200); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round";
   drawStarterIc(x, 120, 192, 150); drawBulb(x, 205, 70, 34); drawCount(x, 222, 44, 14, 20);
   open("packScr", from); }
-function starterDue() { if (!Store.available || !Store.prices.starter_pack || save.iap.starter || save.iap.starterSeen || isChild() || mode !== "normal" || level < 15) return false;
+function starterDue() { if (!Store.available || !Store.prices.starter_pack || save.iap.starter || save.iap.starterSeen || isChild() || mode !== "normal" || level < CFG.starterFrom) return false;
   if (save.review && save.review.last === dayNum()) return false;   // puan isteği çıktığı gün araya ikinci pencere girmez
   save.iap.starterSeen = true; persist(); return true; }
-// İpucu bitince: 13+ ve satın alma açıksa küçük pencere (Oyuna dön / 5 ipucu / Dükkân); değilse eski yazı. Ödüllü reklam (2. hafta) buraya eklenecek.
-function hintOut() { const p5 = Store.prices.hints_5;
-  if (!Store.available || isChild() || !p5) { toast(t("hintsOut")); return; }
-  stat("offer_seen", { offer: "hintout" });
-  document.getElementById("hoOffer").textContent = "💡 " + t("hoOffer", { n: 5, p: p5 }); const b = document.getElementById("bHoBuy"); b.textContent = t("buy"); b.onclick = () => { hideAll(); Store.buy("hints_5"); };
+// İpucu bitince küçük pencere: herkese (çocuk dahil) isteğe bağlı ödüllü reklamla +1 ipucu; 13+ ve satın alma açıksa ayrıca 5 ipucu ve Dükkân.
+// İkisi de yoksa eski yazı. Satın alma kısmı 13 altına hiç gösterilmez (satış penceresi kendiliğinden açılmaz kuralı).
+function hintOut() { const p5 = Store.prices.hints_5, buy = Store.available && !isChild() && !!p5, ad = Ads.canReward("rwHint");
+  if (!buy && !ad) { toast(t("hintsOut")); return; }
+  stat("offer_seen", { offer: "hintout", ad: ad ? 1 : 0 });
+  document.getElementById("hoOffer").style.display = document.getElementById("bHoBuy").style.display = document.getElementById("bHoShop").style.display = buy ? "" : "none";
+  if (buy) { document.getElementById("hoOffer").textContent = "💡 " + t("hoOffer", { n: 5, p: p5 }); const b = document.getElementById("bHoBuy"); b.textContent = t("buy"); b.onclick = () => { hideAll(); Store.buy("hints_5"); }; }
+  document.getElementById("hoAdRow").style.display = ad ? "" : "none";
+  if (ad) { const a = document.getElementById("bHoAd"); a.textContent = t(save.noAds ? "supHint" : "adHint");
+    a.onclick = () => { hideAll(); Ads.reward("rwHint", () => { save.hint.used = (save.hint.used || 0) - 1; persist(); syncHint(); toast(t("adGotHint")); sfx.hint(); buzz(15); }); }; }
   document.getElementById("bHoNo").onclick = () => hideAll(); document.getElementById("bHoShop").onclick = () => openShop("none", "hintout");
   show("hintOutScr"); }
 // Bildirim izni doğru anda (yayın planı G3): 5. bölümü kazanıp "Sonraki"ye basınca bir kez sorulur; yalnız telefon uygulaması ve 13+ (notifyAllowed).
@@ -2941,8 +3091,10 @@ const freeStars = () => Math.max(0, totalStars() - (save.village.spent || 0));
 function syncMenu() {
   valSync();   // yeni yılın Kalpli Yollar'ı geçen yılın kalpleriyle karışmasın (menüdeki işaret ve sıradaki bulmaca)
   document.getElementById("bEvent").style.display = eventOpen() ? "" : "none";
+  document.getElementById("bQuest").style.display = questOn() ? "" : "none";
   document.getElementById("bVal").style.display = valOpen() ? "" : "none";
   document.getElementById("bSup").style.display = Store.available || save.noAds ? "" : "none"; document.getElementById("supOk").style.display = save.noAds ? "" : "none";   // satın alma yalnız Android uygulamasında
+  if (innerHeight < 640 && [...document.querySelectorAll("#mSide>.btn")].filter(b => b.style.display !== "none").length > 4) document.getElementById("bSup").style.display = "none";   // küçük ekranda 5. yan düğme oyna düğmesine biniyor: Destekçi Dükkân'da da var
   // ilk 3 bölümde hediye yağmuru yok; giriş hediyesi bekliyorsa mevsim şapkası sonraki menü ziyaretine kalır (aynı anda tek haber)
   if (save.best >= 6 && dayNum() <= save.login.last && giveHat(SEASON_HAT[season()])) { persist(); setTimeout(() => onMenu() && !document.querySelector(".screen.overlay.on") && toast(t("seasonHat", { item: hatName(HATS.find(h => h.id === SEASON_HAT[season()])) })), 4200); }
   document.getElementById("menuTreats").innerHTML = IC.cookie + " " + (save.treats || 0); document.getElementById("mStars").innerHTML = IC.star + " " + freeStars();
@@ -2955,9 +3107,52 @@ function syncMenu() {
   document.getElementById("dailyDot").style.display = dlock || save.daily.last >= dayNum() ? "none" : "";
   const fs = freeStars(), dailyOn = document.getElementById("dailyDot").style.display !== "none";   // aynı anda tek işaret: önce günlük, sonra kalpli yollar, sonra köy
   const valOn = !dailyOn && valOpen() && valNext() >= 0; document.getElementById("valDot").style.display = valOn ? "" : "none";
+  document.getElementById("questDot").style.display = !dailyOn && questOn() && questDoneN() >= 3 && !questSync().got ? "" : "none";   // sandık hazır (günlük bulmaca işaretinden sonra)
   document.getElementById("villageDot").style.display = !dailyOn && !valOn && save.best >= 4 && VITEMS.some(it => it.cost && !owns(it.id) && it.cost <= fs) ? "" : "none";
 }
 document.getElementById("bDaily").onclick = () => { if (save.best < 6) { toast(t("dailyLocked")); sfx.thud(); return; } playLevel(9999, "daily"); };
+
+// ---------- Günlük görevler (yayın planı G1, ömer kararı 16 Ara) ----------
+// Her gün 3 küçük görev, oyuncunun ilerlemesine uygun olanlardan (gün numarasıyla seçilir). Üçü bitince sandık: 30 ödül + 1 Yol izi.
+// Ceza, geri sayım, satın alma yok: biten gün kaybolmaz, sadece yarın yenileri gelir. Simge + sayı + çubuk: okumadan da anlaşılır. 6. bölümden sonra.
+const QUESTS = { lv: { ic: "🗺️", n: 3 }, lv5: { ic: "🗺️", n: 5, from: 20, as: "lv" }, star3: { ic: "⭐", n: 1 }, treat: { ic: "🍪", n: 10 }, daily: { ic: "☀️", n: 1, from: 6 }, branch: { ic: "🌿", n: 1, from: 32 }, feed: { ic: "💝", n: 1, from: 6 } };
+const QUEST_FROM = 6, QUEST_TREATS = 30;
+function questSync() { const q = save.quest, dn = dayNum(); if (q.dn === dn) return q;
+  const R = rng(dn * 4271 + 13), pool = shuf(Object.keys(QUESTS).filter(k => !QUESTS[k].from || save.best >= QUESTS[k].from), R), k = [];
+  for (const id of pool) { if (k.length >= 3) break; const a = QUESTS[id].as || id; if (k.some(x => (QUESTS[x].as || x) === a)) continue; k.push(id); }
+  save.quest = { dn, k, p: k.map(() => 0), got: false }; persist(); return save.quest; }
+const questOn = () => save.best >= QUEST_FROM;
+const questDoneN = () => { const q = questSync(); return q.k.filter((id, i) => q.p[i] >= QUESTS[id].n).length; };
+// ilerleme ekler; bir görev yeni bittiyse kısa haber döner (kazanma yazısına eklenir)
+function questAdd(kind, n) { if (!questOn()) return ""; const q = questSync(); let msg = "";
+  q.k.forEach((id, i) => { if ((QUESTS[id].as || id) !== kind || q.p[i] >= QUESTS[id].n) return; q.p[i] = Math.min(QUESTS[id].n, q.p[i] + (n || 1)); if (q.p[i] >= QUESTS[id].n) msg = t("questDone", { d: questDoneN() }); });
+  persist(); return msg; }
+function openQuest() { if (!questOn()) { toast(t("questLocked")); sfx.thud(); return; } const q = questSync(), box = document.getElementById("questList"); box.innerHTML = "";
+  q.k.forEach((id, i) => { const Q = QUESTS[id], d = document.createElement("div"), ic = document.createElement("b"), sp = document.createElement("span"), bar = document.createElement("div"), em = document.createElement("em"), done = q.p[i] >= Q.n;
+    ic.textContent = Q.ic; sp.textContent = t("q_" + (Q.as || id), { n: Q.n }); bar.className = "bar"; bar.innerHTML = "<i></i>"; bar.firstChild.style.width = Math.min(100, q.p[i] / Q.n * 100) + "%"; sp.appendChild(bar);
+    em.textContent = done ? "✓" : q.p[i] + "/" + Q.n; if (done) d.className = "done"; d.append(ic, sp, em); box.appendChild(d); });
+  const all = questDoneN() >= 3, ch = document.getElementById("questChest"), b = document.getElementById("bQuestOpen");
+  ch.textContent = q.got ? "✨" : "🎁"; ch.classList.toggle("ready", all && !q.got); b.style.display = all && !q.got ? "" : "none";
+  document.getElementById("questText").textContent = q.got ? t("questAll") : t("questText");
+  show("questScr"); }
+document.getElementById("bQuest").onclick = openQuest;
+document.getElementById("bQuestOpen").onclick = () => { const q = questSync(); if (q.got || questDoneN() < 3) return; q.got = true; save.treats = (save.treats || 0) + QUEST_TREATS;
+  const tr = save.best >= HELPERS.trail.from; if (tr) save.helpers.trail++; persist(); sfx.newPet(); buzz([20, 40, 20]); syncWallet(); toast(t(tr ? "questGot" : "questGotNo", { n: QUEST_TREATS })); stat("quest_chest", { day: statDay() }); openQuest(); };
+
+// ---------- Açılış haftası (yayın planı G4): 20-26 Ocak 2027, giriş hediyesi ekranında ----------
+// Haftanın her gelinen günü bir damga ve +10 ödül; 5 damgaya "İlk hafta rozeti" (şapka). Geri sayım ve ceza yok; tarih telefonun tarihi.
+// Deneme: tarayıcıda adresin sonuna ?tarih=2027-01-22 (Kalpli Yollar ile aynı yol).
+const LAUNCH_FROM = new Date(2027, 0, 20), LAUNCH_LEN = 7, LAUNCH_NEED = 5, LAUNCH_PLUS = 10;
+function launchDay() { const d = valNow(), k = Math.floor((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - LAUNCH_FROM) / 864e5); return k >= 0 && k < LAUNCH_LEN ? k : -1; }
+function launchFill() { const box = document.getElementById("launchBox"), d = launchDay(); box.style.display = d >= 0 ? "" : "none"; if (d < 0) return;
+  const days = document.getElementById("launchDays"); days.innerHTML = "";
+  for (let i = 0; i < LAUNCH_LEN; i++) { const e = document.createElement("i"), got = save.launch.days.includes(i); e.textContent = got ? "✓" : i + 1; e.className = got ? "got" : i === d ? "now" : ""; days.appendChild(e); }
+  document.getElementById("launchGoal").textContent = ownsHat("firstweek") ? t("launchHas") : t("launchGoal"); }
+// giriş hediyesi alınınca çağrılır: bugünün damgası, ek ödül ve (5. damgada) rozet; haber yazısı döner
+function launchClaim() { const d = launchDay(); if (d < 0 || save.launch.days.includes(d)) return "";
+  save.launch.days.push(d); save.treats = (save.treats || 0) + LAUNCH_PLUS; let msg = " " + t("launchPlus", { n: LAUNCH_PLUS });
+  if (save.launch.days.length >= LAUNCH_NEED && giveHat("firstweek")) { msg += " " + t("launchGot"); sfx.newPet(); }
+  stat("launch_day", { n: save.launch.days.length }); return msg; }
 
 // ---------- 7 günlük giriş hediyesi (ceza yok: kaçırılan gün sıfırlamaz) ----------
 const LOGIN_GIFTS = [5, 10, 15, 20, 25, 30, 50];
@@ -2967,17 +3162,20 @@ function maybeLogin() {
   LOGIN_GIFTS.forEach((g, i) => { const d = document.createElement("div"), b = document.createElement("b");
     if (i < idx) b.textContent = "✓"; else b.innerHTML = i === 6 ? IC.gift : IC.cookie; d.append(t("day", { n: i + 1 }), b, i === 6 ? t("special") : "+" + g);
     if (i < idx) d.className = "got"; if (i === idx) d.className = "now"; box.appendChild(d); });
+  launchFill(); const ar = document.getElementById("claimAdRow"); ar.style.display = Ads.canReward("rwLogin") ? "" : "none"; document.getElementById("bClaimAd").textContent = t(save.noAds ? "supClaim" : "adClaim");
   show("loginScr");
 }
-document.getElementById("bClaim").onclick = () => {
+document.getElementById("bClaim").onclick = () => claimLogin(1);
+document.getElementById("bClaimAd").onclick = () => { if (dayNum() <= save.login.last) { show("menu"); return; } Ads.reward("rwLogin", () => claimLogin(2)); };   // ödüllü reklam: günün ödülü 2 kat (özel süs tek)
+function claimLogin(k) {
   if (dayNum() <= save.login.last) { show("menu"); return; }
-  const idx = save.login.n % 7, g = LOGIN_GIFTS[idx];
+  const idx = save.login.n % 7, g = LOGIN_GIFTS[idx] * k;
   save.login.last = dayNum(); save.login.n++; save.treats = (save.treats || 0) + g;
-  let msg = t("loginGot", { n: g });
+  let msg = t("loginGot", { n: g }) + launchClaim();
   if (idx === 6) { const sp = VITEMS.find(it => !it.cost && !it.ev && !it.sup && !owns(it.id));
     if (sp) { save.village.items.push(sp.id); msg += " " + t("loginSpecial", { item: itemName(sp) }); } else save.treats += 50; }
   persist(); sfx.hint(); buzz(20); show("menu"); toast(msg);
-};
+}
 
 // ---------- Dost köyü: yıldızlarla süslenir, dostlar dolaşır ----------
 const VO = "#3d2c1e";
@@ -3287,7 +3485,7 @@ function vPoke(o, now) {
 function vPt(e) { const r = vcv.getBoundingClientRect(); return [(e.clientX - r.left - vView.ox) / vView.k, (e.clientY - r.top - vView.oy) / vView.k]; }
 function vDust(x, y) { for (let i = 0; i < 6; i++) vHearts.push({ x: x + (Math.random() - 0.5) * 20, y: y - 2, vx: (Math.random() - 0.5) * 50, vy: -8 - Math.random() * 10, life: 0.6, k: "dust" }); }
 function vFeed(v) { v.jump = 1; v.wait = 1.2; sfx.voice(v.p.kind, v.i);
-  if ((save.treats || 0) > 0) { save.treats--; save.village.love[v.i] = (save.village.love[v.i] || 0) + 1; persist(); vStarsTxt();
+  if ((save.treats || 0) > 0) { save.treats--; save.village.love[v.i] = (save.village.love[v.i] || 0) + 1; const qm = questAdd("feed"); if (qm) setTimeout(() => toast(qm), 1600); persist(); vStarsTxt();
     vHearts.push({ x: v.x, y: v.y - 36, vx: 0, vy: -30, life: 1 }); toast(t("fed", { name: petName(v.p) })); }
   else toast(t("noTreats")); }
 vcv.addEventListener("pointerdown", e => {
@@ -3522,6 +3720,7 @@ const HATS = [
   { id: "wizard", src: "sticker", tr: "Büyücü şapkası", en: "Wizard hat" }, { id: "firefly", src: "event", tr: "Ateş böceği tacı", en: "Firefly antennae" },
   { id: "heart", src: "supporter", tr: "Kalp toka", en: "Heart clip" },   // Destekçi paketiyle gelir (mağaza açılınca listede görünür)
   { id: "explorer", src: "starter", tr: "Kaşif şapkası", en: "Explorer hat" },   // Başlangıç paketiyle gelir
+  { id: "firstweek", src: "launch", tr: "İlk hafta rozeti", en: "First Week badge" },   // Açılış haftası (20-26 Oca 2027) 5 gün gelene
 ];
 const hatName = h => LANG === "en" ? h.en : h.tr;
 function hatOf(pet) { const i = PETS.indexOf(pet); return i >= 0 && save.hats ? save.hats.on[i] || null : null; }
@@ -3561,6 +3760,10 @@ function drawHat(c, x, y, s, id, tm) {
   else if (id === "star") { c.translate(0.55 * s, -0.8 * s); F("#ffd45e", () => { for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? 0.11 : 0.26) * s; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); }); }
   else if (id === "headphones") { c.lineWidth = s * 0.14; c.strokeStyle = "#ff8a3d"; c.beginPath(); c.arc(0, -0.1 * s, 0.92 * s, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); c.lineWidth = Math.max(1.5, s * 0.08); c.strokeStyle = "#3d2c1e";
     [-1, 1].forEach(k => F("#ff8a3d", () => c.roundRect(k * 0.92 * s - 0.15 * s, -0.25 * s, 0.3 * s, 0.42 * s, 0.12 * s))); }
+  else if (id === "firstweek") { c.translate(0.55 * s, -0.8 * s); F("#ff6b6b", () => { c.moveTo(-0.16 * s, 0.05 * s); c.lineTo(-0.3 * s, 0.5 * s); c.lineTo(-0.12 * s, 0.4 * s); c.lineTo(0, 0.52 * s); c.lineTo(0.02 * s, 0.05 * s); c.closePath(); });
+    F("#8ec5ff", () => { c.moveTo(0.02 * s, 0.05 * s); c.lineTo(0.06 * s, 0.52 * s); c.lineTo(0.18 * s, 0.4 * s); c.lineTo(0.34 * s, 0.5 * s); c.lineTo(0.18 * s, 0.05 * s); c.closePath(); });
+    F("#ffd45e", () => { for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = (i % 2 ? 0.27 : 0.33) * s; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); });
+    c.fillStyle = "#3d2c1e"; c.font = "900 " + Math.max(6, 0.34 * s) + "px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("1", 0, 0.02 * s); }
   else if (id === "firefly") { [-0.3, 0.3].forEach((k, i) => { c.beginPath(); c.moveTo(k * s, -0.8 * s); c.quadraticCurveTo(k * 1.6 * s, -1.3 * s, k * 1.2 * s, -1.5 * s); c.stroke();
       const a = 0.6 + 0.4 * Math.sin((tm || 0) / 250 + i * 2), g = c.createRadialGradient(k * 1.2 * s, -1.5 * s, 0, k * 1.2 * s, -1.5 * s, s * 0.35);
       g.addColorStop(0, "rgba(255,245,150," + a + ")"); g.addColorStop(1, "rgba(255,245,150,0)"); c.fillStyle = g; c.beginPath(); c.arc(k * 1.2 * s, -1.5 * s, s * 0.35, 0, 7); c.fill(); F("#fff36b", () => c.arc(k * 1.2 * s, -1.5 * s, s * 0.11, 0, 7)); }); }
@@ -3572,7 +3775,8 @@ function openWardrobe(pi) {
   const pc = document.getElementById("wardPet"), px = pc.getContext("2d"); px.clearRect(0, 0, 240, 200); drawCritter(px, 120, 192, 170, P, "happy", 1000);
   const none = document.createElement("button"); none.className = "shopItem" + (!save.hats.on[pi] ? " own" : ""); none.textContent = "✕";
   none.onclick = () => { delete save.hats.on[pi]; persist(); openWardrobe(pi); }; box.appendChild(none);
-  HATS.forEach(h => { if ((h.src === "supporter" || h.src === "starter") && !ownsHat(h.id) && !Store.available) return;   // satın alma açılmadan kilitli paket şapkaları görünmesin
+  HATS.forEach(h => { if ((h.src === "supporter" || h.src === "starter") && !ownsHat(h.id) && !Store.available) return;
+    if (h.src === "launch" && !ownsHat(h.id) && launchDay() < 0) return;   // açılış haftası geçtiyse alınamayan rozet kilitli durmasın   // satın alma açılmadan kilitli paket şapkaları görünmesin
     const owned = ownsHat(h.id), b = document.createElement("button"), cv2 = document.createElement("canvas"), lab = document.createElement("div");
     b.className = "shopItem" + (save.hats.on[pi] === h.id ? " own" : !owned && h.cost > (save.treats || 0) ? " poor" : "");
     cv2.width = 128; cv2.height = 104; const x = cv2.getContext("2d"); x.scale(2, 2); drawCritter(x, 32, 54, 44, { ...P }, "idle", 1000); drawHat(x, 32, 54 - 44 * 0.62 - 1, 44 * 0.3, h.id, 1000);
@@ -4068,6 +4272,7 @@ if (TRIAL && save.webFree === undefined) { save.webFree = save.best > TRIAL.last
 if (save.birthYear) statOpen();
 runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); return; } show(save.birthYear ? "menu" : "ageScr"); if (save.birthYear) maybeLogin(); });
 Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
+cfgFetch(); Ads.init();   // uzaktan ayar (sonraki açılışta geçerli) ve reklam (yaş biliniyorsa; ilk açılışta yaş sorusundan sonra)
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 { const c = document.getElementById("supSideCv"), x = c.getContext("2d"); x.setTransform(0.82, 0, 0, 0.82, 30, 59); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // menüdeki Destekçi düğmesi
 { const c = document.getElementById("supBigCv"), x = c.getContext("2d"); x.setTransform(2.1, 0, 0, 2.1, 100, 160); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // paket penceresindeki heykel
@@ -4079,7 +4284,7 @@ Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satı
   x.beginPath(); x.arc(0, 32, 8, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-36, 26); x.lineTo(36, 26); x.stroke();
   x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-12, -10, 5, 10, 0.3, 0, 7); x.fill(); x.restore(); }
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü f4012d77f8, oyun 2c1bd9d) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü d2f514d0e4, oyun 0d99789) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
