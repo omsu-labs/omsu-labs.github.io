@@ -43,17 +43,20 @@ fs.writeFileSync(path.join(OUT, "manifest.webmanifest"), JSON.stringify({
     { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }],
   translations: { tr: { name: "Pati Yolu", short_name: "Pati Yolu", description: "Sevimli yol bulmacası: karoları çevir, dostlarını evine ulaştır." } },
 }, null, 2) + "\n");
-// servis çalışanı: önce önbellekten açar (internetsiz çalışır), arkada yeni sürümü indirir; bir sonraki açılışta yeni sürüm gelir
+// servis çalışanı: oyun sayfası önce internetten istenir (güncelleme hemen gelsin; 16 Ara ömer eski sürümü gördü: önbellek bir açılış geride kalıyordu),
+// 4 sn'de gelmezse ya da internet yoksa önbellekten açılır. Simgeler vb. önbellekten, arkada yenilenir.
 fs.writeFileSync(path.join(OUT, "sw.js"), `// Homeward Tails web sürümü: internetsiz oynama. Bu dosya tools/oyunu-guncelle.js ile üretilir.
 const CACHE = "ht-${ver}", FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ht-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
   const u = new URL(e.request.url); if (e.request.method !== "GET" || u.origin !== location.origin) return;
-  const key = e.request.mode === "navigate" ? "index.html" : e.request;
-  const net = caches.open(CACHE).then(c => fetch(e.request).then(r => { if (r.ok) c.put(key, r.clone()); return r; }));
+  const page = e.request.mode === "navigate", key = page ? "index.html" : e.request;
+  const net = caches.open(CACHE).then(c => fetch(page ? new Request(u.href, { cache: "no-cache" }) : e.request).then(r => { if (r.ok) c.put(key, r.clone()); return r; }));
   e.waitUntil(net.catch(() => {}));
-  e.respondWith(caches.match(key, { ignoreSearch: true }).then(hit => hit || net));
+  const cached = () => caches.match(key, { ignoreSearch: true });
+  if (page) e.respondWith(Promise.race([net, new Promise((_, no) => setTimeout(no, 4000))]).then(r => r.ok ? r : cached().then(h => h || r)).catch(() => cached().then(h => h || net)));
+  else e.respondWith(cached().then(hit => hit || net));
 });
 `);
 for (const [src, dst, size] of [["assets/icon-512.png", "icon-512.png", 512], ["assets/icon-512.png", "icon-192.png", 192]])
