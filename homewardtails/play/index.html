@@ -108,6 +108,7 @@
   #coachRing{position:fixed;border-radius:20px;box-shadow:0 0 0 9999px rgba(40,30,20,.45),0 0 0 4px #fff,0 0 18px 6px rgba(255,240,150,.9);animation:pulse 1.1s ease-in-out infinite}
   #coachTip{position:fixed;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fffaf0;padding:12px 16px;border-radius:18px;font-weight:800;font-size:17px;text-align:center;box-shadow:0 5px 0 #e3d3b6}
   @keyframes tapHand{0%,100%{transform:translate(0,0) rotate(-20deg)}50%{transform:translate(-4px,-8px) rotate(-20deg)}}#coachHand{position:fixed;animation:tapHand .9s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}#coachTip.nudge{animation:nudge .4s ease-in-out}
   @media (prefers-reduced-motion:reduce){#coachRing,#coachHand{animation:none}}
   #seasonFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
   #worldScr{padding:0;gap:0;justify-content:flex-start;background:linear-gradient(#b5ecff,#ade9c1 60%)}
@@ -2071,7 +2072,7 @@ function handAt(x, y, s, press) { ctx.save(); ctx.translate(x, y + press * s * 0
   ctx.beginPath(); ctx.roundRect(-s * 0.1, s * 0.1, s * 0.24, s * 0.2, s * 0.08); ctx.fill(); ctx.stroke(); ctx.restore(); }
 // ---------- Tanıtım ışığı: yeni bir düğme ilk çıktığında ekran hafifçe kararır, düğme parlar, el gösterir; ilk deneme bedava ----------
 // Aynı anda tek tanıtım (pencere yağmuru yok). Ekrana dokununca geçer. Her tanıtım bir kez gösterilir (save.coach.seen).
-let coachKey = null, coachFree = null, coachT0 = 0, coachGrace = { k: null, until: 0 };
+let coachKey = null, coachEl = null, coachFree = null, coachT0 = 0, coachGrace = { k: null, until: 0 };
 // tanıtım kapanırken dokunulan düğme yine bedava çalışsın (dokunuş ile tıklama arasında kısa süre var)
 const takeFree = k => { const ok = coachFree === k || (coachGrace.k === k && performance.now() < coachGrace.until); if (ok) coachGrace.k = null; return ok; };
 function coach(key, elId, text, free, tries) {
@@ -2082,10 +2083,18 @@ function coach(key, elId, text, free, tries) {
   ring.style.left = (r.left - pad) + "px"; ring.style.top = (r.top - pad) + "px"; ring.style.width = (r.width + pad * 2) + "px"; ring.style.height = (r.height + pad * 2) + "px";
   hand.style.left = (r.left + r.width * 0.55) + "px"; hand.style.top = (r.top + r.height * 0.55) + "px";
   tip.textContent = text; const below = r.top < innerHeight / 2; tip.style.top = below ? (r.bottom + 18) + "px" : ""; tip.style.bottom = below ? "" : (innerHeight - r.top + 18) + "px";
-  hideToast(); coachKey = key; coachFree = free || null; coachT0 = performance.now(); document.getElementById("coach").classList.add("on"); sfx.hint(); return true;
+  hideToast(); coachKey = key; coachEl = elId; coachFree = free || null; coachT0 = performance.now(); document.getElementById("coach").classList.add("on"); sfx.hint(); return true;
 }
 function coachDone() { if (!coachKey) return; coachGrace = { k: coachFree, until: performance.now() + 1500 }; if (!save.coach.seen.includes(coachKey)) save.coach.seen.push(coachKey); persist(); coachKey = null; coachFree = null; document.getElementById("coach").classList.remove("on"); }
-document.addEventListener("pointerdown", () => { if (coachKey && performance.now() - coachT0 > 500) setTimeout(coachDone, 0); }, true);   // dokununca geçer (düğmeye dokunduysa önce düğme çalışır)
+// Tanıtım açıkken yalnız tanıtılan düğme çalışır (ömer 16 Ara: "kullanım zorunlu olsun, arkada oynanıyor ya da geçiliyor").
+// Başka yere dokunuş yutulur, ipucu yazısı hafifçe sallanır ve el yeniden gösterir; düğmeye dokununca tanıtım biter, ilk kullanım bedava.
+const coachHit = e => { const el = coachKey && document.getElementById(coachEl); return !!el && !!e.target && el.contains(e.target); };
+["pointerdown", "pointerup", "mousedown", "mouseup", "touchstart", "touchend", "click", "contextmenu"].forEach(k => document.addEventListener(k, e => {
+  if (!coachKey) return;
+  if (coachHit(e)) { if (k === "pointerdown") setTimeout(coachDone, 0); return; }
+  e.stopPropagation(); if (e.cancelable) e.preventDefault();
+  if (k === "pointerdown") { const tip = document.getElementById("coachTip"); tip.classList.remove("nudge"); void tip.offsetWidth; tip.classList.add("nudge"); buzz(8); }
+}, { capture: true, passive: false }));   // dokununca geçer (düğmeye dokunduysa önce düğme çalışır)
 // bölüm başında sırası gelen tanıtım (sadece biri)
 function maybeCoach() {
   if (mode !== "normal" || !L) return;
@@ -3728,6 +3737,7 @@ document.addEventListener("pointerdown", e => { const b = e.target.closest && e.
 // Açık pencereyi kapatır; bölümdeyken menüye döner; menüdeyken "çıkmak için tekrar bas" der, ikinci basışta çıkar. Tarayıcıda hiçbir şey yapmaz.
 (function () { const C = window.Capacitor, App = C && C.Plugins && C.Plugins.App; if (!App || !App.addListener) return;
   App.addListener("backButton", () => {
+    if (coachKey) return;   // tanıtım açıkken geri tuşu da onu geçmez (tanıtılan düğmeye dokunmak gerekir)
     const on = [...document.querySelectorAll(".screen.on")], ov = on.find(e => e.classList.contains("overlay"));
     const top = ov ? ov.id : on.length ? on[on.length - 1].id : null;   // açık pencere (overlay) her zaman en üstte sayılır
     if (!top) { if (state !== "walk") show("menu"); return; }                       // bölüm oynanıyor
@@ -3825,7 +3835,7 @@ runSplash(() => { if (FROM_SHARE && save.birthYear) { playLevel(9999, "daily"); 
 Store.init();   // Google Play'e Destekçi paketinin fiyatını ve önceki satın alımı sorar (yalnız Android uygulaması)
 { const c = document.getElementById("supCv"), x = c.getContext("2d"); x.setTransform(1.2, 0, 0, 1.2, 56, 106); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART.pawstatue(x, 350); }   // ayarlardaki Destekçi kartının resmi
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü e408d6b95d, oyun 0d63504) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 7279160d7e, oyun 1234785) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
