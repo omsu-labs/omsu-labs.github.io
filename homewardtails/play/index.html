@@ -113,7 +113,7 @@
   #menu .btn{position:relative}
   @media (max-height:500px) and (orientation:landscape){.screen{gap:8px;padding:10px 24px;overflow-y:auto}#menu h1{font-size:40px}#menuPet{width:96px;height:72px}#menu p{font-size:15px}
     .panel{padding:12px 18px;max-height:92vh}.closeBar{margin:6px -18px -12px;padding:8px 18px 12px;bottom:-12px}#winPet,#agePet{display:none!important}#winStars{font-size:34px}#winInfo{margin:2px 0 8px!important}.panel h2{margin:4px 0}}
-  @media (min-width:700px) and (min-height:900px){#menu>*,.panel,#bar,#vBar,#shop,#toast{zoom:1.4}}   /* tablet: düğmeler ve yazılar büyür */
+  @media (min-width:700px) and (min-height:900px){#menu>*,.panel,#bar,#vBar,#shop,#toast{zoom:1.4}#menu>#homeCv{zoom:1}}   /* arka plan tuvali büyütülmez: dostlar "Oyna" düğmesinin arkasında kalıyordu (17 Ara) */   /* tablet: düğmeler ve yazılar büyür */
   @media (max-width:360px){.screen{padding:24px 12px}.panel{padding:16px 12px}}
   @media (max-width:360px){#bar{gap:5px;padding-left:6px;padding-right:6px}#bar .btn{min-width:38px;min-height:40px;padding:6px 7px}#bar .grow{font-size:15px}}
   #storyScr{padding:0;background:#fffaf0}#storyCv{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -220,7 +220,13 @@
   #loginDays div.got{background:#dff5e3;opacity:.7}
   #loginDays div.now{background:#ffe08a;box-shadow:0 3px 0 #d9a84f;animation:pulse .9s ease-in-out infinite}
   #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);background:#fffaf0;padding:12px 18px;border-radius:18px;font-weight:700;box-shadow:0 5px 0 #e3d3b6;width:max-content;max-width:min(90vw,420px);text-align:center;transition:opacity .4s;pointer-events:none;z-index:30}
-  @media (max-height:600px) and (orientation:portrait){#winPet{width:110px;height:70px}#winStars{font-size:34px}#winInfo{font-size:14px;line-height:1.3;margin:4px 0 8px!important}#winDeco{margin-bottom:6px}#winScr .btn.big{padding:12px 24px}}   /* küçük telefonda (320x568) "Sonraki" düğmesi pencerenin altında kalıyordu */
+  @media (max-height:700px) and (orientation:portrait){#winPet{width:110px;height:70px}#winStars{font-size:34px}#winInfo{font-size:14px;line-height:1.3;margin:4px 0 8px!important}#winDeco{margin-bottom:6px}#winScr .btn.big{padding:12px 24px}}   /* küçük telefonda (320x568) "Sonraki" düğmesi pencerenin altında kalıyordu */
+  /* 17 Ara estetik turu: reklam ve "köye git" satırları eklenince kazanma penceresinin "Sonraki" düğmesi küçük telefonda (360x640, 320x568) ve yatayda aşağıda kalıyordu.
+     Ana düğmelerin satırı pencerenin altına yapışır (Kapat şeridi gibi); kısa ekranda resimler ve yazılar biraz küçülür. */
+  #winScr .panel>.row:last-child,#supBtns{position:sticky;bottom:-22px;z-index:2;margin:8px -22px -22px;padding:10px 22px 22px;background:#fffaf0;box-shadow:0 -8px 12px -6px rgba(61,44,30,.12)}
+  @media (max-width:360px){#winScr .panel>.row:last-child,#supBtns{bottom:-16px;margin:8px -12px -16px;padding:10px 12px 16px}}
+  @media (max-height:500px) and (orientation:landscape){#winScr .panel>.row:last-child,#supBtns{bottom:-12px;margin:6px -18px -12px;padding:8px 18px 12px}}
+  @media (max-height:700px) and (orientation:portrait){#winAdRow .btn,#hoAdRow .btn{font-size:17px;padding:10px 16px}#hintOutScr h2,#supScr h2,#notifAskScr h2{font-size:24px;margin:4px 0}#supBigCv{width:100px;height:85px}#hoCv,#naCv{width:90px;height:75px}}
   @media (max-width:430px){#vBar h2{white-space:normal;line-height:1.05;font-size:clamp(14px,4.2vw,20px);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}   /* telefonda köy adı iki satıra iner, "Friends'…" diye kesilmez */
   @media (max-width:340px){#villageScr #vBar h2{display:none}}   /* 320 genişlikte ada yer kalmıyor (yıldız sayacı öncelikli); alttaki menüde zaten "Köy" yazıyor */
 </style>
@@ -887,12 +893,14 @@ function drawCritter(c, x, y, size, pet, mood, t, walk, live) {
   const blob = (bx, bY, rx, ry, rot, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(bx * size, bY * size, rx * size, ry * size, rot, 0, 7); c.fill(); c.stroke(); };
   if (K === "cat") { c.lineWidth = lw + size * 0.09; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-size * 0.25, -size * 0.05, -size * 0.18, -size * 0.3); c.stroke();
     c.strokeStyle = pet.body; c.lineWidth = size * 0.09; c.stroke(); }
-  else if (K === "fox") { blob(-0.17, -0.1, 0.18, 0.09, -0.6, pet.body); c.fillStyle = "#fff"; c.beginPath(); c.ellipse(-size * 0.3, -size * 0.2, size * 0.06, size * 0.05, -0.6, 0, 7); c.fill(); }
+  else if (K === "fox") { blob(-0.17, -0.1, 0.18, 0.09, 0.6, pet.body);   // kuyruk kökten (0,0) yukarı-geriye uzanır; ucu beyaz (açı işareti 17 Ara düzeltildi, kuyruk gövdeden kopuk duruyordu)
+    c.save(); c.beginPath(); c.ellipse(-0.17 * size, -0.1 * size, 0.18 * size, 0.09 * size, 0.6, 0, 7); c.clip(); c.fillStyle = "#fff"; c.beginPath(); c.ellipse(-size * 0.31, -size * 0.2, size * 0.07, size * 0.08, 0.6, 0, 7); c.fill(); c.restore();
+    c.beginPath(); c.ellipse(-0.17 * size, -0.1 * size, 0.18 * size, 0.09 * size, 0.6, 0, 7); c.stroke(); }
   else if (K === "squirrel") { blob(-0.12, -0.3, 0.16, 0.3, -0.25, pet.body); blob(-0.02, -0.55, 0.1, 0.1, 0, pet.ear); }
-  else if (K === "raccoon") { blob(-0.17, -0.1, 0.19, 0.085, -0.6, pet.body);
-    c.save(); c.beginPath(); c.ellipse(-0.17 * size, -0.1 * size, 0.19 * size, 0.085 * size, -0.6, 0, 7); c.clip(); c.rotate(-0.6); c.fillStyle = "#4a4750";
+  else if (K === "raccoon") { blob(-0.17, -0.1, 0.19, 0.085, 0.6, pet.body);
+    c.save(); c.beginPath(); c.ellipse(-0.17 * size, -0.1 * size, 0.19 * size, 0.085 * size, 0.6, 0, 7); c.clip(); c.rotate(0.6); c.fillStyle = "#4a4750";
     [-0.3, -0.18, -0.06].forEach(k => c.fillRect(k * size, -0.3 * size, 0.05 * size, 0.6 * size)); c.restore();
-    c.beginPath(); c.ellipse(-0.17 * size, -0.1 * size, 0.19 * size, 0.085 * size, -0.6, 0, 7); c.stroke(); }
+    c.beginPath(); c.ellipse(-0.17 * size, -0.1 * size, 0.19 * size, 0.085 * size, 0.6, 0, 7); c.stroke(); }
   else if (K === "horse") { c.lineWidth = lw + size * 0.1; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-size * 0.2, size * 0.02, -size * 0.2, size * 0.18); c.stroke();
     c.strokeStyle = pet.ear; c.lineWidth = size * 0.1; c.stroke(); c.strokeStyle = "#3d2c1e"; c.lineWidth = lw; }   // uzun kuyruk
   else if (K === "dog") blob(-0.08, -0.08, 0.09, 0.045, -0.9, pet.ear);
@@ -1216,7 +1224,7 @@ REGIONS.forEach(R => { ["tileA", "tileB", "plate", "plateD"].forEach(k => R[k] =
 const VAL_REGION = { ...REGIONS[0], name: "Kalpli Yollar", en: "Heart Lanes", tileA: "#f7b3c9", tileB: "#fbc4d6", plate: "#e88aad", plateD: "#d06f95", bg: ["#ffe1ec", "#ffc9dc"], path: "#fff3e4" };
 const regionNo = l => Math.floor((l - 1) / REGION_LEN);          // 0,1,2,... (sonsuz)
 const regionOf = l => REGIONS[regionNo(l) % REGIONS.length];
-const regionTitle = no => (LANG === "tr" ? REGIONS[no % REGIONS.length].name : lx("region." + (no % REGIONS.length), REGIONS[no % REGIONS.length].en)) + (no >= REGIONS.length ? " " + (Math.floor(no / REGIONS.length) + 1) : "");
+const regionTitle = no => (LANG === "tr" ? REGIONS[no % REGIONS.length].name : lx("region." + (no % REGIONS.length), REGIONS[no % REGIONS.length].en)) + (no >= REGIONS.length ? "\u00a0" + (Math.floor(no / REGIONS.length) + 1) : "");
 
 // ---------- Zorluk eğrisi ----------
 // Yeni karo türleri bu bölümlerde tanıtılır (küçük tahta, tek yenilik). "stop" karo değil, bölüm hedefi: hediye paketi (uğrak noktası).
@@ -3280,7 +3288,7 @@ function hintOut() { const p5 = Store.prices.hints_5, buy = Store.available && !
   if (ad) { const a = document.getElementById("bHoAd"); a.textContent = t(save.noAds ? "supHint" : "adHint");
     a.onclick = () => { hideAll(); Ads.reward("rwHint", () => { save.hint.used = (save.hint.used || 0) - 1; persist(); syncHint(); toast(t("adGotHint")); sfx.hint(); buzz(15); }); }; }
   document.getElementById("bHoNo").onclick = () => hideAll(); document.getElementById("bHoShop").onclick = () => openShop("none", "hintout");
-  show("hintOutScr"); }
+  hideToast(); show("hintOutScr"); }   // bölüm başı balonu pencerenin düğmelerinin üstüne binmesin
 // Bildirim izni doğru anda (yayın planı G3): 5. bölümü kazanıp "Sonraki"ye basınca bir kez sorulur; yalnız telefon uygulaması ve 13+ (notifyAllowed).
 // "Şimdi değil" denirse bir daha sorulmaz; Ayarlar'daki "Günlük hatırlatma" satırı her zaman orada.
 function notifAskDue() { if (!notifyAllowed() || save.notify || save.notifAsk || mode !== "normal" || level < 5) return false;
@@ -3572,12 +3580,21 @@ const VART2 = {
     vfill(c, "#fff", () => { c.arc(0, -14, 12, Math.PI, 0); c.closePath(); }); vfill(c, "#3f8450", () => { c.moveTo(-5, -16); c.lineTo(0, -30); c.lineTo(5, -16); c.closePath(); });
     c.fillStyle = "#fff"; for (let i = 0; i < 7; i++) { const a = i * 0.9 + t / 1600, r = 6 + (i % 3) * 3; c.beginPath(); c.arc(Math.cos(a) * r, -26 + ((t / 30 + i * 9) % 20) - 10, 1.1, 0, 7); c.fill(); }
     c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.ellipse(-8, -32, 3, 5, 0.5, 0, 7); c.fill(); },
-  iceswan: c => { vfill(c, "#e4f4ff", () => c.roundRect(-14, -6, 28, 6, 2));
-    vfill(c, "#cfeaff", () => { c.moveTo(-14, -8); c.quadraticCurveTo(-12, -22, 4, -18); c.quadraticCurveTo(14, -16, 14, -8); c.closePath(); });
-    vfill(c, "#cfeaff", () => { c.moveTo(6, -16); c.quadraticCurveTo(14, -30, 6, -38); c.quadraticCurveTo(0, -42, -2, -36); c.quadraticCurveTo(8, -32, 2, -18); c.closePath(); });
-    c.fillStyle = "#8ec5ff"; c.beginPath(); c.moveTo(-3, -37); c.lineTo(-8, -35); c.lineTo(-2, -34); c.fill(); c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.ellipse(-4, -14, 5, 2, -0.3, 0, 7); c.fill(); },
-  aurora: (c, t) => { c.save(); c.globalAlpha = 0.75; ["#7ef0c0", "#8ec5ff", "#c3a3ff"].forEach((col, i) => { c.fillStyle = col; c.beginPath();
-      for (let x = -150; x <= 150; x += 10) c.lineTo(x, -20 - i * 14 + Math.sin(x / 40 + t / 1400 + i) * 10); for (let x = 150; x >= -150; x -= 10) c.lineTo(x, -8 - i * 14 + Math.sin(x / 40 + t / 1400 + i) * 10 + 14); c.closePath(); c.fill(); });
+  iceswan: c => { vfill(c, "#e4f4ff", () => c.roundRect(-14, -6, 28, 6, 2));   // buz kuğu: gövde, kanat çizgisi, S boyun, göz ve gaga (17 Ara: eski hali kuğu gibi okunmuyordu)
+    vfill(c, "#cfeaff", () => { c.moveTo(-13, -8); c.quadraticCurveTo(-15, -19, -3, -19); c.quadraticCurveTo(9, -19, 16, -26); c.quadraticCurveTo(17, -13, 11, -8); c.closePath(); });
+    c.strokeStyle = "#8ec5ff"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-5, -12); c.quadraticCurveTo(4, -19, 11, -14); c.stroke();
+    const neck = () => { c.beginPath(); c.moveTo(-8, -17); c.bezierCurveTo(-17, -24, -3, -31, -8, -37); };
+    c.lineCap = "round"; c.strokeStyle = VO; c.lineWidth = 7.5; neck(); c.stroke(); c.strokeStyle = "#cfeaff"; c.lineWidth = 4; neck(); c.stroke(); c.lineCap = "butt";
+    c.strokeStyle = VO; c.lineWidth = 2; vfill(c, "#8ec5ff", () => { c.moveTo(-11, -39.5); c.lineTo(-17, -37.5); c.lineTo(-11, -36); c.closePath(); });
+    vfill(c, "#cfeaff", () => c.arc(-8, -38, 4.2, 0, 7)); c.fillStyle = VO; c.beginPath(); c.arc(-8.6, -39, 1, 0, 7); c.fill();
+    c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.ellipse(-6, -15.5, 4, 1.6, -0.3, 0, 7); c.fill(); },
+  // kuzey ışıkları: düz şerit değil, yukarıdan aşağı sönen ışık perdeleri; iki uçta incelir, kesik kenar kalmaz (17 Ara estetik turu: eski hali yassı bir bayrak gibi duruyordu)
+  aurora: (c, t) => { c.save(); [["#c3a3ff", -64, 0.7], ["#8ec5ff", -54, 0.7], ["#7ef0c0", -42, 0.85]].forEach(([col, top, al], i) => {
+      const wave = x => top + Math.sin(x / 42 + t / 1600 + i * 1.7) * 14 + Math.sin(x / 19 + i) * 4, g = c.createLinearGradient(0, top - 14, 0, top + 58);
+      g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.18, col); g.addColorStop(1, "rgba(255,255,255,0)");
+      c.globalAlpha = al; c.fillStyle = g; c.beginPath(); c.moveTo(-150, wave(-150) + 58);
+      for (let x = -150; x <= 150; x += 6) c.lineTo(x, wave(x) - 6 + (1 - Math.sin(Math.PI * (x + 150) / 300)) * 52); for (let x = 150; x >= -150; x -= 6) c.lineTo(x, wave(x) + 58); c.closePath(); c.fill();
+      c.globalAlpha = al * 0.3; c.fillStyle = "#fff"; for (let x = -100 + i * 9; x < 105; x += 22) { const y = wave(x); c.beginPath(); c.ellipse(x, y + 10, 3, 12, 0, 0, 7); c.fill(); } });   // ince ışık çizgileri
     c.restore(); },
   // Bahçe paketi süsleri (pack_garden)
   flowerarch: (c, t) => { c.lineWidth = 3; c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(-18, 0); c.lineTo(-18, -34); c.arc(0, -34, 18, Math.PI, 0); c.lineTo(18, 0); c.stroke(); c.lineWidth = 2; c.strokeStyle = VO;
@@ -3736,8 +3753,8 @@ function openVillage() {
   if (!vOpen) { vOpen = true; vLast = 0; requestAnimationFrame(vFrame); }
 }
 function vGround(c, t) {
-  c.fillStyle = "#a8e0b9"; c.beginPath(); c.ellipse(110, 230, 190, 60, 0, Math.PI, 0); c.ellipse(320, 236, 170, 52, 0, Math.PI, 0); c.fill();
-  c.fillStyle = "#9bdcb2"; c.beginPath(); c.moveTo(-60, 226); c.bezierCurveTo(100, 200, 300, 200, 460, 226); c.lineTo(460, 640); c.lineTo(-60, 640); c.closePath(); c.fill();
+  c.fillStyle = "#a8e0b9"; c.beginPath(); [[-420, 238, 200, 50], [-150, 232, 180, 58], [110, 230, 190, 60], [320, 236, 170, 52], [560, 232, 190, 56], [830, 238, 200, 50]].forEach(([x, y, rx, ry]) => { c.moveTo(x - rx, y); c.ellipse(x, y, rx, ry, 0, Math.PI, 0); }); c.fill();
+  c.fillStyle = "#9bdcb2"; c.beginPath(); c.moveTo(-1600, 232); c.lineTo(-60, 226); c.bezierCurveTo(100, 200, 300, 200, 460, 226); c.lineTo(2000, 232); c.lineTo(2000, 2400); c.lineTo(-1600, 2400); c.closePath(); c.fill();   // çimen ekranın kenarına kadar (yatay telefon ve tablette köy kutu gibi kesik durmasın)
   c.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 26; i++) { const x = (i * 97) % 400, y = 250 + (i * 53) % 300; c.beginPath(); c.ellipse(x, y, 6, 2, 0, 0, 7); c.fill(); }
   // köyün ortasından geçen yol
   const road = () => { c.beginPath(); c.moveTo(200, 600); c.bezierCurveTo(240, 500, 160, 420, 200, 360); c.bezierCurveTo(240, 300, 170, 270, 200, 226); };
@@ -3746,12 +3763,12 @@ function vGround(c, t) {
 }
 // Bahçe zemini: dört köşe dört bölge (çayır, orman, kum ve deniz, kar), ortada taş yol. Süsler kendi köşesinde başlar, istenen yere taşınır.
 function vGarden(c) {
-  c.fillStyle = "#a8e0b9"; c.beginPath(); c.ellipse(110, 230, 190, 60, 0, Math.PI, 0); c.ellipse(320, 236, 170, 52, 0, Math.PI, 0); c.fill();
-  c.fillStyle = "#9bdcb2"; c.beginPath(); c.moveTo(-60, 226); c.bezierCurveTo(100, 200, 300, 200, 460, 226); c.lineTo(460, 640); c.lineTo(-60, 640); c.closePath(); c.fill();
+  c.fillStyle = "#a8e0b9"; c.beginPath(); [[-420, 238, 200, 50], [-150, 232, 180, 58], [110, 230, 190, 60], [320, 236, 170, 52], [560, 232, 190, 56], [830, 238, 200, 50]].forEach(([x, y, rx, ry]) => { c.moveTo(x - rx, y); c.ellipse(x, y, rx, ry, 0, Math.PI, 0); }); c.fill();
+  c.fillStyle = "#9bdcb2"; c.beginPath(); c.moveTo(-1600, 232); c.lineTo(-60, 226); c.bezierCurveTo(100, 200, 300, 200, 460, 226); c.lineTo(2000, 232); c.lineTo(2000, 2400); c.lineTo(-1600, 2400); c.closePath(); c.fill();   // çimen ekranın kenarına kadar (yatay telefon ve tablette köy kutu gibi kesik durmasın)
   c.fillStyle = "#79c48a"; c.beginPath(); c.ellipse(300, 330, 120, 80, 0, 0, 7); c.fill();   // orman köşesi
   c.fillStyle = "rgba(60,120,70,.25)"; for (let i = 0; i < 10; i++) { c.beginPath(); c.arc(220 + (i * 37) % 160, 280 + (i * 29) % 90, 3, 0, 7); c.fill(); }
   c.fillStyle = "#f7e3b0"; c.beginPath(); c.ellipse(90, 500, 140, 90, 0, 0, 7); c.fill();   // sahil: kum ve deniz şeridi
-  c.fillStyle = "#8fd3f0"; c.beginPath(); c.moveTo(-60, 530); c.quadraticCurveTo(90, 515, 200, 560); c.lineTo(200, 640); c.lineTo(-60, 640); c.closePath(); c.fill();
+  c.fillStyle = "#8fd3f0"; c.beginPath(); c.moveTo(-1600, 532); c.lineTo(-60, 530); c.quadraticCurveTo(90, 515, 200, 560); c.lineTo(200, 2400); c.lineTo(-1600, 2400); c.closePath(); c.fill();
   c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, 538); c.quadraticCurveTo(90, 524, 190, 566); c.stroke();
   c.fillStyle = "#eef7ff"; c.beginPath(); c.ellipse(310, 500, 130, 85, 0, 0, 7); c.fill();   // kar köşesi
   c.fillStyle = "rgba(150,190,225,.35)"; for (let i = 0; i < 8; i++) { c.beginPath(); c.ellipse(220 + (i * 41) % 170, 450 + (i * 23) % 90, 8, 2.5, 0, 0, 7); c.fill(); }
@@ -4195,14 +4212,15 @@ function drawHat(c, x, y, s, id, tm) {
       c.lineWidth = Math.max(1, s * 0.07); c.strokeStyle = "#c98a4c"; c.stroke(); }); c.lineWidth = Math.max(1.5, s * 0.08); c.strokeStyle = "#3d2c1e"; pom(0.62, -0.78, "#ff6b6b"); }
   else if (id === "earmuffs") { c.lineWidth = s * 0.12; c.strokeStyle = "#ff8fb1"; c.beginPath(); c.arc(0, -0.2 * s, 0.85 * s, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); c.lineWidth = Math.max(1.5, s * 0.08); c.strokeStyle = "#3d2c1e";
     [-1, 1].forEach(k => F("#fff", () => c.arc(k * 0.82 * s, -0.42 * s, 0.24 * s, 0, 7))); }
-  else if (id === "snowclip") { c.translate(0.55 * s, -0.8 * s); c.strokeStyle = "#8ec5ff"; c.lineWidth = Math.max(2, s * 0.09); c.lineCap = "round";
-    for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; c.beginPath(); c.moveTo(Math.cos(a) * 0.3 * s, Math.sin(a) * 0.3 * s); c.lineTo(-Math.cos(a) * 0.3 * s, -Math.sin(a) * 0.3 * s); c.stroke(); }
+  else if (id === "snowclip") { c.translate(0.55 * s, -0.8 * s); c.lineCap = "round"; const lw0 = Math.max(2, s * 0.09);
+    [[VO, lw0 + Math.max(2, s * 0.07)], ["#8ec5ff", lw0]].forEach(([col, lw]) => { c.strokeStyle = col; c.lineWidth = lw;   // önce koyu kenar: diğer şapkalar gibi çizgili, açık renkli dostta da görünür
+      for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; c.beginPath(); c.moveTo(Math.cos(a) * 0.3 * s, Math.sin(a) * 0.3 * s); c.lineTo(-Math.cos(a) * 0.3 * s, -Math.sin(a) * 0.3 * s); c.stroke(); } });
     c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, 0.08 * s, 0, 7); c.fill(); }
   else if (id === "icecrown") { F("#cfeaff", () => { c.moveTo(-0.5 * s, -0.72 * s); c.lineTo(-0.42 * s, -1.2 * s); c.lineTo(-0.2 * s, -0.95 * s); c.lineTo(0, -1.45 * s); c.lineTo(0.2 * s, -0.95 * s); c.lineTo(0.42 * s, -1.2 * s); c.lineTo(0.5 * s, -0.72 * s); c.closePath(); });
     c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.moveTo(-0.05 * s, -1.25 * s); c.lineTo(0.03 * s, -0.95 * s); c.lineTo(-0.1 * s, -0.95 * s); c.fill(); }
   else if (id === "sunflower") { c.translate(0.5 * s, -0.85 * s); c.fillStyle = "#ffc93d"; for (let k = 0; k < 10; k++) { c.beginPath(); c.ellipse(Math.cos(k * 0.63) * 0.26 * s, Math.sin(k * 0.63) * 0.26 * s, 0.15 * s, 0.08 * s, k * 0.63, 0, 7); c.fill(); }
     F("#8a5a32", () => c.arc(0, 0, 0.17 * s, 0, 7)); }
-  else if (id === "ladybug") { c.translate(0.55 * s, -0.8 * s); F("#ff4f4f", () => c.arc(0, 0, 0.26 * s, Math.PI * 0.15, Math.PI * 1.85, true)); F("#3d2c1e", () => c.arc(0.2 * s, 0, 0.12 * s, 0, 7));
+  else if (id === "ladybug") { c.translate(0.55 * s, -0.8 * s); F("#ff4f4f", () => c.arc(0, 0, 0.26 * s, Math.PI * 0.15, Math.PI * 1.85)); F("#3d2c1e", () => c.arc(0.2 * s, 0, 0.12 * s, 0, 7));
     c.beginPath(); c.moveTo(-0.26 * s, 0); c.lineTo(0.12 * s, 0); c.stroke(); c.fillStyle = "#3d2c1e"; [[-0.13, -0.12], [-0.13, 0.12], [0, -0.16], [0, 0.16]].forEach(([a, b]) => { c.beginPath(); c.arc(a * s, b * s, 0.045 * s, 0, 7); c.fill(); }); }
   else if (id === "bee") { [-0.3, 0.3].forEach(k => { c.beginPath(); c.moveTo(k * s, -0.8 * s); c.quadraticCurveTo(k * 1.4 * s, -1.25 * s, k * 1.15 * s, -1.45 * s); c.stroke();
       F("#ffd45e", () => c.arc(k * 1.15 * s, -1.45 * s, 0.12 * s, 0, 7)); c.fillStyle = "#3d2c1e"; c.fillRect(k * 1.15 * s - 0.11 * s, -1.47 * s, 0.22 * s, 0.05 * s); }); }
@@ -4428,12 +4446,14 @@ function openWorld(no) {
 }
 function drawWorld(scroll) {
   const RG = REGIONS[worldRegion % REGIONS.length], from = worldRegion * REGION_LEN + 1, sc = document.getElementById("worldScroll"), c = document.getElementById("worldCv");
-  document.getElementById("worldTitle").textContent = regionTitle(worldRegion);
+  const wt = document.getElementById("worldTitle"); wt.textContent = regionTitle(worldRegion); wt.style.fontSize = "";
+  for (let f = parseFloat(getComputedStyle(wt).fontSize), g = 0; wt.scrollWidth > wt.clientWidth + 1 && f > 11 && g++ < 14; ) wt.style.fontSize = (f -= 1) + "px";   // uzun ad (Almanca) kesilmesin: sığana dek küçülür
   document.getElementById("wPrev").style.visibility = worldRegion > 0 ? "" : "hidden";
   document.getElementById("wNext").style.visibility = from + REGION_LEN <= save.best ? "" : "hidden";
   const W = Math.min(sc.clientWidth || 360, 560), H = REGION_LEN * 74 + 160, dpr = Math.min(window.devicePixelRatio || 1, 2);
   c.width = W * dpr; c.height = H * dpr; c.style.width = W + "px"; c.style.height = H + "px";
   const x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sc.style.background = "linear-gradient(" + RG.bg[0] + "," + RG.bg[1] + ") local";   // tablet ve yatayda haritanın iki yanı da bölgenin renginde (kutu gibi kesik durmasın)
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, RG.bg[0]); g.addColorStop(1, RG.bg[1]); x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.fillStyle = shade(RG.tileA, 0.15); for (let i = 0; i < 40; i++) { x.beginPath(); x.ellipse((i * 97) % W, (i * 211) % H, 26 + (i % 4) * 8, 9, 0, 0, 7); x.fill(); }
   worldNodes = [];
@@ -4693,7 +4713,12 @@ function setupHome() {
     const base = Math.min(Lh.band * 0.42, Lh.w * 0.3), gb = Lh.gb;
     // sıradaki bölümün dostu en önde ve en büyük; diğerleri geride ve küçük
     const spots = [[0.5, gb, 1.25], [0.16, gb - Lh.band * 0.06, 0.66], [0.84, gb - Lh.band * 0.07, 0.66]];   // üç dost: sıradaki önde ve büyük, iki arkadaşı yanlarda (üst üste binmez)
-    homePets = [cur, ...others].slice(0, spots.length).map((pi, i) => ({ pi, cur: i === 0, x: Lh.w * spots[i][0], y: spots[i][1], s: base * spots[i][2], jump: 0, off: i * 777 })).sort((a, b) => a.y - b.y);
+    let pts = spots.map(([fx, y, k]) => [Lh.w * fx, y, base * k]);
+    // yatay telefonda başlık ile "Oyna" arasında yer yok: dostlar düğmenin iki yanında, yerde durur (başlığın üstüne binmesin, 17 Ara)
+    const pr = document.getElementById("mPlay").getBoundingClientRect(), br = document.getElementById("bPlay").getBoundingClientRect(), cr = hcv.getBoundingClientRect(), side = br.left - cr.left;
+    if (Lh.gb - Lh.top < 90 && Lh.w > Lh.h && side > 110) { const y = pr.bottom - cr.top, s0 = Math.min(pr.height * 1.1, side * 0.62, 120);
+      pts = [[side * 0.5, y, s0], [Lh.w - side * 0.62, y - 4, s0 * 0.7], [side * 0.16, y - 8, s0 * 0.55]]; }
+    homePets = [cur, ...others].slice(0, pts.length).map((pi, i) => ({ pi, cur: i === 0, x: pts[i][0], y: pts[i][1], s: pts[i][2], jump: 0, off: i * 777 })).sort((a, b) => a.y - b.y);
     homeFlies = Array.from({ length: 3 }, (_, i) => ({ x: Math.random() * Lh.w, y: Lh.top + Math.random() * Lh.band * 0.6, p: i * 2, c: ["#ffb3c7", "#fff4b0", "#bfe3ff"][i] })); }
   return { dpr, Lh };
 }
@@ -4742,7 +4767,7 @@ cfgFetch(); Ads.init();   // uzaktan ayar (sonraki açılışta geçerli) ve rek
   x.beginPath(); x.arc(0, 32, 8, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-36, 26); x.lineTo(36, 26); x.stroke();
   x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-12, -10, 5, 10, 0.3, 0, 7); x.fill(); x.restore(); }
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 01c5f6620d, oyun 96286ff) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 56b638d299, oyun 87886a4) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
