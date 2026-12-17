@@ -92,7 +92,7 @@ const T = {
       ["kalp", "Heart Lanes", "Every year from February 10 to 16, a new heart puzzle opens each day. Collect all 7 hearts for a Heart Wreath in your village."]],
     playGet: "Get it on Google Play", playOn: "On Google Play",
     parentsK: "Fair play", parentsH: "Play at your own pace",
-    parentsYes: ["No lives or energy bars", "No pay to continue, no loot boxes", "No personal data collected", "Younger players need a grown-up to buy"],
+    parentsYes: ["No lives or energy bars", "No pay to continue, no loot boxes", "No account, no name or precise location collected", "Younger players need a grown-up to buy"],
     parentsP: "In the Android app, younger players only see family-safe ads they choose to watch for a reward. Players 13 and over may also see an occasional ad between levels (after level 20, at most every 4 levels). Ads are never personalized; never an ad at start-up, never a banner. The one-time \"Supporter pack\" removes all ads.",
     readPrivacy: "Read the privacy policy",
     installK: "Play anywhere", installH: "Put it on your Home Screen",
@@ -167,7 +167,7 @@ const T = {
       ["kalp", "Kalpli Yollar", "Her yıl 10-16 Şubat'ta her gün yeni bir kalpli bulmaca açılır. 7 kalbi topla, Kalp çelenk köyüne gelsin."]],
     playGet: "Google Play'den indir", playOn: "Google Play'de",
     parentsK: "Adil oyun", parentsH: "Kendi hızında oyna",
-    parentsYes: ["Can ya da enerji yok", "Devam etmek için ödeme yok, sürpriz kutu yok", "Kişisel veri toplanmaz", "Küçükler satın almada büyüğe sorar"],
+    parentsYes: ["Can ya da enerji yok", "Devam etmek için ödeme yok, sürpriz kutu yok", "Hesap yok; ad ya da kesin konum toplanmaz", "Küçükler satın almada büyüğe sorar"],
     parentsP: "Android uygulamasında küçük oyuncular yalnız kendi seçip ödül için izlediği, aileye uygun reklamı görür. 13 yaş ve üstüne ayrıca ara sıra bölüm arası reklam çıkabilir (20. bölümden sonra, en sık 4 bölümde bir). Reklamlar kişiye özel seçilmez; açılışta reklam yok, şerit reklam yok. Tek seferlik \"Destekçi paketi\" tüm reklamları kaldırır.",
     readPrivacy: "Gizlilik politikasını oku",
     installK: "Her yerde oyna", installH: "Ana Ekran'a ekle",
@@ -448,7 +448,7 @@ function policy(L) {
   const title = (/<title>([\s\S]*?)<\/title>/.exec(src) || [, "Homeward Tails – Privacy Policy"])[1];
   const up = "../../", t = T[L];
   const o = { up, game: true, paths: { en: "homewardtails/privacy/", tr: "homewardtails/gizlilik/" }, title: title.replace(/&amp;/g, "&"), og: "homewardtails",
-    desc: L === "tr" ? "Pati Yolu (Homeward Tails) gizlilik politikası: kişisel veri toplanmaz, yaş bilgisi cihazda kalır." : "Homeward Tails (Pati Yolu) privacy policy: no personal data collected, age stays on the device.",
+    desc: L === "tr" ? "Pati Yolu (Homeward Tails) gizlilik politikası: hesap yok, yaş bilgisi cihazda kalır, reklam ve uzaktan ayarın işlediği veriler." : "Homeward Tails (Pati Yolu) privacy policy: no account, age stays on the device, what ads and remote settings process.",
     otherHref: up + (L === "tr" ? "homewardtails/privacy/" : "homewardtails/gizlilik/") };
   return head(L, o) + topbar(L, o) + `
 <main id="main" class="policy"><div class="wrap">
