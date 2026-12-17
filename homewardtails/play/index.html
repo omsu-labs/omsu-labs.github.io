@@ -1078,7 +1078,12 @@ function drawHouse(c, x, y, s, pet, glow, t, open) {   // t verilirse canlı: ba
     const g = c.createLinearGradient(0, -0.3 * s, 0, 0.6 * s); g.addColorStop(0, "#e8b47a"); g.addColorStop(1, "#c98b5a");
     c.fillStyle = g; c.beginPath(); c.moveTo(-0.62 * s, 0.6 * s); c.lineTo(-0.62 * s, -0.1 * s); c.lineTo(0, -0.6 * s); c.lineTo(0.62 * s, -0.1 * s); c.lineTo(0.62 * s, 0.6 * s); c.closePath(); c.fill(); c.stroke();
     c.shadowBlur = 0;
-    c.strokeStyle = pet.roof; c.lineWidth = s * 0.14; c.beginPath(); c.moveTo(-0.7 * s, -0.04 * s); c.lineTo(0, -0.66 * s); c.lineTo(0.7 * s, -0.04 * s); c.stroke();
+    // gerçek çatı (17 Ara, ömer: "bazı evlerin çatısı yok gibi"): eskiden yalnız renkli bir çizgiydi. Yan çatı yüzü (koyu) + öndeki kalın çatı kirişi, ikisi de çizgili
+    const P = pts => { c.beginPath(); pts.forEach(([a, b], i) => i ? c.lineTo(a * s, b * s) : c.moveTo(a * s, b * s)); c.closePath(); c.fill(); c.stroke(); };
+    c.fillStyle = shade(pet.roof, -0.22); P([[0, -0.74], [0.24, -0.86], [0.98, -0.14], [0.76, 0]]);
+    const rg = c.createLinearGradient(0, -0.74 * s, 0, 0.06 * s); rg.addColorStop(0, shade(pet.roof, 0.18)); rg.addColorStop(1, pet.roof);
+    c.fillStyle = rg; P([[-0.78, 0.02], [0, -0.76], [0.78, 0.02], [0.64, 0.08], [0, -0.53], [-0.64, 0.08]]);
+    c.strokeStyle = "rgba(255,255,255,.45)"; c.lineWidth = s * 0.035; c.lineCap = "round"; c.beginPath(); c.moveTo(-0.6 * s, -0.08 * s); c.lineTo(-0.08 * s, -0.6 * s); c.stroke(); c.lineCap = "butt";
     c.strokeStyle = "#3d2c1e"; c.lineWidth = s * 0.06; door("#5a3a22", 0.5, 0.5);
     c.fillStyle = "#fff"; c.font = "bold " + Math.round(s * 0.2) + "px sans-serif"; c.textAlign = "center"; paw(0, -0.18, "#fff");
   } else if (type === "burrow") {
@@ -4767,7 +4772,7 @@ cfgFetch(); Ads.init();   // uzaktan ayar (sonraki açılışta geçerli) ve rek
   x.beginPath(); x.arc(0, 32, 8, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-36, 26); x.lineTo(36, 26); x.stroke();
   x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-12, -10, 5, 10, 0.3, 0, 7); x.fill(); x.restore(); }
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü 56b638d299, oyun 87886a4) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 278ab7050a, oyun a2776cf) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
