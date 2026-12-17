@@ -262,7 +262,9 @@ const VIDEOS = {
     const rb = await p.evaluate(() => { const b = [...document.querySelectorAll("#shop .shopItem")].find(b => b.getAttribute("aria-label") === itemName(VITEMS.find(i => i.id === "rainbow")));
       b.scrollIntoView({ inline: "center", block: "nearest" }); const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
     await p.step(300); await p.evaluate(([x, y]) => { window.__tap(x, y); const b = [...document.querySelectorAll("#shop .shopItem")].find(b => b.getAttribute("aria-label") === itemName(VITEMS.find(i => i.id === "rainbow"))); b.click(); }, rb);
-    console.log("gökkuşağı alındı:", await p.evaluate(() => owns("rainbow"))); await p.step(3300);
+    await p.step(800);   // yeni oyunda "Emin misin?" penceresi: kısa görünsün, sonra "Al" düğmesine dokun
+    await p.evaluate(() => { const y = document.getElementById("bBuyYes"); if (!y || !y.offsetParent) return; const r = y.getBoundingClientRect(); window.__tap(r.left + r.width / 2, r.top + r.height / 2); y.click(); });
+    console.log("gökkuşağı alındı:", await p.evaluate(() => owns("rainbow"))); await p.step(2700);
     await afterCredit(p, [
       { bg: "meadow", actors: [[15, 0.5, "happy", 1]], en: "Meanwhile... Hazel hid acorns all over the village 🌰", tr: "Bu arada... Fındık köyün her yerine palamut sakladı 🌰" },
       { bg: "meadow", actors: [[0, 0.32, "surprised"], [15, 0.72, "happy"]], en: "Puffy: \"Why is there an acorn in my teacup?!\"", tr: "Pofuduk: \"Çay fincanımda neden palamut var?!\"" } ], [2300, 2700]);
