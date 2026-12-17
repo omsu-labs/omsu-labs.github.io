@@ -139,7 +139,8 @@
   .stats b{display:block;font-size:22px;color:#ff8a3d}
   .badgeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .badgeGrid div{opacity:.5}
-  .badgeGrid div.got{opacity:1;background:#fff6d8}
+  .badgeGrid div.got{opacity:1;background:#fff6d8}.badgeGrid div.claim{background:#ffe08a;cursor:pointer;animation:claimB 1.4s infinite}@keyframes claimB{0%,100%{box-shadow:0 3px 0 #e3b84a}50%{box-shadow:0 3px 0 #e3b84a,0 0 0 4px rgba(255,200,60,.5)}}
+  .tabs .btn.dot{position:relative}.tabs .btn.dot::after{content:"";position:absolute;top:4px;right:4px;width:10px;height:10px;border-radius:50%;background:#ff6b6b;border:2px solid #fff}
   .badgeGrid i{display:block;font-style:normal;font-size:26px;color:#ffc107;text-shadow:0 2px 0 #d99a00}
   .stickerGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:11px;font-weight:700}
   .stickerGrid canvas{width:100%;height:auto;display:block}
@@ -185,6 +186,8 @@
   #vWrap{flex:1;width:100%;min-height:0;position:relative}#vWrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   #vcv{touch-action:none}
   #villageScr{transition:background .8s}#villageScr.eve{background:linear-gradient(#ffc49a,#e9c7a0 60%)}#villageScr.night{background:linear-gradient(#24305e,#3b4a6e 60%)}
+  #bVArea{position:absolute;right:8px;bottom:8px;font-size:15px;padding:8px 12px;z-index:2}#bVArea.lock{opacity:.85}#villageScr.edit #bVArea{display:none}
+  .shopItem.lockIt canvas{filter:grayscale(.7);opacity:.6}
   #villageScr.edit #shop{display:none}#vEditBar{display:none;align-items:center;gap:8px;width:100%;padding:8px 10px calc(env(safe-area-inset-bottom) + 12px);flex:none}
   #villageScr.edit #vEditBar{display:flex}#vEditTip{flex:1;min-width:0;background:#fff;border-radius:14px;padding:8px 10px;font-weight:700;font-size:14px;line-height:1.25;box-shadow:0 3px 0 #d9c7a8}
   #vEditBar .btn.big{font-size:19px;padding:12px 18px}#bVReset{font-size:15px}#bVReset.ask{background:#ffe0e0}#bResetGo.ask{background:#ffd0d0;color:#a3262a}
@@ -521,8 +524,8 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 </div>
 
 <div class="screen" id="villageScr">
-  <div id="vBar"><button class="btn" id="bVBack" data-i18n-aria="menu"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><h2 data-i18n="villageTitle"></h2><span id="vStars"></span><button class="btn" id="bPhoto" data-i18n-aria="photo"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.5-2h5.6l1.5 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="#8ec5ff"/><circle cx="12" cy="13" r="3.8" fill="#fff"/><circle cx="12" cy="13" r="1.6" fill="#3d2c1e" stroke="none"/><circle cx="17.6" cy="9.4" r=".9" fill="#ff6b6b" stroke="none"/></svg></button></div>
-  <div id="vWrap"><canvas id="vBgCv" aria-hidden="true"></canvas><canvas id="vcv"></canvas></div>
+  <div id="vBar"><button class="btn" id="bVBack" data-i18n-aria="menu"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><h2 id="vTitle"></h2><span id="vStars"></span><button class="btn" id="bPhoto" data-i18n-aria="photo"><svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5a2 2 0 0 1 2-2h2.2l1.5-2h5.6l1.5 2h2.2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="#8ec5ff"/><circle cx="12" cy="13" r="3.8" fill="#fff"/><circle cx="12" cy="13" r="1.6" fill="#3d2c1e" stroke="none"/><circle cx="17.6" cy="9.4" r=".9" fill="#ff6b6b" stroke="none"/></svg></button></div>
+  <div id="vWrap"><canvas id="vBgCv" aria-hidden="true"></canvas><canvas id="vcv"></canvas><button class="btn" id="bVArea"></button></div>
   <div id="shop"></div>
   <div id="vEditBar"><span id="vEditTip" data-i18n="editTip"></span><button class="btn" id="bVReset" data-i18n="editReset"></button><button class="btn big" id="bVDone" data-i18n="editDone"></button></div>
 </div>
@@ -572,7 +575,7 @@ if (!/^tr\b/i.test(navigator.language || "")) { var m = document.querySelector('
 "use strict";
 // ---------- Kayıt ----------
 const SAVE_KEY = "patiyolu_v1";
-const SAVE_VERSION = 11;
+const SAVE_VERSION = 12;
 let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, sound: true, music: true, vibrate: true, treats: 0, hint: { day: "", used: 0 }, birthYear: null };
 // kayıt + yedek kayıt: ana kayıt bozulursa yedekten açılır
 (function load() {
@@ -593,7 +596,8 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   if (save.v < 8) save.v = 8;   // v8: köy düzeni (save.village.pos); yoksa her şey eski yerinde durur
   if (save.v < 9) save.v = 9;   // v9: Kalpli Yollar (save.val); yoksa aşağıda boş olarak eklenir, ilerleme kaybolmaz
   if (save.v < 10) save.v = 10;   // v10: dükkân (save.iap: satın alınan ipuçları, işlenen satın almalar); yoksa aşağıda boş olarak eklenir
-  if (save.v < 11) save.v = 11;   // v11: reklam sayaçları (save.ads), günlük görevler (save.quest), açılış haftası (save.launch); yoksa aşağıda boş eklenir
+  if (save.v < 11) save.v = 11;
+  if (save.v < 12) save.v = 12;   // v12: kostüm paketleri (save.iap.packs), rozet ödülleri (save.badgeGot); yoksa aşağıda boş eklenir   // v11: reklam sayaçları (save.ads), günlük görevler (save.quest), açılış haftası (save.launch); yoksa aşağıda boş eklenir
   // her açılışta temel alanlar denetlenir (bozuk bir alan oyunu kilitlemesin)
   if (!save.stars || typeof save.stars !== "object" || Array.isArray(save.stars)) save.stars = {};
   save.best = Math.max(1, Math.floor(+save.best) || 1, ...Object.keys(save.stars).map(k => +k + 1).filter(n => n > 0 && n < 1e5));
@@ -632,6 +636,11 @@ let save = { v: SAVE_VERSION, stars: {}, best: 1, sfxVol: 80, musicVol: 60, soun
   // starter: Başlangıç paketi alındı mı; starterSeen: tek seferlik teklif penceresi gösterildi mi
   save.iap = obj(save.iap, { hints: 0, done: [], starter: false, starterSeen: false });
   save.iap.hints = Math.max(0, Math.floor(+save.iap.hints) || 0); if (!Array.isArray(save.iap.done)) save.iap.done = [];
+  // v12: kostüm paketleri (alınan paket kimlikleri; süsleri sıfırlamadan sonra da bahçeye geri gelir) ve rozet ödülleri (toplanan rozetler)
+  if (!Array.isArray(save.iap.packs)) save.iap.packs = []; save.iap.packs = save.iap.packs.filter(k => typeof k === "string");
+  if (!Array.isArray(save.badgeGot)) save.badgeGot = [];
+  { const PI = { pack_winter: ["snowglobe", "iceswan", "aurora"], pack_garden: ["flowerarch", "butterflies", "treehouse"] };   // PACKS ile aynı (o aşağıda tanımlı)
+    save.iap.packs.forEach(k => (PI[k] || []).forEach(i => { if (!save.village.items.includes(i)) save.village.items.push(i); })); }
   // v11: reklam. day/rw: bugün izlenen ödüllü reklam; since: son bölüm arası reklamdan beri biten bölüm; lastIn: son bölüm arası reklam zamanı;
   // firstDay: oyunun ilk açıldığı gün (o gün bölüm arası reklam yok)
   save.ads = obj(save.ads, { day: -1, rw: 0, since: 0, lastIn: 0, firstDay: save.stat.since });
@@ -684,6 +693,9 @@ const STR = {
     hatFrom_starter: "Bu şapka Başlangıç paketiyle geliyor (Dükkân).", hatFrom_launch: "Bu rozet Açılış haftasından geliyor.",
     gateWait: "Biraz bekle: {n} saniye sonra tekrar deneyebilirsin.", restore: "Satın alımı geri yükle", reAge: "Yaşı yeniden sor", restoreText: "Mağaza sürümünde, daha önce aldığın paketler Google Play'den geri yüklenecek.",
     introDark: "Karanlık bölüm! Sadece yolunun yanındaki karolar görünür. Yolu uzattıkça ışık açılır.", introArrow: "Oklu karolar dönmez. Dostun onlardan sadece ok yönünde geçebilir!",
+    introDuo: "İki dost, iki ev! Her dostu kendi evine ulaştır. Yollar birbirine değmez.", winDuo: "{name} ve {name2} evlerine kavuştu! {got}/{all} ödül topladın.",
+    introTunnel: "Tünel! Bir delikten giren dost öteki delikten çıkar. Delikler dönmez, yolu onlara bağla.", introGear: "Dişli çarklar! Birini çevirince yanındaki ters yöne döner.",
+    twoWay: "Eve iki yol var: kısa yol çabuk, uzun yol ödüllü. Hangisini seçersin?",
     special_gold: "Altın bölüm! Bütün ödüller altın.", special_petals: "Çiçek bölümü! Bitirince çiçek yağacak.", special_big: "Büyük bulmaca! Bölgenin en büyük tahtası, herkes evde bekliyor.", darkAgain: "Karanlık bölüm: yolu uzattıkça ışık açılır.",
     coachHint: "Takılırsan ampule dokun, doğru karo kendiliğinden döner. Şimdi dene, bu seferki bedava!", coachTrail: "Yeni yardımcı Yol izi: doğru yolu 3 saniye gösterir. Dokun ve dene, ilki bedava!", coachLantern: "Karanlıkta Fener'e dokun: bütün tahta 5 saniye aydınlanır. Dokun ve dene, ilki bedava!",
     tabPets: "Dostlar", tabStickers: "Çıkartmalar", tabBadges: "Rozetler", tabStory: "Hikaye", skip: "Geç ›", watch: "İzle", storyLocked: "{n}. bölümden sonra açılır.", wardrobe: "Şapka dolabı", photo: "Fotoğraf", photoSaved: "Köyün fotoğrafı kaydedildi!", photoFail: "Fotoğraf kaydedilemedi.", photoSave: "Galeriye kaydet", photoShare: "Paylaş", photoGallery: "Fotoğraf galerine kaydedildi!", photoHold: "Resme basılı tut, oradan kaydedebilirsin.", photoTaken: "Çek!",
@@ -693,6 +705,10 @@ const STR = {
     decoNeed: "{item} için {n} yıldız daha", decoReady: "{item} alabilirsin!", toVillage: "Köye git", tier_special: "Özel bölüm", tier_specialS: "Özel", seasonHat: "Mevsim hediyesi: {item}! Albümde dostlarına giydir.", stickerGot: "Yeni çıkartma kazandın!", stickerPage: "Sayfa doldu, hediye: {item}!", stickerPageN: "Sayfa {n} · Hediye: {item}",
     statLevels: "bölüm", statStars: "yıldız", statDays: "günlük bulmaca", statStreak: "en uzun seri", statTreats: "toplanan ödül", statFed: "besleme",
     b_lv10: "10 bölüm", b_lv50: "50 bölüm", b_lv100: "100 bölüm", b_lv200: "200 bölüm", b_st50: "50 yıldız", b_st150: "150 yıldız", b_st300: "300 yıldız", b_day3: "3 günlük seri", b_day7: "7 günlük seri", b_day30: "30 günlük seri",
+    b_garden: "Dolu bahçe", badgeNote: "Rozet ödülleri: her yeni rozete dokun, 10 ödül al. 6, 12 ve 18 rozette bahçeye kupa! ({n}/{all})", badgeGot: "+{n} ödül!", badgeCup: "+{n} ödül ve bahçene {item}!",
+    gardenTitle: "Bahçe", gardenLock: "Bahçe {n}. bölümde açılır.", gardenHi: "Bahçe açıldı! Her bölgeye gelince yeni süsler gelir.", itemLock: "Bu süs {n}. bölümde açılır.", packOnly: "Paket",
+    pack_winter: "Kış paketi", pack_garden: "Bahçe paketi", packLine: "4 şapka + 3 bahçe süsü", packOwn: "Senin! Şapkalar dolapta, süsler bahçede.", packThanks: "{name} geldi! Şapkalar dolapta, süsler bahçede.",
+    hatFrom_pack_winter: "Kış paketiyle gelir (Dükkân).", hatFrom_pack_garden: "Bahçe paketiyle gelir (Dükkân).",
     b_pets: "Bütün dostlar", b_village: "Süslü köy", b_feed: "25 besleme", b_stick: "Dolu albüm", b_hats: "5 şapka", b_treats: "500 ödül", b_event: "10 gece bölümü",
     valName: "Kalpli Yollar", valShort: "Kalp", valText: "10-16 Şubat: her gün yeni bir kalpli bulmaca açılır ve hafta sonuna kadar bekler. 7 kalbi topla, Kalp çelenk köyüne gelsin!", valIntro: "Kalpli Yollar, gün {n}. Acele yok, bulmacalar 16 Şubat'a kadar açık.", valStep: "Kalp {n}/{all} tamam! +{c} ödül.", valGarland: "Kalp çelenk köyüne geldi!", valAgain: "Bu kalbi zaten almıştın. Yine de çok güzel yol!", valLocked: "Bu bulmaca {d} açılır.", valDate: "{d} Şub", valGoal: "7 kalp = Kalp çelenk", valGot: "Kalp çelenk köyünde!", cardVal: "Gün {n} / 7",
     trialTitle: "Yolculuk uygulamada sürüyor!", trialText: "İlk {n} bölümü bitirdin, harikasın! Devamı (yeni bölgeler, yeni dostlar ve hikayenin sonu) ücretsiz Pati Yolu uygulamasında.", trialCode: "Uygulamada Ayarlar > Devam kodu'na bunu yaz, kaldığın yerden devam et:", trialDaily: "Günün bulmacası burada her gün açık.",
@@ -745,6 +761,9 @@ const STR = {
     hatFrom_starter: "This hat comes with the Starter pack (Shop).", hatFrom_launch: "This badge comes from Launch week.",
     gateWait: "Please wait: you can try again in {n} seconds.", restore: "Restore purchases", reAge: "Ask age again", restoreText: "In the store version, your earlier purchases will be restored from Google Play.",
     introDark: "A dark level! Only tiles next to your path can be seen. Extend the path to light the way.", introArrow: "Arrow tiles don't turn. Your friend can only cross them in the arrow's direction!",
+    introDuo: "Two friends, two homes! Guide each friend to their own home. The paths never touch.", winDuo: "{name} and {name2} made it home! You collected {got}/{all} treats.",
+    introTunnel: "A tunnel! Your friend goes in one hole and pops out of the other. Holes don't turn, so connect the path to them.", introGear: "Gears! Turn one and the one next to it turns the other way.",
+    twoWay: "Two ways home: the short way is quick, the long way has treats. Which will you pick?",
     special_gold: "Golden level! Every treat is gold.", special_petals: "Flower level! Petals fall when you finish.", special_big: "Big puzzle! The largest board of the area, and everyone is waiting at home.", darkAgain: "Dark level: extend the path to light the way.",
     coachHint: "Stuck? Tap the bulb and the right tile turns by itself. Try it now, this one's free!", coachTrail: "New helper Footprints: shows the right path for 3 seconds. Tap to try, the first one's free!", coachLantern: "In the dark, tap the Lantern: the whole board lights up for 5 seconds. Tap to try, the first one's free!",
     tabPets: "Friends", tabStickers: "Stickers", tabBadges: "Badges", tabStory: "Story", skip: "Skip ›", watch: "Watch", storyLocked: "Opens after level {n}.", wardrobe: "Hat closet", photo: "Photo", photoSaved: "Village photo saved!", photoFail: "Could not save the photo.", photoSave: "Save to gallery", photoShare: "Share", photoGallery: "Photo saved to your gallery!", photoHold: "Press and hold the picture to save it.", photoTaken: "Snap!",
@@ -754,6 +773,10 @@ const STR = {
     decoNeed: "{n} more stars for the {item}", decoReady: "You can get the {item}!", toVillage: "Go to the village", tier_special: "Special level", tier_specialS: "Special", seasonHat: "Season gift: {item}! Dress your friends in the album.", stickerGot: "You got a new sticker!", stickerPage: "Page complete, gift: {item}!", stickerPageN: "Page {n} · Gift: {item}",
     statLevels: "levels", statStars: "stars", statDays: "daily puzzles", statStreak: "best streak", statTreats: "treats collected", statFed: "treats fed",
     b_lv10: "10 levels", b_lv50: "50 levels", b_lv100: "100 levels", b_lv200: "200 levels", b_st50: "50 stars", b_st150: "150 stars", b_st300: "300 stars", b_day3: "3-day streak", b_day7: "7-day streak", b_day30: "30-day streak",
+    b_garden: "Full garden", badgeNote: "Badge rewards: tap each new badge for 10 treats. Get a cup for your garden at 6, 12 and 18 badges! ({n}/{all})", badgeGot: "+{n} treats!", badgeCup: "+{n} treats and a {item} for your garden!",
+    gardenTitle: "Garden", gardenLock: "The garden opens at level {n}.", gardenHi: "The garden is open! New decorations arrive in each region.", itemLock: "This decoration opens at level {n}.", packOnly: "Pack",
+    pack_winter: "Winter pack", pack_garden: "Garden pack", packLine: "4 hats + 3 garden decorations", packOwn: "It's yours! Hats are in the wardrobe, decorations in the garden.", packThanks: "{name} is here! Hats are in the wardrobe, decorations in the garden.",
+    hatFrom_pack_winter: "Comes with the Winter pack (Shop).", hatFrom_pack_garden: "Comes with the Garden pack (Shop).",
     b_pets: "All friends", b_village: "Decorated village", b_feed: "25 treats fed", b_stick: "Full album", b_hats: "5 hats", b_treats: "500 treats", b_event: "10 night levels",
     valName: "Heart Lanes", valShort: "Hearts", valText: "February 10-16: a new heart puzzle opens every day and waits until the week ends. Collect all 7 hearts for a Heart Wreath in your village!", valIntro: "Heart Lanes, day {n}. No rush, the puzzles stay open until February 16.", valStep: "Heart {n}/{all} done! +{c} treats.", valGarland: "The Heart Wreath is in your village!", valAgain: "You already have this heart. Lovely path anyway!", valLocked: "This puzzle opens on {d}.", valDate: "Feb {d}", valGoal: "7 hearts = Heart Wreath", valGot: "The Heart Wreath is in your village!", cardVal: "Day {n} of 7",
     trialTitle: "The journey continues in the app!", trialText: "You finished the first {n} levels, amazing! The rest (new places, new friends and the end of the story) is in the free Homeward Tails app.", trialCode: "In the app, open Settings > Continue code and enter this to pick up where you left off:", trialDaily: "The daily puzzle is open here every day.",
@@ -1186,8 +1209,8 @@ const regionTitle = no => REGIONS[no % REGIONS.length][LANG === "en" ? "en" : "n
 
 // ---------- Zorluk eğrisi ----------
 // Yeni karo türleri bu bölümlerde tanıtılır (küçük tahta, tek yenilik). "stop" karo değil, bölüm hedefi: hediye paketi (uğrak noktası).
-const FEATURES = { stone: 11, bridge: 21, twin: 36, stop: 46, block: 51, dark: 61, arrow: 81 };
-const INTRO_KEY = { stone: "introStone", bridge: "introBridge", twin: "introTwin", stop: "introStop", dark: "introDark", arrow: "introArrow" };
+const FEATURES = { stone: 11, bridge: 21, twin: 36, stop: 46, block: 51, dark: 61, arrow: 81, duo: 71, tunnel: 91, gear: 106 };   // iki dost iki ev: 71   // tünel ve dişli çark: yayın planı I1 (17 Ara)
+const INTRO_KEY = { stone: "introStone", bridge: "introBridge", twin: "introTwin", stop: "introStop", dark: "introDark", arrow: "introArrow", tunnel: "introTunnel", gear: "introGear", duo: "introDuo" };
 // 31. bölümden sonra 5 bölümlük zorluk ritmi: kolay (yeni dost burada katılır) → normal → normal → zor → çok zor.
 // Zor ve çok zor bölümler başlıkta ve haritada işaretli, ilk bitirişte fazladan ödül verir. Günlük bulmaca ve etkinlik hep "normal".
 const TIERS = ["easy", "normal", "normal", "hard", "vhard"];
@@ -1229,19 +1252,30 @@ function params(l, diff, flat) {
   // ödül dalları (yayın planı I2, ömer kararı 16 Ara): ödüllerin bir kısmı yoldan ayrılan kısa, isteğe bağlı çıkmazların ucunda.
   // Eve varmak için gerekmez; almak ek hamle ister. Bölümlerin %70'inde bir dal, 60'tan sonra zor bölümlerin yarısında iki dal.
   const branches = flat || intro || gift || l <= 30 ? 0 : hv(13) < 0.7 ? 1 + ((tier === "hard" || tier === "vhard") && l > 60 && hv(14) < 0.5 ? 1 : 0) : 0;
+  // iki yol bölümü (yayın planı I3, ömer kararı 16 Ara): 33, 43, 53... (normal zorlukta) eve iki yol: kısa olan ödülsüz, uzun olan ödüllü.
+  // 3 yıldız yalnız uzun yolla gelir (ödül yıldızı). Sade kalsın diye bu bölümlerde paket, civciv, dal ve karanlık yok.
+  const twoWay = !flat && !intro && l > 30 && l % 10 === 3;
+  // tünel (91) ve dişli çark (106): tanıtımdan sonra arada bir; sakin bölümlerde yok. Ayrı zar: önceki karoların sayısı değişmez.
+  // iki dost iki ev (71): iki dost, iki ev, kesişmeyen iki yol. İkisi de evine varınca bölüm biter. Sade kalsın: köprü, paket, civciv, dal, ok, karanlık yok.
+  const duo = has("duo") && !flat && (intro === "duo" || (!intro && !breather && !gift && !special && !mix && !twoWay && (l === 78 || hv(17) < 0.2)));   // 78: tanıtımdan sonra ilk tekrar
+  const tunnels = !has("tunnel") || duo ? 0 : intro === "tunnel" ? 1 : (intro || breather || gift || twoWay) ? 0 : hv(15) < 0.3 ? 1 : 0;
+  const gears = !has("gear") || duo ? 0 : intro === "gear" ? 1 : (intro || breather || gift || twoWay) ? 0 : hv(16) < 0.3 ? 1 : 0;
+  const wave2 = P => { P.tunnels = tunnels; P.gears = gears; P.twoWay = twoWay; P.duo = duo;
+    if (twoWay || duo) { P.stop = false; P.guest = false; P.branches = 0; P.dark = false; }
+    if (duo) { P.bridges = 0; P.arrows = 0; } return P; };
   if (diff === "relax" && l > 30) {   // rahat mod: tahta 5x5'te kalır, yol kısa, karanlık yok
     const p0 = { n: Math.min(n, 5), intro, breather, tier, lenF: Math.min(lenF, 1.3), wrongFrac, special: special === "big" ? null : special, flavor: null, dark: false, gift, mix: null,
       stop: has("stop") && !gift && (intro === "stop" || (!intro && !breather && hv(11) < 0.25)), guest, branches: Math.min(1, branches),
       stones: !has("stone") ? 0 : intro === "stone" ? 3 : 1, bridges: has("bridge") && l % 4 === 1 ? 1 : 0, twins: has("twin") && l % 3 === 0 ? 1 : 0,
       blocks: !has("block") ? 0 : intro === "block" ? 3 : 1, arrows: has("arrow") && (intro === "arrow" || l % 4 === 1) ? 1 : 0 };
-    return p0; }
+    return wave2(p0); }
   const calm = breather || intro || gift;
-  return { n, intro, breather: breather || gift, tier, soft, kid, lenF, wrongFrac, special, flavor, dark, gift, mix, stop, guest, branches,
+  return wave2({ n, intro, breather: breather || gift, tier, soft, kid, lenF, wrongFrac, special, flavor, dark, gift, mix, stop, guest, branches,
     stones: !has("stone") ? 0 : intro === "stone" ? 3 : calm ? 0 : inMix("stone") ? 4 : 1 + Math.floor(hv(3) * 3) + plus("stone"),
     bridges: !has("bridge") ? 0 : intro === "bridge" ? 1 : calm ? 0 : inMix("bridge") ? 2 : (hv(4) < 0.25 ? 1 : 0) + (l >= 70 && hv(5) < 1 / 3 ? 1 : 0) + plus("bridge"),
     twins: !has("twin") ? 0 : intro === "twin" ? 1 : calm ? 0 : inMix("twin") ? 2 : (hv(6) < 1 / 3 ? 1 : 0) + (l >= 80 && hv(7) < 0.5 ? 1 : 0) + plus("twin"),
     blocks: !has("block") ? 0 : intro === "block" ? 3 : gift ? 0 : inMix("block") ? 4 : 1 + Math.floor(hv(8) * 3) + plus("block"),
-    arrows: !has("arrow") ? 0 : intro === "arrow" ? 2 : calm ? 0 : inMix("arrow") ? 2 : (hv(9) < 1 / 3 ? 1 : 0) + (l >= 120 && hv(10) < 0.5 ? 1 : 0) };
+    arrows: !has("arrow") ? 0 : intro === "arrow" ? 2 : calm ? 0 : inMix("arrow") ? 2 : (hv(9) < 1 / 3 ? 1 : 0) + (l >= 120 && hv(10) < 0.5 ? 1 : 0) });
 }
 
 // ---------- Bölüm üretimi ----------
@@ -1254,7 +1288,7 @@ const opp = d => rot(rot(d));
 const dirInfo = d => DIRS.find(x => x[0] === d);
 function rotN(m, k) { for (let i = 0; i < k; i++) m = rot(m); return m; }
 const maskOf = t => t.type === "bridge" ? 15 : rotN(t.base, ((t.k % 4) + 4) % 4);
-const FIXED = { stone: 1, bridge: 1, block: 1, arrow: 1 };
+const FIXED = { stone: 1, bridge: 1, block: 1, arrow: 1, tunnel: 1 };
 
 function findPath(n, R, minLen, wantBridges, requireBridges) {
   const rs = Math.floor(R() * n), re = Math.floor(R() * n);
@@ -1286,6 +1320,19 @@ function findPath(n, R, minLen, wantBridges, requireBridges) {
   };
   return dfs(rs, 0) ? { path: cur.slice(), bridges } : null;
 }
+
+// iki dost iki ev: birinci yola değmeyen ikinci yol. Dostlar ve evler arasında en az bir satır boşluk (büyük çizimler üst üste binmesin).
+function findPath2(n, R, p1, minLen) { const used = new Set(p1.map(([r, c]) => r * n + c)), s1 = p1[0][0], e1 = p1[p1.length - 1][0];
+  for (let k = 0; k < 12; k++) { const rs = Math.floor(R() * n), re = Math.floor(R() * n);
+    if (Math.abs(rs - s1) < 2 || Math.abs(re - e1) < 2 || used.has(rs * n) || used.has(re * n + n - 1)) continue;
+    const seen = new Set(), cur = []; let budget = 3000;
+    const dfs = (r, c) => { if (--budget < 0) return false; cur.push([r, c]); seen.add(r * n + c);
+      if (r === re && c === n - 1 && cur.length >= minLen) return true;
+      for (const [, dr, dc] of shuf(DIRS.slice(), R)) { const nr = r + dr, nc = c + dc, key = nr * n + nc;
+        if (nr < 0 || nc < 0 || nr >= n || nc >= n || seen.has(key) || used.has(key)) continue; if (dfs(nr, nc)) return true; }
+      cur.pop(); seen.delete(r * n + c); return false; };
+    if (dfs(rs, 0)) return cur.slice(); }
+  return null; }
 
 // ---------- Elle tasarlanmış ilk 30 bölüm ----------
 // n: tahta boyu, s: başlangıç satırı, m: yol (R sağ, L sol, U yukarı, D aşağı; kendi üstünden dik geçince köprü olur)
@@ -1410,8 +1457,9 @@ const shapeTarget = l => shuf(SHAPES.slice(), rng(Math.floor(l / 4) * 4721 + 9))
 // eve en yakın yönü seçerek ilerleyen "acele eden oyuncu": kaç kez çıkmaza girdiğini sayar (0 = ezbere çözülüyor)
 function rushDeadEnds(L) { const n = L.n, G = L.grid, used = new Set([L.start * n]); let dead = 0, steps = 0;
   const go = (r, c, ind) => { if (++steps > 4000) return true; const t = G[r][c];
+    if (t.type === "tunnel" && ind) { const [pr, pc] = t.pair; used.add(pr * n + pc); return go(pr, pc, 0); }   // tünelden öteki ağza
     const ms = t.type === "bridge" ? null : FIXED[t.type] ? [maskOf(t)] : [0, 1, 2, 3].map(k => rotN(t.base, k)), outs = new Set();
-    if (!ms) outs.add(opp(ind)); else ms.forEach(m => { if (m & ind) [1, 2, 4, 8].forEach(d => { if (d !== ind && (m & d)) outs.add(d); }); });
+    if (!ms) outs.add(opp(ind)); else ms.forEach(m => { if ((m & ind) || !ind) [1, 2, 4, 8].forEach(d => { if (d !== ind && (m & d)) outs.add(d); }); });
     if (r === L.end && c === n - 1 && outs.has(2)) return true;
     const cand = [...outs].map(d => { const [, dr, dc] = dirInfo(d); return [d, r + dr, c + dc]; }).filter(([, a, b]) => a >= 0 && b >= 0 && a < n && b < n)
       .sort((x, y) => (Math.abs(x[1] - L.end) + n - 1 - x[2]) - (Math.abs(y[1] - L.end) + n - 1 - y[2]));
@@ -1425,13 +1473,18 @@ const TIER_MUL = { easy: 0.55, normal: 1, hard: 1.25, vhard: 1.45 };
 const parTarget = (l, tier, soft) => Math.min(30, 16 + (l - 30) * 0.3) * (tier === "easy" ? TIER_MUL.easy : 1 + (TIER_MUL[tier] - 1) * (soft == null ? 1 : soft));
 function levelScore(L, l, P) { const goal = parTarget(l, P.tier, P.soft);
   return Math.abs(L.par - goal) / goal + (shapeOf(L) === shapeTarget(l) ? 0 : 0.45) + (P.tier !== "easy" && !P.intro && rushDeadEnds(L) === 0 ? 0.5 : 0); }
+// iki yol bölümü: kısa yolu kuran oyuncu uzun yolun ödüllerine kendiliğinden ulaşıyor mu? (ulaşıyorsa aday elenir)
+function altLeaks(L) { const n = L.n, G = L.grid.map(row => row.map(t => Object.assign({}, t))), js = []; let on = false; const seg = new Set();
+  L.main.forEach(([r, c]) => { if (G[r][c].junction) { on = !on; return; } if (on) seg.add(r * n + c); });
+  L.path.concat(L.alt).forEach(([r, c]) => { const t = G[r][c]; if (seg.has(r * n + c) || FIXED[t.type] || t.type !== "norm") return; t.k = 0; while (maskOf(t) !== t.sol && t.k < 4) t.k++; });
+  const tr = trace(Object.assign({}, L, { grid: G })); return !tr.route || G.flat().some((t, i) => t.treat && tr.conn.has(i)); }
 function makeLevel(l, opt) {
   if (!opt && l <= HAND.length) return buildHand(l, HAND[l - 1]);
   const P = params(l, null, !!opt);
   if (opt || save.diff === "relax" || l <= 30) return makeLevel0(l, opt, P, 0);
   let best = null, bestD = 1e9;
   for (let salt = 0; salt < 16; salt++) {
-    const L = makeLevel0(l, opt, P, salt), d = levelScore(L, l, P);
+    const L = makeLevel0(l, opt, P, salt), d = levelScore(L, l, P) + (P.twoWay && (!L.alt || altLeaks(L)) ? 3 : 0) + (P.tunnels && !L.tunnelAt ? 3 : 0) + (P.gears && !L.grid.flat().some(t => t.type === "gear") ? 3 : 0);
     if (d < bestD) { best = L; bestD = d; }
     if (d <= 0.15) break;
   }
@@ -1439,16 +1492,17 @@ function makeLevel(l, opt) {
 }
 function makeLevel0(l, opt, P, salt) {
   const R = rng((opt ? opt.seed : l * 9973 + 12345) + salt * 7919), n = P.n;
-  let minLen = Math.min(n * n - 1, n + Math.floor(n * P.lenF)), found = null;
+  let minLen = Math.min(n * n - 1, n + Math.floor(n * P.lenF * (P.duo ? 0.35 : 1))), found = null, path2 = null;
   for (let tries = 0; tries < 160 && !found; tries++) {
     if (tries && tries % 40 === 0) minLen = Math.max(n, minLen - 2);
     found = findPath(n, R, minLen, P.bridges, tries < 100);
+    if (found && P.duo) { path2 = findPath2(n, R, found.path, n + 1); if (!path2) found = null; }
   }
   const { path, bridges } = found;
   const grid = [];
   const fillers = [5, 3, 3, 5, 7, 3];
   for (let r = 0; r < n; r++) { grid.push([]); for (let c = 0; c < n; c++) grid[r].push({ type: "norm", base: fillers[Math.floor(R() * fillers.length)], k: 0, va: 0, onPath: false, deco: R() }); }
-  const dirTo = (a, b) => DIRS.find(([, dr, dc]) => a[0] + dr === b[0] && a[1] + dc === b[1])[0];
+  const dirTo = (a, b) => (DIRS.find(([, dr, dc]) => a[0] + dr === b[0] && a[1] + dc === b[1]) || [0])[0];   // tünelde iki ağız yan yana değil: 0
   path.forEach(([r, c], i) => {
     const t = grid[r][c];
     if (bridges.has(r * n + c)) { t.type = "bridge"; t.base = 15; t.sol = 15; t.onPath = true; return; }
@@ -1456,6 +1510,45 @@ function makeLevel0(l, opt, P, salt) {
     const outD = i === path.length - 1 ? 2 : dirTo(path[i], path[i + 1]);
     t.base = inD | outD; t.sol = t.base; t.onPath = true;
   });
+  if (path2) path2.forEach(([r, c], i) => { const t = grid[r][c]; t.sol = t.base = (i === 0 ? 8 : dirTo(path2[i], path2[i - 1])) | (i === path2.length - 1 ? 2 : dirTo(path2[i], path2[i + 1])); t.onPath = true; t.duo = true;
+    if (i === 0) t.first2 = true; });
+  const seed0 = (opt ? opt.seed : l * 9973 + 12345) + salt * 7919, once = new Map(), bit2 = m => (m & 1) + (m >> 1 & 1) + (m >> 2 & 1) + (m >> 3 & 1);
+  path.forEach(([r, c]) => once.set(r * n + c, (once.get(r * n + c) || 0) + 1));
+  const plain = ([r, c]) => once.get(r * n + c) === 1 && grid[r][c].type === "norm";   // köprü altı/üstü olmayan düz yol karosu
+  // tünel (91): yolun bir parçası yerin altından geçer. İki ağız karosu dönmez, biri ötekine bağlıdır; aradaki karolar boş dolgu olur.
+  let tunnelAt = null;
+  if (P.tunnels) { const R6 = rng(seed0 + 6161), cand = [];
+    for (let i = 1; i < path.length - 4; i++) for (let j = i + 3; j <= Math.min(path.length - 2, i + 6); j++) if (path.slice(i, j + 1).every(plain)) cand.push([i, j]);
+    if (cand.length) { const [i, j] = cand[Math.floor(R6() * cand.length)], [ar, ac] = path[i], [br, bc] = path[j], A = grid[ar][ac], B = grid[br][bc];
+      A.type = B.type = "tunnel"; A.sol = A.base = dirTo(path[i], path[i - 1]); B.sol = B.base = dirTo(path[j], path[j + 1]); A.pair = [br, bc]; B.pair = [ar, ac];
+      path.slice(i + 1, j).forEach(([r, c]) => { const t = grid[r][c]; t.onPath = false; t.base = fillers[Math.floor(R6() * fillers.length)]; delete t.sol; once.delete(r * n + c); });
+      path.splice(i + 1, j - i - 1); tunnelAt = [[ar, ac], [br, bc]]; } }
+  // iki yol bölümü (I3): ana yolun iki karosu arasına boş karolardan kısa bir yol. Kavşaklar T olur. Kısa yol "en az hamle"ye sayılmaz ve ödülsüzdür.
+  let altCells = null, longSet = null;
+  if (P.twoWay) { const R5 = rng(seed0 + 5353), free = (r, c) => r >= 0 && c >= 0 && r < n && c < n && !grid[r][c].onPath, cand = [];
+    const ok = i => plain(path[i]) && bit2(grid[path[i][0]][path[i][1]].sol) === 2;
+    for (let i = 1; i < path.length - 6; i++) { if (!ok(i)) continue; const [ar, ac] = path[i], prev = new Map(), q = [];
+      for (const [, dr, dc] of DIRS) if (free(ar + dr, ac + dc)) { const k = (ar + dr) * n + ac + dc; prev.set(k, -1); q.push([ar + dr, ac + dc, 1]); }
+      const dist = new Map(); q.forEach(([r, c]) => dist.set(r * n + c, 1));
+      for (let h = 0; h < q.length; h++) { const [r, c, d] = q[h]; for (const [, dr, dc] of DIRS) { const nr = r + dr, nc = c + dc, k = nr * n + nc; if (!free(nr, nc) || dist.has(k)) continue; dist.set(k, d + 1); prev.set(k, r * n + c); q.push([nr, nc, d + 1]); } }
+      for (let j = i + 5; j <= path.length - 2; j++) { if (!ok(j)) continue; const [br, bc] = path[j];
+        for (const [, dr, dc] of DIRS) { const k = (br + dr) * n + bc + dc; if (!free(br + dr, bc + dc) || !dist.has(k)) continue; const len = dist.get(k), save1 = (j - i - 1) - len;
+          if (save1 >= 3) cand.push([i, j, k, len, save1]); } } }
+    if (cand.length) { cand.sort((x, y) => y[4] - x[4] || x[3] - y[3]); const top = cand.slice(0, Math.max(1, Math.ceil(cand.length / 3))), [i, j, kEnd] = top[Math.floor(R5() * top.length)];
+      // kısa yolu geri izle: kEnd'den i'nin komşusuna
+      const [ar, ac] = path[i]; let k = kEnd, cells = [];
+      { const prev = new Map(), dist = new Map(), q = [];
+        for (const [, dr, dc] of DIRS) if (free(ar + dr, ac + dc)) { const kk = (ar + dr) * n + ac + dc; prev.set(kk, -1); dist.set(kk, 1); q.push([ar + dr, ac + dc]); }
+        for (let h = 0; h < q.length; h++) { const [r, c] = q[h]; for (const [, dr, dc] of DIRS) { const nr = r + dr, nc = c + dc, kk = nr * n + nc; if (!free(nr, nc) || dist.has(kk)) continue; dist.set(kk, 1); prev.set(kk, r * n + c); q.push([nr, nc]); } }
+        while (k !== -1) { cells.unshift([Math.floor(k / n), k % n]); k = prev.get(k); } }
+      const seq = [path[i]].concat(cells, [path[j]]);
+      seq.forEach((q, x) => { const t = grid[q[0]][q[1]]; if (x === 0) { t.sol |= dirTo(q, seq[1]); t.junction = true; }
+        else if (x === seq.length - 1) { t.sol |= dirTo(q, seq[x - 1]); t.junction = true; }
+        else { t.sol = dirTo(q, seq[x - 1]) | dirTo(q, seq[x + 1]); t.onPath = true; t.alt = true; }
+        t.base = t.sol; });
+      altCells = cells; longSet = new Set(path.slice(i + 1, j).map(([r, c]) => r * n + c));
+      // uzun yolun iki ucundaki karo kapı: başta kavşağa kapalı durur, kısa yolu kuran uzun yolun ödüllerine kendiliğinden ulaşmaz
+      [[i + 1, i], [j - 1, j]].forEach(([g, h]) => { const t = grid[path[g][0]][path[g][1]]; t.gate = dirTo(path[g], path[h]); }); } }
   // misafir civciv: yol karosundan yana açılan kısa bir çıkmaz; alınması isteğe bağlı
   let guestCell = null;
   if (P.guest) { const R2 = rng((opt ? opt.seed : l * 9973 + 12345) + salt * 7919 + 4242), cand = [];
@@ -1479,10 +1572,10 @@ function makeLevel0(l, opt, P, salt) {
       const tp = grid[tr][tc]; tp.sol = tp.base = ind; tp.onPath = true; tp.branch = true; tp.tip = true; branchCells.push([tr, tc]); tips.push([tr, tc]); } }
   const shuffle = a => shuf(a, R);
   const pathCells = []; const pk = new Set();
-  path.forEach(([r, c]) => { const key = r * n + c; if (!pk.has(key) && grid[r][c].type === "norm") { pk.add(key); pathCells.push([r, c]); } });
+  path.concat(path2 || []).forEach(([r, c]) => { const key = r * n + c; if (!pk.has(key) && grid[r][c].type === "norm") { pk.add(key); pathCells.push([r, c]); } });
   if (guestCell) pathCells.push(guestCell);
   branchCells.forEach(q => pathCells.push(q));
-  const isGuest = ([r, c]) => !!grid[r][c].guest || !!grid[r][c].branch || !!grid[r][c].junction;   // taş, eş ve yol ödülü bunlara konmaz
+  const isGuest = ([r, c]) => !!grid[r][c].guest || !!grid[r][c].branch || !!grid[r][c].junction || !!grid[r][c].alt || !!grid[r][c].gate || !!grid[r][c].first2;   // taş, eş ve yol ödülü bunlara konmaz
   const fillCells = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!grid[r][c].onPath) fillCells.push([r, c]);
   // engeller (yolsuz boş karolar)
   shuffle(fillCells).slice(0, Math.min(P.blocks, fillCells.length)).forEach(([r, c]) => { const t = grid[r][c]; t.type = "block"; t.base = 0; });
@@ -1509,8 +1602,15 @@ function makeLevel0(l, opt, P, salt) {
     if (i < wrongCount) t.base = rotN(t.sol, straight ? 1 : 1 + Math.floor(R() * 3));
     else if (P.wrongFrac === 1) t.base = rotN(t.sol, Math.floor(R() * 4)); });
   tips.forEach(([r, c]) => { const t = grid[r][c]; if (t.base === t.sol) t.base = rotN(t.sol, 1 + Math.floor(R() * 3)); });   // dal ucu hep ters: ödül bedavaya gelmesin
+  if (longSet) pathCells.forEach(([r, c]) => { const t = grid[r][c]; if (!t.gate) return; const ks = [1, 2, 3].filter(k => !(rotN(t.sol, k) & t.gate)); t.base = rotN(t.sol, ks[Math.floor(R() * ks.length)]); });
+  // dişli çark (106): yolda yan yana iki köşe karo birbirine dişli. Birini çevirince öteki ters yöne döner.
+  if (P.gears) { const R7 = rng(seed0 + 7373), gc = [], corner = q => { const t = grid[q[0]][q[1]]; return t.type === "norm" && plain(q) && !isGuest(q) && bit2(t.sol) === 2 && t.sol !== 5 && t.sol !== 10; };
+    for (let i = 1; i < path.length - 1; i++) { const a = path[i], b = path[i + 1]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1 && corner(a) && corner(b)) gc.push([a, b]); }
+    for (let g = 0; g < P.gears && gc.length; g++) { const [a, b] = gc.splice(Math.floor(R7() * gc.length), 1)[0], ta = grid[a[0]][a[1]], tb = grid[b[0]][b[1]], off = 1 + Math.floor(R7() * 3);
+      ta.base = rotN(ta.sol, 4 - off); tb.base = rotN(tb.sol, off); ta.type = tb.type = "gear"; ta.pair = b; tb.pair = a;
+      gc.splice(0, gc.length, ...gc.filter(([x, y]) => ![x, y].some(q => (q[0] === a[0] && q[1] === a[1]) || (q[0] === b[0] && q[1] === b[1])))); } }
   // eş karolar: iki köşe karosu, aynı miktarda yanlış döndürülmüş
-  const corners = shuffle(movable.filter(([r, c]) => !(grid[r][c].sol === 5 || grid[r][c].sol === 10) && !isGuest([r, c])));
+  const corners = shuffle(movable.filter(([r, c]) => grid[r][c].type === "norm" && !(grid[r][c].sol === 5 || grid[r][c].sol === 10) && !isGuest([r, c])));
   for (let p = 0; p < P.twins && corners.length >= 2; p++) {
     const [a, b] = [corners.pop(), corners.pop()], off = 1 + Math.floor(R() * 3);
     const ta = grid[a[0]][a[1]], tb = grid[b[0]][b[1]];
@@ -1521,7 +1621,10 @@ function makeLevel0(l, opt, P, salt) {
   let par = 0; const counted = new Set();
   pathCells.forEach(([r, c]) => { const t = grid[r][c]; if (FIXED[t.type]) return;
     if (t.type === "twin") { if (counted.has(t.pairId)) return; counted.add(t.pairId); }
+    if (t.type === "gear") { const g = "g" + Math.min(r * n + c, t.pair[0] * n + t.pair[1]); if (counted.has(g)) return; counted.add(g);
+      let k = 0; while (rotN(t.base, k) !== t.sol) k++; par += Math.min(k, 4 - k); return; }   // ortağına dokunmak ters yönde döndürür
     let k = 0; while (rotN(t.base, k) !== t.sol) k++; par += k; });
+  if (altCells) altCells.forEach(([r, c]) => { const t = grid[r][c], straight = t.sol === 5 || t.sol === 10; t.base = rotN(t.sol, straight ? 1 : 1 + Math.floor(R() * 3)); });   // kısa yol da kendiliğinden bağlı olmasın
   // yol üstü ödüller (ilk karoya ve köprüye konmaz)
   // hediye paketi (uğrak noktası): yolun ortalarında, bir karo; ödül bölümünde ödül her yol karosunda
   let stopKey = null;
@@ -1532,33 +1635,43 @@ function makeLevel0(l, opt, P, salt) {
     cand.sort((x, y) => detour(y) - detour(x));
     if (cand.length) { const top = cand.slice(0, Math.max(1, Math.ceil(cand.length / 3))), [r, c] = top[Math.floor(R3() * top.length)]; grid[r][c].stop = true; stopKey = r * n + c; } }
   const nTreats = P.gift ? 99 : l <= 2 ? 1 : l <= 10 ? 2 : 3;
-  const treatCells = tips.concat(shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !isGuest([r, c]) && !grid[r][c].stop)).slice(0, Math.max(1, nTreats - tips.length)));
+  const treatCells = tips.concat(shuffle(pathCells.filter(([r, c]) => r * n + c !== firstKey && !isGuest([r, c]) && !grid[r][c].stop && (!longSet || longSet.has(r * n + c)))).slice(0, Math.max(1, nTreats - tips.length)));
   treatCells.forEach(([r, c]) => { grid[r][c].treat = true; if (P.special === "gold") grid[r][c].gold = true; });
   const spec = P.dark ? "night" : P.special === "big" ? "finale" : P.special === "petals" ? "petals" : null;
-  return { n, grid, path: path.concat(guestCell ? [guestCell] : [], branchCells), main: path, tips, start: path[0][0], end: path[path.length - 1][0], par: Math.max(1, par), pet: opt ? opt.pet : petForLevel(l),
-    treats: treatCells.length, region: opt ? opt.region : regionOf(l), P, sp: opt ? null : spec, dark: !!P.dark && !opt, stopKey, guestKey: guestCell ? guestCell[0] * n + guestCell[1] : null };
+  const pet = opt ? opt.pet : petForLevel(l), pet2 = path2 ? [5, 10, 15, 20].map(k => petForLevel(Math.max(1, l - k))).find(q => q !== pet) || PETS[0] : null;
+  return { n, grid, path: path.concat(guestCell ? [guestCell] : [], branchCells, path2 || []), main: path, tips, start: path[0][0], end: path[path.length - 1][0], par: Math.max(1, par), pet,
+    start2: path2 ? path2[0][0] : null, end2: path2 ? path2[path2.length - 1][0] : null, main2: path2, pet2,
+    treats: treatCells.length, region: opt ? opt.region : regionOf(l), P, sp: opt ? null : spec, dark: !!P.dark && !opt, stopKey, guestKey: guestCell ? guestCell[0] * n + guestCell[1] : null,
+    alt: altCells, tunnelAt };
 }
 
 function traceC(L) { return L._tr || (L._tr = trace(L)); }   // yol hesabı sadece karo dönünce yenilenir
-function trace(L) {
+// iki dost iki ev: her dost kendi evine varmalı. route ikisi de varınca dolar; routeA / routeB tek tek (evin ışığı, dostun sevinci için).
+function trace(L) { const a = traceOne(L, L.start, L.end, L.stopKey); if (L.start2 == null) return a;
+  const b = traceOne(L, L.start2, L.end2, null); b.conn.forEach(k => a.conn.add(k));
+  return { conn: a.conn, route: a.route && b.route ? a.route : null, route2: b.route, routeA: a.route, routeB: b.route, homeNoStop: false }; }
+function traceOne(L, START, END, STOP) {
   // başlangıçtan bağlı karoları bul; eve ulaşan yolu döndür. Durum = (karo, giriş yönü, hediye alındı mı): köprüde yol düz devam eder.
   // Hediye paketi olan bölümde yol eve ancak paketin üstünden geçerek varmış sayılır; paketsiz varış "homeNoStop" olarak bildirilir.
-  const n = L.n, conn = new Set(), prev = new Map(), SK = L.stopKey == null ? -1 : L.stopKey;
-  const st = L.grid[L.start][0];
+  const n = L.n, conn = new Set(), prev = new Map(), SK = STOP == null ? -1 : STOP;
+  const st = L.grid[START][0];
   if (!(maskOf(st) & 8)) return { conn, route: null };
   const sk = (r, c, d, f) => ((r * n + c) * 16 + d) * 2 + f;
-  const f0 = SK < 0 || SK === L.start * n ? 1 : 0;
-  const q = [[L.start, 0, 8, f0]]; prev.set(sk(L.start, 0, 8, f0), null); conn.add(L.start * n); let goal = null, homeNoStop = false;
+  const f0 = SK < 0 || SK === START * n ? 1 : 0;
+  const q = [[START, 0, 8, f0]]; prev.set(sk(START, 0, 8, f0), null); conn.add(START * n); let goal = null, homeNoStop = false;
   while (q.length) {
     const [r, c, ind, f] = q.shift(), t = L.grid[r][c], m = maskOf(t);
     const outs = t.type === "bridge" ? [opp(ind)] : [1, 2, 4, 8].filter(d => (m & d) && d !== ind);
     for (const d of outs) {
-      if (r === L.end && c === n - 1 && d === 2) { if (f) { if (goal === null) goal = sk(r, c, ind, f); } else homeNoStop = true; continue; }
+      if (r === END && c === n - 1 && d === 2) { if (f) { if (goal === null) goal = sk(r, c, ind, f); } else homeNoStop = true; continue; }
       const [, dr, dc] = dirInfo(d), nr = r + dr, nc = c + dc;
       if (nr < 0 || nc < 0 || nr >= n || nc >= n) continue;
       const od = opp(d), nt = L.grid[nr][nc]; if (!(maskOf(nt) & od)) continue;
       if (nt.type === "arrow" && nt.adir !== d) continue;              // oklu karoya sadece ok yönünde girilir
       const nf = f || (nr * n + nc === SK ? 1 : 0), key = sk(nr, nc, od, nf); if (prev.has(key)) continue;
+      if (nt.type === "tunnel") {   // tünel ağzına girince öteki ağızdan çıkar (giriş yönü 0 = yerin altından)
+        const [pr, pc] = nt.pair, k2 = sk(pr, pc, 0, nf); if (prev.has(k2)) continue;
+        prev.set(key, sk(r, c, ind, f)); prev.set(k2, key); conn.add(nr * n + nc); conn.add(pr * n + pc); q.push([pr, pc, 0, nf]); continue; }
       prev.set(key, sk(r, c, ind, f)); conn.add(nr * n + nc); q.push([nr, nc, od, nf]);
     }
   }
@@ -1735,7 +1848,8 @@ function hintsLeft() { return freeHintsLeft() + hintBank(); }
 function spendHint() { if (freeHintsLeft() > 0) save.hint.used++; else if (hintBank() > 0) save.iap.hints = hintBank() - 1; }
 function syncHint() { const n = hintsLeft(), b = document.getElementById("hintN"); b.textContent = n; b.style.background = n ? "#ff6b6b" : "#bbb"; }
 function wrongTile() { for (const [r, c] of L.path) { const t = L.grid[r][c]; if (!FIXED[t.type] && maskOf(t) !== t.sol) return [r, c]; } return null; }
-function turnTile(t, n) { if (L) L._tr = null; t.k += n; t.pop = 1; if (t.type === "twin") { const u = L.grid[t.pair[0]][t.pair[1]]; u.k += n; u.pop = 1; } }
+function turnTile(t, n) { if (L) L._tr = null; t.k += n; t.pop = 1; if (t.type === "twin") { const u = L.grid[t.pair[0]][t.pair[1]]; u.k += n; u.pop = 1; }
+  if (t.type === "gear") { const u = L.grid[t.pair[0]][t.pair[1]]; u.k -= n; u.pop = 1; } }   // dişli: ortağı ters yöne döner
 
 // ---------- Oyun durumu ----------
 const cv = document.getElementById("cv"), ctxMain = cv.getContext("2d");
@@ -1743,14 +1857,15 @@ let ctx = ctxMain, STILL = false;
 // tahta önbelleği: hiçbir karo hareket etmiyorken tahta bir kez çizilip her karede kopyalanır (eski telefonda akıcılık)
 const boardCv = document.createElement("canvas"), boardCtx = boardCv.getContext("2d"); let boardKey = "";
 let petJump = 0, surprisedUntil = 0, goldGot = 0, petSize = 1.28;
+let walker2 = null;   // iki dost iki ev: ikinci dostun yürüyüşü
 let L = null, level = 1, moves = 0, state = "play", walker = null, parts = [], lastConnCount = 0, layout = null, got = 0, flyers = [];
 
 let mode = "normal";
 function startLevel(l, m) {
-  petSize = 1.28; mode = m || "normal"; level = Math.max(1, l); L = mode === "daily" ? makeDaily() : mode === "event" ? makeEvent() : mode === "val" ? makeVal(valIdx, valNow().getFullYear()) : makeLevel(level); moves = 0; state = "play"; walker = null; parts = []; got = 0; goldGot = 0; flyers = [];
+  petSize = 1.28; mode = m || "normal"; level = Math.max(1, l); L = mode === "daily" ? makeDaily() : mode === "event" ? makeEvent() : mode === "val" ? makeVal(valIdx, valNow().getFullYear()) : makeLevel(level); moves = 0; state = "play"; walker = null; walker2 = null; parts = []; got = 0; goldGot = 0; flyers = [];
   lastConnCount = traceC(L).conn.size; lastMoveAt = performance.now(); idleShown = false; L.t0 = performance.now();
   document.getElementById("bHint").classList.remove("pulse");
-  L.place = placeOf(level) && !L.sp && !(L.hand && L.hand.msg) ? placeOf(level) : null;   // bazı bölümlerde varış yeri ev değil
+  L.place = placeOf(level) && !L.sp && !(L.hand && L.hand.msg) && L.start2 == null ? placeOf(level) : null;   // bazı bölümlerde varış yeri ev değil
   L.baseRegion = L.region; if (L.sp !== "night") L.region = makeLook(L.region, lookOf(level), level); makeWeather();
   const night = L.sp === "night";
   document.getElementById("app").style.background = night ? "linear-gradient(#1f2a4d,#3b4a7a 70%)" : "linear-gradient(" + L.region.bg[0] + "," + L.region.bg[1] + " 60%)";
@@ -1781,6 +1896,7 @@ function startToast() {
   else if (L.P.intro === "block") toast(t("introBlock", { block: LANG === "en" ? L.region.blockEn : L.region.blockName }));
   else if (L.P.intro) toast(t(INTRO_KEY[L.P.intro]));
   else if ((level - 1) % 5 === 0 && level <= PETS.length * 5) toast(t("newPet", { name: petName(L.pet), treat: tn }));
+  else if (L.alt && mode === "normal") toast(t("twoWay"));
   else if (L.P.gift && mode === "normal") toast(t("giftLevel"));
   else if (L.P.mix && mode === "normal") toast(t("mixLevel"));
   else if (L.stopKey != null) toast(t("introStop"));
@@ -1884,7 +2000,7 @@ function afterTurn() {
 }
 cv.addEventListener("pointerdown", e => {
   // kutlamayı geçmek: dost yürürken dokununca evine varır, sonra pencere hemen açılır
-  if (state === "walk" && walker) { walker.i = walker.pts.length - 1; walker.f = 0; return; }
+  if (state === "walk" && walker) { walker.i = walker.pts.length - 1; walker.f = 0; if (walker2) { walker2.i = walker2.pts.length - 1; walker2.f = 0; } return; }
   if (state === "won" && winNow) { winNow(); return; }
   if (state !== "play" || !layout) return;
   const rect = cv.getBoundingClientRect();
@@ -1970,7 +2086,9 @@ function win(route, conn) {
   const pts = [cellCenter(route[0][0], layout.petX)];
   route.forEach(([r, c]) => pts.push(cellCenter(r, c)));
   pts.push(cellCenter(L.end, L.n));
-  walker = { pts, i: 0, f: 0 };
+  walker = { pts, i: 0, f: 0 }; walker2 = null;
+  const r2 = L.start2 != null && traceC(L).route2;
+  if (r2) { const p2 = [cellCenter(r2[0][0], layout.petX)]; r2.forEach(([r, c]) => p2.push(cellCenter(r, c))); p2.push(cellCenter(L.end2, L.n)); walker2 = { pts: p2, i: 0, f: 0 }; }
 }
 
 function finish() {
@@ -1998,6 +2116,8 @@ function finish() {
     c: ["#ffb3c7", "#ffd1dc", "#fff", "#ffe08a"][i % 4], life: 1.6, s: 6 + Math.random() * 6, petal: true });
   if (mode === "normal") save.best = Math.max(save.best, level + 1); persist();
   const [hx, hy] = cellCenter(L.end, L.n);
+  if (L.start2 != null) { const [h2x, h2y] = cellCenter(L.end2, L.n); for (let i = 0; i < 40; i++) parts.push({ x: h2x, y: h2y, vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 10 - 3, c: ["#ff8a3d", "#ffc107", "#6cc27a", "#6aa9ff", "#ff8fb1"][i % 5], life: 1, s: 4 + Math.random() * 5 });
+    setTimeout(() => sfx.voice(L.pet2.kind, PETS.indexOf(L.pet2)), 900); }
   for (let i = 0; i < 70; i++) parts.push({ x: hx, y: hy, vx: (Math.random() - 0.5) * 9, vy: -Math.random() * 10 - 3,
     c: ["#ff8a3d", "#ffc107", "#6cc27a", "#6aa9ff", "#ff8fb1"][i % 5], life: 1, s: 4 + Math.random() * 5 });
   const Lw = L; clearTimeout(winT); winT = setTimeout(winNow = () => { clearTimeout(winT); winNow = null;
@@ -2006,6 +2126,7 @@ function finish() {
     for (let i = 1; i <= stars; i++) setTimeout(() => { sfx.star(i); if (i === 3) buzz(25); }, (0.25 + i * 0.3) * 1000 + 160);
     document.getElementById("winTitle").textContent = t("win" + stars);
     let info = L.place ? (L.treats ? t("winPlace", { name: petName(L.pet), place: t("place_" + L.place), got, all: L.treats }) : t("winPlaceNo", { name: petName(L.pet), place: t("place_" + L.place) }))
+      : L.start2 != null ? t("winDuo", { name: petName(L.pet), name2: petName(L.pet2), got, all: L.treats })
       : L.treats ? t("winHome", { name: petName(L.pet), got, all: L.treats }) : t("winHomeNo", { name: petName(L.pet) });
     if (!allTreats && L.treats) info += " " + t("winAllTreats");
     if (!fast) info += " " + t("winFast", { n: starLimit() });
@@ -2057,7 +2178,7 @@ const blit = im => ctx.drawImage(im, -im._r, -im._r, im._r * 2, im._r * 2);
 // karo zemini: kalınlık, ışık, bölgeye göre doku (çimen, kum, kar, taş)
 function tileBase(type, par, vr) {
   const s = layout.cell, RG = L.region, dep = Math.max(3, s * 0.08), rr = rng(vr * 101 + par * 13 + type.length * 7 + 1);
-  const top = type === "arrow" ? (par ? "#bcdcf5" : "#c9e3f8") : type === "stone" ? (par ? "#b9b2a6" : "#c4beb3") : par ? RG.tileA : RG.tileB;
+  const top = type === "arrow" ? (par ? "#bcdcf5" : "#c9e3f8") : type === "stone" ? (par ? "#b9b2a6" : "#c4beb3") : type === "tunnel" ? (par ? "#d8b98e" : "#e2c59c") : par ? RG.tileA : RG.tileB;
   const x = -s / 2 + 2, y = -s / 2 + 2, ww = s - 4, rad = s * 0.18;
   ctx.fillStyle = shade(top, -0.25); ctx.beginPath(); ctx.roundRect(x, y, ww, ww, rad); ctx.fill();   // yan yüz
   ctx.fillStyle = "rgba(40,30,20,.18)"; ctx.beginPath(); ctx.roundRect(x, y + ww - dep * 0.6, ww, dep * 0.6, [0, 0, rad, rad]); ctx.fill();
@@ -2067,6 +2188,7 @@ function tileBase(type, par, vr) {
   const deco = RG.deco, lw = Math.max(1, s * 0.022);
   if (type === "stone") { ctx.strokeStyle = "rgba(90,80,70,.28)"; ctx.lineWidth = lw; for (let i = 0; i < 3; i++) { const a = rr() * s - s / 2, b = rr() * s - s / 2; ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(a + s * 0.08, b + s * 0.05); ctx.lineTo(a + s * 0.12, b + s * 0.13); ctx.stroke(); } }
   else if (type === "arrow") {}
+  else if (type === "tunnel") { for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? "rgba(140,95,50,.35)" : "rgba(255,255,255,.4)"; ctx.beginPath(); ctx.arc(rr() * s - s / 2, rr() * s - s / 2, s * (0.015 + rr() * 0.015), 0, 7); ctx.fill(); } }   // toprak
   else if (deco === "shell") { ctx.strokeStyle = "rgba(190,150,90,.28)"; ctx.lineWidth = lw; for (let i = 0; i < 4; i++) { const b = -s / 2 + (i + 0.5 + rr() * 0.4) * s / 4; ctx.beginPath(); ctx.moveTo(-s / 2, b); ctx.quadraticCurveTo(0, b - s * 0.06, s / 2, b); ctx.stroke(); }
     for (let i = 0; i < 10; i++) { ctx.fillStyle = rr() > 0.5 ? "rgba(255,255,255,.55)" : "rgba(170,130,80,.3)"; ctx.beginPath(); ctx.arc(rr() * s - s / 2, rr() * s - s / 2, s * 0.012, 0, 7); ctx.fill(); } }
   else if (deco === "snow") { for (let i = 0; i < 8; i++) { const a = rr() * s - s / 2, b = rr() * s - s / 2, q = s * (0.015 + rr() * 0.02); ctx.fillStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); ctx.arc(a, b, q, 0, 7); ctx.fill(); }
@@ -2127,6 +2249,22 @@ function tilePath(m, kind, connected) {
     ctx.strokeStyle = "#6b4c30"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-s / 2, -w / 2 - 3); ctx.lineTo(s / 2, -w / 2 - 3); ctx.moveTo(-s / 2, w / 2 + 3); ctx.lineTo(s / 2, w / 2 + 3); ctx.stroke();
     ctx.fillStyle = "#8a5a32"; [-0.42, 0, 0.42].forEach(k => [-1, 1].forEach(sd => { ctx.beginPath(); ctx.arc(k * s, sd * (w / 2 + 3), Math.max(2, s * 0.035), 0, 7); ctx.fill(); ctx.stroke(); })); }
 }
+// dişli çark: 10 dişli tahta çark, ortada göbek. İki dişli karo yan yana durunca dişleri birbirine değer.
+function drawCog(s) { const R0 = s * 0.38, R1 = s * 0.45, N = 10; ctx.beginPath();
+  for (let i = 0; i < N * 2; i++) { const a0 = i / (N * 2) * Math.PI * 2, a1 = (i + 1) / (N * 2) * Math.PI * 2, R = i % 2 ? R0 : R1; ctx.arc(0, 0, R, a0 + 0.04, a1 - 0.04); }
+  ctx.closePath(); ctx.fillStyle = "#d9a15c"; ctx.fill(); ctx.strokeStyle = "#3d2c1e"; ctx.lineWidth = Math.max(1.5, s * 0.03); ctx.stroke();
+  ctx.fillStyle = "#e8bb7a"; ctx.beginPath(); ctx.arc(0, 0, R0 * 0.78, 0, 7); ctx.fill();
+  ctx.strokeStyle = "rgba(61,44,30,.35)"; ctx.lineWidth = Math.max(1, s * 0.02); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(a) * R0 * 0.3, Math.sin(a) * R0 * 0.3); ctx.lineTo(Math.cos(a) * R0 * 0.72, Math.sin(a) * R0 * 0.72); ctx.stroke(); } }
+// tünel ağzı: toprak tümsek içinde koyu delik; bağlanınca içinden sıcak ışık
+function drawHole(s, on) { ctx.fillStyle = "#a8743e"; ctx.strokeStyle = "#3d2c1e"; ctx.lineWidth = Math.max(1.5, s * 0.03);
+  ctx.beginPath(); ctx.ellipse(0, s * 0.02, s * 0.27, s * 0.22, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = on ? "#7a4a1e" : "#2e2117"; ctx.beginPath(); ctx.ellipse(0, s * 0.05, s * 0.18, s * 0.14, 0, 0, 7); ctx.fill();
+  if (on) { const g = ctx.createRadialGradient(0, s * 0.05, 0, 0, s * 0.05, s * 0.16); g.addColorStop(0, "rgba(255,220,120,.9)"); g.addColorStop(1, "rgba(255,220,120,0)"); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, s * 0.05, s * 0.18, s * 0.14, 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = "rgba(255,255,255,.35)"; ctx.beginPath(); ctx.ellipse(-s * 0.1, -s * 0.08, s * 0.07, s * 0.03, -0.4, 0, 7); ctx.fill(); }
+// iki tünel ağzı arasında yerin altından giden kesik çizgi (renk değil şekil: hangi ağzın hangisine çıktığı görünür)
+function drawTunnelLink(time) { if (!L.tunnelAt || !layout) return; const [[ar, ac], [br, bc]] = L.tunnelAt, [x1, y1] = cellCenter(ar, ac), [x2, y2] = cellCenter(br, bc), s = layout.cell;
+  ctx.save(); ctx.strokeStyle = "rgba(110,70,35,.55)"; ctx.lineWidth = Math.max(2, s * 0.05); ctx.lineCap = "round"; ctx.setLineDash([s * 0.04, s * 0.12]); ctx.lineDashOffset = STILL ? 0 : -time / 60;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2, (y1 + y2) / 2 + s * 0.5, x2, y2); ctx.stroke(); ctx.restore(); }
 function drawTile0(t, r, c, connected, time) {
   const s = layout.cell, [cx, cy] = cellCenter(r, c), f = Math.min(4, frameDt * 60);
   // dönüş ve sekme kare hızından bağımsız: yavaş telefonda da aynı sürede biter
@@ -2139,7 +2277,8 @@ function drawTile0(t, r, c, connected, time) {
   if (t.type === "block") { ctx.restore(); return; }
   ctx.translate(0, -dep / 2);
   if (t.type !== "bridge") ctx.rotate(t.va);
-  if (t.deco > 0.55 && t.type !== "stone") { ctx.save(); ctx.rotate(t.deco * 40); ctx.translate(s * 0.32, s * 0.32); drawDeco(RG_deco(), s, t.deco); ctx.restore(); }
+  if (t.type === "gear") blit(spr("cog", () => drawCog(s)));   // dişli: yolun altında tahta çark, karoyla birlikte döner
+  if (t.deco > 0.55 && t.type !== "stone" && t.type !== "gear" && t.type !== "tunnel") { ctx.save(); ctx.rotate(t.deco * 40); ctx.translate(s * 0.32, s * 0.32); drawDeco(RG_deco(), s, t.deco); ctx.restore(); }
   const kind = t.type === "bridge" ? "B" : t.type === "stone" ? "s" : "n", m = t.type === "bridge" ? 5 : t.base;
   blit(spr("p" + kind + m + (connected ? 1 : 0), () => tilePath(m, kind, connected)));
   ctx.restore();
@@ -2147,6 +2286,7 @@ function drawTile0(t, r, c, connected, time) {
     ctx.save(); ctx.translate(cx - s * 0.3, cy - s * 0.3); ctx.fillStyle = ["#ff6b9a", "#6a8bff", "#ffb347"][t.pairId % 3];
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; const h = s * 0.13;
     ctx.beginPath(); ctx.moveTo(0, h * 0.9); ctx.bezierCurveTo(-h * 1.6, -h * 0.2, -h * 0.6, -h * 1.3, 0, -h * 0.4); ctx.bezierCurveTo(h * 0.6, -h * 1.3, h * 1.6, -h * 0.2, 0, h * 0.9); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  if (t.type === "tunnel") { ctx.save(); ctx.translate(cx, cy - Math.max(3, s * 0.08) / 2); blit(spr("hole" + (connected ? 1 : 0), () => drawHole(s, connected))); ctx.restore(); }
   if (t.type === "arrow") { ctx.save(); ctx.translate(cx, cy - Math.max(3, s * 0.08) / 2); ctx.rotate([1, 2, 4, 8].indexOf(t.adir) * Math.PI / 2 - Math.PI / 2);
     const off = STILL ? 0 : ((performance.now() / 600) % 1) * s * 0.12; ctx.strokeStyle = "#2f6fb8"; ctx.lineWidth = Math.max(3, s * 0.07); ctx.lineCap = "round"; ctx.lineJoin = "round";
     [-0.14, 0.1].forEach(k => { ctx.beginPath(); ctx.moveTo(k * s - s * 0.08 + off, -s * 0.12); ctx.lineTo(k * s + s * 0.04 + off, 0); ctx.lineTo(k * s - s * 0.08 + off, s * 0.12); ctx.stroke(); });
@@ -2276,6 +2416,13 @@ function drawCoachTile() { if (!coachTileOn() || !layout || document.querySelect
   ctx.roundRect(cx - cell / 2 - 2, cy - cell / 2 - 2, cell + 4, cell + 4, cell * 0.2); ctx.fillStyle = "rgba(40,30,20,.38)"; ctx.fill("evenodd"); ctx.restore(); }
 function drawRuleDemo(time) {
   const kind = L.P.intro, s = layout.cell, ph = (time % 1800) / 1800, press = ph > 0.45 && ph < 0.6 ? 1 : 0;
+  if (kind === "duo" && L.start2 != null) {           // her dosttan kendi evine kesik çizgi ve kayan nokta
+    ctx.save(); ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.setLineDash([8, 8]); ctx.lineDashOffset = -time / 40;
+    [[L.start, L.end], [L.start2, L.end2]].forEach(([a, b], i) => { const [x0, y0] = cellCenter(a, -0.6), [x1, y1] = cellCenter(b, L.n - 0.4), q = ((time / 1800) + i * 0.5) % 1;
+      ctx.strokeStyle = "rgba(255,255,255,.9)"; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.bezierCurveTo((x0 + x1) / 2, y0, (x0 + x1) / 2, y1, x1, y1); ctx.stroke();
+      const u = 1 - q, x = u * u * u * x0 + 3 * u * u * q * (x0 + x1) / 2 + 3 * u * q * q * (x0 + x1) / 2 + q * q * q * x1, y = u * u * u * y0 + 3 * u * u * q * y0 + 3 * u * q * q * y1 + q * q * q * y1;
+      ctx.setLineDash([]); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#3d2c1e"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, s * 0.09, 0, 7); ctx.fill(); ctx.stroke(); ctx.lineWidth = 4; ctx.setLineDash([8, 8]); });
+    ctx.restore(); return; }
   const tgt = introTarget();
   if (!tgt) return; const [cx, cy] = cellCenter(tgt[0], tgt[1]), T = L.grid[tgt[0]][tgt[1]];
   if (kind === "stop") {                               // önce dosttan pakete, sonra paketten eve: iki kesik çizgi ve kayan nokta
@@ -2306,6 +2453,19 @@ function drawRuleDemo(time) {
     ctx.save(); ctx.strokeStyle = "rgba(255,107,154,.85)"; ctx.lineWidth = 4; ctx.setLineDash([7, 6]); ctx.lineDashOffset = -time / 30;
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.quadraticCurveTo((cx + px) / 2, Math.min(cy, py) - s, px, py); ctx.stroke(); ctx.setLineDash([]);
     [[cx, cy], [px, py]].forEach(([x, y]) => { ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, s * 0.36, time / 300, time / 300 + 4.2); ctx.stroke(); });
+    ctx.restore(); handAt(cx + s * 0.1, cy + s * 0.05, s, press); return; }
+  if (kind === "tunnel") {                             // bir ağızdan giren nokta yerin altından öteki ağıza gider
+    const pr = T.pair, [px, py] = cellCenter(pr[0], pr[1]), q = (time / 1400) % 1;
+    ctx.save(); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#3d2c1e"; ctx.lineWidth = 2; ctx.globalAlpha = q < 0.15 || q > 0.85 ? 1 : 0.45;
+    const x = cx + (px - cx) * q, y = cy + (py - cy) * q + Math.sin(q * Math.PI) * s * 0.5; ctx.beginPath(); ctx.arc(x, y, s * 0.08, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.strokeStyle = "rgba(255,255,255," + (0.6 + 0.4 * Math.sin(time / 200)) + ")"; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(px - s / 2 + 3, py - s / 2 + 3, s - 6, s - 6, s * 0.18); ctx.stroke();
+    ctx.restore(); return; }
+  if (kind === "gear") {                               // birine dokununca öteki ters yöne döner: iki zıt ok
+    const pr = T.pair, [px, py] = cellCenter(pr[0], pr[1]); if (press) { T.glow = 1; L.grid[pr[0]][pr[1]].glow = 1; }
+    ctx.save(); ctx.lineWidth = 4; ctx.lineCap = "round";
+    [[cx, cy, 1], [px, py, -1]].forEach(([x, y, dir]) => { const a0 = time / 400 * dir; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, s * 0.4, a0, a0 + dir * 2.2, dir < 0); ctx.stroke();
+      const ae = a0 + dir * 2.2, hx2 = x + Math.cos(ae) * s * 0.4, hy2 = y + Math.sin(ae) * s * 0.4, tx = -Math.sin(ae) * dir, ty = Math.cos(ae) * dir;
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.moveTo(hx2 + tx * s * 0.1, hy2 + ty * s * 0.1); ctx.lineTo(hx2 - ty * s * 0.07, hy2 + tx * s * 0.07); ctx.lineTo(hx2 + ty * s * 0.07, hy2 - tx * s * 0.07); ctx.fill(); });
     ctx.restore(); handAt(cx + s * 0.1, cy + s * 0.05, s, press); return; }
   if (kind === "bridge") {                             // iki yol üst üste geçer: iki yönde kayan noktalar
     ctx.save(); ctx.fillStyle = "#fff"; ctx.strokeStyle = "#3d2c1e"; ctx.lineWidth = 2;
@@ -2452,7 +2612,7 @@ function frame(time) {
       drawSky(dt, w, h, time); ctx.restore(); } drawFlutter(dt, w, h, time); }
   if (fog.length) fog.forEach(([r, c]) => { const [fx, fy] = cellCenter(r, c);   // sisli karoda minik ateş böceği
       ctx.fillStyle = "rgba(255,245,150," + (0.25 + 0.2 * Math.sin(time / 500 + r * 3 + c)) + ")"; ctx.beginPath(); ctx.arc(fx, fy, cell * 0.05, 0, 7); ctx.fill(); });
-  drawCoachTile(); drawHand(time); drawTrail(time);
+  drawTunnelLink(time); drawCoachTile(); drawHand(time); drawTrail(time);
   // takılınca ipucu önerisi: normalde 30 sn hareketsizlik; zor bölümde 20 sn, çocukta dörtte bir daha erken; zor bölümde en az hamlenin 1,5 katı aşılınca da
   const idleMs = (shownTier() ? 20000 : 30000) * (L.P && L.P.kid ? 0.75 : 1), lost = shownTier() && moves > L.par * 1.5 + 4 && performance.now() - lastMoveAt > 4000 && !L.lostShown;
   if (state === "play" && !idleShown && (performance.now() - lastMoveAt > idleMs || lost)) { idleShown = true; if (lost) L.lostShown = true;
@@ -2460,21 +2620,31 @@ function frame(time) {
   const [sx, sy] = cellCenter(L.start, -0.5), [ex, ey] = cellCenter(L.end, L.n - 0.5);
   { const pw = cell * 0.36, stub = (x0, x1, y) => { ctx.fillStyle = "#6b4c30"; ctx.fillRect(x0, y - pw / 2 - 3, x1 - x0, pw + 6); ctx.fillStyle = shade(L.region.path, -0.12); ctx.fillRect(x0, y - pw / 2, x1 - x0, pw);
       ctx.fillStyle = L.region.path; ctx.fillRect(x0, y - pw * 0.37, x1 - x0, pw * 0.74); };   // dosttan tahtaya ve tahtadan eve giden toprak yol
-    stub(layout.x0 - cell * 0.75, layout.x0 - 2, sy); stub(layout.x0 + cell * L.n + 2, layout.x0 + cell * (L.n + 0.35), ey); }
+    stub(layout.x0 - cell * 0.75, layout.x0 - 2, sy); stub(layout.x0 + cell * L.n + 2, layout.x0 + cell * (L.n + 0.35), ey);
+    if (L.start2 != null) { stub(layout.x0 - cell * 0.75, layout.x0 - 2, cellCenter(L.start2, 0)[1]); stub(layout.x0 + cell * L.n + 2, layout.x0 + cell * (L.n + 0.35), cellCenter(L.end2, 0)[1]); } }
   if (state === "play") { const pu = 0.35 + 0.25 * Math.sin(time / 300);   // başlangıç ve evin önü hafifçe parlar
-    [[layout.x0 + 2, sy], [layout.x0 + cell * L.n - 2, ey]].forEach(([gx, gy]) => { const gr = ctx.createRadialGradient(gx, gy, 0, gx, gy, cell * 0.55);
+    [[layout.x0 + 2, sy], [layout.x0 + cell * L.n - 2, ey]].concat(L.start2 != null ? [[layout.x0 + 2, cellCenter(L.start2, 0)[1]], [layout.x0 + cell * L.n - 2, cellCenter(L.end2, 0)[1]]] : []).forEach(([gx, gy]) => { const gr = ctx.createRadialGradient(gx, gy, 0, gx, gy, cell * 0.55);
       gr.addColorStop(0, "rgba(255,240,150," + pu + ")"); gr.addColorStop(1, "rgba(255,240,150,0)"); ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(gx, gy, cell * 0.55, 0, 7); ctx.fill(); }); }
   const hx = cellCenter(L.end, L.n + 0.12)[0];
-  drawDest(ctx, hx, ey - cell * 0.08, Math.max(cell * 0.72, Math.min(36, cell * 0.95)), L.pet, !!tr.route, time, state === "won");
+  drawDest(ctx, hx, ey - cell * 0.08, Math.max(cell * 0.72, Math.min(36, cell * 0.95)), L.pet, !!(L.start2 != null ? tr.routeA : tr.route), time, state === "won");
+  const ey2 = L.start2 != null ? cellCenter(L.end2, 0)[1] : 0, sy2 = L.start2 != null ? cellCenter(L.start2, 0)[1] : 0;
+  if (L.start2 != null) drawDest(ctx, hx, ey2 - cell * 0.08, Math.max(cell * 0.72, Math.min(36, cell * 0.95)), L.pet2, !!tr.routeB, time, state === "won");
   let px = cellCenter(L.start, layout.petX)[0], py = sy, now = performance.now();
   let mood = now < surprisedUntil ? "surprised" : now - lastMoveAt > 15000 && state === "play" ? "sleepy" : "idle";
   if (state === "play" && mood === "idle" && L.path.length > 2 && tr.conn.size >= L.path.length * 0.7) { mood = "happy"; if (petJump < 0.02 && Math.sin(time / 260) > 0.995) petJump = 0.6; }   // yol bitmek üzere: dost heyecanlı
   petJump *= Math.pow(0.9, dt * 60); if (petJump > 0.02) { py -= Math.sin(petJump * Math.PI) * cell * 0.35; mood = "happy"; }
+  let underTunnel = false, px2 = cellCenter(0, layout.petX)[0], py2 = sy2, mood2 = mood === "surprised" ? "idle" : mood;
+  if (L.start2 != null && state === "play" && tr.routeB) mood2 = "happy";   // kendi evine bağlanan dost sevinir
+  if (L.start2 != null && state === "play" && tr.routeA && mood === "idle") mood = "happy";
+  if (walker2) { const p = walker2.pts; walker2.f += dt * 5.5 * (GAIT_SPEED[GAIT[L.pet2.kind]] || 1); while (walker2.f >= 1) { walker2.f -= 1; walker2.i++; }
+    if (walker2.i >= p.length - 1) { px2 = p[p.length - 1][0]; py2 = p[p.length - 1][1]; } else { const a = p[walker2.i], b = p[walker2.i + 1]; px2 = a[0] + (b[0] - a[0]) * walker2.f; py2 = a[1] + (b[1] - a[1]) * walker2.f - Math.abs(Math.sin(walker2.f * Math.PI)) * cell * 0.12; }
+    mood2 = "happy"; }
   if (walker) {
     const p = walker.pts; walker.f += dt * 5.5 * (GAIT_SPEED[GAIT[L.pet.kind]] || 1);
     while (walker.f >= 1) { walker.f -= 1; walker.i++; if (walker.i < p.length - 1) sfx.step(); }
-    if (walker.i >= p.length - 1) { px = p[p.length - 1][0]; py = p[p.length - 1][1]; mood = "happy"; if (state === "walk") finish(); }
-    else { const a = p[walker.i], b = p[walker.i + 1]; px = a[0] + (b[0] - a[0]) * walker.f; py = a[1] + (b[1] - a[1]) * walker.f - Math.abs(Math.sin(walker.f * Math.PI)) * cell * 0.12; mood = "happy"; }
+    if (walker.i >= p.length - 1) { px = p[p.length - 1][0]; py = p[p.length - 1][1]; mood = "happy"; if (state === "walk" && (!walker2 || walker2.i >= walker2.pts.length - 1)) finish(); }
+    else { const a = p[walker.i], b = p[walker.i + 1]; px = a[0] + (b[0] - a[0]) * walker.f; py = a[1] + (b[1] - a[1]) * walker.f - Math.abs(Math.sin(walker.f * Math.PI)) * cell * 0.12; mood = "happy";
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) > cell * 1.5) underTunnel = true; }   // tünelin içinde: dost görünmez, öteki ağızdan çıkar
   }
   // sürpriz: evde bekleyen arkadaş(lar)
   if (L.sp === "friend" || L.sp === "finale") {
@@ -2487,7 +2657,11 @@ function frame(time) {
   }
   petSize += ((state === "walk" ? 1.02 : 1.28) - petSize) * (1 - Math.pow(0.85, dt * 60));   // dost büyük; tahtada yürürken yolu kapatmasın diye biraz küçülür
   const petPx = layout.tight ? cell * petSize * 0.85 : Math.max(cell * petSize, Math.min(60, cell * 1.7) * petSize / 1.28);   // büyük tahtada da dost küçücük kalmasın
-  if (!(state === "won" && walker && walker.i >= walker.pts.length - 1)) drawCritter(ctx, px, py + cell * 0.36, petPx, L.pet, mood, time, state === "walk", true);
+  if (L.start2 != null) { const home2 = state === "won" && walker2 && walker2.i >= walker2.pts.length - 1;   // ikinci dost: kendi evine yürür
+    if (home2) drawCritter(ctx, hx - cell * 0.02, ey2 + cell * 0.4 - Math.abs(Math.sin(time / 150 + 1)) * 6, cell * 0.78, L.pet2, "happy", time + 400, false, true);
+    else drawCritter(ctx, px2, py2 + cell * 0.36, petPx, L.pet2, mood2, time + 400, state === "walk", true); }
+  if (underTunnel) {}
+  else if (!(state === "won" && walker && walker.i >= walker.pts.length - 1)) drawCritter(ctx, px, py + cell * 0.36, petPx, L.pet, mood, time, state === "walk", true);
   else drawCritter(ctx, hx - cell * 0.02, ey + cell * 0.4 - Math.abs(Math.sin(time / 150)) * 6, cell * 0.78, L.pet, "happy", time, false, true);
   // toplanan ödüller dosta doğru uçar
   flyers.forEach(f => { if (f.delay > 0) { f.delay -= dt; drawTreat(ctx, f.x, f.y, cell * 0.19, L.pet.treat); if (f.delay <= 0) sfx.treat(); return; }
@@ -2633,7 +2807,7 @@ const Store = {
   PRODUCT: "supporter_pack", price: "", busy: false,
   // Dükkân ürünleri (16 Ara, yayın planı P3-P4). Play Console'da aynı kimliklerle "tek seferlik ürün" olarak açılır (docs/play-adimlari.md).
   // İpucu paketleri tüketilir (tekrar alınabilir); Başlangıç ve Destekçi paketi bir kez alınır. Console'da açılmamış ürün dükkânda hiç görünmez.
-  IDS: ["supporter_pack", "starter_pack", "hints_5", "hints_15", "hints_40"], HINTS: { hints_5: 5, hints_15: 15, hints_40: 40 }, prices: {},
+  IDS: ["supporter_pack", "starter_pack", "hints_5", "hints_15", "hints_40", "pack_winter", "pack_garden"], HINTS: { hints_5: 5, hints_15: 15, hints_40: 40 }, prices: {},
   P: () => window.Capacitor.Plugins.NativePurchases,
   // geçerli satın alma mı ("1" = ödendi; "2" = bekliyor, örn. nakit ödeme; eski sürümler alanı boş bırakabilir)
   paid: tr => !!tr && Store.IDS.includes(tr.productIdentifier) && (tr.purchaseState == null || String(tr.purchaseState) === "1"),
@@ -2655,7 +2829,7 @@ const Store = {
       if (!tok || !d.includes(tok)) { if (tok) { d.push(tok); if (d.length > 60) d.splice(0, d.length - 60); } grantHints(Store.HINTS[id]); }
       if (tok) try { await Store.P().consumePurchase({ purchaseToken: tok }); } catch (e) {}   // tüketilince Google Play'de tekrar alınabilir (3 gün içinde onay da sayılır)
       return; }
-    if (id === "starter_pack") grantStarter(); else if (id === Store.PRODUCT) Store.grantSupporter();
+    if (id === "starter_pack") grantStarter(); else if (PACKS[id]) grantPack(id); else if (id === Store.PRODUCT) Store.grantSupporter();
     if (tr.isAcknowledged === false && tok) try { await Store.P().acknowledgePurchase({ purchaseToken: tok }); } catch (e) {} },
   // Satın alma: her açılışta Google Play'e sorulur (kayıttaki işarete güvenilmez), "geri yükle" düğmesi ayarlarda.
   // Destekçi paketi (yol haritası Ö5, ömer onayladı 9 Ara; tek seferlik 1,99 $). Kayıt anahtarı eski adıyla save.noAds kalır.
@@ -2667,7 +2841,7 @@ const Store = {
   buyNoAds() { return Store.buy(Store.PRODUCT); },
   // Satın alma: fiyat ve onay Google Play'in kendi penceresinde. İpucu paketi önce oyuna verilir, sonra tüketilir (arada kapanırsa check() tamamlar).
   // Ölçüm (kimliksiz, yalnız 13+): buy_tap, buy_ok, buy_fail (vazgeçti / bekliyor / hata). Fiyat, hesap, kimlik gönderilmez.
-  async buy(id) { if (!Store.available || Store.busy || (id === Store.PRODUCT && save.noAds) || (id === "starter_pack" && save.iap.starter)) return;
+  async buy(id) { if (!Store.available || Store.busy || (id === Store.PRODUCT && save.noAds) || (id === "starter_pack" && save.iap.starter) || (PACKS[id] && save.iap.packs.includes(id))) return;
     Store.busy = true; const cons = !!Store.HINTS[id]; stat("buy_tap", { item: id });
     try { const tr = await Store.P().purchaseProduct({ productIdentifier: id, productType: "inapp", quantity: 1, isConsumable: cons, autoAcknowledgePurchases: !cons });
       if (Store.paid(tr)) { await Store.handle(tr); stat("buy_ok", { item: id }); }
@@ -2822,7 +2996,7 @@ document.getElementById("bResetGo").onclick = () => { const g = document.getElem
   try { localStorage.setItem(SAVE_KEY + "_sifirlama_oncesi", JSON.stringify(save)); } catch (e) {}
   const fresh = { v: SAVE_VERSION, stars: {}, best: 1, treats: 0, hint: { day: "", used: 0 } }; RESET_KEEP.forEach(k => { if (save[k] !== undefined) fresh[k] = save[k]; });
   if (save.stat) fresh.stat = { since: save.stat.since, openSent: save.stat.openSent };   // kurulum günü korunur: sıfırlayan oyuncu ölçümde yeni oyuncu gibi sayılmasın (inceleme Y4)
-  fresh.hats = { owned: [...(save.noAds ? ["heart"] : []), ...(save.iap && save.iap.starter ? ["explorer"] : []), ...(ownsHat("firstweek") ? ["firstweek"] : [])], on: {} };   // açılış rozeti de geri gelmez, kalır   // parayla alınan şapkalar (Destekçi, Başlangıç) kalır
+  fresh.hats = { owned: [...(save.noAds ? ["heart"] : []), ...(save.iap && save.iap.starter ? ["explorer"] : []), ...(ownsHat("firstweek") ? ["firstweek"] : []), ...((save.iap && save.iap.packs) || []).flatMap(k => PACKS[k] ? PACKS[k].hats : [])], on: {} };   // açılış rozeti de geri gelmez, kalır   // parayla alınan şapkalar (Destekçi, Başlangıç) kalır
   Object.keys(save).forEach(k => delete save[k]); Object.assign(save, fresh); persist();   // bellekteki kayıt da değişir (sayfa kapanırken eskisi geri yazılmasın)
   try { sessionStorage.setItem("patiyolu_reset", "1"); } catch (e) {} location.reload(); };
 document.getElementById("bResetNo").onclick = () => show("setScr");
@@ -3020,6 +3194,9 @@ function renderShopScr() { const P = Store.prices, paid = document.getElementByI
     if (P.starter_pack && !save.iap.starter) shopRow(paid, { gold: true, title: t("starterTitle"), line: t("starterLine"), btn: P.starter_pack, draw: x => drawStarterIc(x, 28, 50, 40), onBuy: () => openStarter("shopScr") });
     [["hints_5", 5, 1], ["hints_15", 15, 2], ["hints_40", 40, 3]].forEach(([id, n, k]) => { if (P[id]) shopRow(paid, { title: t("hintsName", { n }), line: t("hintsLine"), btn: P[id], tag: id === "hints_40" ? t("bestValue") : "",
       draw: x => drawBulbs(x, k, n), onBuy: () => payGo(() => { show("shopScr"); Store.buy(id); }) }); });
+    Object.keys(PACKS).forEach(id => { const own = save.iap.packs.includes(id); if (!P[id] && !own) return;   // kostüm paketleri: fiyat Google Play penceresinde, çocuğa yetişkin sorusu
+      shopRow(paid, { title: t(id), line: own ? t("packOwn") : t("packLine"), btn: own ? "✓" : P[id], draw: x => drawPackIc(x, id),
+        onBuy: () => own ? toast(t("packOwn")) : payGo(() => { show("shopScr"); Store.buy(id); }) }); });
     if (P[Store.PRODUCT] || save.noAds) shopRow(paid, { gold: true, title: t("noAdsTitle"), line: save.noAds ? t("supThanks") : t("supLine"), btn: save.noAds ? "✓" : t("supOpen"),
       draw: x => { x.save(); x.translate(28, 50); x.scale(0.6, 0.6); VART.pawstatue(x, 350); x.restore(); }, onBuy: () => openSup("shopScr") });
   }
@@ -3029,6 +3206,8 @@ function renderShopScr() { const P = Store.prices, paid = document.getElementByI
       btnHtml: lock ? "🔒" : IC.cookie + " " + H.cost, draw: x => drawHelperIc(x, k, 28, 27, 34), onBuy: () => lock ? toast(t("helperLock", { n: H.from })) : buyHelper(k) }); });
   const bank = hintBank();
   document.getElementById("shopNote").textContent = (paid.children.length ? t("shopNote") : t("shopWeb")) + (bank ? " " + t("hintBankLine", { n: bank }) : "") + (paid.children.length && isChild() ? " " + t("supKid") : ""); }
+function drawPackIc(x, id) { const P = PACKS[id]; x.save(); x.translate(14, 50); x.scale(0.5, 0.5); VART[P.items[0]](x, 1000); x.restore(); x.lineWidth = 2; x.strokeStyle = VO;
+  drawCritter(x, 38, 52, 30, PETS[id === "pack_winter" ? 0 : 2], "happy", 1000); drawHat(x, 38, 52 - 30 * 0.62 - 1, 30 * 0.3, P.hats[0], 1000); }
 function buyHelper(k) { const cost = HELPERS[k].cost, have = save.treats || 0;
   if (have < cost) { toast(t("helperNeed", { n: cost - have })); sfx.thud(); return; }
   sfx.ui(); askBuy({ name: t("helper_" + k), cost, cur: "cookie", have, draw: g => drawHelperIc(g, k, 32, 30, 40), no: () => show("shopScr"),
@@ -3267,7 +3446,122 @@ const VART = {
     vfill(c, "#d9a066", () => { c.moveTo(-4, 0); c.lineTo(-4, -7); c.arc(0, -7, 4, Math.PI, 0); c.lineTo(4, 0); c.closePath(); });
     c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(0, -30); c.lineTo(0, -40); c.stroke(); c.fillStyle = "#ff6b6b"; c.beginPath(); c.moveTo(0, -40); c.lineTo(8, -37); c.lineTo(0, -34); c.fill(); c.strokeStyle = VO; },
 };
+// ---------- Bahçe (yayın planı G2, 17 Ara): köyün yanında ikinci alan, bölge başına 5 süs; paket süsleri (P5) ve rozet kupaları ----------
+// Hepsi aynı tarz: kalın kahve çizgi, pastel dolgu, (0,0) yer noktası, yukarı negatif.
+const VART2 = {
+  // Papatya Çayırı köşesi
+  beehive: (c, t) => { c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -16); c.stroke(); c.strokeStyle = VO;
+    [[0, -18, 11, 5], [0, -24, 10, 4.5], [0, -30, 8, 4], [0, -35, 5.5, 3]].forEach(([x, y, rx, ry]) => vfill(c, "#ffd45e", () => c.ellipse(x, y, rx, ry, 0, 0, 7)));
+    vfill(c, "#7a5a3a", () => c.arc(0, -22, 2.4, 0, 7));
+    for (let i = 0; i < 2; i++) { const a = t / 400 + i * 3, x = Math.cos(a) * 16, y = -30 + Math.sin(a * 1.7) * 6; c.fillStyle = "#ffd45e"; c.beginPath(); c.ellipse(x, y, 2.6, 2, 0, 0, 7); c.fill(); c.stroke();
+      c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.ellipse(x - 1, y - 2.5, 1.8, 1.2, -0.5, 0, 7); c.fill(); } },
+  sunflowers: (c, t) => { [[-9, 1, 34], [3, 0, 42], [12, 2, 30]].forEach(([x, y, h], i) => { const sw = Math.sin(t / 700 + i) * 0.08;
+      c.strokeStyle = "#4a9a57"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h); c.stroke(); c.lineWidth = 2; c.strokeStyle = VO;
+      vfill(c, "#6cc27a", () => c.ellipse(x + 4, y - h * 0.45, 5, 2.4, -0.5, 0, 7));
+      c.save(); c.translate(x, y - h); c.rotate(sw); c.fillStyle = "#ffc93d"; for (let k = 0; k < 10; k++) { c.beginPath(); c.ellipse(Math.cos(k * 0.63) * 6, Math.sin(k * 0.63) * 6, 3.4, 1.8, k * 0.63, 0, 7); c.fill(); }
+      vfill(c, "#8a5a32", () => c.arc(0, 0, 4.2, 0, 7)); c.restore(); }); },
+  scarecrow: (c, t) => { const sw = Math.sin(t / 800) * 0.05; c.save(); c.rotate(sw);
+    vfill(c, "#a8774a", () => c.rect(-1.8, -40, 3.6, 40)); vfill(c, "#a8774a", () => c.rect(-17, -30, 34, 3.4));
+    vfill(c, "#8ec5ff", () => c.roundRect(-9, -32, 18, 16, 3)); c.fillStyle = "#f1d39a"; [-17, 13].forEach(x => { c.fillRect(x, -30, 4, 6); });
+    vfill(c, "#f7e3b8", () => c.arc(0, -40, 7, 0, 7)); c.fillStyle = VO; c.beginPath(); c.arc(-2.4, -41, 1, 0, 7); c.arc(2.4, -41, 1, 0, 7); c.fill();
+    c.beginPath(); c.arc(0, -39, 2.6, 0.2, Math.PI - 0.2); c.stroke(); vfill(c, "#f1d39a", () => c.ellipse(0, -46, 11, 2.6, 0, 0, 7)); vfill(c, "#f1d39a", () => { c.ellipse(0, -47, 6, 5, 0, Math.PI, 0); c.closePath(); });
+    c.restore(); },
+  picnic: c => { vfill(c, "#ff8fb1", () => { c.moveTo(-26, -2); c.lineTo(20, -2); c.lineTo(28, -14); c.lineTo(-16, -14); c.closePath(); });
+    c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 2; [-14, -2, 10].forEach(x => { c.beginPath(); c.moveTo(x, -2); c.lineTo(x + 8, -14); c.stroke(); }); c.beginPath(); c.moveTo(-21, -8); c.lineTo(24, -8); c.stroke(); c.strokeStyle = VO;
+    vfill(c, "#d19a5e", () => c.roundRect(-6, -22, 16, 10, 2)); c.beginPath(); c.arc(2, -22, 6, Math.PI, 0); c.stroke();
+    vfill(c, "#ff6b6b", () => c.arc(16, -14, 3, 0, 7)); },
+  birdhouse: (c, t) => { vfill(c, "#a8774a", () => c.rect(-2, -34, 4, 34)); vfill(c, "#8ec5ff", () => c.roundRect(-9, -50, 18, 16, 2));
+    vfill(c, "#ff8a3d", () => { c.moveTo(-12, -49); c.lineTo(0, -60); c.lineTo(12, -49); c.closePath(); }); vfill(c, VO, () => c.arc(0, -43, 3, 0, 7));
+    const hop = Math.max(0, Math.sin(t / 500)) * 3; c.save(); c.translate(6, -60 - hop); vfill(c, "#ffd45e", () => c.ellipse(0, 0, 4, 3, 0, 0, 7)); c.fillStyle = "#ff9a3d"; c.fillRect(3.5, -1, 2.5, 1.4); c.restore(); },
+  // Mantar Ormanı köşesi
+  hammock: (c, t) => { [-22, 22].forEach(x => { vfill(c, "#a8774a", () => c.roundRect(x - 3, -46, 6, 46, 2)); vfill(c, "#6cc27a", () => c.arc(x, -50, 10, 0, 7)); });
+    const sw = Math.sin(t / 700) * 2; c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(-20, -30); c.lineTo(-14, -22 + sw); c.moveTo(20, -30); c.lineTo(14, -22 + sw); c.stroke(); c.strokeStyle = VO;
+    vfill(c, "#ffb347", () => { c.moveTo(-15, -23 + sw); c.quadraticCurveTo(0, -8 + sw, 15, -23 + sw); c.quadraticCurveTo(0, -15 + sw, -15, -23 + sw); }); },
+  campfire: (c, t) => { [[-9, -3, 0.4], [9, -3, -0.4]].forEach(([x, y, a]) => { c.save(); c.translate(x, y); c.rotate(a); vfill(c, "#a8774a", () => c.roundRect(-9, -2.5, 18, 5, 2)); c.restore(); });
+    [[-12, 0], [-6, 2], [0, 3], [6, 2], [12, 0]].forEach(([x, y]) => vfill(c, "#b9b2a6", () => c.ellipse(x, y, 3.6, 2.4, 0, 0, 7)));
+    const f = 1 + Math.sin(t / 120) * 0.1, g = c.createRadialGradient(0, -10, 0, 0, -10, 22); g.addColorStop(0, "rgba(255,200,90,.45)"); g.addColorStop(1, "rgba(255,200,90,0)"); c.fillStyle = g; c.beginPath(); c.arc(0, -10, 22, 0, 7); c.fill();
+    c.save(); c.translate(0, -3); c.scale(1, f); vfill(c, "#ff8a3d", () => { c.moveTo(-7, 0); c.quadraticCurveTo(-8, -10, 0, -20); c.quadraticCurveTo(8, -10, 7, 0); c.closePath(); });
+    c.fillStyle = "#ffd45e"; c.beginPath(); c.moveTo(-3.5, 0); c.quadraticCurveTo(-4, -6, 0, -11); c.quadraticCurveTo(4, -6, 3.5, 0); c.fill(); c.restore(); },
+  stump: c => { vfill(c, "#a8774a", () => { c.moveTo(-14, 0); c.lineTo(-12, -14); c.lineTo(12, -14); c.lineTo(14, 0); c.closePath(); }); vfill(c, "#e9c48f", () => c.ellipse(0, -14, 12, 4, 0, 0, 7));
+    c.beginPath(); c.ellipse(0, -14, 6, 2, 0, 0, 7); c.stroke(); vfill(c, "#ff6b6b", () => { c.arc(9, -2, 4, Math.PI, 0); c.closePath(); }); c.fillStyle = "#fff"; c.beginPath(); c.arc(8, -4, 0.9, 0, 7); c.fill(); },
+  owltree: (c, t) => { vfill(c, "#a8774a", () => c.roundRect(-8, -48, 16, 48, 3)); [[-10, -56, 13], [10, -56, 13], [0, -68, 15]].forEach(([x, y, r]) => vfill(c, "#4f9a5f", () => c.arc(x, y, r, 0, 7)));
+    vfill(c, "#5a3d26", () => c.ellipse(0, -30, 5.5, 7, 0, 0, 7)); const bl = Math.sin(t / 1300) > 0.95;
+    vfill(c, "#c9a27a", () => c.ellipse(0, -30, 4, 5, 0, 0, 7)); c.fillStyle = "#fff"; [-1.8, 1.8].forEach(x => { c.beginPath(); c.arc(x, -31.5, 1.6, 0, 7); c.fill(); });
+    if (!bl) { c.fillStyle = VO; [-1.8, 1.8].forEach(x => { c.beginPath(); c.arc(x, -31.5, 0.8, 0, 7); c.fill(); }); } },
+  berrybush: c => { [[-10, -10, 10], [8, -10, 10], [0, -18, 11]].forEach(([x, y, r]) => vfill(c, "#3f8450", () => c.arc(x, y, r, 0, 7)));
+    c.fillStyle = "#5b6bd9"; [[-10, -12], [-4, -20], [4, -14], [10, -8], [-2, -8], [8, -20]].forEach(([x, y]) => { c.beginPath(); c.arc(x, y, 2.4, 0, 7); c.fill(); c.stroke(); }); },
+  // Deniz Kabuğu Sahili köşesi
+  parasol: (c, t) => { c.strokeStyle = "#7a5a3a"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(2, 0); c.lineTo(-2, -40); c.stroke(); c.lineWidth = 2; c.strokeStyle = VO;
+    c.save(); c.translate(-2, -40); c.rotate(-0.12 + Math.sin(t / 900) * 0.03);
+    for (let i = 0; i < 4; i++) vfill(c, i % 2 ? "#fff" : "#ff6b6b", () => { c.moveTo(0, -4); c.arc(0, 8, 22, Math.PI + i * Math.PI / 4, Math.PI + (i + 1) * Math.PI / 4); c.closePath(); });
+    c.restore(); vfill(c, "#8ec5ff", () => c.roundRect(4, -8, 20, 6, 2)); },
+  lighthouse: (c, t) => { vfill(c, "#fff", () => { c.moveTo(-10, 0); c.lineTo(-6, -50); c.lineTo(6, -50); c.lineTo(10, 0); c.closePath(); });
+    c.fillStyle = "#ff6b6b"; [[-9, -12, 18], [-7.4, -32, 14.8]].forEach(([x, y, w]) => { c.fillRect(x, y, w, 8); c.strokeRect(x, y, w, 8); });
+    vfill(c, "#fff3a0", () => c.roundRect(-6, -60, 12, 10, 2)); vfill(c, "#ff6b6b", () => { c.moveTo(-8, -60); c.lineTo(0, -68); c.lineTo(8, -60); c.closePath(); });
+    const a = t / 900, g = c.createLinearGradient(0, -55, Math.cos(a) * 40, -55); g.addColorStop(0, "rgba(255,240,150,.55)"); g.addColorStop(1, "rgba(255,240,150,0)");
+    c.fillStyle = g; c.beginPath(); c.moveTo(0, -55); c.lineTo(Math.cos(a) * 42, -62); c.lineTo(Math.cos(a) * 42, -48); c.closePath(); c.fill(); vfill(c, "#a8774a", () => c.roundRect(-3, -9, 6, 9, [3, 3, 0, 0])); },
+  boat: (c, t) => { const b = Math.sin(t / 700) * 1.5; c.save(); c.translate(0, b); vfill(c, "#d19a5e", () => { c.moveTo(-20, -12); c.lineTo(20, -12); c.lineTo(14, 0); c.lineTo(-14, 0); c.closePath(); });
+    c.fillStyle = "#fff"; c.fillRect(-18, -10, 36, 2.4); c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(0, -12); c.lineTo(0, -42); c.stroke(); c.strokeStyle = VO;
+    vfill(c, "#fff", () => { c.moveTo(2, -40); c.lineTo(18, -16); c.lineTo(2, -16); c.closePath(); }); vfill(c, "#8ec5ff", () => { c.moveTo(-2, -36); c.lineTo(-14, -16); c.lineTo(-2, -16); c.closePath(); }); c.restore();
+    c.strokeStyle = "rgba(110,190,230,.9)"; c.beginPath(); c.moveTo(-24, 2); c.quadraticCurveTo(-18, -1, -12, 2); c.moveTo(12, 2); c.quadraticCurveTo(18, -1, 24, 2); c.stroke(); c.strokeStyle = VO; },
+  surfboard: c => { c.save(); c.rotate(0.15); vfill(c, "#8ec5ff", () => c.ellipse(0, -24, 7, 24, 0, 0, 7)); c.fillStyle = "#ffd45e"; c.fillRect(-6.5, -28, 13, 4); c.fillStyle = "#ff8fb1"; c.fillRect(-6, -20, 12, 3); c.restore();
+    vfill(c, "#f1d39a", () => c.ellipse(4, 0, 12, 3, 0, 0, 7)); },
+  palm: (c, t) => { vfill(c, "#c99a5e", () => { c.moveTo(-3, 0); c.quadraticCurveTo(-8, -26, 2, -52); c.lineTo(6, -51); c.quadraticCurveTo(-2, -26, 4, 0); c.closePath(); });
+    const sw = Math.sin(t / 800) * 0.08; c.save(); c.translate(4, -52); c.rotate(sw);
+    [-2.6, -1.9, -1.2, -0.5, 0.2].forEach(a => vfill(c, "#4f9a5f", () => { c.moveTo(0, 0); c.quadraticCurveTo(Math.cos(a) * 14, Math.sin(a) * 14 - 6, Math.cos(a) * 24, Math.sin(a) * 24 + 6); c.quadraticCurveTo(Math.cos(a) * 12, Math.sin(a) * 12 + 2, 0, 0); }));
+    vfill(c, "#8a5a32", () => c.arc(-2, 3, 3.2, 0, 7)); vfill(c, "#8a5a32", () => c.arc(3, 4, 3.2, 0, 7)); c.restore(); },
+  // Kardan Tepe köşesi
+  igloo: c => { vfill(c, "#f5fbff", () => { c.arc(0, 0, 24, Math.PI, 0); c.closePath(); }); c.strokeStyle = "rgba(150,190,225,.9)";
+    [-8, -16].forEach(y => { c.beginPath(); c.moveTo(-Math.sqrt(576 - y * y), y); c.lineTo(Math.sqrt(576 - y * y), y); c.stroke(); });
+    [[-14, 0, -8], [6, 0, -8], [-4, -8, -16], [12, -8, -16]].forEach(([x, y0, y1]) => { c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke(); }); c.strokeStyle = VO;
+    vfill(c, "#dfeefc", () => { c.arc(14, 0, 9, Math.PI, 0); c.closePath(); }); vfill(c, "#5a6b8a", () => { c.arc(14, 0, 5.5, Math.PI, 0); c.closePath(); }); },
+  sled: c => { c.strokeStyle = "#7a5a3a"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(-18, -2); c.lineTo(14, -2); c.quadraticCurveTo(22, -2, 20, -9); c.stroke(); c.lineWidth = 2; c.strokeStyle = VO;
+    [-12, 0, 10].forEach(x => { c.fillStyle = "#7a5a3a"; c.fillRect(x - 1, -8, 2, 6); }); vfill(c, "#ff6b6b", () => c.roundRect(-18, -12, 32, 5, 2)); vfill(c, "#ff6b6b", () => c.roundRect(-18, -12, 4, -8, 1)); },
+  rink: (c, t) => { vfill(c, "#cfeaff", () => c.ellipse(0, -6, 30, 9, 0, 0, 7)); c.strokeStyle = "rgba(255,255,255,.9)"; const a = t / 900;
+    c.beginPath(); c.ellipse(Math.cos(a) * 6, -6, 10, 3, 0, 0, 4); c.stroke(); c.beginPath(); c.moveTo(-18, -9); c.lineTo(-8, -10); c.stroke(); c.strokeStyle = VO;
+    [[-30, -6], [30, -6]].forEach(([x, y]) => vfill(c, "#fff", () => c.arc(x, y, 3.5, 0, 7))); },
+  snowpine: (c, t) => { vfill(c, "#a8774a", () => c.rect(-3, -10, 6, 10)); [[-16, -10, 16, -28], [-13, -24, 13, -42], [-9, -38, 9, -56]].forEach(([x0, y0, x1, y1]) => {
+      vfill(c, "#3f8450", () => { c.moveTo(x0, y0); c.lineTo(0, y1); c.lineTo(x1, y0); c.closePath(); });
+      c.fillStyle = "#fff"; c.beginPath(); c.moveTo(x0 * 0.5, (y0 + y1) / 2 + 2); c.lineTo(0, y1 + 1); c.lineTo(x1 * 0.5, (y0 + y1) / 2 + 2); c.quadraticCurveTo(0, (y0 + y1) / 2 - 1, x0 * 0.5, (y0 + y1) / 2 + 2); c.fill(); });
+    const tw = 0.6 + 0.4 * Math.sin(t / 300); c.fillStyle = "rgba(255,212,94," + tw + ")"; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 2.4 : 5.5; c.lineTo(Math.cos(a) * r, -58 + Math.sin(a) * r); } c.closePath(); c.fill(); c.stroke(); },
+  snowfort: c => { vfill(c, "#f5fbff", () => c.rect(-22, -18, 44, 18)); for (let i = 0; i < 4; i++) vfill(c, "#f5fbff", () => c.rect(-22 + i * 12, -24, 8, 6));
+    c.strokeStyle = "rgba(150,190,225,.9)"; [-12, -6].forEach(y => { c.beginPath(); c.moveTo(-22, y); c.lineTo(22, y); c.stroke(); }); c.strokeStyle = VO;
+    c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(14, -24); c.lineTo(14, -40); c.stroke(); c.strokeStyle = VO; vfill(c, "#8ec5ff", () => { c.moveTo(14, -40); c.lineTo(26, -36); c.lineTo(14, -32); c.closePath(); });
+    [[-30, -4], [-26, -3], [-28, -8]].forEach(([x, y]) => vfill(c, "#fff", () => c.arc(x, y, 3.2, 0, 7))); },
+  // Kış paketi süsleri (pack_winter)
+  snowglobe: (c, t) => { vfill(c, "#a8774a", () => c.roundRect(-14, -8, 28, 8, 3)); vfill(c, "rgba(200,235,255,.75)", () => c.arc(0, -24, 17, 0, 7));
+    vfill(c, "#fff", () => { c.arc(0, -14, 12, Math.PI, 0); c.closePath(); }); vfill(c, "#3f8450", () => { c.moveTo(-5, -16); c.lineTo(0, -30); c.lineTo(5, -16); c.closePath(); });
+    c.fillStyle = "#fff"; for (let i = 0; i < 7; i++) { const a = i * 0.9 + t / 1600, r = 6 + (i % 3) * 3; c.beginPath(); c.arc(Math.cos(a) * r, -26 + ((t / 30 + i * 9) % 20) - 10, 1.1, 0, 7); c.fill(); }
+    c.fillStyle = "rgba(255,255,255,.7)"; c.beginPath(); c.ellipse(-8, -32, 3, 5, 0.5, 0, 7); c.fill(); },
+  iceswan: c => { vfill(c, "#e4f4ff", () => c.roundRect(-14, -6, 28, 6, 2));
+    vfill(c, "#cfeaff", () => { c.moveTo(-14, -8); c.quadraticCurveTo(-12, -22, 4, -18); c.quadraticCurveTo(14, -16, 14, -8); c.closePath(); });
+    vfill(c, "#cfeaff", () => { c.moveTo(6, -16); c.quadraticCurveTo(14, -30, 6, -38); c.quadraticCurveTo(0, -42, -2, -36); c.quadraticCurveTo(8, -32, 2, -18); c.closePath(); });
+    c.fillStyle = "#8ec5ff"; c.beginPath(); c.moveTo(-3, -37); c.lineTo(-8, -35); c.lineTo(-2, -34); c.fill(); c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.ellipse(-4, -14, 5, 2, -0.3, 0, 7); c.fill(); },
+  aurora: (c, t) => { c.save(); c.globalAlpha = 0.75; ["#7ef0c0", "#8ec5ff", "#c3a3ff"].forEach((col, i) => { c.fillStyle = col; c.beginPath();
+      for (let x = -150; x <= 150; x += 10) c.lineTo(x, -20 - i * 14 + Math.sin(x / 40 + t / 1400 + i) * 10); for (let x = 150; x >= -150; x -= 10) c.lineTo(x, -8 - i * 14 + Math.sin(x / 40 + t / 1400 + i) * 10 + 14); c.closePath(); c.fill(); });
+    c.restore(); },
+  // Bahçe paketi süsleri (pack_garden)
+  flowerarch: (c, t) => { c.lineWidth = 3; c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(-18, 0); c.lineTo(-18, -34); c.arc(0, -34, 18, Math.PI, 0); c.lineTo(18, 0); c.stroke(); c.lineWidth = 2; c.strokeStyle = VO;
+    for (let i = 0; i < 13; i++) { const a = Math.PI + i * Math.PI / 12, x = i < 13 ? Math.cos(a) * 18 : 0, y = -34 + Math.sin(a) * 18; vfill(c, ["#ff8fb1", "#ffd45e", "#fff"][i % 3], () => c.arc(x, y, 3.6, 0, 7)); }
+    [[-18, -12], [-18, -24], [18, -18], [18, -6]].forEach(([x, y], i) => vfill(c, ["#ff8fb1", "#fff"][i % 2], () => c.arc(x, y, 3.2, 0, 7)));
+    vfill(c, "#6cc27a", () => c.ellipse(-18, 0, 6, 3, 0, 0, 7)); vfill(c, "#6cc27a", () => c.ellipse(18, 0, 6, 3, 0, 0, 7)); },
+  butterflies: (c, t) => { VART.flowers(c, t); for (let i = 0; i < 3; i++) { const a = t / 700 + i * 2.1, x = Math.cos(a) * 18, y = -26 + Math.sin(a * 1.3) * 8, fl = Math.abs(Math.sin(t / 90 + i));
+      c.save(); c.translate(x, y); c.scale(0.4 + fl * 0.6, 1); c.fillStyle = ["#c3a3ff", "#ffb347", "#8ec5ff"][i]; c.beginPath(); c.ellipse(-3, -1, 3.4, 2.6, -0.4, 0, 7); c.ellipse(3, -1, 3.4, 2.6, 0.4, 0, 7); c.fill(); c.stroke(); c.restore(); } },
+  treehouse: (c, t) => { vfill(c, "#a8774a", () => c.roundRect(-6, -50, 12, 50, 3)); [[-18, -66, 16], [18, -66, 16], [0, -82, 18]].forEach(([x, y, r]) => vfill(c, "#6cc27a", () => c.arc(x, y, r, 0, 7)));
+    vfill(c, "#d19a5e", () => c.roundRect(-16, -62, 32, 18, 2)); vfill(c, "#ff8a3d", () => { c.moveTo(-20, -61); c.lineTo(0, -76); c.lineTo(20, -61); c.closePath(); });
+    vfill(c, "#fff3a0", () => c.roundRect(-10, -57, 8, 7, 1)); vfill(c, "#8a5a32", () => c.roundRect(4, -57, 7, 13, [3, 3, 0, 0]));
+    c.strokeStyle = "#7a5a3a"; c.beginPath(); c.moveTo(12, -44); c.lineTo(12, 0); c.moveTo(18, -44); c.lineTo(18, 0); for (let y = -38; y < 0; y += 8) { c.moveTo(12, y); c.lineTo(18, y); } c.stroke(); c.strokeStyle = VO; },
+  // Rozet kupaları (albüm ödülü: 6, 12 ve 18 rozet)
+  cupb: c => vCup(c, "#d9965c"), cups: c => vCup(c, "#cfd6de"), cupg: c => vCup(c, "#ffd45e"),
+};
+function vCup(c, col) { vfill(c, "#a8774a", () => c.roundRect(-11, -8, 22, 8, 2)); vfill(c, col, () => c.rect(-3, -16, 6, 8));
+  vfill(c, col, () => { c.moveTo(-12, -36); c.lineTo(12, -36); c.quadraticCurveTo(12, -16, 0, -16); c.quadraticCurveTo(-12, -16, -12, -36); c.closePath(); });
+  c.beginPath(); c.arc(-12, -29, 5, Math.PI * 0.5, Math.PI * 1.5); c.moveTo(12, -34); c.arc(12, -29, 5, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
+  c.fillStyle = "rgba(255,255,255,.6)"; c.beginPath(); c.ellipse(-5, -29, 2, 5, 0, 0, 7); c.fill();
+  c.fillStyle = "#fff"; c.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 1.6 : 3.8; c.lineTo(Math.cos(a) * r + 2, -27 + Math.sin(a) * r); } c.closePath(); c.fill(); }
+Object.assign(VART, VART2);
 // fiyat 0 = satılmaz, 7. gün hediyesi. h = simge ölçeği için yükseklik
+// area 1 = Bahçe (31. bölümde açılır). from: bu bölüme gelince satılır (bölge başına 5 süs). pack: yalnız o paketle gelir. cup: rozet ödülü.
 const VITEMS = [
   { id: "fence", cost: 2, tr: "Çit", en: "Fence", h: 24, slots: [[30, 214], [72, 214], [114, 214], [156, 214], [244, 214], [286, 214], [328, 214], [370, 214]] },
   { id: "flowers", cost: 3, tr: "Çiçekler", en: "Flowers", h: 18, slots: [[100, 262], [300, 332], [100, 402], [300, 472], [168, 548], [372, 300]] },
@@ -3288,7 +3582,41 @@ const VITEMS = [
   // Destekçi paketi süsü (ömer seçti 12 Ara): yıldızla alınmaz, sadece paketle gelir; dükkânda mağaza açıkken "Destekçi" kartı olarak durur
   { id: "pawstatue", sup: 1, cost: 0, tr: "Altın pati heykeli", en: "Golden paw statue", h: 72, icon: 120, slots: [[130, 200]] },
   { id: "garland", ev: 1, get cost() { return valAfter() ? VAL_COST : 0; }, tr: "Kalp çelenk", en: "Heart wreath", h: 50, icon: 80, slots: [[268, 562]] },
+  // Bahçe: Papatya köşesi (31), Mantar köşesi (46), Sahil köşesi (61), Kar köşesi (91). Yıldız ekonomisi ~120. bölüme uzar (toplam 180 yıldız).
+  { id: "beehive", area: 1, from: 31, cost: 5, tr: "Arı kovanı", en: "Beehive", h: 40, slots: [[62, 300]] },
+  { id: "sunflowers", area: 1, from: 31, cost: 6, tr: "Ayçiçekleri", en: "Sunflowers", h: 48, slots: [[150, 292]] },
+  { id: "birdhouse", area: 1, from: 31, cost: 6, tr: "Kuş evi", en: "Birdhouse", h: 64, slots: [[34, 372]] },
+  { id: "picnic", area: 1, from: 31, cost: 7, tr: "Piknik örtüsü", en: "Picnic blanket", h: 24, slots: [[150, 378]] },
+  { id: "scarecrow", area: 1, from: 31, cost: 8, tr: "Korkuluk", en: "Scarecrow", h: 52, slots: [[100, 350]] },
+  { id: "berrybush", area: 1, from: 46, cost: 7, tr: "Yaban mersini", en: "Blueberry bush", h: 30, slots: [[236, 300]] },
+  { id: "stump", area: 1, from: 46, cost: 8, tr: "Kütük", en: "Tree stump", h: 20, slots: [[336, 380]] },
+  { id: "campfire", area: 1, from: 46, cost: 8, tr: "Kamp ateşi", en: "Campfire", h: 26, slots: [[250, 372]] },
+  { id: "hammock", area: 1, from: 46, cost: 9, tr: "Hamak", en: "Hammock", h: 58, slots: [[300, 318]] },
+  { id: "owltree", area: 1, from: 46, cost: 10, tr: "Baykuş ağacı", en: "Owl tree", h: 84, icon: 90, slots: [[362, 300]] },
+  { id: "surfboard", area: 1, from: 61, cost: 8, tr: "Sörf tahtası", en: "Surfboard", h: 48, slots: [[112, 462]] },
+  { id: "parasol", area: 1, from: 61, cost: 9, tr: "Plaj şemsiyesi", en: "Beach umbrella", h: 50, slots: [[54, 452]] },
+  { id: "palm", area: 1, from: 61, cost: 10, tr: "Palmiye", en: "Palm tree", h: 70, icon: 80, slots: [[170, 446]] },
+  { id: "boat", area: 1, from: 61, cost: 11, tr: "Yelkenli", en: "Sailboat", h: 44, slots: [[150, 552]] },
+  { id: "lighthouse", area: 1, from: 61, cost: 12, tr: "Deniz feneri", en: "Lighthouse", h: 68, icon: 80, slots: [[34, 548]] },
+  { id: "sled", area: 1, from: 91, cost: 9, tr: "Kızak", en: "Sled", h: 22, slots: [[246, 548]] },
+  { id: "snowfort", area: 1, from: 91, cost: 10, tr: "Kardan kale", en: "Snow fort", h: 40, slots: [[248, 458]] },
+  { id: "rink", area: 1, from: 91, cost: 11, tr: "Buz pisti", en: "Ice rink", h: 18, slots: [[318, 545]] },
+  { id: "snowpine", area: 1, from: 91, cost: 12, tr: "Karlı çam", en: "Snowy pine", h: 62, slots: [[368, 452]] },
+  { id: "igloo", area: 1, from: 91, cost: 14, tr: "İglo", en: "Igloo", h: 26, slots: [[306, 470]] },
+  // Kış paketi ve Bahçe paketi süsleri (yayın planı P5): yıldızla alınmaz, paketle gelir
+  { id: "snowglobe", area: 1, pack: "pack_winter", cost: 0, tr: "Kar küresi", en: "Snow globe", h: 42, slots: [[364, 525]] },
+  { id: "iceswan", area: 1, pack: "pack_winter", cost: 0, tr: "Buz kuğu", en: "Ice swan", h: 42, slots: [[272, 506]] },
+  { id: "aurora", area: 1, pack: "pack_winter", sky: true, cost: 0, tr: "Kuzey ışıkları", en: "Northern lights", h: 60, icon: 130, slots: [[200, 150]] },
+  { id: "flowerarch", area: 1, pack: "pack_garden", cost: 0, tr: "Çiçek kemeri", en: "Flower arch", h: 56, slots: [[200, 330]] },
+  { id: "butterflies", area: 1, pack: "pack_garden", cost: 0, tr: "Kelebek bahçesi", en: "Butterfly garden", h: 36, slots: [[110, 412]] },
+  { id: "treehouse", area: 1, pack: "pack_garden", cost: 0, tr: "Ağaç ev", en: "Treehouse", h: 100, icon: 100, slots: [[300, 262]] },
+  // rozet kupaları (albüm ödülü): 6, 12 ve 18 rozet toplayınca
+  { id: "cupb", area: 1, cup: 6, cost: 0, tr: "Bronz kupa", en: "Bronze cup", h: 36, slots: [[176, 420]] },
+  { id: "cups", area: 1, cup: 12, cost: 0, tr: "Gümüş kupa", en: "Silver cup", h: 36, slots: [[200, 426]] },
+  { id: "cupg", area: 1, cup: 18, cost: 0, tr: "Altın kupa", en: "Gold cup", h: 36, slots: [[224, 420]] },
 ];
+const GARDEN_FROM = 31;   // Bahçe bu bölümde açılır
+let vArea = 0;            // 0 köy, 1 bahçe
 const owns = id => save.village.items.includes(id);
 const itemName = it => LANG === "en" ? it.en : it.tr;
 // ev yerleri: 4 sıra x 4, ortadan yol geçer
@@ -3302,12 +3630,14 @@ function vResize() { const dpr = Math.min(window.devicePixelRatio || 1, 2), w = 
   const k = Math.min(w / 400, h / 570); vView = { dpr, k, ox: (w - 400 * k) / 2, oy: (h - 570 * k) / 2, w, h }; }
 function vStarsTxt() { document.getElementById("vStars").innerHTML = IC.star + " " + freeStars() + "  " + IC.cookie + " " + (save.treats || 0); }
 // ---------- Köy düzeni: süsler ve evler sürüklenir, dokununca aynalanır. Kayıtlı yeri olmayan şey eski (varsayılan) yerinde durur. ----------
-const VWID = { fence: 42, flowers: 30, mushrooms: 30, bench: 38, lamp: 18, pond: 62, tree: 42, swing: 34, balloon: 38, windmill: 28, fountain: 50, kite: 28, snowman: 24, castle: 34, garland: 34, pawstatue: 48 };
+const VWID = { fence: 42, flowers: 30, mushrooms: 30, bench: 38, lamp: 18, pond: 62, tree: 42, swing: 34, balloon: 38, windmill: 28, fountain: 50, kite: 28, snowman: 24, castle: 34, garland: 34, pawstatue: 48,
+  beehive: 26, sunflowers: 34, birdhouse: 26, picnic: 54, scarecrow: 36, berrybush: 40, stump: 30, campfire: 30, hammock: 56, owltree: 42, surfboard: 26, parasol: 46, palm: 44, boat: 44,
+  lighthouse: 24, sled: 42, snowfort: 48, rink: 64, snowpine: 34, igloo: 52, snowglobe: 34, iceswan: 30, aurora: 120, flowerarch: 46, butterflies: 40, treehouse: 60, cupb: 26, cups: 26, cupg: 26 };
 function vPos(key, dx, dy) { const p = save.village.pos[key]; return p ? [p[0], p[1], p[2] ? -1 : 1] : [dx, dy, 1]; }
 const vHousePos = i => vPos("h:" + i, HOUSE_SLOTS[i][0], HOUSE_SLOTS[i][1]);
 function vThings() { const out = [];
-  for (let i = 0; i < vPets.length; i++) { const [x, y, f] = vHousePos(i); out.push({ key: "h:" + i, house: i, x, y, f, w: 56, h: 36 }); }
-  VITEMS.forEach(it => { if (it.id !== "rainbow" && owns(it.id)) it.slots.forEach(([dx, dy], n) => { const key = it.id + ":" + n, [x, y, f] = vPos(key, dx, dy);
+  if (!vArea) for (let i = 0; i < vPets.length; i++) { const [x, y, f] = vHousePos(i); out.push({ key: "h:" + i, house: i, x, y, f, w: 56, h: 36 }); }
+  VITEMS.forEach(it => { if (it.id !== "rainbow" && (it.area || 0) === vArea && owns(it.id)) it.slots.forEach(([dx, dy], n) => { const key = it.id + ":" + n, [x, y, f] = vPos(key, dx, dy);
     out.push({ key, it, x, y, f, w: VWID[it.id] || 32, h: it.h }); }); });
   return out; }
 const vDepth = o => o.house != null ? o.y + 12 : o.y;
@@ -3316,7 +3646,8 @@ function vThingAt(x, y) { let best = null; vThings().forEach(o => { if (vHit(o, 
 const vClamp = (v, a, b) => Math.max(a, Math.min(b, v));
 function vBounds(o) { return o.house != null ? [30, 370, 250, 536] : o.it.sky ? [20, 380, 50, 200] : [16, 384, 236, 566]; }
 // dostların uğradığı süsler ve başlarının üstündeki küçük işaret
-const VISIT = { bench: "♪", swing: "★", fountain: "drop", pond: "drop", tree: "apple", flowers: "❤", lamp: "♪", windmill: "♪", mushrooms: "★", snowman: "❤", castle: "★", garland: "❤", pawstatue: "★" };
+const VISIT = { bench: "♪", swing: "★", fountain: "drop", pond: "drop", tree: "apple", flowers: "❤", lamp: "♪", windmill: "♪", mushrooms: "★", snowman: "❤", castle: "★", garland: "❤", pawstatue: "★",
+  beehive: "♪", sunflowers: "❤", picnic: "apple", hammock: "♪", campfire: "★", stump: "♪", berrybush: "apple", parasol: "♪", surfboard: "★", palm: "drop", rink: "★", igloo: "❤", snowfort: "★", flowerarch: "❤", butterflies: "❤", treehouse: "★", scarecrow: "♪" };
 // gün saati: 0 gündüz, 1 akşam, 2 gece (telefonun saatine göre; güneşe/aya dokununca değişir, kaydedilmez)
 const vPhase = () => vPhaseOv != null ? vPhaseOv : (h => h >= 20 || h < 6 ? 2 : h >= 17 ? 1 : 0)(new Date().getHours());
 function vPhaseCls() { const p = vPhase(), el = document.getElementById("villageScr"); vPhaseNow = p; el.classList.toggle("eve", p === 1); el.classList.toggle("night", p === 2); }
@@ -3324,19 +3655,22 @@ function renderShop() {
   const box = document.getElementById("shop"); box.innerHTML = ""; const fs = freeStars();
   const ed = document.createElement("button"); ed.className = "shopItem editTile"; ed.id = "bVEdit"; ed.setAttribute("aria-label", t("editVillage"));   // ilk kutu: köyü düzenle
   ed.innerHTML = '<svg class="ic" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3d2c1e" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.6L15.8 4.8a2.2 2.2 0 0 1 3.1 0l.3.3a2.2 2.2 0 0 1 0 3.1L8.6 18.8z" fill="#ffd45e"/><path d="M14.2 6.4l3.4 3.4"/><path d="M4 20l4.6-1.2" /><path d="M5.2 15.4l3.4 3.4" fill="#ff8fb1"/></svg><div>%s</div>'.replace("%s", t("editShort")); ed.onclick = () => vSetEdit(true); box.appendChild(ed);
-  VITEMS.filter(it => it.cost || owns(it.id) || (it.sup && Store.available)).forEach(it => {
+  VITEMS.filter(it => (it.area || 0) === vArea && (it.cost || owns(it.id) || (it.sup && Store.available) || (it.pack && Store.available))).forEach(it => {
+    const locked = it.from && save.best < it.from && !owns(it.id);
     const b = document.createElement("button"), c = document.createElement("canvas"), lab = document.createElement("div");
-    b.className = "shopItem" + (owns(it.id) ? " own" : it.cost > fs ? " poor" : ""); c.width = 128; c.height = 104;
-    const x = c.getContext("2d"), sc = Math.min(1.6, 80 / (it.icon || it.h), it.id === "rainbow" ? 0.36 : 9);
-    x.scale(2, 2); x.translate(32, it.id === "rainbow" ? 44 : 49); x.scale(sc, sc); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART[it.id](x, 1000);
-    lab.textContent = owns(it.id) ? "✓" : it.sup ? "♥ " + t("supOnly") : "★" + it.cost; b.setAttribute("aria-label", itemName(it));
+    b.className = "shopItem" + (owns(it.id) ? " own" : locked ? " poor lockIt" : it.cost > fs ? " poor" : ""); c.width = 128; c.height = 104;
+    const x = c.getContext("2d"), sc = Math.min(1.6, 80 / (it.icon || it.h), it.id === "rainbow" ? 0.36 : it.id === "aurora" ? 0.2 : 9);
+    x.scale(2, 2); x.translate(32, it.id === "rainbow" ? 44 : it.id === "aurora" ? 70 : 49); x.scale(sc, sc); x.lineWidth = 2; x.strokeStyle = VO; x.lineJoin = "round"; VART[it.id](x, 1000);
+    lab.textContent = owns(it.id) ? "✓" : it.sup ? "♥ " + t("supOnly") : it.pack ? "🎁 " + t("packOnly") : locked ? "🔒 " + it.from : "★" + it.cost; b.setAttribute("aria-label", itemName(it));
     if (it.sup && !owns(it.id)) b.classList.add("supItem");
     b.onclick = () => {
       if (owns(it.id)) { toast(itemName(it)); return; }
       if (it.sup) { openSup("villageScr"); return; }   // Destekçi süsü: paket penceresi (yetişkin sorusu çocuğa satın almadan önce)
+      if (it.pack) { openShop("villageScr", "garden"); return; }   // paket süsü: Dükkân (satın almada çocuğa yetişkin sorusu orada)
+      if (locked) { toast(t("itemLock", { n: it.from })); sfx.thud(); return; }
       const need = it.cost - freeStars(); if (need > 0) { toast(t("needStars", { n: need })); sfx.thud(); return; }
       sfx.ui(); askBuy({ name: itemName(it), cost: it.cost, cur: "star", have: freeStars(), no: () => show("villageScr"),
-        draw: g => { g.translate(32, it.id === "rainbow" ? 44 : 49); g.scale(sc, sc); VART[it.id](g, 1000); },
+        draw: g => { g.translate(32, it.id === "rainbow" ? 44 : it.id === "aurora" ? 70 : 49); g.scale(sc, sc); VART[it.id](g, 1000); },
         yes: () => { show("villageScr"); buyItem(it); } }); };
     b.append(c, lab); box.appendChild(b); });
 }
@@ -3355,9 +3689,10 @@ function vSetEdit(on) {
 }
 function openVillage() {
   if (vEdit) vSetEdit(false);
+  if (save.best < GARDEN_FROM) vArea = 0; vAreaBtn();
   show("villageScr"); vStarsTxt(); renderShop(); vResize(); vPhaseCls();   // önce dükkân, sonra ölçü (yoksa köy basık çiziliyordu)
   const n = unlockedPets(); vPets = [];
-  vPets = PETS.slice(0, n).map((p, i) => { const [x, y] = vHousePos(i); return { p, i, x: x + 16, y: y + 24, tx: x + 16, ty: y + 24, wait: Math.random() * 3, jump: 0, plan: null, at: null }; });
+  vPets = PETS.slice(0, n).map((p, i) => { const [x, y] = vArea ? [30 + ((i * 97) % 330), 250 + ((i * 61) % 270)] : vHousePos(i); return { p, i, x: x + 16, y: y + 24, tx: x + 16, ty: y + 24, wait: Math.random() * 3, jump: 0, plan: null, at: null }; });
   vAmb = 0;
   if (!vOpen) { vOpen = true; vLast = 0; requestAnimationFrame(vFrame); }
 }
@@ -3370,6 +3705,22 @@ function vGround(c, t) {
   c.lineCap = "round"; c.strokeStyle = "#7a5a3a"; c.lineWidth = 30; road(); c.stroke(); c.strokeStyle = "#f1dcb6"; c.lineWidth = 25; road(); c.stroke();
   c.strokeStyle = "rgba(255,255,255,.35)"; c.lineWidth = 8; road(); c.stroke(); c.lineCap = "butt"; c.strokeStyle = VO; c.lineWidth = 2;
 }
+// Bahçe zemini: dört köşe dört bölge (çayır, orman, kum ve deniz, kar), ortada taş yol. Süsler kendi köşesinde başlar, istenen yere taşınır.
+function vGarden(c) {
+  c.fillStyle = "#a8e0b9"; c.beginPath(); c.ellipse(110, 230, 190, 60, 0, Math.PI, 0); c.ellipse(320, 236, 170, 52, 0, Math.PI, 0); c.fill();
+  c.fillStyle = "#9bdcb2"; c.beginPath(); c.moveTo(-60, 226); c.bezierCurveTo(100, 200, 300, 200, 460, 226); c.lineTo(460, 640); c.lineTo(-60, 640); c.closePath(); c.fill();
+  c.fillStyle = "#79c48a"; c.beginPath(); c.ellipse(300, 330, 120, 80, 0, 0, 7); c.fill();   // orman köşesi
+  c.fillStyle = "rgba(60,120,70,.25)"; for (let i = 0; i < 10; i++) { c.beginPath(); c.arc(220 + (i * 37) % 160, 280 + (i * 29) % 90, 3, 0, 7); c.fill(); }
+  c.fillStyle = "#f7e3b0"; c.beginPath(); c.ellipse(90, 500, 140, 90, 0, 0, 7); c.fill();   // sahil: kum ve deniz şeridi
+  c.fillStyle = "#8fd3f0"; c.beginPath(); c.moveTo(-60, 530); c.quadraticCurveTo(90, 515, 200, 560); c.lineTo(200, 640); c.lineTo(-60, 640); c.closePath(); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = 2; c.beginPath(); c.moveTo(-10, 538); c.quadraticCurveTo(90, 524, 190, 566); c.stroke();
+  c.fillStyle = "#eef7ff"; c.beginPath(); c.ellipse(310, 500, 130, 85, 0, 0, 7); c.fill();   // kar köşesi
+  c.fillStyle = "rgba(150,190,225,.35)"; for (let i = 0; i < 8; i++) { c.beginPath(); c.ellipse(220 + (i * 41) % 170, 450 + (i * 23) % 90, 8, 2.5, 0, 0, 7); c.fill(); }
+  c.fillStyle = "rgba(255,255,255,.25)"; for (let i = 0; i < 16; i++) { const x = (i * 97) % 180, y = 260 + (i * 53) % 130; c.beginPath(); c.ellipse(x, y, 6, 2, 0, 0, 7); c.fill(); }
+  // ortadan geçen taş yol (artı şeklinde)
+  const stone = (x, y) => { c.fillStyle = "#e7e1d6"; c.strokeStyle = "#7a5a3a"; c.lineWidth = 1.5; c.beginPath(); c.ellipse(x, y, 9, 6, 0, 0, 7); c.fill(); c.stroke(); };
+  for (let y = 240; y < 570; y += 18) stone(200 + Math.sin(y / 30) * 4, y); for (let x = 20; x < 390; x += 20) if (Math.abs(x - 200) > 14) stone(x, 410 + Math.sin(x / 25) * 3);
+  c.strokeStyle = VO; c.lineWidth = 2; }
 function vSign(c) { vfill(c, "#a8774a", () => c.rect(-2, -16, 4, 16)); vfill(c, "#e9c48f", () => c.roundRect(-11, -28, 22, 14, 3));
   c.fillStyle = VO; c.font = "bold 11px sans-serif"; c.textAlign = "center"; c.fillText("?", 0, -17); }
 // evler hareket etmez: her biri bir kez küçük bir resme çizilir, sonra kopyalanır (eski telefonda köy akıcı olsun)
@@ -3385,7 +3736,8 @@ function houseSprite(c, x, y, i, scale) {
 // dostun gideceği yeni yer: gece çoğu evine döner, gündüz süslere uğrar ya da gezinir
 function vChoose(v, night, spots) {
   const r = Math.random(), [hx, hy] = vHousePos(v.i);
-  if (night ? r < 0.6 : r < 0.1) { v.tx = hx + 16; v.ty = hy + 24; v.plan = "home"; }
+  if (vArea && (night ? r < 0.6 : r < 0.1)) { v.tx = 30 + Math.random() * 340; v.ty = 262 + Math.random() * 280; v.plan = null; }   // bahçede ev yok: gezinir
+  else if (night ? r < 0.6 : r < 0.1) { v.tx = hx + 16; v.ty = hy + 24; v.plan = "home"; }
   else if (!night && spots.length && r < 0.55) { const o = spots[Math.floor(Math.random() * spots.length)];
     v.tx = vClamp(o.x + (Math.random() < 0.5 ? -1 : 1) * (o.w / 2 + 10), 20, 380); v.ty = vClamp(o.y + 4, 258, 560); v.plan = o.it.id; }
   else { v.tx = 20 + Math.random() * 360; v.ty = 258 + Math.random() * 290; v.plan = null; }
@@ -3409,11 +3761,11 @@ function vFrame(time) {
   if (ph !== vPhaseNow) vPhaseCls();
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
   // hareketsiz arka plan (gökkuşağı, çimen, yol) bir kez çizilir
-  const bgKey = vcv.width + "x" + vcv.height + owns("rainbow");
+  const bgKey = vcv.width + "x" + vcv.height + owns("rainbow") + vArea;
   if (bgKey !== vBgKey) { vBg.width = vcv.width; vBg.height = vcv.height; const b = vBg.getContext("2d");
     b.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy); b.lineWidth = 2; b.strokeStyle = VO; b.lineJoin = "round";
-    if (owns("rainbow")) VITEMS.find(it => it.id === "rainbow").slots.forEach(([x, y]) => { b.save(); b.translate(x, y); VART.rainbow(b, 0); b.restore(); });
-    vGround(b, 0); vBgKey = bgKey; }
+    if (owns("rainbow") && !vArea) VITEMS.find(it => it.id === "rainbow").slots.forEach(([x, y]) => { b.save(); b.translate(x, y); VART.rainbow(b, 0); b.restore(); });
+    if (vArea) vGarden(b); else vGround(b, 0); vBgKey = bgKey; }
   c.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy);
   c.lineWidth = 2; c.strokeStyle = VO; c.lineJoin = "round";
   // güneş (gündüz), alçak turuncu güneş (akşam); ay gecenin karartmasından sonra çizilir
@@ -3437,7 +3789,7 @@ function vFrame(time) {
   // derinlik sırasıyla çiz: evler, süsler, dostlar
   const list = [];
   things.forEach(o => { if (!(o.it && o.it.sky)) list.push({ y: vDepth(o), f: () => drawIt(o) }); });
-  if (vPets.length < HOUSE_SLOTS.length) { const [sx, sy] = HOUSE_SLOTS[vPets.length]; list.push({ y: sy + 12, f: () => { c.save(); c.translate(sx, sy + 14); vSign(c); c.restore(); c.lineWidth = 2; c.strokeStyle = VO; } }); }
+  if (!vArea && vPets.length < HOUSE_SLOTS.length) { const [sx, sy] = HOUSE_SLOTS[vPets.length]; list.push({ y: sy + 12, f: () => { c.save(); c.translate(sx, sy + 14); vSign(c); c.restore(); c.lineWidth = 2; c.strokeStyle = VO; } }); }
   vPets.forEach(v => {
     const held = vDrag && vDrag.pet === v && vDrag.moved;
     if (held) v.at = null;
@@ -3463,6 +3815,7 @@ function vFrame(time) {
     c.setTransform(dpr * k, 0, 0, dpr * k, dpr * ox, dpr * oy); c.globalCompositeOperation = "lighter";
     const glow = (x, y, r, a) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, "rgba(255,214,120," + a + ")"); g.addColorStop(1, "rgba(255,214,120,0)"); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
     things.forEach(o => { if (o.it && o.it.id === "lamp" && !vLampOff[o.key]) glow(o.x, o.y - 36, night ? 52 : 34, night ? 0.5 : 0.25);
+      else if (o.it && (o.it.id === "campfire" || o.it.id === "lighthouse" || o.it.id === "treehouse")) glow(o.x, o.y - (o.it.id === "campfire" ? 10 : o.it.id === "lighthouse" ? 55 : 54), night ? 46 : 28, night ? 0.45 : 0.2);
       else if (o.house != null) glow(o.x, o.y - 4, 24, night ? 0.32 : 0.14); });
     if (night) for (let i = 0; i < 9; i++) { const fx = 200 + 175 * Math.sin(time / 3100 + i * 1.7), fy = 390 + 150 * Math.sin(time / 4300 + i * 2.3), a = 0.5 + 0.5 * Math.sin(time / 260 + i * 3);
       glow(fx, fy, 9, 0.55 * a); c.fillStyle = "rgba(255,250,170," + (0.6 + 0.4 * a) + ")"; c.beginPath(); c.arc(fx, fy, 1.6, 0, 7); c.fill(); }
@@ -3495,7 +3848,8 @@ function vPoke(o, now) {
   else if (id === "fountain" || id === "pond") { burst("drop", 10, id === "pond" ? 10 : 26, 50); sfx.splash(); if (id === "pond") setTimeout(() => sfx.voice("duck", 2), 220); }
   else if (id === "lamp") { vLampOff[o.key] = !vLampOff[o.key]; sfx.click(); }
   else if (id === "windmill") { const s = vSpin[o.key], from = s ? s.from + 1600 * Math.min(1, (now - s.t0) / 1100) : 0; vSpin[o.key] = { from, t0: now }; sfx.whoosh(); }
-  else if (id === "bench" || id === "swing") { burst("note", 2, 30, 30); sfx.boing(); }
+  else if (id === "bench" || id === "swing" || id === "hammock" || id === "beehive") { burst("note", 2, 30, 30); sfx.boing(); }
+  else if (id === "boat" || id === "rink" || id === "palm") { burst("drop", 8, 12, 40); sfx.splash(); }
   else { burst(null, 1, 20, 20); vHearts[vHearts.length - 1].star = true; sfx.boing(); }
 }
 function vPt(e) { const r = vcv.getBoundingClientRect(); return [(e.clientX - r.left - vView.ox) / vView.k, (e.clientY - r.top - vView.oy) / vView.k]; }
@@ -3513,7 +3867,7 @@ vcv.addEventListener("pointerdown", e => {
   if (vEdit) { if (o) { vDrag = { o, key: o.key, dx: o.x - x, dy: o.y - y, x0: x, y0: y, moved: false, id: e.pointerId }; vSel = o.key; vBump[o.key] = now; sfx.pop(); cap(); } else vSel = ""; return; }
   if (o) { vPoke(o, now); return; }
   if (Math.hypot(x - 340, y - (vPhase() === 1 ? 70 : 52)) < 34) { vPhaseOv = (vPhase() + 1) % 3; vBump.sun = now; vPhaseCls(); sfx.sun(); return; }   // güneşe/aya dokun: gün → akşam → gece
-  if (vPets.length < HOUSE_SLOTS.length) { const [hx, hy] = HOUSE_SLOTS[vPets.length]; if (Math.hypot(hx - x, hy - y) < 18) toast(t("lockedHouse")); }
+  if (!vArea && vPets.length < HOUSE_SLOTS.length) { const [hx, hy] = HOUSE_SLOTS[vPets.length]; if (Math.hypot(hx - x, hy - y) < 18) toast(t("lockedHouse")); }
 });
 vcv.addEventListener("pointermove", e => {
   if (!vDrag || e.pointerId !== vDrag.id) return; const [x, y] = vPt(e);
@@ -3533,6 +3887,12 @@ function vUp(e) {
 vcv.addEventListener("pointerup", vUp); vcv.addEventListener("pointercancel", vUp);
 window.addEventListener("resize", () => { if (vOpen) vResize(); });
 document.getElementById("bVillage").onclick = openVillage;
+// Köy ↔ Bahçe düğmesi (31. bölümden). Bahçe kilitliyse ne zaman açılacağını söyler.
+function vAreaBtn() { const b = document.getElementById("bVArea"), lock = save.best < GARDEN_FROM; b.textContent = vArea ? "◀ " + t("villageTitle") : (lock ? "🔒 " : "") + t("gardenTitle") + " ▶"; b.classList.toggle("lock", lock && !vArea);
+  document.getElementById("vTitle").textContent = vArea ? t("gardenTitle") : t("villageTitle"); }
+document.getElementById("bVArea").onclick = () => { if (save.best < GARDEN_FROM && !vArea) { toast(t("gardenLock", { n: GARDEN_FROM })); sfx.thud(); return; }
+  if (vEdit) vSetEdit(false); vArea = vArea ? 0 : 1; sfx.whoosh(); vBgKey = ""; openVillage();
+  if (vArea && !save.coach.seen.includes("garden")) { save.coach.seen.push("garden"); persist(); toast(t("gardenHi")); } };
 document.getElementById("bVBack").onclick = () => { if (vEdit) vSetEdit(false); show("menu"); };
 document.getElementById("bVDone").onclick = () => { vSetEdit(false); sfx.buy(); };
 document.getElementById("bVReset").onclick = () => { const b = document.getElementById("bVReset");   // iki dokunuşla: yanlışlıkla bozulmasın
@@ -3737,7 +4097,18 @@ const HATS = [
   { id: "heart", src: "supporter", tr: "Kalp toka", en: "Heart clip" },   // Destekçi paketiyle gelir (mağaza açılınca listede görünür)
   { id: "explorer", src: "starter", tr: "Kaşif şapkası", en: "Explorer hat" },   // Başlangıç paketiyle gelir
   { id: "firstweek", src: "launch", tr: "İlk hafta rozeti", en: "First Week badge" },   // Açılış haftası (20-26 Oca 2027) 5 gün gelene
+  // Kış paketi ve Bahçe paketi (yayın planı P5): paketle gelir, ödülle alınmaz
+  { id: "antlers", src: "pack_winter", tr: "Geyik boynuzu", en: "Antlers" }, { id: "earmuffs", src: "pack_winter", tr: "Kulak ısıtıcı", en: "Earmuffs" },
+  { id: "snowclip", src: "pack_winter", tr: "Kar tanesi toka", en: "Snowflake clip" }, { id: "icecrown", src: "pack_winter", tr: "Buz tacı", en: "Ice crown" },
+  { id: "sunflower", src: "pack_garden", tr: "Ayçiçeği toka", en: "Sunflower clip" }, { id: "ladybug", src: "pack_garden", tr: "Uğur böceği toka", en: "Ladybug clip" },
+  { id: "bee", src: "pack_garden", tr: "Arı anteni", en: "Bee antennae" }, { id: "cherry", src: "pack_garden", tr: "Kiraz toka", en: "Cherry clip" },
 ];
+// kostüm paketleri: Play'de tek seferlik ürün (P5, 17 Ara). İçerik: 4 şapka + 3 bahçe süsü.
+const PACKS = { pack_winter: { hats: ["antlers", "earmuffs", "snowclip", "icecrown"], items: ["snowglobe", "iceswan", "aurora"] },
+  pack_garden: { hats: ["sunflower", "ladybug", "bee", "cherry"], items: ["flowerarch", "butterflies", "treehouse"] } };
+function grantPack(id) { const P = PACKS[id]; if (!P) return; const first = !save.iap.packs.includes(id); if (first) save.iap.packs.push(id);
+  P.hats.forEach(giveHat); P.items.forEach(i => { if (!owns(i)) save.village.items.push(i); }); persist();
+  if (first) { toast(t("packThanks", { name: t(id) })); sfx.buy(); buzz(20); } shopRefresh(); if (document.getElementById("villageScr").classList.contains("on")) renderShop(); }
 const hatName = h => LANG === "en" ? h.en : h.tr;
 function hatOf(pet) { const i = PETS.indexOf(pet); return i >= 0 && save.hats ? save.hats.on[i] || null : null; }
 const ownsHat = id => save.hats.owned.includes(id);
@@ -3780,6 +4151,24 @@ function drawHat(c, x, y, s, id, tm) {
     F("#8ec5ff", () => { c.moveTo(0.02 * s, 0.05 * s); c.lineTo(0.06 * s, 0.52 * s); c.lineTo(0.18 * s, 0.4 * s); c.lineTo(0.34 * s, 0.5 * s); c.lineTo(0.18 * s, 0.05 * s); c.closePath(); });
     F("#ffd45e", () => { for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8, r = (i % 2 ? 0.27 : 0.33) * s; c.lineTo(Math.cos(a) * r, Math.sin(a) * r); } c.closePath(); });
     c.fillStyle = "#3d2c1e"; c.font = "900 " + Math.max(6, 0.34 * s) + "px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("1", 0, 0.02 * s); }
+  // Kış paketi ve Bahçe paketi şapkaları (yayın planı P5, 17 Ara)
+  else if (id === "antlers") { [-1, 1].forEach(k => { c.lineWidth = Math.max(2, s * 0.12); c.strokeStyle = "#3d2c1e"; c.beginPath(); c.moveTo(k * 0.35 * s, -0.75 * s); c.lineTo(k * 0.55 * s, -1.45 * s); c.moveTo(k * 0.45 * s, -1.1 * s); c.lineTo(k * 0.8 * s, -1.25 * s); c.stroke();
+      c.lineWidth = Math.max(1, s * 0.07); c.strokeStyle = "#c98a4c"; c.stroke(); }); c.lineWidth = Math.max(1.5, s * 0.08); c.strokeStyle = "#3d2c1e"; pom(0.62, -0.78, "#ff6b6b"); }
+  else if (id === "earmuffs") { c.lineWidth = s * 0.12; c.strokeStyle = "#ff8fb1"; c.beginPath(); c.arc(0, -0.2 * s, 0.85 * s, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); c.lineWidth = Math.max(1.5, s * 0.08); c.strokeStyle = "#3d2c1e";
+    [-1, 1].forEach(k => F("#fff", () => c.arc(k * 0.82 * s, -0.42 * s, 0.24 * s, 0, 7))); }
+  else if (id === "snowclip") { c.translate(0.55 * s, -0.8 * s); c.strokeStyle = "#8ec5ff"; c.lineWidth = Math.max(2, s * 0.09); c.lineCap = "round";
+    for (let i = 0; i < 3; i++) { const a = i * Math.PI / 3; c.beginPath(); c.moveTo(Math.cos(a) * 0.3 * s, Math.sin(a) * 0.3 * s); c.lineTo(-Math.cos(a) * 0.3 * s, -Math.sin(a) * 0.3 * s); c.stroke(); }
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(0, 0, 0.08 * s, 0, 7); c.fill(); }
+  else if (id === "icecrown") { F("#cfeaff", () => { c.moveTo(-0.5 * s, -0.72 * s); c.lineTo(-0.42 * s, -1.2 * s); c.lineTo(-0.2 * s, -0.95 * s); c.lineTo(0, -1.45 * s); c.lineTo(0.2 * s, -0.95 * s); c.lineTo(0.42 * s, -1.2 * s); c.lineTo(0.5 * s, -0.72 * s); c.closePath(); });
+    c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.moveTo(-0.05 * s, -1.25 * s); c.lineTo(0.03 * s, -0.95 * s); c.lineTo(-0.1 * s, -0.95 * s); c.fill(); }
+  else if (id === "sunflower") { c.translate(0.5 * s, -0.85 * s); c.fillStyle = "#ffc93d"; for (let k = 0; k < 10; k++) { c.beginPath(); c.ellipse(Math.cos(k * 0.63) * 0.26 * s, Math.sin(k * 0.63) * 0.26 * s, 0.15 * s, 0.08 * s, k * 0.63, 0, 7); c.fill(); }
+    F("#8a5a32", () => c.arc(0, 0, 0.17 * s, 0, 7)); }
+  else if (id === "ladybug") { c.translate(0.55 * s, -0.8 * s); F("#ff4f4f", () => c.arc(0, 0, 0.26 * s, Math.PI * 0.15, Math.PI * 1.85, true)); F("#3d2c1e", () => c.arc(0.2 * s, 0, 0.12 * s, 0, 7));
+    c.beginPath(); c.moveTo(-0.26 * s, 0); c.lineTo(0.12 * s, 0); c.stroke(); c.fillStyle = "#3d2c1e"; [[-0.13, -0.12], [-0.13, 0.12], [0, -0.16], [0, 0.16]].forEach(([a, b]) => { c.beginPath(); c.arc(a * s, b * s, 0.045 * s, 0, 7); c.fill(); }); }
+  else if (id === "bee") { [-0.3, 0.3].forEach(k => { c.beginPath(); c.moveTo(k * s, -0.8 * s); c.quadraticCurveTo(k * 1.4 * s, -1.25 * s, k * 1.15 * s, -1.45 * s); c.stroke();
+      F("#ffd45e", () => c.arc(k * 1.15 * s, -1.45 * s, 0.12 * s, 0, 7)); c.fillStyle = "#3d2c1e"; c.fillRect(k * 1.15 * s - 0.11 * s, -1.47 * s, 0.22 * s, 0.05 * s); }); }
+  else if (id === "cherry") { c.translate(0.5 * s, -0.95 * s); c.strokeStyle = "#4a9a57"; c.beginPath(); c.moveTo(-0.15 * s, 0.15 * s); c.quadraticCurveTo(0, -0.25 * s, 0.05 * s, -0.3 * s); c.quadraticCurveTo(0.05 * s, -0.1 * s, 0.2 * s, 0.18 * s); c.stroke(); c.strokeStyle = "#3d2c1e";
+    F("#ff4f6b", () => c.arc(-0.15 * s, 0.22 * s, 0.14 * s, 0, 7)); F("#ff4f6b", () => c.arc(0.2 * s, 0.25 * s, 0.14 * s, 0, 7)); F("#6cc27a", () => c.ellipse(0.16 * s, -0.28 * s, 0.13 * s, 0.06 * s, -0.4, 0, 7)); }
   else if (id === "firefly") { [-0.3, 0.3].forEach((k, i) => { c.beginPath(); c.moveTo(k * s, -0.8 * s); c.quadraticCurveTo(k * 1.6 * s, -1.3 * s, k * 1.2 * s, -1.5 * s); c.stroke();
       const a = 0.6 + 0.4 * Math.sin((tm || 0) / 250 + i * 2), g = c.createRadialGradient(k * 1.2 * s, -1.5 * s, 0, k * 1.2 * s, -1.5 * s, s * 0.35);
       g.addColorStop(0, "rgba(255,245,150," + a + ")"); g.addColorStop(1, "rgba(255,245,150,0)"); c.fillStyle = g; c.beginPath(); c.arc(k * 1.2 * s, -1.5 * s, s * 0.35, 0, 7); c.fill(); F("#fff36b", () => c.arc(k * 1.2 * s, -1.5 * s, s * 0.11, 0, 7)); }); }
@@ -3791,7 +4180,7 @@ function openWardrobe(pi) {
   const pc = document.getElementById("wardPet"), px = pc.getContext("2d"); px.clearRect(0, 0, 240, 200); drawCritter(px, 120, 192, 170, P, "happy", 1000);
   const none = document.createElement("button"); none.className = "shopItem" + (!save.hats.on[pi] ? " own" : ""); none.textContent = "✕";
   none.onclick = () => { delete save.hats.on[pi]; persist(); openWardrobe(pi); }; box.appendChild(none);
-  HATS.forEach(h => { if ((h.src === "supporter" || h.src === "starter") && !ownsHat(h.id) && !Store.available) return;
+  HATS.forEach(h => { if ((h.src === "supporter" || h.src === "starter" || PACKS[h.src]) && !ownsHat(h.id) && !Store.available) return;
     if (h.src === "launch" && !ownsHat(h.id) && launchDay() < 0) return;   // açılış haftası geçtiyse alınamayan rozet kilitli durmasın   // satın alma açılmadan kilitli paket şapkaları görünmesin
     const owned = ownsHat(h.id), b = document.createElement("button"), cv2 = document.createElement("canvas"), lab = document.createElement("div");
     b.className = "shopItem" + (save.hats.on[pi] === h.id ? " own" : !owned && h.cost > (save.treats || 0) ? " poor" : "");
@@ -3835,7 +4224,8 @@ const BADGES = [
   ["lv10", s => s.best > 10], ["lv50", s => s.best > 50], ["lv100", s => s.best > 100], ["lv200", s => s.best > 200],
   ["st50", () => totalStars() >= 50], ["st150", () => totalStars() >= 150], ["st300", () => totalStars() >= 300],
   ["day3", s => s.daily.best >= 3], ["day7", s => s.daily.best >= 7], ["day30", s => s.daily.best >= 30],
-  ["pets", () => unlockedPets() >= PETS.length], ["village", () => VITEMS.every(it => !it.cost || owns(it.id))],
+  ["pets", () => unlockedPets() >= PETS.length], ["village", () => VITEMS.every(it => it.area || !it.cost || owns(it.id))],
+  ["garden", () => VITEMS.every(it => !it.area || !it.from || owns(it.id))],
   ["feed", s => Object.values(s.village.love).reduce((a, b) => a + b, 0) >= 25], ["stick", s => s.stickers.length >= STICKERS.length],
   ["hats", s => s.hats.owned.length >= 5], ["treats", s => (s.stat.treatsAll || 0) >= 500], ["event", s => (s.event.total || 0) >= 10],
 ];
@@ -3846,11 +4236,22 @@ function renderBadges() {
    ["statTreats", save.stat.treatsAll || 0], ["statFed", Object.values(save.village.love).reduce((a, b) => a + b, 0)]].forEach(([k, v]) => {
     const d = document.createElement("div"), b = document.createElement("b"); b.textContent = v; d.append(b, t(k)); st.appendChild(d); });
   box.appendChild(st);
+  // rozet ödülleri (yayın planı G2, 17 Ara): her yeni rozet dokununca 10 ödül; 6, 12 ve 18 rozette bahçeye kupa
+  const note = document.createElement("p"); note.className = "pageHead"; note.textContent = t("badgeNote", { n: save.badgeGot.length, all: BADGES.length }); box.appendChild(note);
   const g = document.createElement("div"); g.className = "badgeGrid";
-  BADGES.forEach(([id, ok]) => { const d = document.createElement("div"), m = document.createElement("i"), got = ok(save);
-    d.className = got ? "got" : ""; m.textContent = got ? "★" : "?"; d.append(m, t("b_" + id)); g.appendChild(d); });
+  BADGES.forEach(([id, ok]) => { const d = document.createElement("div"), m = document.createElement("i"), got = ok(save), claim = got && !save.badgeGot.includes(id);
+    d.className = got ? "got" + (claim ? " claim" : "") : ""; m.textContent = claim ? "🎁" : got ? "★" : "?"; d.append(m, t("b_" + id));
+    if (claim) { d.setAttribute("role", "button"); d.tabIndex = 0; d.onclick = () => claimBadge(id); } g.appendChild(d); });
   box.appendChild(g);
 }
+const BADGE_TREATS = 10, BADGE_CUPS = [[6, "cupb"], [12, "cups"], [18, "cupg"]];
+function claimBadge(id) { const B = BADGES.find(b => b[0] === id); if (!B || !B[1](save) || save.badgeGot.includes(id)) return;
+  save.badgeGot.push(id); save.treats = (save.treats || 0) + BADGE_TREATS; save.stat.treatsAll = (save.stat.treatsAll || 0) + BADGE_TREATS;
+  const cup = BADGE_CUPS.find(([n, it]) => save.badgeGot.length >= n && !owns(it)); if (cup) save.village.items.push(cup[1]);
+  persist(); sfx.star(3); buzz(15); syncWallet(); toast(cup ? t("badgeCup", { n: BADGE_TREATS, item: itemName(VITEMS.find(it => it.id === cup[1])) }) : t("badgeGot", { n: BADGE_TREATS }));
+  renderBadges(); badgeDot(); }
+const badgeToClaim = () => BADGES.filter(([id, ok]) => ok(save) && !save.badgeGot.includes(id)).length;
+function badgeDot() { const b = document.querySelector('[data-tab="badges"]'); if (b) b.classList.toggle("dot", badgeToClaim() > 0); }
 function renderStickers() {
   const box = document.getElementById("stickers"); box.innerHTML = "";
   for (let p = 0; p < 3; p++) { const h = document.createElement("p"); h.className = "pageHead";
@@ -3862,7 +4263,7 @@ function renderStickers() {
 }
 function albumTab(tab) { ["pets", "stickers", "badges", "story"].forEach(k => { document.getElementById(k).style.display = k === tab ? "" : "none";
     document.querySelector('[data-tab="' + k + '"]').classList.toggle("on", k === tab); });
-  if (tab === "stickers") renderStickers(); if (tab === "badges") renderBadges(); if (tab === "story") renderStory(); }
+  if (tab === "stickers") renderStickers(); if (tab === "badges") renderBadges(); if (tab === "story") renderStory(); badgeDot(); }
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => albumTab(b.dataset.tab));
 
 // ---------- Hikaye: bölüm aralarında kısa, atlanabilir sahneler (özgün hikaye: dağılan yollar, harita parçaları, Yıldız Feneri, şenlik) ----------
@@ -4300,7 +4701,7 @@ cfgFetch(); Ads.init();   // uzaktan ayar (sonraki açılışta geçerli) ve rek
   x.beginPath(); x.arc(0, 32, 8, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-36, 26); x.lineTo(36, 26); x.stroke();
   x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-12, -10, 5, 10, 0.3, 0, 7); x.fill(); x.restore(); }
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü e2fd0e78c6, oyun b0cf374) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 8d5fa00e5b, oyun 42fe049) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
