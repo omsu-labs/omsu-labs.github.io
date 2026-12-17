@@ -1290,7 +1290,7 @@ function findPath(n, R, minLen, wantBridges, requireBridges) {
 // ---------- Elle tasarlanmış ilk 30 bölüm ----------
 // n: tahta boyu, s: başlangıç satırı, m: yol (R sağ, L sol, U yukarı, D aşağı; kendi üstünden dik geçince köprü olur)
 // tr: ödüllü yol adımları, gold: altın ödül (5 ödül değerinde), st: doğru duran taşlar, fst: yanıltıcı taş sayısı,
-// br: yan yollar [adım, yön] (ucunda ödül), w: yanlış duran adımlar (yoksa hepsi), ft: dolguda T karo oranı,
+// br: yan yollar [adım, yön] (ucunda ödül; 17 Ara: 22, 23, 26, 27, 28 ödül dalı, ömer "olur"), w: yanlış duran adımlar (yoksa hepsi), ft: dolguda T karo oranı,
 // sp: sürpriz (friend, finale, night, petals), msg: bölüm başı notu, intro: yeni karo tanıtımı, easy: nefes bölümü
 const HAND = [
   /* 1 */ { n: 3, s: 1, m: "RR", w: [1], tr: [], msg: "tut1" },
@@ -1314,12 +1314,12 @@ const HAND = [
   /* 19 */ { n: 4, s: 1, m: "RDRR", tr: [3], easy: true },
   /* 20 */ { n: 5, s: 0, m: "RRDLLDDRRRUR", st: [9], tr: [4, 8, 12], sp: "friend", msg: "friendWaits" },
   /* 21 */ { n: 4, s: 1, m: "RRDLUURR", tr: [3, 8], intro: "bridge" },
-  /* 22 */ { n: 5, s: 0, m: "RRDDDLURRR", tr: [3, 7], fst: 1 },
-  /* 23 */ { n: 5, s: 4, m: "RRUUULDRRR", st: [1, 9], tr: [3, 6] },
+  /* 22 */ { n: 5, s: 0, m: "RRDDDLURRR", br: [[5, "D"]], tr: [3, 7], fst: 1 },
+  /* 23 */ { n: 5, s: 4, m: "RRUUULDRRR", br: [[7, "D"]], st: [1, 9], tr: [3, 6] },
   /* 24 */ { n: 4, s: 0, m: "RRDR", tr: [2], easy: true },
   /* 25 */ { n: 5, s: 2, m: "RURRRDD", tr: [3, 6], fst: 2, sp: "night", msg: "night" },
-  /* 26 */ { n: 5, s: 1, m: "RRRDDLLUUURRR", st: [7], tr: [5, 12], fst: 2 },
-  /* 27 */ { n: 5, s: 3, m: "RRUUURDDDRUU", st: [2], tr: [4, 8, 11], fst: 2, ft: 0.4 },
+  /* 26 */ { n: 5, s: 1, m: "RRRDDLLUUURRR", br: [[4, "R"]], st: [7], tr: [5, 12], fst: 2 },
+  /* 27 */ { n: 5, s: 3, m: "RRUUURDDDRUU", br: [[9, "D"]], st: [2], tr: [4, 8, 11], fst: 2, ft: 0.4 },
   /* 28 */ { n: 5, s: 0, m: "DRDRDRDR", br: [[1, "D"]], tr: [6], gold: 4, ft: 0.7 },
   /* 29 */ { n: 4, s: 3, m: "RURR", tr: [2], easy: true },
   /* 30 */ { n: 5, s: 2, m: "RUURRDDDDRUU", tr: [3, 8, 12], fst: 2, sp: "finale", msg: "finale" },
@@ -1339,9 +1339,9 @@ function buildHand(l, H) {
     if (bridges.has(r * n + c)) { t.type = "bridge"; t.base = 15; t.sol = 15; t.onPath = true; return; }
     const inD = i === 0 ? 8 : dirTo(path[i], path[i - 1]), outD = i === path.length - 1 ? 2 : dirTo(path[i], path[i + 1]);
     t.sol = inD | outD; t.onPath = true; t.step = i; });
-  const cells = path.filter(([r, c]) => grid[r][c].type === "norm");
+  const cells = path.filter(([r, c]) => grid[r][c].type === "norm"), tips = [];
   (H.br || []).forEach(([i, d]) => { const [r, c] = path[i], nr = r + MV[d][0], nc = c + MV[d][1];
-    grid[r][c].sol |= BIT[d]; const b = grid[nr][nc]; b.sol = opp(BIT[d]); b.onPath = true; b.treat = true; cells.push([nr, nc]); });
+    grid[r][c].sol |= BIT[d]; grid[r][c].junction = true; const b = grid[nr][nc]; b.sol = opp(BIT[d]); b.onPath = true; b.treat = true; b.branch = b.tip = true; tips.push([nr, nc]); cells.push([nr, nc]); });
   (H.st || []).forEach(i => { const [r, c] = path[i]; grid[r][c].type = "stone"; });
   (H.bl || []).forEach(([r, c]) => { const t = grid[r][c]; t.type = "block"; t.base = 0; });
   const free = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!grid[r][c].onPath && grid[r][c].type === "norm") free.push([r, c]);
@@ -1360,7 +1360,7 @@ function buildHand(l, H) {
     if (t.type === "twin") { if (counted.has(t.pairId)) return; counted.add(t.pairId); }
     let k = 0; while (rotN(t.base, k) !== t.sol) k++; par += k; });
   const treats = grid.flat().filter(t => t.treat).length;
-  return { n, grid, path: path.concat(cells.filter(([r, c]) => !grid[r][c].step && grid[r][c].step !== 0)), start: H.s, end: path[path.length - 1][0],
+  return { n, grid, path: path.concat(cells.filter(([r, c]) => !grid[r][c].step && grid[r][c].step !== 0)), tips, start: H.s, end: path[path.length - 1][0],
     par: Math.max(1, par), pet: petForLevel(l), treats, region: regionOf(l), P: { intro: H.intro || null, breather: !!H.easy }, hand: H, sp: H.sp || null };
 }
 
@@ -3131,7 +3131,7 @@ document.getElementById("bDaily").onclick = () => { if (save.best < 6) { toast(t
 // ---------- Günlük görevler (yayın planı G1, ömer kararı 16 Ara) ----------
 // Her gün 3 küçük görev, oyuncunun ilerlemesine uygun olanlardan (gün numarasıyla seçilir). Üçü bitince sandık: 30 ödül + 1 Yol izi.
 // Ceza, geri sayım, satın alma yok: biten gün kaybolmaz, sadece yarın yenileri gelir. Simge + sayı + çubuk: okumadan da anlaşılır. 6. bölümden sonra.
-const QUESTS = { lv: { ic: "🗺️", n: 3 }, lv5: { ic: "🗺️", n: 5, from: 20, as: "lv" }, star3: { ic: "⭐", n: 1 }, treat: { ic: "🍪", n: 10 }, daily: { ic: "☀️", n: 1, from: 6 }, branch: { ic: "🌿", n: 1, from: 32 }, feed: { ic: "💝", n: 1, from: 6 } };
+const QUESTS = { lv: { ic: "🗺️", n: 3 }, lv5: { ic: "🗺️", n: 5, from: 20, as: "lv" }, star3: { ic: "⭐", n: 1 }, treat: { ic: "🍪", n: 10 }, daily: { ic: "☀️", n: 1, from: 6 }, branch: { ic: "🌿", n: 1, from: 22 }, feed: { ic: "💝", n: 1, from: 6 } };
 const QUEST_FROM = 6, QUEST_TREATS = 30;
 function questSync() { const q = save.quest, dn = dayNum(); if (q.dn === dn) return q;
   const R = rng(dn * 4271 + 13), pool = shuf(Object.keys(QUESTS).filter(k => !QUESTS[k].from || save.best >= QUESTS[k].from), R), k = [];
@@ -4300,7 +4300,7 @@ cfgFetch(); Ads.init();   // uzaktan ayar (sonraki açılışta geçerli) ve rek
   x.beginPath(); x.arc(0, 32, 8, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-36, 26); x.lineTo(36, 26); x.stroke();
   x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-12, -10, 5, 10, 0.3, 0, 7); x.fill(); x.restore(); }
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü d65d6daa26, oyun c8755df) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü e2fd0e78c6, oyun b0cf374) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
