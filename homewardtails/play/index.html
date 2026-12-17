@@ -2679,8 +2679,9 @@ const Store = {
 };
 
 // ---------- Uzaktan ayar (yayın planı, ömer kararı 16 Ara: "uzaktan ayar eklensin") ----------
-// Reklam sıklığı ve teklif eşikleri güncelleme yapmadan değişsin diye: sitedeki tek bir dosya (homewardtails/ayar.json).
-// Firebase yerine bu yol seçildi (17 Ara): yeni araç, hesap ve cihaz kimliği yok; istek kimliksiz ve çerezsiz, sadece dosya iner.
+// Reklam sıklığı ve teklif eşikleri güncelleme yapmadan değişsin diye. Ana kaynak Firebase Remote Config (ömer kararı 17 Ara: "firebase olsun"),
+// yedek kaynak sitedeki tek dosya (homewardtails/ayar.json): Firebase kurulu değilse ya da cevap vermezse o okunur.
+// Firebase yalnız Android uygulamasında (google-services.json pakete girince çalışır; yoksa sessizce yedeğe düşer). iOS'ta yalnız yedek.
 // Yalnız telefon uygulamasında, açılışta bir kez. Gelen değer cihazda saklanır, sonraki açılışta geçerli olur (oyun ortasında kurallar değişmez).
 // Her değer sınırlı: dosya bozuk ya da yanlışsa varsayılan kalır; bölüm arası reklam hiçbir ayarla 21. bölümden öne ya da 13 yaş altına gelmez.
 const CFG_URL = "https://omsu-labs.github.io/homewardtails/ayar.json", CFG_KEY = "patiyolu_ayar";
@@ -2692,8 +2693,23 @@ function cfgClean(d) { const o = {}; if (!d || typeof d !== "object") return o;
     else if (typeof def === "number" && typeof v === "number" && isFinite(v)) o[k] = Math.max(CFG_LIM[k][0], Math.min(CFG_LIM[k][1], Math.round(v))); }
   return o; }
 const CFG = (() => { let d = {}; try { d = JSON.parse(localStorage.getItem(CFG_KEY) || "{}"); } catch (e) {} return Object.assign({}, CFG_DEF, cfgClean(d)); })();
+function cfgStore(c) { if (Object.keys(c).length) try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {} return Object.keys(c).length > 0; }
+function cfgSite() { try { fetch(CFG_URL, { credentials: "omit", cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => cfgStore(cfgClean(d))).catch(() => {}); } catch (e) {} }
+// Firebase'in metin değerlerini oyunun türlerine çevirir; yalnız Firebase panelinde girilmiş (kaynak "remote" = 2) değerler alınır.
+function cfgFromFb(values) { const d = {};
+  for (const k in CFG_DEF) { const e = values && values[k]; if (!e || e.source !== 2 || typeof e.value !== "string") continue;
+    const v = e.value.trim();
+    if (typeof CFG_DEF[k] === "boolean") { if (v === "true") d[k] = true; else if (v === "false") d[k] = false; }
+    else if (v !== "" && isFinite(+v)) d[k] = +v; }
+  return cfgClean(d); }
 function cfgFetch() { if (!isNativeApp()) return;
-  try { fetch(CFG_URL, { credentials: "omit", cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => { const c = cfgClean(d); if (Object.keys(c).length) try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {} }).catch(() => {}); } catch (e) {} }
+  const fb = window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "android" && window.Capacitor.Plugins && window.Capacitor.Plugins.FirebaseRemoteConfig;
+  if (!fb) { cfgSite(); return; }
+  try {
+    fb.fetchConfig({ minimumFetchIntervalInSeconds: 3600 }).then(() => fb.activate())
+      .then(() => fb.getAll()).then(r => { if (!cfgStore(cfgFromFb(r && r.values))) cfgSite(); })
+      .catch(() => cfgSite());
+  } catch (e) { cfgSite(); } }
 
 // ---------- Reklam (yayın planı P1-P2, ömer kararı 16 Ara; AdMob, @capacitor-community/admob) ----------
 // Herkese: kişiye özel olmayan reklam (npa), içerik sınırı G (Genel Kitleler; Play kuralı 3+ oyunda zorunlu), reklam kimliği izni yok (AndroidManifest).
@@ -4284,7 +4300,7 @@ cfgFetch(); Ads.init();   // uzaktan ayar (sonraki açılışta geçerli) ve rek
   x.beginPath(); x.arc(0, 32, 8, 0, 7); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-36, 26); x.lineTo(36, 26); x.stroke();
   x.fillStyle = "rgba(255,255,255,.7)"; x.beginPath(); x.ellipse(-12, -10, 5, 10, 0.3, 0, 7); x.fill(); x.restore(); }
 </script>
-<script>/* internetsiz oynama ve kaydın korunması (site sürümü d2f514d0e4, oyun 0d99789) */
+<script>/* internetsiz oynama ve kaydın korunması (site sürümü 1c4fab5bd2, oyun f308ac4) */
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});</script>
 </body>
