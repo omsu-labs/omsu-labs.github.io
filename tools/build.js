@@ -458,6 +458,36 @@ function policy(L) {
 ` + footer(L, o);
 }
 
+// ---------- ön kayıt hediyesi koşulları (Play Console "Şartlar ve Koşullar" adresi; 18 Ara 2026) ----------
+// Adresler Play Console'a girilir, taşınmaz: homewardtails/prereg/ (EN) ve homewardtails/on-kayit/ (TR).
+const PREREG = {
+  en: { title: "Homeward Tails – Pre-registration gift terms", h: "Pre-registration gift terms", desc: "Who gets the Homeward Tails pre-registration gift, what it is and how it arrives.", items: [
+    ["Who gets it", "Everyone who taps <b>Pre-register</b> for Homeward Tails on Google Play before the game launches, in a country where pre-registration is open."],
+    ["What it is", "One free gift: the <b>Chick in a nest</b> hat (every friend can wear it) and the <b>Chick nest</b> village decoration. They are for decoration only and do not change puzzles, stars or treats."],
+    ["How it arrives", "Google Play adds the gift to your Google account when you pre-register. Install and open the game with the same Google account and the gift appears by itself; the game tells you when it arrives. On a new phone or after reinstalling, it comes back with the same account (Settings &gt; Restore purchases)."],
+    ["It is free", "You pay nothing. The gift cannot be bought, sold, traded for money or moved to another account. One gift per Google account."],
+    ["Privacy", "Google Play delivers the gift; we do not receive your name, email or any other personal data for it. See the <a href=\"../privacy/\">privacy policy</a>."],
+    ["Other", "Google Play's own pre-registration terms also apply. If Homeward Tails is ever removed from Google Play, the gift may no longer be available. Questions: <a href=\"mailto:omsulabs@gmail.com\">omsulabs@gmail.com</a>. Last updated: 18 December 2026."]] },
+  tr: { title: "Pati Yolu – Ön kayıt hediyesi koşulları", h: "Ön kayıt hediyesi koşulları", desc: "Pati Yolu (Homeward Tails) ön kayıt hediyesini kim alır, nedir, nasıl gelir.", items: [
+    ["Kim alır", "Oyun çıkmadan önce Google Play'de Homeward Tails için <b>Ön kayıt</b> düğmesine dokunan herkes (ön kaydın açık olduğu ülkelerde)."],
+    ["Hediye ne", "Tek bir ücretsiz hediye: <b>Yuvalı civciv</b> şapkası (bütün dostlar takabilir) ve <b>Civciv yuvası</b> köy süsü. Yalnız süstür; bulmacaları, yıldızları ya da ödülleri değiştirmez."],
+    ["Nasıl gelir", "Ön kayıt yaptığında Google Play hediyeyi Google hesabına ekler. Oyunu aynı Google hesabıyla yükleyip açınca hediye kendiliğinden gelir; oyun geldiğini haber verir. Yeni telefonda ya da yeniden yüklemede aynı hesapla geri gelir (Ayarlar &gt; Satın alımı geri yükle)."],
+    ["Ücretsizdir", "Hiçbir ödeme yoktur. Hediye satın alınamaz, satılamaz, paraya çevrilemez, başka hesaba aktarılamaz. Her Google hesabına bir hediye."],
+    ["Gizlilik", "Hediyeyi Google Play verir; bunun için adın, e-postan ya da başka bir kişisel bilgin bize gelmez. Bkz. <a href=\"../gizlilik/\">gizlilik politikası</a>."],
+    ["Diğer", "Google Play'in kendi ön kayıt koşulları da geçerlidir. Homeward Tails bir gün Google Play'den kalkarsa hediye kullanılamayabilir. Sorular: <a href=\"mailto:omsulabs@gmail.com\">omsulabs@gmail.com</a>. Son güncelleme: 18 Aralık 2026."]] } };
+function prereg(L) {
+  const P = PREREG[L], up = "../../", t = T[L];
+  const o = { up, game: true, paths: { en: "homewardtails/prereg/", tr: "homewardtails/on-kayit/" }, title: P.title, og: "homewardtails", desc: P.desc,
+    otherHref: up + (L === "tr" ? "homewardtails/prereg/" : "homewardtails/on-kayit/") };
+  return head(L, o) + topbar(L, o) + `
+<main id="main" class="policy"><div class="wrap">
+<p class="back"><a href="${up}homewardtails/${t.dir}">← ${L === "tr" ? "Pati Yolu" : "Homeward Tails"}</a></p>
+<h1>${P.h}</h1>
+${P.items.map(([h, p]) => `<h2>${h}</h2>\n<p>${p}</p>`).join("\n")}
+</div></main>
+` + footer(L, o);
+}
+
 function notFound() {
   const t = T.en, o = { up: "/", paths: { en: "", tr: "tr/" }, title: t.nf.title, desc: t.studioDesc, og: "studio", otherHref: "/tr/" };
   return head("en", o).replace(/<link rel="(canonical|alternate)"[^>]*>\n/g, "") + topbar("en", o) + `
@@ -475,6 +505,7 @@ W("index.html", studio("en")); W("tr/index.html", studio("tr"));
 W("homewardtails/index.html", game("en")); W("homewardtails/tr/index.html", game("tr"));
 W("404.html", notFound());
 W("homewardtails/privacy/index.html", policy("en")); W("homewardtails/gizlilik/index.html", policy("tr"));
-const urls = ["", "tr/", "homewardtails/", "homewardtails/tr/", "homewardtails/play/", "homewardtails/privacy/", "homewardtails/gizlilik/"];
+W("homewardtails/prereg/index.html", prereg("en")); W("homewardtails/on-kayit/index.html", prereg("tr"));
+const urls = ["", "tr/", "homewardtails/", "homewardtails/tr/", "homewardtails/play/", "homewardtails/privacy/", "homewardtails/gizlilik/", "homewardtails/prereg/", "homewardtails/on-kayit/"];
 W("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${SITE}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 W("robots.txt", `User-agent: *\nAllow: /\nDisallow: /v/\nSitemap: ${SITE}/sitemap.xml\n`);
