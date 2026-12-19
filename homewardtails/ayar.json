@@ -6,7 +6,7 @@
   "rwLogin": true,
   "inOn": true,
   "inFrom": 21,
-  "inEvery": 4,
+  "inEvery": 5,
   "inMin": 180,
   "starterFrom": 15,
   "supFrom": 15
