@@ -134,5 +134,13 @@
   "en": "Breezy",
   "storyTr": "Rüzgârla yarışmayı sever. Dörtnala koşarken yelesi uçuşur.",
   "storyEn": "Loves racing the wind. Its mane flies when it gallops."
+ },
+ {
+  "i": 17,
+  "kind": "otter",
+  "tr": "Dalgıç",
+  "en": "Splash",
+  "storyTr": "Suyu karadan çok sever. Köprü beklemez, yüzerek geçer.",
+  "storyEn": "Loves water more than land. Never waits for a bridge, just swims across."
  }
 ]
