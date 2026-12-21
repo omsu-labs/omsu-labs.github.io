@@ -7,7 +7,7 @@ for f in assets/img/dostlar/*.webp; do convert $f $T/friends/$(basename ${f%.web
 cat > $T/README.txt <<'TXT'
 Homeward Tails (Turkish: Pati Yolu) - press kit
 Developer: Omsu Labs (Türkiye) - omsulabs@gmail.com - https://omsu-labs.github.io/homewardtails/
-A cozy path puzzle: turn the tiles and bring 17 cute friends home. No lives, no timers.
+A cozy path puzzle: turn the tiles and bring 18 cute friends home. No lives, no timers.
 Free to play in your browser. Android coming soon.
 You may use these files in articles and videos about the game.
 TXT

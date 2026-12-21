@@ -17,8 +17,8 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;background:linear-gradie
 const OG = {
   "studio-en": ["Small games with big hearts.", "Cozy, relaxing games for everyone.", word, [1, 6, 3]],
   "studio-tr": ["Küçük oyunlar, kocaman kalpler.", "Herkes için sevimli, rahatlatıcı oyunlar.", word, [1, 6, 3]],
-  "homewardtails-en": ["Turn the path. Bring them home.", "A cozy, satisfying puzzle. Play free in your browser.", `<img src="${A}img/homewardtails-icon.webp"><span>Homeward Tails</span>`, [2, 12, 9], "video/en-koy.webp"],
-  "homewardtails-tr": ["Yolu çevir, dostunu evine ulaştır.", "Keyifli bir bulmaca. Tarayıcıda ücretsiz oyna.", `<img src="${A}img/homewardtails-icon.webp"><span>Pati Yolu</span>`, [2, 12, 9], "video/tr-koy.webp"],
+  "homewardtails-en": ["Turn the path. Bring them home.", "A cozy, satisfying puzzle. Play free in your browser.", `<img src="${A}img/homewardtails-icon.webp"><span>Homeward Tails</span>`, [2, 12, 9], "img/oyun-koy-en.webp"],
+  "homewardtails-tr": ["Yolu çevir, dostunu evine ulaştır.", "Keyifli bir bulmaca. Tarayıcıda ücretsiz oyna.", `<img src="${A}img/homewardtails-icon.webp"><span>Pati Yolu</span>`, [2, 12, 9], "img/oyun-koy-tr.webp"],
 };
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1200, height: 630 } });
