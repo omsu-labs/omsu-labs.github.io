@@ -18,21 +18,34 @@ const TAP = `window.__tap=(x,y)=>{const d=document.createElement('div');d.style.
 const quiet = "document.getElementById('toast').style.display='none';";
 
 async function tap(p, x, y, wait = 380) { await p.evaluate(([x, y]) => window.__tap(x, y), [x, y]); await p.mouse.click(x, y); await p.step(wait); }
-// bölümdeki yanlış karoları gerçek dokunuşlarla çevirir
-async function solveByTaps(p, wait) {
-  const taps = await p.evaluate(() => { const r = cv.getBoundingClientRect(), out = [];
-    for (const [rr, cc] of L.path) { const t = L.grid[rr][cc]; if (FIXED[t.type]) continue; let k = 0, m = maskOf(t);
-      // kaç kez döndürmek gerekiyor (karonun kopyası üzerinde)
-      const save = t.k; while (maskOf(t) !== t.sol && k < 4) { t.k++; k++; } t.k = save; L._tr = null;
-      const [x, y] = cellCenter(rr, cc); for (let i = 0; i < (k % 4); i++) out.push([r.left + x, r.top + y]); }
+// bölümdeki yanlış karoları gerçek dokunuşlarla çevirir. Dokunuş sırası, yol ancak son dokunuşta tamamlanacak
+// ve tüm ödüller yola bağlı kalacak biçimde seçilir (yoksa dost erken yola çıkıp ödül kaçırabiliyor).
+// tapTime verilirse dokunuş arası, toplam dokunuş süresi tapTime ms olacak şekilde ayarlanır.
+async function solveByTaps(p, wait, tapTime) {
+  const taps = await p.evaluate(() => { const r = cv.getBoundingClientRect();
+    const todo = [];
+    for (const [rr, cc] of L.path) { const t = L.grid[rr][cc]; if (FIXED[t.type]) continue;
+      const save = t.k; let k = 0; while (maskOf(t) !== t.sol && k < 4) { t.k++; k++; } t.k = save; L._tr = null;
+      if (k % 4) todo.push({ rr, cc, k: k % 4, treat: !!t.treat }); }
+    const ok = order => { const saves = order.map(o => L.grid[o.rr][o.cc].k); const seq = order.flatMap(o => Array(o.k).fill(o)); let good = true;
+      seq.forEach((o, i) => { if (!good) return; L.grid[o.rr][o.cc].k++; L._tr = null; const tr = traceC(L);
+        if (i < seq.length - 1 && tr.route) good = false;
+        if (i === seq.length - 1) { let got = 0; L.grid.forEach((row, a) => row.forEach((t, b) => { if (t.treat && tr.conn.has(a * L.n + b)) got++; })); if (!tr.route || got !== L.treats) good = false; } });
+      order.forEach((o, i) => { L.grid[o.rr][o.cc].k = saves[i]; }); L._tr = null; return good; };
+    const tries = [todo, [...todo].reverse(), [...todo.filter(o => o.treat), ...todo.filter(o => !o.treat)], [...todo.filter(o => o.treat), ...todo.filter(o => !o.treat).reverse()]];
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 200; i++) tries.push([...todo].sort(() => rnd() - 0.5));
+    const best = tries.find(ok) || todo;
+    const out = []; for (const o of best) { const [x, y] = cellCenter(o.rr, o.cc); for (let i = 0; i < o.k; i++) out.push([r.left + x, r.top + y]); }
     return out; });
+  if (tapTime) wait = Math.round(tapTime / taps.length);
   for (const [x, y] of taps) await tap(p, x, y, wait);
 }
 const CLIPS = {
   // 1) bir bölümü dokunarak çözmek, dost eve yürür
-  cozum: async p => { await p.evaluate(quiet + "hideAll();startLevel(27)"); await p.step(1200); await solveByTaps(p, 420); await p.step(5200); },
+  cozum: async p => { await p.evaluate(quiet + "hideAll();startLevel(27)"); await p.step(1200); await solveByTaps(p, 420, 5880); await p.step(5200); },
   // 2) zor bölüm: köprü ve taşlar
-  kopru: async p => { await p.evaluate(quiet + "hideAll();startLevel(44)"); await p.step(1200); await solveByTaps(p, 330); await p.step(5000); },
+  kopru: async p => { await p.evaluate(quiet + "hideAll();startLevel(44)"); await p.step(1200); await solveByTaps(p, 330, 10370); await p.step(5000); },
   // 3) dostların köyü
   koy: async p => { await p.evaluate("openVillage()"); await p.step(6500); },
   // 4) dünya haritası kaydırma
