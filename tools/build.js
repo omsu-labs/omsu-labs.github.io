@@ -43,13 +43,13 @@ const T = {
     dir: "", other: "tr", otherName: "Türkçe", otherShort: "TR",
     skip: "Skip to content", nav: { games: "Games", promise: "Our promise", about: "About", contact: "Contact", play: "Play" },
     studioTitle: "Omsu Labs: cozy games for everyone",
-    studioDesc: "Omsu Labs is a tiny independent studio making cozy, relaxing games and apps. Meet Homeward Tails, a satisfying path puzzle with 17 cute friends.",
+    studioDesc: "Omsu Labs is a tiny independent studio making cozy, relaxing games and apps. Meet Homeward Tails, a satisfying path puzzle with 18 cute friends.",
     heroKicker: "Tiny indie studio",
     heroH1: `Small games with big hearts.`,
     heroLead: "We make cozy, relaxing games and apps: easy to pick up, hard to put down, and kind to your time.",
     meet: "Meet Homeward Tails", playBrowser: "Play in your browser", playFree: "Play free in your browser",
     gamesK: "Our games", gamesH: "What we're making",
-    htDesc: "Turn the path tiles and help 17 little friends find their way home. Short, cozy levels you can play at your own pace.",
+    htDesc: "Turn the path tiles and help 18 little friends find their way home. Short, cozy levels you can play at your own pace.",
     chips: ["Puzzle", "Everyone", "Plays offline", "English · Türkçe"],
     gamePage: "Game page", soonPlay: "Coming soon to Google Play",
     nextH: "Something new is brewing", nextP: "Our next game (or maybe a helpful little app) is in the oven. It'll follow the same promise below.",
@@ -67,7 +67,7 @@ const T = {
     footer: { tag: "Cozy games and apps for everyone.", games: "Games", legal: "Legal", privacy: "Homeward Tails privacy policy", noCookies: "This site uses no cookies and no tracking.", made: "Made with love in Türkiye" },
     // ---------- Homeward Tails ----------
     htTitle: "Homeward Tails: a cozy path puzzle | Omsu Labs",
-    htMeta: "A relaxing, satisfying path puzzle: turn the tiles and bring 17 cute friends home. No lives, no timers. Play free in your browser, coming soon to Google Play.",
+    htMeta: "A relaxing, satisfying path puzzle: turn the tiles and bring 18 cute friends home. No lives, no timers. Play free in your browser, coming soon to Google Play.",
     htName: "Homeward Tails", htAlt: "Pati Yolu in Turkish",
     htH1: `Turn the path.<br>Bring them home.`,
     pzTip: "Tap the tiles to turn them. Can you get {n} home?", pzDone: "{n} made it home! Endless paths like this are waiting in the game.", pzTile: "Turn this tile", pzLabel: "Mini puzzle: turn the tiles to build a path", pzHome: "Home", pzNext: "Play the next path",
@@ -78,7 +78,7 @@ const T = {
       ["kopru", "One new idea at a time", "Stones, bridges, twin tiles, dark nights, one-way arrows, tunnels and gears arrive slowly, each with its own easy level."],
       ["koy", "Build the Friends' Village", "Spend the stars you earn on flowers, ponds, swings and windmills. From level 31 a garden opens too."],
       ["sapka", "Hats, stickers, badges", "Dress your friends in cute hats, fill your sticker album and earn rewards for every badge."]],
-    friendsK: "The friends", friendsH: "17 friends waiting to get home", friendsTip: "Tap a friend to say hello.",
+    friendsK: "The friends", friendsH: "18 friends waiting to get home", friendsTip: "Tap a friend to say hello.",
     featK: "What's inside", featH: "Relaxing, satisfying, endlessly cozy",
     feats: ["Endless levels across Daisy Meadow, Mushroom Woods, Seashell Beach and Snowflake Hill",
       "Hand-made first levels that teach one thing at a time", "A daily puzzle with a gentle streak (missing a day won't break it)",
@@ -119,13 +119,13 @@ const T = {
     dir: "tr/", other: "en", otherName: "English", otherShort: "EN",
     skip: "İçeriğe geç", nav: { games: "Oyunlar", promise: "Sözümüz", about: "Hakkımızda", contact: "İletişim", play: "Oyna" },
     studioTitle: "Omsu Labs: herkes için sevimli oyunlar",
-    studioDesc: "Omsu Labs, sevimli ve rahatlatıcı oyunlar ve uygulamalar yapan küçük bir bağımsız stüdyo. 17 sevimli dostlu, keyifli bir yol bulmacası olan Pati Yolu ile tanışın.",
+    studioDesc: "Omsu Labs, sevimli ve rahatlatıcı oyunlar ve uygulamalar yapan küçük bir bağımsız stüdyo. 18 sevimli dostlu, keyifli bir yol bulmacası olan Pati Yolu ile tanışın.",
     heroKicker: "Küçük, bağımsız stüdyo",
     heroH1: `Küçük oyunlar, kocaman kalpler.`,
     heroLead: "Sevimli, rahatlatıcı oyunlar ve uygulamalar yapıyoruz: başlaması kolay, bırakması zor, zamanına saygılı.",
     meet: "Pati Yolu ile tanış", playBrowser: "Tarayıcıda oyna", playFree: "Tarayıcıda ücretsiz oyna",
     gamesK: "Oyunlarımız", gamesH: "Neler yapıyoruz",
-    htDesc: "Yol karolarını çevir, 17 minik dostun evinin yolunu bulmasına yardım et. Kendi hızında oynayacağın kısa, sıcacık bölümler.",
+    htDesc: "Yol karolarını çevir, 18 minik dostun evinin yolunu bulmasına yardım et. Kendi hızında oynayacağın kısa, sıcacık bölümler.",
     chips: ["Bulmaca", "Her yaşa uygun", "İnternetsiz oynanır", "Türkçe · English"],
     gamePage: "Oyunun sayfası", soonPlay: "Yakında Google Play'de",
     nextH: "Yeni bir şey pişiyor", nextP: "Sıradaki oyunumuz (belki de işe yarar küçük bir uygulama) fırında. O da aşağıdaki sözümüze uyacak.",
@@ -142,7 +142,7 @@ const T = {
     press: "Basın kiti", pressNote: "Basın ve içerik üreticileri: logo, ekran görüntüsü ve kesitler",
     footer: { tag: "Herkes için sevimli oyunlar ve uygulamalar.", games: "Oyunlar", legal: "Yasal", privacy: "Pati Yolu gizlilik politikası", noCookies: "Bu sitede çerez ve izleme yok.", made: "Türkiye'de sevgiyle yapıldı" },
     htTitle: "Pati Yolu (Homeward Tails): sevimli yol bulmacası | Omsu Labs",
-    htMeta: "Rahatlatıcı, keyifli bir yol bulmacası: karoları çevir, 17 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna, yakında Google Play'de.",
+    htMeta: "Rahatlatıcı, keyifli bir yol bulmacası: karoları çevir, 18 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna, yakında Google Play'de.",
     htName: "Pati Yolu", htAlt: "İngilizce adı Homeward Tails",
     htH1: `Yolu çevir,<br>dostunu evine ulaştır.`,
     pzTip: "Karolara dokunup çevir. {n} evine ulaşabilecek mi?", pzDone: "{n} evine vardı! Oyunda bunun gibi bitmeyen yollar seni bekliyor.", pzTile: "Bu karoyu çevir", pzLabel: "Mini bulmaca: karoları çevirip yolu kur", pzHome: "Ev", pzNext: "Sıradaki yolu oyna",
@@ -153,7 +153,7 @@ const T = {
       ["kopru", "Her seferinde tek yenilik", "Taşlar, köprüler, eş karolar, karanlık geceler, tek yönlü oklar, tüneller ve dişliler yavaş yavaş, her biri kendi kolay bölümüyle gelir."],
       ["koy", "Dostların köyünü kur", "Kazandığın yıldızlarla çiçek, gölet, salıncak ve yel değirmeni al. 31. bölümden bahçe de açılır."],
       ["sapka", "Şapka, çıkartma, rozet", "Dostlarına tatlı şapkalar giydir, çıkartma albümünü doldur, her rozette ödül kazan."]],
-    friendsK: "Dostlar", friendsH: "Evine kavuşmayı bekleyen 17 dost", friendsTip: "Merhaba demek için bir dosta dokun.",
+    friendsK: "Dostlar", friendsH: "Evine kavuşmayı bekleyen 18 dost", friendsTip: "Merhaba demek için bir dosta dokun.",
     featK: "İçinde neler var", featH: "Rahatlatıcı, keyifli, bitmeyen bir sıcaklık",
     feats: ["Papatya Çayırı, Mantar Ormanı, Deniz Kabuğu Sahili ve Kardan Tepe'de bitmeyen bölümler",
       "Her seferinde tek bir şey öğreten elle yapılmış ilk bölümler", "Cezasız seriyle günün bulmacası (bir gün kaçırmak seriyi bozmaz)",
@@ -195,8 +195,8 @@ const T = {
 // ---------- Play çıkış günü: PLAY_URL doluysa "yakında" yazan her yer değişir ----------
 if (LIVE) {
   const P = `<a href="${PLAY_URL}">`;
-  Object.assign(T.en, { htMeta: "A relaxing, satisfying path puzzle: turn the tiles and bring 17 cute friends home. No lives, no timers. Play free in your browser or get it on Google Play." });
-  Object.assign(T.tr, { htMeta: "Rahatlatıcı, keyifli bir yol bulmacası: karoları çevir, 17 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna ya da Google Play'den indir." });
+  Object.assign(T.en, { htMeta: "A relaxing, satisfying path puzzle: turn the tiles and bring 18 cute friends home. No lives, no timers. Play free in your browser or get it on Google Play." });
+  Object.assign(T.tr, { htMeta: "Rahatlatıcı, keyifli bir yol bulmacası: karoları çevir, 18 sevimli dostu evine ulaştır. Can yok, süre yok. Tarayıcıda ücretsiz oyna ya da Google Play'den indir." });
   T.en.andH = "Android: Google Play"; T.tr.andH = "Android: Google Play";
   T.en.andSteps = [`${P}Get Homeward Tails on Google Play</a> (free).`, `Your progress in the app is saved on your phone.`, `On a computer? <a href="play/">Play in your browser</a> and use <b>Install app</b> in the menu ${I.dots}.`];
   T.tr.andSteps = [`${P}Pati Yolu'nu Google Play'den indir</a> (ücretsiz).`, `Uygulamadaki ilerlemen telefonunda saklanır.`, `Bilgisayarda mısın? <a href="../play/">Tarayıcıda oyna</a>, menüden ${I.dots} <b>Uygulamayı yükle</b>'yi seç.`];
