@@ -46,7 +46,7 @@ const ITEMS = [
   ["gonderi-3-biz-kimiz", 360, 450, SAFE(`<img src="${LOGO}" style="width:140px">
     <div class="h" style="margin-top:10px;font-size:23px">A tiny indie studio<br>making cozy games</div>
     <div class="card" style="width:280px;margin-top:12px;padding:9px 14px;text-align:left;font-weight:800;font-size:14px;line-height:1.7;border-radius:18px">
-      <div>✓ No lives or energy timers</div><div>✓ No "pay to continue"</div><div>✓ Ads only if you choose to watch</div><div>✓ A story, 17 friends, 4 worlds</div></div>
+      <div>✓ No lives or energy timers</div><div>✓ No "pay to continue"</div><div>✓ Gentle ads, never a banner</div><div>✓ A story, 18 friends, 4 worlds</div></div>
     <div style="margin-top:10px">${pets([4, 5, 6], 46, 6)}</div><div class="s" style="font-size:13px;margin-top:6px">Follow along while we build it!</div>`)],
   // --- storyler (9:16) ---
   ["story-1-merhaba", 360, 640, SSAFE(`<div class="h" style="font-size:32px">Hi! We're new here</div>
@@ -70,7 +70,7 @@ const quad = ids => SAFE(`<div style="display:grid;grid-template-columns:1fr 1fr
   <div style="font-weight:900;font-size:15px;margin-top:4px">{{N${i}}}</div><div style="font-weight:700;font-size:10.5px;line-height:1.25;margin-top:2px">{{S${i}}}</div></div>`).join("")}</div>`);
 const ITEMS2 = [
   ["gonderi-dostlar-1-kapak", 360, 450, SAFE(`<span class="tag">SWIPE →</span><div class="h" style="margin-top:10px;font-size:30px">Meet the friends</div>
-    <div class="s" style="margin-top:6px;font-size:14px">17 little friends are waiting<br>for a path home.</div>
+    <div class="s" style="margin-top:6px;font-size:14px">18 little friends are waiting<br>for a path home.</div>
     <div style="margin-top:14px">${pets([0, 1, 2, 3], 62, 2)}</div><div style="margin-top:2px">${pets([4, 5, 16, 10], 62, 2)}</div>`)],
   ["gonderi-dostlar-2", 360, 450, quad([0, 1, 2, 3])],
   ["gonderi-dostlar-3", 360, 450, quad([4, 5, 6, 7])],
