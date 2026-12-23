@@ -151,6 +151,7 @@ const NEXT = {
     await p.clock.runFor(500); await p.evaluate(() => __cap("Next video: a whole village, built with puzzles 🏡", 9, true)); await p.step(2200); },
   "dunyanin-sonu": p => story(p, [{ bg: "night", prop: "storm", actors: [[0, 0.5, "sleepy"]], en: "Next video: POV, the world ends tonight 😱", tr: "Sıradaki video: POV, bu gece dünyanın sonu 😱" }], [2300]),
   "hangisisin": p => story(p, [{ bg: "meadow", actors: [[0, 0.2, "happy"], [1, 0.5, "idle"], [13, 0.8, "sleepy"]], en: "Next video: which friend are you? 👇", tr: "Sıradaki video: sen hangisisin? 👇" }], [2300]),
+  "dostlar": p => story(p, [{ bg: "meadow", actors: [[0, 0.2, "surprised"], [1, 0.5, "surprised"], [13, 0.8, "sleepy"]], en: "Next video: our friends look... different 👀", tr: "Sıradaki video: dostlarımız değişti 👀" }], [2300]),
   "harita": p => story(p, [{ bg: "meadow", prop: "map", actors: [[1, 0.2, "surprised"], [0, 0.82, "surprised"]], en: "Next video: Biscuit dug up an old map 👀", tr: "Sıradaki video: Bıdık eski bir harita buldu 👀" }], [2300]),
 };
 
@@ -302,12 +303,16 @@ const VIDEOS = {
   "h3-3-harita-1": { best: 40, run: async p => {
     // açılış doğrudan bulunan harita (merak anı); eski "Bıdık bir şey kokladı" girişi durağandı
     await story(p, [
-      { bg: "meadow", prop: "map", actors: [[1, 0.2, "surprised"], [0, 0.82, "surprised"]], en: "Part 1: Biscuit dug up an old map 👀", tr: "1. bölüm: Bıdık eski bir harita buldu 👀" },
+      { bg: "meadow", prop: "map", actors: [[1, 0.2, "surprised"], [0, 0.82, "surprised"]], en: "Biscuit dug up an old map 👀", tr: "Bıdık eski bir harita buldu 👀" },
       { bg: "meadow", prop: "map", actors: [[1, 0.2, "happy"], [0, 0.82, "happy"]], en: "It shows a shining star... and a trail into the woods.", tr: "Üstünde parlayan bir yıldız var... ve ormana giden bir iz." },
       { bg: "meadow", actors: [[0, 0.35, "happy"], [1, 0.62, "happy"], [2, 0.85, "happy", 1]], en: "\"Let's find the star!\"", tr: "\"Yıldızı bulalım!\"" } ], [2400, 3000, 2200]);
     await goPet(p, 31, 1); await p.evaluate(() => __cap("Into the Mushroom Woods...")); await solve(p, 420); await stepNoWin(p, 2600);
-    await p.evaluate(() => __cap("Who's waiting in the woods? Part 2 soon 👀")); await stepNoWin(p, 2200); await p.evaluate(() => __cap(null));
-    await p.evaluate(() => __end("Homeward Tails", "a cozy story puzzle", "Coming soon to Google Play")); await p.step(2600); } },
+    // 23 Ara (ömer "videonun sonunu düzelt"): "2. bölüm yakında" vaadi çıktı, 2. bölüm yok. Kapanış: varış + after-credit + logo + 28 Ara ipucu
+    await p.evaluate(() => __cap("The star led Biscuit home 🌟🏡")); await stepNoWin(p, 2000); await p.evaluate(() => { clearTimeout(winT); __cap(null); });
+    await afterCredit(p, [
+      { bg: "meadow", prop: "map", actors: [[0, 0.3, "surprised"], [1, 0.7, "happy"]], en: "Puffy: \"Wait... this map was upside down the whole time?\"", tr: "Pofuduk: \"Dur... bu harita baştan beri ters miydi?\"" },
+      { bg: "meadow", actors: [[1, 0.5, "happy", 1]], en: "Biscuit: \"We still got home! 🐾\"", tr: "Bıdık: \"Yine de eve vardık! 🐾\"" } ], [2300, 2000]);
+    await outro(p, "a cozy story puzzle", "dostlar"); } },
   // ---------- Hafta 4: "Karlı Yollar" dizisi. Trend: "sen" diye anlatılan, bölüm bölüm, merakla biten hikaye; sonuç başta gösterilir ----------
   "h4-1-karli-yollar-gun-1": { best: 120, run: async p => {
     // açılış: Kartopu yakın planda uyukluyor (evini bulamamış), kamera tahtaya açılır, sonra çözüm
