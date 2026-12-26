@@ -51,7 +51,7 @@ h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -.025em; line-hei
 :root[data-theme="dark"] .set.gec { background-image: var(--gecR); } :root[data-theme="dark"] .set.gun { background-image: none; }
 /* canlı sahne yolda: ışıklar henüz yanmadı */
 .bekle .set.gec { filter: brightness(.4) saturate(.8); }
-.kareler, .kareler img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; } .kareler img { animation: belir .5s both; }
+.kareler, .kareler img, .kareler video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; } .kareler img, .kareler video { animation: belir .5s both; }
 .canli .set { visibility: hidden; transition: visibility 0s .6s; }
 @keyframes belir { from { opacity: 0; } }
 
