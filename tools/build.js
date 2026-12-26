@@ -312,7 +312,7 @@ function puzzle(L, up) {
 // ---------- stüdyo ana sayfası: stüdyo sahnesi ----------
 // Kendi stili (assets/css/sahne.css) ve ışık düğmesi (assets/js/sahne.js) var; site.css yüklenmez. Sahne resimleri: assets/img/sahne/ (Blender, kaynak proje dosyalarında site-sahne/kaynak).
 // Kural: buradaki stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz (süre yok, can yok...) o oyunun kapağına yazılır.
-const SV = "2";   // sahne.css / sahne.js önbellek sürümü
+const SV = "4";   // sahne.css / sahne.js önbellek sürümü
 const ST = {
   en: {
     title: "Omsu Labs: independent game studio", desc: "Omsu Labs is a two-person independent game studio from Türkiye. Play our first game, Homeward Tails, free in your browser.",
@@ -365,13 +365,15 @@ ${dil(' class="dil"', t.otherShort)}
 </div></section>
 <section class="durak oyun" id="games" data-durak aria-label="${s.gamesH}">
 <article class="kart pati" id="homewardtails">
+<div class="ic">
 <div>
 <div class="ad"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h2>${t.htName}</h2><small>${t.htAlt}</small></div></div>
 <p>${t.htDesc}</p>
 <ul id="promise">${t.parentsYes.map(p => `<li>${p}</li>`).join("")}</ul>
-<div class="dugmeler"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a>${playBadge(L, up)}</div>
 </div>
 ${video(up, L, "koy", t.how[2][2])}
+</div>
+<div class="dugmeler"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a>${playBadge(L, up)}</div>
 </article>
 </section>
 <section class="durak sag" id="next" data-durak><div class="soz">
