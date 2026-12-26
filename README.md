@@ -5,7 +5,7 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 ## Sayfalar
 | Adres | Ne |
 |---|---|
-| `/` ve `/tr/` | Stüdyo ana sayfası (İngilizce / Türkçe). Türkçe tarayıcı ilk ziyarette `/tr/`'ye yönlenir. |
+| `/` ve `/tr/` | Stüdyo ana sayfası (İngilizce / Türkçe): stüdyo sahnesi, karanlık ve açık modlu. Türkçe tarayıcı ilk ziyarette `/tr/`'ye yönlenir. |
 | `/homewardtails/` ve `/homewardtails/tr/` | Homeward Tails (Pati Yolu) tanıtım sayfası: kesitler, dostlar, özellikler, ebeveynler, Ana Ekran'a ekleme, SSS, basın kiti |
 | `/homewardtails/play/` | Oyunun web sürümü. Telefona "uygulama gibi" eklenebilir (PWA), internetsiz çalışır. **Bu adres asla değişmemeli:** web oyuncularının kaydı bu adrese bağlı. |
 | `/homewardtails/privacy/` ve `/homewardtails/gizlilik/` | Gizlilik politikası. **Play formlarında kayıtlı, asla taşınmaz.** Kaynak: pati-yolu `docs/gizlilik-politikasi.md` |
@@ -13,6 +13,14 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 
 ## Logo
 `assets/img/logo/` içinde Omsu Labs logosu (yatay, koyu zemin, dikey, simge). Site simgesi `assets/img/favicon.svg` ve `favicon.ico`. Tam set ve kaynak (`uret.py`) proje dosyalarındaki `omsu-labs-logo/son/` klasöründe; logo değişirse oradan kopyala, sonra `node tools/build.js` ve `tools/gorseller.js` çalıştır.
+
+## Stüdyo ana sayfası (sahne)
+- Metinleri `tools/build.js` içindeki `ST`, stili `assets/css/sahne.css`, ışık düğmesi `assets/js/sahne.js`. `site.css` bu sayfada yüklenmez; oyun sayfaları kendi görünümünde kalır.
+- Mod ilk açılışta cihazı izler. Düğmeyle seçilen mod yalnız o cihazda (`localStorage`, `omsu_theme`) durur; çerez değildir, hiçbir yere gönderilmez.
+- Stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz ("can yok", "sevimli") o oyunun kapağına yazılır.
+- "Yakında" kutusu ile Google Play düğmesi yine `PLAY_URL`'den gelir (`playBadge`).
+- `sahne.css` ya da `sahne.js` değişince `build.js` içindeki `SV` sayısını artır.
+- Yazı tipi Archivo (SIL OFL), sitenin içinde: `assets/fonts/archivo*.woff2`, lisansı `OFL-archivo.txt`.
 
 ## Kurallar
 - Çerez yok, ölçüm/izleme yok, dış kaynak (yazı tipi, kütüphane, CDN) yok. Kitle çocuk da içeriyor.

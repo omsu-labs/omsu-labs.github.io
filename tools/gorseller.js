@@ -15,8 +15,7 @@ body{margin:0;width:1200px;height:630px;overflow:hidden;background:linear-gradie
 </style></head><body class="${shot ? "withshot" : ""}"><div class="h"></div>${shot ? `<div class="ph"><img src="${A}${shot}"></div>` : ""}<div class="t"><div class="b">${icon}</div><h1>${title}</h1><p>${sub}</p></div>
 <div class="p">${pets.map(i => `<img src="${A}img/dostlar/${i}.webp">`).join("")}</div></body></html>`;
 const OG = {
-  "studio-en": ["Small games with big hearts.", "Cozy, relaxing games for everyone.", word, [1, 6, 3]],
-  "studio-tr": ["Küçük oyunlar, kocaman kalpler.", "Herkes için sevimli, rahatlatıcı oyunlar.", word, [1, 6, 3]],
+  // og-studio-*.png burada üretilmez: stüdyo sahnesinin resminden yapıldı (kaynak: proje dosyaları site-sahne/kaynak/og.py).
   "homewardtails-en": ["Turn the path. Bring them home.", "A cozy, satisfying puzzle. Play free in your browser.", `<img src="${A}img/homewardtails-icon.webp"><span>Homeward Tails</span>`, [2, 12, 9], "img/oyun-koy-en.webp"],
   "homewardtails-tr": ["Yolu çevir, dostunu evine ulaştır.", "Keyifli bir bulmaca. Tarayıcıda ücretsiz oyna.", `<img src="${A}img/homewardtails-icon.webp"><span>Pati Yolu</span>`, [2, 12, 9], "img/oyun-koy-tr.webp"],
 };
