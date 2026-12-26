@@ -312,14 +312,14 @@ function puzzle(L, up) {
 // ---------- stüdyo ana sayfası: stüdyo sahnesi ----------
 // Kendi stili (assets/css/sahne.css) ve ışık düğmesi (assets/js/sahne.js) var; site.css yüklenmez. Sahne resimleri: assets/img/sahne/ (Blender, kaynak proje dosyalarında site-sahne/kaynak).
 // Kural: buradaki stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz (süre yok, can yok...) o oyunun kapağına yazılır.
-const SV = "5";   // sahne.css / sahne.js önbellek sürümü
+const SV = "6";   // sahne.css / sahne.js önbellek sürümü
 const ST = {
   en: {
     title: "Omsu Labs: independent game studio", desc: "Omsu Labs is a two-person independent game studio from Türkiye. Play our first game, Homeward Tails, free in your browser.",
     nav: [["games", "Games"], ["about", "Studio"], ["contact", "Contact"]], light: "Daylight view",
     h1: "Every game gets its own stage.", lead: "Omsu Labs is a two-person game studio from Türkiye. Each of our games has its own look, its own rules and its own world.",
     play: "Play Homeward Tails in your browser", next: "Next game", gamesH: "Now on stage",
-    ipucu: ["The light follows you. Tap Pofuduk, turn the path tiles, pull at the cloth.", "Tap Pofuduk, turn the path tiles, pull at the cloth."], nextH: "The next game is under the cloth", nextP: "It's a different kind of game. We'll uncover it right here when it's ready.",
+    ipucu: ["The light follows you. Tap Pofuduk, turn the path tiles, pull at the cloth.", "Tap Pofuduk, turn the path tiles, pull at the cloth."], pati: ["Turn the tiles and open a way home for 18 little friends.", "No lives or energy bars, and no account needed."], nextH: "The next game is under the cloth", nextP: "It's a different kind of game. We'll uncover it right here when it's ready.",
     aboutH: "Two people build everything here", aboutP: ["We make the games we want to play ourselves, and we don't stick to one genre. Our first is a calm puzzle. The next one is something else entirely.",
       "Homeward Tails has its own page, where ads, prices and privacy are explained in plain words."],
     contactH: "Write to us", footTheme: "This site uses no cookies and no tracking.",
@@ -329,7 +329,7 @@ const ST = {
     nav: [["games", "Oyunlar"], ["about", "Stüdyo"], ["contact", "İletişim"]], light: "Gündüz görünümü",
     h1: "Her oyun kendi sahnesinde.", lead: "Omsu Labs, Türkiye'den iki kişilik bir oyun stüdyosu. Her oyunumuzun görüntüsü, kuralları ve dünyası kendine ait.",
     play: "Pati Yolu'nu tarayıcında oyna", next: "Sıradaki oyun", gamesH: "Şimdi sahnede",
-    ipucu: ["Işık seni izliyor. Pofuduk'a dokun, yolu çevir, örtüyü yokla.", "Pofuduk'a dokun, yolu çevir, örtüyü yokla."], nextH: "Sıradaki oyun örtünün altında", nextP: "Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.",
+    ipucu: ["Işık seni izliyor. Pofuduk'a dokun, yolu çevir, örtüyü yokla.", "Pofuduk'a dokun, yolu çevir, örtüyü yokla."], pati: ["Karoları çevir, 18 minik dosta evinin yolunu aç.", "Can ya da enerji yok, hesap da gerekmiyor."], nextH: "Sıradaki oyun örtünün altında", nextP: "Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.",
     aboutH: "Buradaki her şeyi iki kişi yapıyor", aboutP: ["Kendimizin oynamak istediği oyunları yapıyoruz ve tek bir türe bağlı kalmıyoruz. İlki sakin bir bulmaca. Sıradaki bambaşka bir şey.",
       "Pati Yolu'nun kendi sayfası var. Reklam, ücret ve gizlilik bilgisi orada açık açık yazıyor."],
     contactH: "Bize yaz", footTheme: "Bu sitede çerez ve izleme yok.",
@@ -364,17 +364,12 @@ ${dil(' class="dil"', t.otherShort)}
 <p class="ipucu" hidden><span class="fareli">${s.ipucu[0]}</span><span class="parmakli">${s.ipucu[1]}</span></p>
 </div></section>
 <section class="durak oyun" id="games" data-durak aria-label="${s.gamesH}">
-<article class="kart pati" id="homewardtails">
-<div class="ic">
-<div>
-<div class="ad"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h2>${t.htName}</h2><small>${t.htAlt}</small></div></div>
-<p>${t.htDesc}</p>
-<ul id="promise">${t.parentsYes.map(p => `<li>${p}</li>`).join("")}</ul>
-</div>
-${video(up, L, "koy", t.how[2][2])}
-</div>
+<div class="soz pati" id="homewardtails">
+<div class="ad"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><h2>${t.htName}</h2></div>
+<p>${s.pati[0]}</p>
+<p id="promise">${s.pati[1]}</p>
 <div class="dugmeler"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a>${playBadge(L, up)}</div>
-</article>
+</div>
 </section>
 <section class="durak sag" id="next" data-durak><div class="soz">
 <h2>${s.nextH}</h2>

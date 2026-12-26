@@ -128,7 +128,7 @@ export function kur(varlik, ayar = {}) {
   { const kb = new THREE.Box3().setFromObject(kasalar), g = new THREE.Group(), km = new THREE.MeshStandardMaterial({ color: '#16262d', roughness: .55, envMapIntensity: .6 }), kutu = (w, h, d, x, y, z, m, r) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, r), m || km); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
     kutu(1.5, 1.02, .5, 0, .56, 0, km, .07); kutu(1.1, .86, .5, 0, .56, -.3, km, .1); kutu(.9, .06, .5, 0, .03, -.05, km, .02); const e = new THREE.Mesh(new THREE.PlaneGeometry(1.32, .805), ekM); e.position.set(0, .6, .262); g.add(e); for (const x of [.46, .56]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(.028, .028, .03, 14), new THREE.MeshStandardMaterial({ color: '#ff8fb1', roughness: .4 })); d.rotation.x = Math.PI / 2; d.position.set(x, .125, .26); g.add(d); }
     g.position.set(.02, kb.max.y - .01, .02); g.rotation.y = -.02; g.userData.ekran = 1; kasalar.add(g); } kasalar.traverse(o => { if (o.isMesh) o.userData.kasa = true; });
-  const kasaHali = { r: 0 };
+  const kasaHali = { r: 0 }, kasaG = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.6), new THREE.MeshBasicMaterial({ color: '#02090c', transparent: true, opacity: .62, depthWrite: false, fog: false })); kasaG.rotation.x = -Math.PI / 2; kasaG.position.set(-4.2, .014, -1.5); S.add(kasaG);
 
   // ---- askı ve lambalar ----
   const kiris = al('kiris'); const LY = 6.45, LZ = 2.6; kiris.position.set(3.2, LY, LZ);
@@ -171,13 +171,13 @@ export function kur(varlik, ayar = {}) {
     fragmentShader: `varying float p;uniform float guc;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.93,.82)*smoothstep(.5,.0,d)*p*guc,1.);}` })); tz.frustumCulled = false; tz.renderOrder = 6; S.add(tz);
 
   // ---- kamera durakları: [konum, bakış, görüş açısı] ; genis ve dik ----
-  const DUR = { g: [[V(-2.2, 4.4, 15.6), V(-2.15, 3.15, 0), 31.5], [V(-3.6, 2.7, 10.4), V(-3.0, 1.55, 0), 32], [V(8.4, 2.1, 8.8), V(7.35, 1.75, -.5), 32], [V(-4.7, 2.5, 8.6), V(-6.2, 1.95, 1), 34], [V(2.4, 6.6, 19), V(2.2, .1, -2), 33]],
+  const DUR = { g: [[V(-2.2, 4.4, 15.6), V(-2.15, 3.15, 0), 31.5], [V(-2.2, 2.75, 8.6), V(-1.95, 1.5, 0), 31], [V(8.4, 2.1, 8.8), V(7.35, 1.75, -.5), 32], [V(-4.7, 2.5, 8.6), V(-6.2, 1.95, 1), 34], [V(2.4, 6.6, 19), V(2.2, .1, -2), 33]],
     d: [[V(-.2, 3.8, 23), V(.05, 3.9, 0), 32], [V(-.9, 4.9, 24), V(0, -1.3, 0), 30], [V(6.6, 2.6, 14), V(5.7, -.55, -.5), 30], [V(-3.3, 3.7, 20), V(-3.7, -.7, 0), 30], [V(2.5, 8.6, 33), V(2.55, -2.3, -2), 33]] };
   const kp = V(), kh = V();
   function kamera() {
     const oran = D.w / D.h, k = kistir((oran - .62) / (1.25 - .62), 0, 1), i = Math.min(3, Math.floor(D.p)), f = sakin ? Math.round(D.p - i) : yumusak(kistir(D.p - i, 0, 1)); const kar = (s, j) => s[i][j].clone().lerp(s[i + 1][j], f), a = M.lerp(DUR.g[i][2], DUR.g[i + 1][2], f), b = M.lerp(DUR.d[i][2], DUR.d[i + 1][2], f);
     kp.copy(kar(DUR.d, 0)).lerp(kar(DUR.g, 0), k); kh.copy(kar(DUR.d, 1)).lerp(kar(DUR.g, 1), k); let fov = M.lerp(b, a, k);
-    if (oran < 1.75 && k === 1) fov = 2 * Math.atan(Math.tan(fov * Math.PI / 360) * M.lerp(1.28, 1, (oran - 1.25) / .5)) * 180 / Math.PI;
+    if (oran < 2 && k > 0) fov = 2 * Math.atan(Math.tan(fov * Math.PI / 360) * M.lerp(1, Math.min(1.6, 2 / oran), k)) * 180 / Math.PI;
     if (!sakin) { kp.x += D.fare.x * .45 + Math.sin(saat.t * .23) * .08; kp.y += D.fare.y * .22 + Math.sin(saat.t * .31) * .05; }
     kam.position.copy(kp); kam.fov = fov; kam.aspect = oran; kam.lookAt(kh); kam.updateProjectionMatrix();
   }
@@ -238,7 +238,7 @@ export function kur(varlik, ayar = {}) {
     const yb = yolBul(); for (const k of karolar) { if (k.coz !== undefined) { k.g = sakin ? k.r : sonum(k.g, k.r, 11, dt); k.z = sonum(k.z, 0, 6, dt); k.o.rotation.y = k.g * Math.PI / 2; k.o.position.y = k.y0 + k.z * .16; } if (k.yol) k.yol.emissiveIntensity = sonum(k.yol.emissiveIntensity, yb.yol.includes(k) ? (yb.tamam || K.yolda ? .55 : .20) : 0, 6, dt); }
     kediGuncelle(dt);
     // film kamerası Pofuduk'u izler; kasa dokununca zıplar
-    kelle.rotation.y = Math.atan2(kedi.position.x - film.position.x, kedi.position.z - film.position.z); kelle.rotation.x = 0; ekM.uniforms.t.value = t; const ks = t - kasaHali.r; kasalar.position.y = kasaHali.r && ks < .5 ? Math.abs(Math.sin(ks * 12)) * .12 * (1 - ks * 2) : 0; D.flas = D.cek === undefined ? 0 : Math.max(0, 1 - (t - D.cek) * 2.2);
+    kelle.rotation.y = Math.atan2(kedi.position.x - film.position.x, kedi.position.z - film.position.z); kelle.rotation.x = 0; ekM.uniforms.t.value = t; const ks = t - kasaHali.r; kasalar.position.y = kasaHali.r && ks < .5 ? Math.abs(Math.sin(ks * 12)) * .12 * (1 - ks * 2) : 0; { const c = yumusak(kistir((D.p - .2) / .65, 0, 1)) * (1 - yumusak(kistir((D.p - 2.1) / .6, 0, 1))); kasalar.position.x = -4.3 - c * 4.6; film.position.z = 2.7 - 1.3 * Math.max(1 - yumusak(kistir(D.p, 0, 1)), yumusak(kistir(D.p - 3, 0, 1))); film.position.x = -5.7 - c * 2.6; kasaG.position.x = kasalar.position.x + .1; } D.flas = D.cek === undefined ? 0 : Math.max(0, 1 - (t - D.cek) * 2.2);
     if (D.flas) dolgu.intensity += D.flas * 4;
     if (H) H.esitle(); lambalar.forEach(l => { l.hm.visible !== undefined; l.hz.visible = l.hm.uniforms.guc.value > .002; l.pr.visible = l.ac > .01; }); neon.userData.hl.visible = neon.userData.hale.opacity > .004; golge.position.set(kedi.position.x, kedi.position.y - (kedi.userData.y || 0) + .012, kedi.position.z); golge.material.opacity = .42 / (1 + (kedi.userData.y || 0) * 2.2);
   }
@@ -249,14 +249,14 @@ export function kur(varlik, ayar = {}) {
   const ak = new THREE.PerspectiveCamera(), YB = new THREE.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1); let yh = null;
   function yansit(R) { const g = Math.round(KAL.yanH * D.w / D.h); if (!yh || yh.width !== g || yh.height !== KAL.yanH) { if (yh) yh.dispose(); yh = new THREE.WebGLRenderTarget(g, KAL.yanH, { colorSpace: THREE.LinearSRGBColorSpace, type: THREE.HalfFloatType }); }
     ak.fov = kam.fov; ak.aspect = kam.aspect; ak.near = kam.near; ak.far = kam.far; ak.position.set(kp.x, -kp.y, kp.z); ak.up.set(0, -1, 0); ak.lookAt(kh.x, -kh.y, kh.z); ak.updateProjectionMatrix(); ak.updateMatrixWorld(); H.zU.yanM.value.copy(YB).multiply(ak.projectionMatrix).multiply(ak.matrixWorldInverse);
-    const gz = [zemin, tz, ...lambalar.map(l => l.pr)].filter(o => o.visible); gz.forEach(o => o.visible = false); const e = R.getRenderTarget(); H.zU.yan.value = null; R.setRenderTarget(yh); R.render(S, ak); R.setRenderTarget(e); gz.forEach(o => o.visible = true); H.zU.yan.value = yh.texture; }
+    const gz = [zemin, tz, kasaG, ...lambalar.map(l => l.pr)].filter(o => o.visible); gz.forEach(o => o.visible = false); const e = R.getRenderTarget(); H.zU.yan.value = null; R.setRenderTarget(yh); R.render(S, ak); R.setRenderTarget(e); gz.forEach(o => o.visible = true); H.zU.yan.value = yh.texture; }
   // kalite 4 (yüksek) .. 1 (en hafif)
   const KAL = { k: dusuk ? 2 : 4, yanH: 360, yanAra: 1, monAra: 5 }; let ks = 0;
   function kalite(k) { KAL.k = k; Object.assign(KAL, [null, { yanH: 0, monAra: 0 }, { yanH: 180, yanAra: 2, monAra: 30 }, { yanH: 280, yanAra: 1, monAra: 12 }, { yanH: 440, yanAra: 1, monAra: 6 }][k]); ks = 0; tz.visible = k > 1; }
   function oncesi(R) { if (!H) return; const n = ks++; if (KAL.monAra ? n % KAL.monAra === 1 : n === 1) monitor(R); if (KAL.yanH) { if (n % KAL.yanAra === 0) yansit(R); H.zU.yanG.value = D.yan; } else H.zU.yanG.value = 0; }
   function cevre(R) { const e = new THREE.Scene(), kutu = (c, g, x, y, z, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: C(c).multiplyScalar(g), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); e.add(m); }; e.background = C('#16323b'); kutu('#ffffff', 9, 0, 9, 3, 7, 4); kutu('#ffe0bd', 7, -8, 5, 6, 4, 6); kutu('#8fe0f2', 6, 9, 3, -4, 3, 8); kutu('#ff9dbb', 5, -7, 2, -7, 3, 6); const p = new THREE.PMREMGenerator(R); S.environment = p.fromScene(e, .05).texture; p.dispose(); }
-  const golge = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.2), new THREE.MeshBasicMaterial({ color: '#02090c', alphaMap: haleD, transparent: true, depthWrite: false, fog: false })); golge.rotation.x = -Math.PI / 2; set.add(golge); golge.renderOrder = 1;
-  if (!kaynak) H = hafiflet({ S, D, isiklar: { L0, L1, L2, L3, gunes, gok, dolgu, arka1, arka2, icIsik, neonIsik }, isikVeri: varlik.isikVeri, zeminVeri: varlik.zeminVeri, duvarVeri: varlik.duvarVeri, mt, zeminM, zemin, duvarM, golgeD, perdeler, oM, oU, perdeU, sabitler: [dg.tahta, dg.ev, dg.agaclar, dg.ufak, kiris, dg.kamera_ayak], GURULTU });
-  return { ic: { L0, L1, L2, L3, gunes, arka1, arka2, icIsik, neonIsik, zemin, golgeD, kedi, set, lambalar, R: { set } }, sahne: S, kam, D, guncelle, imlec, dokun, vur, cevre, monitor, oncesi, kalite, KAL, H, boyut(w, h) { D.w = w; D.h = h; }, kedi: K };
+  const golge = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.2), new THREE.MeshBasicMaterial({ color: '#02090c', alphaMap: haleD, transparent: true, depthWrite: false, fog: false })); golge.rotation.x = -Math.PI / 2; set.add(golge); kasaG.material.alphaMap = haleD;  golge.renderOrder = 1;
+  if (!kaynak) H = hafiflet({ S, D, isiklar: { L0, L1, L2, L3, gunes, gok, dolgu, arka1, arka2, icIsik, neonIsik }, isikVeri: varlik.isikVeri, zeminVeri: varlik.zeminVeri, duvarVeri: varlik.duvarVeri, mt, zeminM, zemin, duvarM, golgeD, perdeler, oM, oU, perdeU, sabitler: [dg.tahta, dg.ev, dg.agaclar, dg.ufak, kiris], GURULTU });
+  return { ic: { L0, L1, L2, L3, gunes, arka1, arka2, icIsik, neonIsik, zemin, golgeD, kedi, set, lambalar, tasinan: [kasalar, film], R: { set } }, sahne: S, kam, D, guncelle, imlec, dokun, vur, cevre, monitor, oncesi, kalite, KAL, H, boyut(w, h) { D.w = w; D.h = h; }, kedi: K };
 }
 
