@@ -18,7 +18,7 @@ export async function baslat({ kutu, kok, karanlik, sakin, dusuk, hazir, dustu }
   let W = 1, H = 1, kirli = true, tepe = [], q = 3;
   const olcum = () => { tepe = [...document.querySelectorAll('main > [data-durak]')].map(b => b.getBoundingClientRect().top + scrollY); };
   const durak = () => { let p = 0; for (let i = 1; i < tepe.length; i++) p += Math.max(0, Math.min(1, (H * .92 - tepe[i] + scrollY) / (H * .8))); return Math.min(4, p); };
-  const oran = k => Math.min(devicePixelRatio || 1, [0, .7, 1, 1.25, 1.5][k]);
+  const oran = k => Math.min(devicePixelRatio || 1, [0, .7, 1, 1.5, 2][k]);
   function boy() { const w = kutu.clientWidth, h = kutu.clientHeight; if (!w || !h) return; W = w; H = h; olcum(); R.setPixelRatio(oran(q)); R.setSize(w, h, false); s.boyut(w, h); kirli = true; }
   function kaliteYap(k) { q = k; s.kalite(k, R); olc.kalite = k; olc.oran = oran(k); if (R.getPixelRatio() !== oran(k)) { R.setPixelRatio(oran(k)); R.setSize(W, H, false); } kirli = true; }
   kaliteYap(dusuk ? 2 : 3); boy(); D.pHedef = D.p = durak();
@@ -36,12 +36,14 @@ export async function baslat({ kutu, kok, karanlik, sakin, dusuk, hazir, dustu }
 
   function kare(dt) { D.pHedef = durak(); if (im) { const v = s.imlec(im[0], im[1]), c = im[2] && v && v !== 'set' ? 'pointer' : ''; if (c !== imleç) kutu.parentNode.style.cursor = imleç = c; im = null; } s.guncelle(dt); s.oncesi(R); R.render(s.sahne, s.kam); }
   // hız denetimi: gerçek kare aralığı ölçülür; yetişemezse bir (ya da iki) kademe iner, en altta da yetişemezse hazır resme geçer. Rahatsa bir kademe yukarı dener, tutmazsa giderek daha seyrek dener
-  let top = 0, say = 0, iyi = 0, tavan = 4, basT = 0, once = 0, onceQ = 0, kilit = false, yasak = 0, ara = 20000;
+  let top = 0, say = 0, iyi = 0, tavan = 4, basT = 0, once = 0, onceQ = 0, kilit = false, yasak = 0, ara = 20000, agir = 0;
   function hiz(ms, t) { if (t - basT < 500) return; top += Math.min(ms, 1000); say++; if (top < 900 || say < 4) return; const o = top / say; top = say = 0; olc.fps = Math.round(1000 / o); olc.ms = o;
     if (kilit && Math.abs(o - 33.4) < 2.5) return; kilit = false; if (t > yasak) tavan = 4;
     // pil tasarrufu kareyi 30'a sabitlediyse kısmak işe yaramaz: kademeyi geri ver, öyle bırak
     if (onceQ && Math.abs(o - 33.4) < 1.6 && Math.abs(once - o) < 1.6) { kilit = true; kaliteYap(onceQ); onceQ = 0; basT = t; return; } onceQ = 0;
-    if (o > 21.5) { iyi = 0; if (q === 1) { if (o > 48) birak(); return; } tavan = Math.min(tavan, q - 1); yasak = t + ara; ara *= 3; once = o; onceQ = q; kaliteYap(Math.max(1, o > 90 ? 1 : o > 36 ? q - 2 : q - 1)); basT = t; }
+    if (o <= 21.5) agir = 0;
+    // tek bir takılma (sekme açılışı, inen dosya) kademe düşürmez: yavaşlık üst üste sürmeli
+    if (o > 21.5) { iyi = 0; agir++; if (q === 1) { if (o > 48 && agir > 2) birak(); return; } if (agir < 2 && o < 90) return; agir = 0; tavan = Math.min(tavan, q - 1); yasak = t + ara; ara *= 3; once = o; onceQ = q; kaliteYap(Math.max(1, o > 90 ? 1 : o > 36 ? q - 2 : q - 1)); basT = t; }
     else if (o < 18 && q < tavan && ++iyi >= 6) { iyi = 0; kaliteYap(q + 1); basT = t; } }
   let son = 0;
   function dongu(t) { if (bitti) return; requestAnimationFrame(dongu); if (document.hidden) { son = top = say = 0; return; }

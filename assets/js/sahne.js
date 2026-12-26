@@ -17,22 +17,34 @@
   // Canlı 3 boyutlu sahne sayfadan sonra iner. Açılamazsa ya da cihaz yetişemezse hazır resim kalır, sayfa eksilmez.
   if (window.omsuSahne) return ipucu();
   var kutu = document.querySelector(".dunya"), bag = navigator.connection || {};
-  // Hazır resimler: canlı sahne yoksa her durağın kendi resmi. Yalnız gereken iner, kaydırma hiç yavaşlamaz.
+  // Hazır sahneler: ekran kartı kullanılamıyorsa her durağın kendi görüntüsü. Önce resim, geniş ekranda ardından aynı duraktan sessiz, kısa bir döngü. Yalnız gereken iner.
   function resimli() {
     if (!kutu || kutu.querySelector(".kareler")) return;
-    var k = document.createElement("div"), son = "", bekle = 0; k.className = "kareler"; kutu.appendChild(k);
+    var k = document.createElement("div"), son = "", bekle = 0, zor = az || bag.saveData; k.className = "kareler"; kutu.appendChild(k);
+    function yol(d) { var u = new URL("../" + d, dosya); u.search = new URL(dosya).search; return u.href; }
+    function temizle(e) { setTimeout(function () { while (k.firstChild && k.firstChild !== e) { if (k.firstChild.pause) k.firstChild.pause(); k.removeChild(k.firstChild); } }, 600); }
+    function oynat(ad) {
+      if (zor || son !== ad || ad.indexOf("-dik-") > 0) return;
+      var v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.tabIndex = -1; v.disablePictureInPicture = true;
+      v.addEventListener("playing", function () { if (son !== ad || v.parentNode) return; k.appendChild(v); temizle(v);
+        // çizemiyorsa resimde kal: kaydırma her şeyden önce gelir
+        setTimeout(function () { var q = v.getVideoPlaybackQuality && v.getVideoPlaybackQuality(); if (v.parentNode && !document.hidden && q && q.totalVideoFrames > 30 && q.droppedVideoFrames > q.totalVideoFrames * .4) { zor = true; v.pause(); } }, 5000); });
+      v.src = yol("video/sahne/" + ad.replace("-genis", "") + ".mp4"); var o = v.play(); if (o && o.catch) o.catch(function () {});
+    }
     function sec() {
       bekle = 0; var b = document.querySelectorAll("main > [data-durak]"), n = 0, H = innerHeight;
       for (var i = 1; i < b.length; i++) if (b[i].getBoundingClientRect().top < H * .52) n = i;
       var ad = (karanlik() ? "gece" : "gunduz") + (innerWidth / H < .9 ? "-dik-" : "-genis-") + n; if (ad === son) return; son = ad;
-      var im = new Image(); im.alt = ""; im.decoding = "async"; im.onload = function () { if (son !== ad) return; k.appendChild(im); setTimeout(function () { while (k.firstChild && k.firstChild !== im) k.removeChild(k.firstChild); }, 600); }; im.src = new URL("../img/sahne/durak/" + ad + ".webp", dosya).href;
+      var im = new Image(); im.alt = ""; im.decoding = "async"; im.onload = function () { if (son !== ad) return; k.appendChild(im); temizle(im); setTimeout(function () { oynat(ad); }, 250); }; im.src = yol("img/sahne/durak/" + ad + ".webp");
     }
     function iste() { if (!bekle) bekle = requestAnimationFrame(sec); }
     addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); new MutationObserver(iste).observe(h, { attributes: true, attributeFilter: ["data-theme"] }); if (mq.addEventListener) mq.addEventListener("change", iste); sec();
   }
+  // tarayıcı ekran kartını kullanamıyorsa canlı sahneyi hiç indirme
+  function kartVar() { try { var g = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true }), e; if (!g) return false; e = g.getExtension("WEBGL_lose_context"); if (e) e.loseContext(); return true; } catch (e) { return false; } }
   if (!kutu || !dosya) return;
-  if (!window.WebGL2RenderingContext || !window.DecompressionStream) return resimli();
-  if (bag.saveData || /2g/.test(bag.effectiveType || "")) return;
+  if (!window.WebGL2RenderingContext || !window.DecompressionStream || !kartVar()) return resimli();
+  if (bag.saveData || /2g/.test(bag.effectiveType || "")) return resimli();
   window.omsuSahne = 1; h.classList.add("bekle");
   function dustu() { h.classList.remove("bekle", "canli"); h.style.cursor = ""; var i = document.querySelector(".ipucu"); if (i) i.hidden = true; resimli(); }
   function basla() {
