@@ -16,14 +16,29 @@
 
   // Canlı 3 boyutlu sahne sayfadan sonra iner. Açılamazsa ya da cihaz yetişemezse hazır resim kalır, sayfa eksilmez.
   if (window.omsuSahne) return ipucu();
-  var kutu = document.querySelector(".dunya"), bag = navigator.connection || {}, vazgec = false;
-  if (!kutu || !dosya || !window.WebGL2RenderingContext || !window.DecompressionStream || bag.saveData || /2g/.test(bag.effectiveType || "")) return;
+  var kutu = document.querySelector(".dunya"), bag = navigator.connection || {};
+  // Hazır resimler: canlı sahne yoksa her durağın kendi resmi. Yalnız gereken iner, kaydırma hiç yavaşlamaz.
+  function resimli() {
+    if (!kutu || kutu.querySelector(".kareler")) return;
+    var k = document.createElement("div"), son = "", bekle = 0; k.className = "kareler"; kutu.appendChild(k);
+    function sec() {
+      bekle = 0; var b = document.querySelectorAll("main > [data-durak]"), n = 0, H = innerHeight;
+      for (var i = 1; i < b.length; i++) if (b[i].getBoundingClientRect().top < H * .52) n = i;
+      var ad = (karanlik() ? "gece" : "gunduz") + (innerWidth / H < .9 ? "-dik-" : "-genis-") + n; if (ad === son) return; son = ad;
+      var im = new Image(); im.alt = ""; im.decoding = "async"; im.onload = function () { if (son !== ad) return; k.appendChild(im); setTimeout(function () { while (k.firstChild && k.firstChild !== im) k.removeChild(k.firstChild); }, 600); }; im.src = new URL("../img/sahne/durak/" + ad + ".webp", dosya).href;
+    }
+    function iste() { if (!bekle) bekle = requestAnimationFrame(sec); }
+    addEventListener("scroll", iste, { passive: true }); addEventListener("resize", iste); new MutationObserver(iste).observe(h, { attributes: true, attributeFilter: ["data-theme"] }); if (mq.addEventListener) mq.addEventListener("change", iste); sec();
+  }
+  if (!kutu || !dosya) return;
+  if (!window.WebGL2RenderingContext || !window.DecompressionStream) return resimli();
+  if (bag.saveData || /2g/.test(bag.effectiveType || "")) return;
   window.omsuSahne = 1; h.classList.add("bekle");
-  function dustu() { vazgec = true; h.classList.remove("bekle", "canli"); h.style.cursor = ""; var i = document.querySelector(".ipucu"); if (i) i.hidden = true; }
+  function dustu() { h.classList.remove("bekle", "canli"); h.style.cursor = ""; var i = document.querySelector(".ipucu"); if (i) i.hidden = true; resimli(); }
   function basla() {
     var bek = setTimeout(function () { h.classList.remove("bekle"); }, 4000), kok = new URL("../sahne/", dosya).href, ek = dosya.split("?")[1];
     import(new URL("sahne3b.js" + (ek ? "?" + ek : ""), dosya).href).then(function (m) {
-      return m.baslat({ kutu: kutu, kok: kok, karanlik: karanlik, sakin: az, dusuk: (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 2,
+      return m.baslat({ kutu: kutu, kok: kok, karanlik: karanlik, sakin: az, dusuk: (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 3,
         hazir: function () { clearTimeout(bek); h.classList.remove("bekle"); h.classList.add("canli"); ipucu(); }, dustu: dustu });
     }).catch(function () { clearTimeout(bek); dustu(); });
   }

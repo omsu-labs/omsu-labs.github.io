@@ -9,3 +9,5 @@ export function coz(buf) {
     o.setIndex(new BufferAttribute(oku(ic, 1, v > 65535 ? Uint32Array : Uint16Array), 1)); g.add(new Mesh(o, mal[mi])); } kok.add(g); }
   return { scene: kok };
 }
+// isik.bin -> köşe ışığı, zemin haritası, duvar haritası
+export function isikCoz(buf, ZEM, DUV) { const n = new DataView(buf).getUint32(0, true), u = new Uint8Array(buf), a = 4 + n, b = a + ZEM.W * ZEM.H * 8, ac = (i, j, W) => { const d = u.slice(i, j); for (let k = 0; k < d.length; k++) if (k % W) d[k] = d[k] + d[k - 1]; return d; }; return { isikVeri: u.subarray(4, a), zeminVeri: ac(a, b, ZEM.W), duvarVeri: ac(b, b + DUV.W * DUV.H, DUV.W) }; }

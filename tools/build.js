@@ -312,7 +312,7 @@ function puzzle(L, up) {
 // ---------- stüdyo ana sayfası: stüdyo sahnesi ----------
 // Kendi stili (assets/css/sahne.css) ve ışık düğmesi (assets/js/sahne.js) var; site.css yüklenmez. Sahne resimleri: assets/img/sahne/ (Blender, kaynak proje dosyalarında site-sahne/kaynak).
 // Kural: buradaki stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz (süre yok, can yok...) o oyunun kapağına yazılır.
-const SV = "4";   // sahne.css / sahne.js önbellek sürümü
+const SV = "5";   // sahne.css / sahne.js önbellek sürümü
 const ST = {
   en: {
     title: "Omsu Labs: independent game studio", desc: "Omsu Labs is a two-person independent game studio from Türkiye. Play our first game, Homeward Tails, free in your browser.",
