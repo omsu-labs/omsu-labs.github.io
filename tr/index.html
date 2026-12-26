@@ -22,7 +22,7 @@
 <link rel="icon" href="../assets/img/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="../assets/img/favicon-32.png?v=2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2">
-<link rel="stylesheet" href="../assets/css/sahne.css?v=1">
+<link rel="stylesheet" href="../assets/css/sahne.css?v=2">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var o=localStorage.getItem("omsu_theme");if(o==="dark"||o==="light")document.documentElement.setAttribute("data-theme",o)}catch(e){}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Omsu Labs","url":"https://omsu-labs.github.io/","logo":"https://omsu-labs.github.io/assets/img/apple-touch-icon.png","email":"omsulabs@gmail.com","description":"Omsu Labs is a two-person independent game studio from Türkiye. Play our first game, Homeward Tails, free in your browser."}</script>
@@ -35,41 +35,34 @@
 <button class="isik" type="button" role="switch" aria-checked="false" aria-label="Gündüz görünümü" title="Gündüz görünümü" hidden><i><svg class="ay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></i></button>
 <a class="dil" href="../" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
 </div></header>
+<div class="dunya" aria-hidden="true"><div class="set gun"></div><div class="set gec"></div></div>
 <main id="main">
-<section class="sahne">
-<div class="set gun"></div><div class="set gec"></div>
-<div class="kap soz">
+<section class="durak acilis" data-durak><div class="soz">
 <h1>Her oyun kendi sahnesinde.</h1>
 <p>Omsu Labs, Türkiye'den iki kişilik bir oyun stüdyosu. Her oyunumuzun görüntüsü, kuralları ve dünyası kendine ait.</p>
 <a class="dg" href="../homewardtails/play/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Pati Yolu'nu tarayıcında oyna</a>
-</div>
-<a class="dekor d1" href="#homewardtails"><span>Pati Yolu</span></a>
-<a class="dekor d2" href="#next"><span>Sıradaki oyun</span></a>
-</section>
-<section id="games" class="bolum"><div class="kap">
-<h2>Şimdi sahnede</h2>
-<div class="kapaklar">
-<article class="pati" id="homewardtails">
+<p class="ipucu" hidden><span class="fareli">Işık seni izliyor. Pofuduk'a dokun, yolu çevir, örtüyü yokla.</span><span class="parmakli">Pofuduk'a dokun, yolu çevir, örtüyü yokla.</span></p>
+</div></section>
+<section class="durak oyun" id="games" data-durak aria-label="Şimdi sahnede">
+<article class="kart pati" id="homewardtails">
 <div>
-<div class="ad"><img src="../assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h3>Pati Yolu</h3><small>İngilizce adı Homeward Tails</small></div></div>
+<div class="ad"><img src="../assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h2>Pati Yolu</h2><small>İngilizce adı Homeward Tails</small></div></div>
 <p>Yol karolarını çevir, 18 minik dostun evinin yolunu bulmasına yardım et. Kendi hızında oynayacağın kısa, sıcacık bölümler.</p>
 <ul id="promise"><li>Can ya da enerji yok</li><li>Devam etmek için ödeme yok, sürpriz kutu yok</li><li>Hesap yok; ad ya da kesin konum toplanmaz</li><li>Küçükler satın almada büyüğe sorar</li></ul>
 <div class="dugmeler"><a class="btn go" href="../homewardtails/play/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="#3d2c1e" stroke="#3d2c1e" stroke-width="2" stroke-linejoin="round"/></svg> Tarayıcıda ücretsiz oyna</a><a class="btn" href="../homewardtails/tr/">Oyunun sayfası</a><span class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg> Yakında Google Play'de</span></div>
 </div>
 <div class="phone  vwrap"><video data-src="../assets/video/tr-koy.mp4" poster="../assets/video/tr-koy.webp" muted loop playsinline preload="none" aria-label="Kazandığın yıldız ve kurabiyelerle çiçek, gölet, salıncak ve yel değirmeni al. 31. bölümden bahçe de açılır."></video><button class="vplay" type="button" aria-label="Play"></button></div>
 </article>
-<article class="gizli" id="next">
-<img src="../assets/img/sahne/ortu.webp" width="900" height="900" loading="lazy" alt="">
-<h3>Sıradaki oyun örtünün altında</h3>
+</section>
+<section class="durak sag" id="next" data-durak><div class="soz">
+<h2>Sıradaki oyun örtünün altında</h2>
 <p>Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.</p>
-</article>
-</div>
 </div></section>
-<section id="about" class="bolum"><div class="kap iki">
+<section class="durak" id="about" data-durak><div class="soz">
 <h2>Buradaki her şeyi iki kişi yapıyor</h2>
-<div><p>Kendimizin oynamak istediği oyunları yapıyoruz ve tek bir türe bağlı kalmıyoruz. İlki sakin bir bulmaca. Sıradaki bambaşka bir şey.</p><p>Pati Yolu'nun kendi sayfası var. Reklam, ücret ve gizlilik bilgisi orada açık açık yazıyor.</p></div>
+<p>Kendimizin oynamak istediği oyunları yapıyoruz ve tek bir türe bağlı kalmıyoruz. İlki sakin bir bulmaca. Sıradaki bambaşka bir şey.</p><p>Pati Yolu'nun kendi sayfası var. Reklam, ücret ve gizlilik bilgisi orada açık açık yazıyor.</p>
 </div></section>
-<section id="contact" class="bolum yaz"><div class="kap">
+<section class="durak yaz" id="contact" data-durak><div class="soz">
 <h2>Bize yaz</h2>
 <a class="posta" href="mailto:omsulabs@gmail.com">omsulabs@gmail.com</a>
 <p>Soru, fikir, hata bildirimi, basın ya da iş birliği: her mesajı okuyoruz.</p>
@@ -81,6 +74,6 @@
 <p>© 2026 Omsu Labs. Bu sitede çerez ve izleme yok.</p>
 </div></footer>
 <script src="../assets/js/site.js?v=9" defer></script>
-<script src="../assets/js/sahne.js?v=1" defer></script>
+<script src="../assets/js/sahne.js?v=2" defer></script>
 </body>
 </html>

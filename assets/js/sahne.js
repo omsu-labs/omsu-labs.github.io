@@ -1,30 +1,31 @@
-// Stüdyo ışıkları: karanlık / açık. Çerez yok; seçim yalnız bu cihazda (localStorage "omsu_theme") durur, hiçbir yere gönderilmez.
+// Stüdyo: ışık düğmesi ve canlı sahnenin açılışı. Çerez yok; ışık seçimi yalnız bu cihazda (localStorage "omsu_theme") durur, hiçbir yere gönderilmez.
 (function () {
-  var h = document.documentElement, b = document.querySelector(".isik"), mq = window.matchMedia("(prefers-color-scheme: dark)");
-  if (!b) return;
+  var h = document.documentElement, b = document.querySelector(".isik"), mq = matchMedia("(prefers-color-scheme: dark)"), az = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dosya = document.currentScript && document.currentScript.src || "";
   function karanlik() { var t = h.getAttribute("data-theme"); return t ? t === "dark" : mq.matches; }
   function yaz() {
-    var k = karanlik(); b.setAttribute("aria-checked", String(!k));
+    var k = karanlik(); if (b) b.setAttribute("aria-checked", String(!k));
     if (h.getAttribute("data-theme")) document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = k ? "#04141b" : "#e4e9ea"; });
   }
-  b.hidden = false; yaz();
-  // Öbür modun resmi baştan inmez; düğmeye yaklaşınca ya da basınca iner, inmeden ışık değişmez.
-  var hazir = null;
-  function getir() {
-    if (hazir) return hazir;
-    var set = document.querySelector(karanlik() ? ".set.gun" : ".set.gec");
-    return hazir = new Promise(function (bitti) {
-      h.classList.add("iki-mod");
-      var u = /url\("?(.+?)"?\)/.exec(getComputedStyle(set).backgroundImage), i = new Image();
-      if (!u) return bitti();
-      i.onload = i.onerror = bitti; i.src = u[1]; setTimeout(bitti, 1500);
-    });
+  if (b) {
+    b.hidden = false; yaz();
+    b.addEventListener("click", function () { var y = karanlik() ? "light" : "dark"; h.setAttribute("data-theme", y); try { localStorage.setItem("omsu_theme", y); } catch (e) {} yaz(); });
+    if (mq.addEventListener) mq.addEventListener("change", yaz);
   }
-  b.addEventListener("pointerenter", getir);
-  b.addEventListener("focus", getir);
-  b.addEventListener("click", function () {
-    var y = karanlik() ? "light" : "dark";
-    getir().then(function () { h.setAttribute("data-theme", y); try { localStorage.setItem("omsu_theme", y); } catch (e) {} yaz(); });
-  });
-  if (mq.addEventListener) mq.addEventListener("change", yaz);
+  function ipucu() { var i = document.querySelector(".ipucu"); if (i && h.classList.contains("canli") && !az) i.hidden = false; }
+
+  // Canlı 3 boyutlu sahne sayfadan sonra iner. Açılamazsa ya da cihaz yetişemezse hazır resim kalır, sayfa eksilmez.
+  if (window.omsuSahne) return ipucu();
+  var kutu = document.querySelector(".dunya"), bag = navigator.connection || {}, vazgec = false;
+  if (!kutu || !dosya || !window.WebGL2RenderingContext || !window.DecompressionStream || bag.saveData || /2g/.test(bag.effectiveType || "")) return;
+  window.omsuSahne = 1; h.classList.add("bekle");
+  function dustu() { vazgec = true; h.classList.remove("bekle", "canli"); h.style.cursor = ""; var i = document.querySelector(".ipucu"); if (i) i.hidden = true; }
+  function basla() {
+    var bek = setTimeout(function () { h.classList.remove("bekle"); }, 4000), kok = new URL("../sahne/", dosya).href, ek = dosya.split("?")[1];
+    import(new URL("sahne3b.js" + (ek ? "?" + ek : ""), dosya).href).then(function (m) {
+      return m.baslat({ kutu: kutu, kok: kok, karanlik: karanlik, sakin: az, dusuk: (navigator.deviceMemory || 8) <= 3 || (navigator.hardwareConcurrency || 8) <= 2,
+        hazir: function () { clearTimeout(bek); h.classList.remove("bekle"); h.classList.add("canli"); ipucu(); }, dustu: dustu });
+    }).catch(function () { clearTimeout(bek); dustu(); });
+  }
+  if (document.readyState === "complete") basla(); else addEventListener("load", basla);
 })();

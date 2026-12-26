@@ -15,12 +15,11 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 `assets/img/logo/` içinde Omsu Labs logosu (yatay, koyu zemin, dikey, simge). Site simgesi `assets/img/favicon.svg` ve `favicon.ico`. Tam set ve kaynak (`uret.py`) proje dosyalarındaki `omsu-labs-logo/son/` klasöründe; logo değişirse oradan kopyala, sonra `node tools/build.js` ve `tools/gorseller.js` çalıştır.
 
 ## Stüdyo ana sayfası (sahne)
-- Metinleri `tools/build.js` içindeki `ST`, stili `assets/css/sahne.css`, ışık düğmesi `assets/js/sahne.js`. `site.css` bu sayfada yüklenmez; oyun sayfaları kendi görünümünde kalır.
-- Mod ilk açılışta cihazı izler. Düğmeyle seçilen mod yalnız o cihazda (`localStorage`, `omsu_theme`) durur; çerez değildir, hiçbir yere gönderilmez.
-- Stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz ("can yok", "sevimli") o oyunun kapağına yazılır.
-- "Yakında" kutusu ile Google Play düğmesi yine `PLAY_URL`'den gelir (`playBadge`).
-- `sahne.css` ya da `sahne.js` değişince `build.js` içindeki `SV` sayısını artır.
-- Yazı tipi Archivo (SIL OFL), sitenin içinde: `assets/fonts/archivo*.woff2`, lisansı `OFL-archivo.txt`.
+- Metinleri `tools/build.js` içindeki `ST`, stili `assets/css/sahne.css`. `site.css` bu sayfada yüklenmez; oyun sayfaları kendi görünümünde kalır.
+- Arkada tek bir canlı 3 boyutlu sahne durur (`assets/js/sahne3b.js`, three.js 0.180, MIT). Sayfa açıldıktan sonra iner; kaydırınca kamera beş duraktan geçer. Açılamazsa ya da cihaz yetişemezse `assets/img/sahne/` içindeki hazır resim kalır. "Hareketi azalt" açıksa sahne durur.
+- Işık düğmesi `assets/js/sahne.js`; seçim yalnız cihazda (`omsu_theme`) durur. Çerez ve izleyici yok.
+- Kaynaklar `tools/sahne3b/`: `model.py` (Blender bpy, `ham.glb` üretir), `sik.mjs` (`ham.glb` -> `assets/sahne/sahne.bin`), `kedi_doku.py` (Pofuduk'un dokuları), `sayfa.js` + `sahne3b.js` + `coz.js` (`npm i && npm run paket`).
+- Sahne, stil ya da betik değişince `build.js` içindeki `SV` sayısını artır.
 
 ## Kurallar
 - Çerez yok, ölçüm/izleme yok, dış kaynak (yazı tipi, kütüphane, CDN) yok. Kitle çocuk da içeriyor.

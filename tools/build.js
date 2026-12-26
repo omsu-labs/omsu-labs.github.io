@@ -312,14 +312,14 @@ function puzzle(L, up) {
 // ---------- stüdyo ana sayfası: stüdyo sahnesi ----------
 // Kendi stili (assets/css/sahne.css) ve ışık düğmesi (assets/js/sahne.js) var; site.css yüklenmez. Sahne resimleri: assets/img/sahne/ (Blender, kaynak proje dosyalarında site-sahne/kaynak).
 // Kural: buradaki stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz (süre yok, can yok...) o oyunun kapağına yazılır.
-const SV = "1";   // sahne.css / sahne.js önbellek sürümü
+const SV = "2";   // sahne.css / sahne.js önbellek sürümü
 const ST = {
   en: {
     title: "Omsu Labs: independent game studio", desc: "Omsu Labs is a two-person independent game studio from Türkiye. Play our first game, Homeward Tails, free in your browser.",
     nav: [["games", "Games"], ["about", "Studio"], ["contact", "Contact"]], light: "Daylight view",
     h1: "Every game gets its own stage.", lead: "Omsu Labs is a two-person game studio from Türkiye. Each of our games has its own look, its own rules and its own world.",
     play: "Play Homeward Tails in your browser", next: "Next game", gamesH: "Now on stage",
-    nextH: "The next game is under the cloth", nextP: "It's a different kind of game. We'll uncover it right here when it's ready.",
+    ipucu: ["The light follows you. Tap Pofuduk, turn the path tiles, pull at the cloth.", "Tap Pofuduk, turn the path tiles, pull at the cloth."], nextH: "The next game is under the cloth", nextP: "It's a different kind of game. We'll uncover it right here when it's ready.",
     aboutH: "Two people build everything here", aboutP: ["We make the games we want to play ourselves, and we don't stick to one genre. Our first is a calm puzzle. The next one is something else entirely.",
       "Homeward Tails has its own page, where ads, prices and privacy are explained in plain words."],
     contactH: "Write to us", footTheme: "This site uses no cookies and no tracking.",
@@ -329,7 +329,7 @@ const ST = {
     nav: [["games", "Oyunlar"], ["about", "Stüdyo"], ["contact", "İletişim"]], light: "Gündüz görünümü",
     h1: "Her oyun kendi sahnesinde.", lead: "Omsu Labs, Türkiye'den iki kişilik bir oyun stüdyosu. Her oyunumuzun görüntüsü, kuralları ve dünyası kendine ait.",
     play: "Pati Yolu'nu tarayıcında oyna", next: "Sıradaki oyun", gamesH: "Şimdi sahnede",
-    nextH: "Sıradaki oyun örtünün altında", nextP: "Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.",
+    ipucu: ["Işık seni izliyor. Pofuduk'a dokun, yolu çevir, örtüyü yokla.", "Pofuduk'a dokun, yolu çevir, örtüyü yokla."], nextH: "Sıradaki oyun örtünün altında", nextP: "Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.",
     aboutH: "Buradaki her şeyi iki kişi yapıyor", aboutP: ["Kendimizin oynamak istediği oyunları yapıyoruz ve tek bir türe bağlı kalmıyoruz. İlki sakin bir bulmaca. Sıradaki bambaşka bir şey.",
       "Pati Yolu'nun kendi sayfası var. Reklam, ücret ve gizlilik bilgisi orada açık açık yazıyor."],
     contactH: "Bize yaz", footTheme: "Bu sitede çerez ve izleme yok.",
@@ -355,41 +355,34 @@ function studio(L) {
 <button class="isik" type="button" role="switch" aria-checked="false" aria-label="${s.light}" title="${s.light}" hidden><i><svg class="ay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></i></button>
 ${dil(' class="dil"', t.otherShort)}
 </div></header>
+<div class="dunya" aria-hidden="true"><div class="set gun"></div><div class="set gec"></div></div>
 <main id="main">
-<section class="sahne">
-<div class="set gun"></div><div class="set gec"></div>
-<div class="kap soz">
+<section class="durak acilis" data-durak><div class="soz">
 <h1>${s.h1}</h1>
 <p>${s.lead}</p>
 <a class="dg" href="${play}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>${s.play}</a>
-</div>
-<a class="dekor d1" href="#homewardtails"><span>${t.htName}</span></a>
-<a class="dekor d2" href="#next"><span>${s.next}</span></a>
-</section>
-<section id="games" class="bolum"><div class="kap">
-<h2>${s.gamesH}</h2>
-<div class="kapaklar">
-<article class="pati" id="homewardtails">
+<p class="ipucu" hidden><span class="fareli">${s.ipucu[0]}</span><span class="parmakli">${s.ipucu[1]}</span></p>
+</div></section>
+<section class="durak oyun" id="games" data-durak aria-label="${s.gamesH}">
+<article class="kart pati" id="homewardtails">
 <div>
-<div class="ad"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h3>${t.htName}</h3><small>${t.htAlt}</small></div></div>
+<div class="ad"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h2>${t.htName}</h2><small>${t.htAlt}</small></div></div>
 <p>${t.htDesc}</p>
 <ul id="promise">${t.parentsYes.map(p => `<li>${p}</li>`).join("")}</ul>
 <div class="dugmeler"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a>${playBadge(L, up)}</div>
 </div>
 ${video(up, L, "koy", t.how[2][2])}
 </article>
-<article class="gizli" id="next">
-<img src="${up}assets/img/sahne/ortu.webp" width="900" height="900" loading="lazy" alt="">
-<h3>${s.nextH}</h3>
+</section>
+<section class="durak sag" id="next" data-durak><div class="soz">
+<h2>${s.nextH}</h2>
 <p>${s.nextP}</p>
-</article>
-</div>
 </div></section>
-<section id="about" class="bolum"><div class="kap iki">
+<section class="durak" id="about" data-durak><div class="soz">
 <h2>${s.aboutH}</h2>
-<div>${s.aboutP.map(p => `<p>${p}</p>`).join("")}</div>
+${s.aboutP.map(p => `<p>${p}</p>`).join("")}
 </div></section>
-<section id="contact" class="bolum yaz"><div class="kap">
+<section class="durak yaz" id="contact" data-durak><div class="soz">
 <h2>${s.contactH}</h2>
 <a class="posta" href="mailto:${EMAIL}">${EMAIL}</a>
 <p>${t.contactP}</p>
