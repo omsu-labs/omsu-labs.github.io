@@ -309,55 +309,92 @@ function puzzle(L, up) {
 </div>`;
 }
 
-// ---------- stüdyo ana sayfası ----------
+// ---------- stüdyo ana sayfası: stüdyo sahnesi ----------
+// Kendi stili (assets/css/sahne.css) ve ışık düğmesi (assets/js/sahne.js) var; site.css yüklenmez. Sahne resimleri: assets/img/sahne/ (Blender, kaynak proje dosyalarında site-sahne/kaynak).
+// Kural: buradaki stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz (süre yok, can yok...) o oyunun kapağına yazılır.
+const SV = "6";   // sahne.css / sahne.js önbellek sürümü
+const ST = {
+  en: {
+    title: "Omsu Labs: independent game studio", desc: "Omsu Labs is a two-person independent game studio from Türkiye. Play our first game, Homeward Tails, free in your browser.",
+    nav: [["games", "Games"], ["about", "Studio"], ["contact", "Contact"]], light: "Daylight view",
+    h1: "Every game gets its own stage.", lead: "Omsu Labs is a two-person game studio from Türkiye. Each of our games has its own look, its own rules and its own world.",
+    play: "Play Homeward Tails in your browser", next: "Next game", gamesH: "Now on stage",
+    ipucu: ["The light follows you. Tap Pofuduk, turn the path tiles, pull at the cloth.", "Tap Pofuduk, turn the path tiles, pull at the cloth."], pati: ["Turn the tiles and open a way home for 18 little friends.", "No lives or energy bars, and no account needed."], nextH: "The next game is under the cloth", nextP: "It's a different kind of game. We'll uncover it right here when it's ready.",
+    aboutH: "Two people build everything here", aboutP: ["We make the games we want to play ourselves, and we don't stick to one genre. Our first is a calm puzzle. The next one is something else entirely.",
+      "Homeward Tails has its own page, where ads, prices and privacy are explained in plain words."],
+    contactH: "Write to us", footTheme: "This site uses no cookies and no tracking.",
+  },
+  tr: {
+    title: "Omsu Labs: bağımsız oyun stüdyosu", desc: "Omsu Labs, Türkiye'den iki kişilik bağımsız bir oyun stüdyosu. İlk oyunumuz Pati Yolu'nu tarayıcında ücretsiz oyna.",
+    nav: [["games", "Oyunlar"], ["about", "Stüdyo"], ["contact", "İletişim"]], light: "Gündüz görünümü",
+    h1: "Her oyun kendi sahnesinde.", lead: "Omsu Labs, Türkiye'den iki kişilik bir oyun stüdyosu. Her oyunumuzun görüntüsü, kuralları ve dünyası kendine ait.",
+    play: "Pati Yolu'nu tarayıcında oyna", next: "Sıradaki oyun", gamesH: "Şimdi sahnede",
+    ipucu: ["Işık seni izliyor. Pofuduk'a dokun, yolu çevir, örtüyü yokla.", "Pofuduk'a dokun, yolu çevir, örtüyü yokla."], pati: ["Karoları çevir, 18 minik dosta evinin yolunu aç.", "Can ya da enerji yok, hesap da gerekmiyor."], nextH: "Sıradaki oyun örtünün altında", nextP: "Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.",
+    aboutH: "Buradaki her şeyi iki kişi yapıyor", aboutP: ["Kendimizin oynamak istediği oyunları yapıyoruz ve tek bir türe bağlı kalmıyoruz. İlki sakin bir bulmaca. Sıradaki bambaşka bir şey.",
+      "Pati Yolu'nun kendi sayfası var. Reklam, ücret ve gizlilik bilgisi orada açık açık yazıyor."],
+    contactH: "Bize yaz", footTheme: "Bu sitede çerez ve izleme yok.",
+  },
+};
+// Logo tek renk: çizgiler yazı renginde, moda göre değişir.
+const logoTek = I.logo.replace(/fill="#ff8fb1"/, 'fill="none"').replace(/<ellipse[^>]*\/>/, "").replace(/#3d2c1e/g, "currentColor").replace(/#a0846b/g, "currentColor");
 function studio(L) {
-  const t = T[L], up = L === "en" ? "" : "../", ht = up + "homewardtails/" + t.dir;
-  const o = { up, paths: { en: "", tr: "tr/" }, title: t.studioTitle, desc: t.studioDesc, og: "studio", otherHref: L === "en" ? "tr/" : "../",
-    extraHead: `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Omsu Labs", url: SITE + "/",
-      logo: `${SITE}/assets/img/apple-touch-icon.png`, email: EMAIL, description: T.en.studioDesc })}</script>\n` };
-  const pets = [1, 3, 6, 12, 2].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("");
-  return head(L, o) + topbar(L, o) + `
+  const t = T[L], s = ST[L], up = L === "en" ? "" : "../", home = up + t.dir, ht = up + "homewardtails/" + t.dir, play = up + "homewardtails/play/";
+  const o = { up, paths: { en: "", tr: "tr/" }, title: s.title, desc: s.desc, og: "studio",
+    extraHead: `<link rel="preload" href="${up}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var o=localStorage.getItem("omsu_theme");if(o==="dark"||o==="light")document.documentElement.setAttribute("data-theme",o)}catch(e){}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Omsu Labs", url: SITE + "/",
+      logo: `${SITE}/assets/img/apple-touch-icon.png`, email: EMAIL, description: ST.en.desc })}</script>\n` };
+  const other = L === "en" ? "tr/" : "../", dil = (cls, txt) => `<a${cls} href="${other}" hreflang="${t.other}" lang="${t.other}" data-lang="${t.other}" title="${t.otherName}">${txt}</a>`;
+  return head(L, o)
+    .replace(`<link rel="stylesheet" href="${up}assets/css/site.css?v=${V}">`, `<link rel="stylesheet" href="${up}assets/css/sahne.css?v=${SV}">`)
+    .replace('<meta name="theme-color" content="#fff7ef">', '<meta name="theme-color" content="#e4e9ea" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#04141b" media="(prefers-color-scheme: dark)">')
+    .replace('class="skip"', 'class="atla"') + `
+<header class="ust"><div class="kap">
+<a class="marka" href="${home || "./"}">${logoTek}</a>
+<nav aria-label="Menu">${s.nav.map(([k, n]) => `<a href="#${k}">${n}</a>`).join("")}</nav>
+<button class="isik" type="button" role="switch" aria-checked="false" aria-label="${s.light}" title="${s.light}" hidden><i><svg class="ay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></i></button>
+${dil(' class="dil"', t.otherShort)}
+</div></header>
+<div class="dunya" aria-hidden="true"><div class="set gun"></div><div class="set gec"></div></div>
 <main id="main">
-<section class="hero sky"><div class="wrap center">
-
-<h1>${t.heroH1}</h1>
-<p class="lead">${t.heroLead}</p>
-<div class="btns"><a class="btn go" href="${ht}">${I.heart} ${t.meet}</a><a class="btn" href="${up}homewardtails/play/">${I.play} ${t.playBrowser}</a></div>
-<div class="parade">${pets}</div>
+<section class="durak acilis" data-durak><div class="soz">
+<h1>${s.h1}</h1>
+<p>${s.lead}</p>
+<a class="dg" href="${play}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>${s.play}</a>
+<p class="ipucu" hidden><span class="fareli">${s.ipucu[0]}</span><span class="parmakli">${s.ipucu[1]}</span></p>
 </div></section>
-${hill("#dff6ea")}
-<section id="games"><div class="wrap">
-<div class="head"><h2>${t.gamesH}</h2></div>
-<article class="card feature" style="margin-top:30px">
-${video(up, L, "koy", t.how[2][2], "tilt")}
-<div>
-<div class="gameTitle"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><div><h3 style="margin:0">${t.htName}</h3><b>${t.htAlt}</b></div></div>
-<p>${t.htDesc}</p>
-<ul class="chips">${t.chips.map(c => `<li>${c}</li>`).join("")}</ul>
-<div class="btns"><a class="btn go" href="${up}homewardtails/play/">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a></div>
-${playBadge(L, up)}
+<section class="durak oyun" id="games" data-durak aria-label="${s.gamesH}">
+<div class="soz pati" id="homewardtails">
+<div class="ad"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><h2>${t.htName}</h2></div>
+<p>${s.pati[0]}</p>
+<p id="promise">${s.pati[1]}</p>
+<div class="dugmeler"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a>${playBadge(L, up)}</div>
 </div>
-</article>
-<div class="card dashed" style="margin-top:28px"><img src="${up}assets/img/dostlar/14.webp" width="240" height="250" alt=""><h3>${t.nextH}</h3><p>${t.nextP}</p></div>
+</section>
+<section class="durak sag" id="next" data-durak><div class="soz">
+<h2>${s.nextH}</h2>
+<p>${s.nextP}</p>
 </div></section>
-<section id="about"><div class="wrap two" style="align-items:center">
-<div><h2>${t.aboutH}</h2>${t.aboutP.map(p => `<p>${p}</p>`).join("")}</div>
-<div class="parade few" style="max-width:420px">${[9, 5, 16].map(i => `<img src="${up}assets/img/dostlar/${i}.webp" width="240" height="250" alt="">`).join("")}</div>
+<section class="durak" id="about" data-durak><div class="soz">
+<h2>${s.aboutH}</h2>
+${s.aboutP.map(p => `<p>${p}</p>`).join("")}
 </div></section>
-${hill("#dff5e6", true)}
-<section id="promise" class="mintbg"><div class="wrap">
-<div class="head"><h2>${t.promiseH}</h2></div>
-<ul class="promise">${t.promise.map(([ic, h, p]) => `<li><span class="ico">${I[ic]}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("")}</ul>
-</div></section>
-${hill("#dff5e6")}
-<section id="contact"><div class="wrap center">
-<h2>${t.contactH}</h2>
-<p class="lead">${t.contactP}</p>
-<div class="btns"><a class="btn pink" href="mailto:${EMAIL}">${I.mail} ${EMAIL}</a></div>
-<p class="note">${t.pressNote} <a href="${ht}#press">${t.press}</a>.</p>
+<section class="durak yaz" id="contact" data-durak><div class="soz">
+<h2>${s.contactH}</h2>
+<a class="posta" href="mailto:${EMAIL}">${EMAIL}</a>
+<p>${t.contactP}</p>
+<p>${t.pressNote} <a href="${ht}#press">${t.press}</a>.</p>
 </div></section>
 </main>
-` + footer(L, o);
+<footer class="alt"><div class="kap">
+<a href="${ht}">${t.htName}</a><a href="${up}homewardtails/${L === "tr" ? "gizlilik" : "privacy"}/">${t.footer.privacy}</a>${dil("", t.otherName)}
+<p>© 2026 Omsu Labs. ${s.footTheme}</p>
+</div></footer>
+<script src="${up}assets/js/site.js?v=${V}" defer></script>
+<script src="${up}assets/js/sahne.js?v=${SV}" defer></script>
+</body>
+</html>
+`;
 }
 
 // ---------- Homeward Tails sayfası ----------
