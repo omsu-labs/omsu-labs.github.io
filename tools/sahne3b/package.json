@@ -1,2 +1,2 @@
 { "private": true, "type": "module", "scripts": { "paket": "esbuild sayfa.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../../assets/js/sahne3b.js" },
-  "dependencies": { "three": "0.180.0" }, "devDependencies": { "esbuild": "*", "@gltf-transform/core": "*", "@gltf-transform/functions": "*", "meshoptimizer": "*", "three-mesh-bvh": "0.9.1" } }
+  "dependencies": { "three": "0.180.0" }, "devDependencies": { "esbuild": "*", "gl": "*", "sharp": "*" } }
