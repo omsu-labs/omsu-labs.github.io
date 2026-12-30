@@ -16,15 +16,16 @@ Stüdyo sitesi (GitHub Pages): https://omsu-labs.github.io/  · main dalına gir
 
 ## Stüdyo ana sayfası (sahne)
 - Metinleri `tools/build.js` içindeki `ST`, stili `assets/css/sahne.css`. `site.css` bu sayfada yüklenmez; oyun sayfaları kendi görünümünde kalır.
-- Arkada tek bir canlı 3 boyutlu sahne durur (`assets/js/sahne3b.js`, three.js 0.180, MIT). Sayfa açıldıktan sonra iner; kaydırınca kamera beş duraktan geçer. Açılamazsa ya da cihaz yetişemezse `assets/img/sahne/` içindeki hazır resim kalır. "Hareketi azalt" açıksa sahne durur.
-- Hız: ışık ve gölge karede hesaplanmaz, `pisir.mjs` önceden pişirir (`assets/sahne/isik.bin`). Sayfa kare süresini ölçüp dört kademe arasında kendi iner çıkar; ekran kartı yoksa ya da yetişemezse `assets/img/sahne/durak/` içindeki hazır resimlere geçer. Ekran kartı kullanılamayan geniş ekranda resmin yerine aynı durağın sessiz, 6 saniyelik döngüsü oynar (`assets/video/sahne/`, `klip.mjs` çizer). Model, ışık ya da kamera değişirse `sik.mjs`, sonra `pisir.mjs` çalışır; durak resimleri ve döngüler yeniden çizilir.
+- Sayfa tepeden bakılan bir çekim stüdyosu: 1 numarada Pati Yolu, 2 numarada örtülü sıradaki oyun, 3 numara boş. Arkada tek bir canlı 3 boyutlu sahne durur (`assets/js/sahne3b.js`, three.js 0.180, MIT); kaydırınca kamera beş durağa uçar. "Hareketi azalt" açıksa durur.
+- Görünüş Blender'dan gelir: ışık, gölge ve malzeme dokulara pişirilir (`assets/sahne/`, `gece-*` ve `gunduz-*`; `-b` bilgisayar, `-k` küçük, `-t` telefon), sayfa yalnız gösterir. Yalnız görünen modun dokuları iner. Dik ekranın ayrı yerleşimi ve zemini var.
+- Ekran kartı kullanılamıyorsa ya da cihaz yetişemezse hazır görüntüler: `assets/img/sahne/durak/` (her durağın resmi), geniş ekranda `assets/video/sahne/` (durak döngüleri ve kaydırmayla ilerleyen `*-ucus.mp4`).
 - Işık düğmesi `assets/js/sahne.js`; seçim yalnız cihazda (`omsu_theme`) durur. Çerez ve izleyici yok.
-- Kaynaklar `tools/sahne3b/`: `model.py` (Blender bpy, `ham.glb` üretir), `sik.mjs` (`ham.glb` -> `assets/sahne/sahne.bin`), `kedi_doku.py` (Pofuduk'un dokuları), `sayfa.js` + `sahne3b.js` + `coz.js` (`npm i && npm run paket`).
+- Kaynaklar `tools/sahne3b/` (sırayla): `taban.py` modeller, `depo.py` sahne ve ışık (`ortak.py` yardımcılar), `geo.py` hafif geometri (`depo.bin`), `pisir.py` dokular (`GUN=1` gündüz, `DIK=1` telefon), `web.py` webp; sonra `npm i && npm run paket`. `klip.mjs` hazır görüntüleri çizer. Durak ya da yerleşim değişirse `depo.py` ile `sahne3b.js` içindeki `YERLESIM` birlikte değişir. Yazı tipi ve örtü dosyaları proje dosyalarında (`site-sahne/kaynak4/`).
 - Sahne, stil ya da betik değişince `build.js` içindeki `SV` sayısını artır.
 
 ## Kurallar
 - Çerez yok, ölçüm/izleme yok, dış kaynak (yazı tipi, kütüphane, CDN) yok. Kitle çocuk da içeriyor.
-- Başlık yazı tipi Baloo 2 (SIL OFL lisanslı) sitenin içinde: `assets/fonts/baloo2.woff2` (Latin + Türkçe harfler, ~38 KB) ve lisansı `assets/fonts/OFL-baloo2.txt`. Dışarıdan yüklenmez.
+- Stüdyo ana sayfasının yazı tipleri Saira ve Saira Stencil One (SIL OFL, `assets/fonts/OFL-saira.txt`). Oyun sayfalarının başlık yazı tipi Baloo 2 (SIL OFL lisanslı) sitenin içinde: `assets/fonts/baloo2.woff2` (Latin + Türkçe harfler, ~38 KB) ve lisansı `assets/fonts/OFL-baloo2.txt`. Dışarıdan yüklenmez.
 - Google Play rozeti mağaza sayfası açılınca eklenecek (resmi rozet sadece gerçek bağlantıyla ve değiştirilmeden kullanılabiliyor). O zamana kadar "Yakında Google Play'de" yazısı var.
 - Gizlilik sayfalarının metnine dokunulmaz; `build.js` sadece sitenin üst çubuğunu ve alt bilgisini çevresine sarar (`<!--politika-->` işaretleri arası). Politika değişince yeni HTML'yi (düz hali de olur) iki dosyaya koy, `node tools/build.js` çalıştır.
 

@@ -310,26 +310,26 @@ function puzzle(L, up) {
 }
 
 // ---------- stüdyo ana sayfası: stüdyo sahnesi ----------
-// Kendi stili (assets/css/sahne.css) ve ışık düğmesi (assets/js/sahne.js) var; site.css yüklenmez. Sahne resimleri: assets/img/sahne/ (Blender, kaynak proje dosyalarında site-sahne/kaynak).
+// Tepeden bakılan stüdyo. Kendi stili (assets/css/sahne.css) ve ışık düğmesi (assets/js/sahne.js) var; site.css yüklenmez. Sahnenin kaynağı: tools/sahne3b/ (Blender betikleri ve three.js).
 // Kural: buradaki stüdyo cümleleri her oyun için doğru kalmalı. Bir oyuna özgü söz (süre yok, can yok...) o oyunun kapağına yazılır.
-const SV = "7";   // sahne.css / sahne.js önbellek sürümü
+const SV = "8";   // sahne.css / sahne.js önbellek sürümü
 const ST = {
   en: {
     title: "Omsu Labs: independent game studio", desc: "Omsu Labs is a two-person independent game studio from Türkiye. Play our first game, Homeward Tails, free in your browser.",
-    nav: [["games", "Games"], ["about", "Studio"], ["contact", "Contact"]], light: "Daylight view",
+    nav: [["games", "Games"], ["about", "Studio"], ["contact", "Contact"]], light: ["Day", "Night"],
     h1: "Every game gets its own stage.", lead: "Omsu Labs is a two-person game studio from Türkiye. Each of our games has its own look, its own rules and its own world.",
     play: "Play Homeward Tails in your browser", next: "Next game", gamesH: "Now on stage",
-    ipucu: ["The light follows you. Tap Pofuduk, turn the path tiles, pull at the cloth.", "Tap Pofuduk, turn the path tiles, pull at the cloth."], pati: ["Turn the tiles and open a way home for 18 little friends.", "No lives or energy bars, and no account needed."], nextH: "The next game is under the cloth", nextP: "It's a different kind of game. We'll uncover it right here when it's ready.",
+    pati: ["Turn the tiles and open a way home for 18 little friends.", "No lives or energy bars, and no account needed."], nextH: "The next game is under the cloth", nextP: "It's a different kind of game. We'll uncover it right here when it's ready.",
     aboutH: "Two people build everything here", aboutP: ["We make the games we want to play ourselves, and we don't stick to one genre. Our first is a calm puzzle. The next one is something else entirely.",
       "Homeward Tails has its own page, where ads, prices and privacy are explained in plain words."],
     contactH: "Write to us", footTheme: "This site uses no cookies and no tracking.",
   },
   tr: {
     title: "Omsu Labs: bağımsız oyun stüdyosu", desc: "Omsu Labs, Türkiye'den iki kişilik bağımsız bir oyun stüdyosu. İlk oyunumuz Pati Yolu'nu tarayıcında ücretsiz oyna.",
-    nav: [["games", "Oyunlar"], ["about", "Stüdyo"], ["contact", "İletişim"]], light: "Gündüz görünümü",
+    nav: [["games", "Oyunlar"], ["about", "Stüdyo"], ["contact", "İletişim"]], light: ["Gündüz", "Gece"],
     h1: "Her oyun kendi sahnesinde.", lead: "Omsu Labs, Türkiye'den iki kişilik bir oyun stüdyosu. Her oyunumuzun görüntüsü, kuralları ve dünyası kendine ait.",
     play: "Pati Yolu'nu tarayıcında oyna", next: "Sıradaki oyun", gamesH: "Şimdi sahnede",
-    ipucu: ["Işık seni izliyor. Pofuduk'a dokun, yolu çevir, örtüyü yokla.", "Pofuduk'a dokun, yolu çevir, örtüyü yokla."], pati: ["Karoları çevir, 18 minik dosta evinin yolunu aç.", "Can ya da enerji yok, hesap da gerekmiyor."], nextH: "Sıradaki oyun örtünün altında", nextP: "Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.",
+    pati: ["Karoları çevir, 18 minik dosta evinin yolunu aç.", "Can ya da enerji yok, hesap da gerekmiyor."], nextH: "Sıradaki oyun örtünün altında", nextP: "Başka türden bir oyun. Hazır olunca örtüsünü burada açacağız.",
     aboutH: "Buradaki her şeyi iki kişi yapıyor", aboutP: ["Kendimizin oynamak istediği oyunları yapıyoruz ve tek bir türe bağlı kalmıyoruz. İlki sakin bir bulmaca. Sıradaki bambaşka bir şey.",
       "Pati Yolu'nun kendi sayfası var. Reklam, ücret ve gizlilik bilgisi orada açık açık yazıyor."],
     contactH: "Bize yaz", footTheme: "Bu sitede çerez ve izleme yok.",
@@ -340,35 +340,35 @@ const logoTek = I.logo.replace(/fill="#ff8fb1"/, 'fill="none"').replace(/<ellips
 function studio(L) {
   const t = T[L], s = ST[L], up = L === "en" ? "" : "../", home = up + t.dir, ht = up + "homewardtails/" + t.dir, play = up + "homewardtails/play/";
   const o = { up, paths: { en: "", tr: "tr/" }, title: s.title, desc: s.desc, og: "studio",
-    extraHead: `<link rel="preload" href="${up}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    extraHead: `<link rel="preload" href="${up}assets/fonts/saira-sablon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${up}assets/fonts/saira-400.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var o=localStorage.getItem("omsu_theme");if(o==="dark"||o==="light")document.documentElement.setAttribute("data-theme",o)}catch(e){}</script>
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: "Omsu Labs", url: SITE + "/",
       logo: `${SITE}/assets/img/apple-touch-icon.png`, email: EMAIL, description: ST.en.desc })}</script>\n` };
   const other = L === "en" ? "tr/" : "../", dil = (cls, txt) => `<a${cls} href="${other}" hreflang="${t.other}" lang="${t.other}" data-lang="${t.other}" title="${t.otherName}">${txt}</a>`;
   return head(L, o)
     .replace(`<link rel="stylesheet" href="${up}assets/css/site.css?v=${V}">`, `<link rel="stylesheet" href="${up}assets/css/sahne.css?v=${SV}">`)
-    .replace('<meta name="theme-color" content="#fff7ef">', '<meta name="theme-color" content="#e4e9ea" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#04141b" media="(prefers-color-scheme: dark)">')
+    .replace('<meta name="theme-color" content="#fff7ef">', '<meta name="theme-color" content="#b9bab0" media="(prefers-color-scheme: light)">\n<meta name="theme-color" content="#0b141b" media="(prefers-color-scheme: dark)">')
     .replace('class="skip"', 'class="atla"') + `
 <header class="ust"><div class="kap">
 <a class="marka" href="${home || "./"}">${logoTek}</a>
 <nav aria-label="Menu">${s.nav.map(([k, n]) => `<a href="#${k}">${n}</a>`).join("")}</nav>
-<button class="isik" type="button" role="switch" aria-checked="false" aria-label="${s.light}" title="${s.light}" hidden><i><svg class="ay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></svg></i></button>
+<button class="isik" type="button" hidden><span class="gunduze"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg>${s.light[0]}</span><span class="geceye"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>${s.light[1]}</span></button>
 ${dil(' class="dil"', t.otherShort)}
 </div></header>
 <div class="dunya" aria-hidden="true"><div class="set gun"></div><div class="set gec"></div></div>
 <main id="main">
 <section class="durak acilis" data-durak><div class="soz">
 <h1>${s.h1}</h1>
-<p>${s.lead}</p>
-<a class="dg" href="${play}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>${s.play}</a>
-<p class="ipucu" hidden><span class="fareli">${s.ipucu[0]}</span><span class="parmakli">${s.ipucu[1]}</span></p>
+<div class="yan"><p>${s.lead}</p>
+<a class="dg" href="${play}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg>${s.play}</a></div>
 </div></section>
 <section class="durak oyun" id="games" data-durak aria-label="${s.gamesH}">
 <div class="soz pati" id="homewardtails">
-<div class="ad"><img src="${up}assets/img/homewardtails-icon.webp" width="84" height="84" alt=""><h2>${t.htName}</h2></div>
+<h2>${t.htName}</h2>
 <p>${s.pati[0]}</p>
 <p id="promise">${s.pati[1]}</p>
-<div class="dugmeler"><a class="btn go" href="${play}">${I.play} ${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a>${playBadge(L, up)}</div>
+<div class="dugmeler"><a class="btn go" href="${play}"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1l10 6-10 6z"/></svg>${t.playFree}</a><a class="btn" href="${ht}">${t.gamePage}</a>${playBadge(L, up)}</div>
 </div>
 </section>
 <section class="durak sag" id="next" data-durak><div class="soz">
@@ -382,8 +382,8 @@ ${s.aboutP.map(p => `<p>${p}</p>`).join("")}
 <section class="durak yaz" id="contact" data-durak><div class="soz">
 <h2>${s.contactH}</h2>
 <a class="posta" href="mailto:${EMAIL}">${EMAIL}</a>
-<p>${t.contactP}</p>
-<p>${t.pressNote} <a href="${ht}#press">${t.press}</a>.</p>
+<div class="yan"><p>${t.contactP}</p>
+<p>${t.pressNote} <a href="${ht}#press">${t.press}</a>.</p></div>
 </div></section>
 </main>
 <footer class="alt"><div class="kap">

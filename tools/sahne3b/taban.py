@@ -129,15 +129,15 @@ def kaynak(ad,bm,M,vox,it,dec,ust,uv):
     o.location=ust; return o
 kediM=mat('kedi',r=.62,tex=None); K0=Vector((-2.05,-.1,.4)); KS=1.0   # ayak noktası
 # kafa merkezi yerelde (0,0,0), yarıçap .62
-bm=bmesh.new(); ell(bm,(0,0,0),(.66,.56,.58),s=40)
+bm=bmesh.new(); ell(bm,(0,0,0),(.66,.56,.58),s=64)
 for q in(-1,1):
     [ell(bm,(q*(.36+.21*t),.03,.30+.62*t),(.235*(1-t)**.8+.02,.135*(1-t)**.7+.02,.11),None,14) for t in [i/9 for i in range(10)]]
     for i,(z,l) in enumerate(((-.12,.12),(-.24,.13),(-.35,.11))): kon(bm,(q*(.55-i*.055),-.02,z+.02),(q*(.70+l*.35-i*.085),-.03,z-.055),.085,.004,.8)
-kafa=kaynak('kedi_kafa',bm,kediM,.022 if not HIZ else .04,5,.42,K0+Vector((0,-.02,1.16)),lambda c:((.5+c.x/.62*.345)*.5,.5+c.z/.62*.345+.0))
+kafa=kaynak('kedi_kafa',bm,kediM,.016,7,1,K0+Vector((0,-.02,1.16)),lambda c:((.5+c.x/.62*.345)*.5,.5+c.z/.62*.345+.0))
 bm=bmesh.new(); ell(bm,(0,0,.36),(.33,.29,.36)); ell(bm,(0,0,.24),(.36,.31,.24))
 for q in(-1,1):
     ell(bm,(q*.17,-.12,.07),(.145,.21,.09)); ell(bm,(q*.30,-.10,.36),(.095,.12,.20),Matrix.Rotation(q*.35,4,'Y'))
-govde=kaynak('kedi_govde',bm,kediM,.018 if not HIZ else .03,4,.4,K0,lambda c:(.5+(.5+c.x*.8)*.5,.12+c.z*.95))
+govde=kaynak('kedi_govde',bm,kediM,.014,6,1,K0,lambda c:(.5+(.5+c.x*.8)*.5,.12+c.z*.95))
 ku=tube(kediM,[(.16,.22,.12),(.42,.42,.16),(.60,.40,.40),(.56,.36,.68),(.62,.34,.84)],[.075,.08,.08,.075,.05]); ku.location=K0
 dg=bpy.context.evaluated_depsgraph_get(); n=bpy.data.meshes.new_from_object(ku.evaluated_get(dg)); bpy.data.objects.remove(ku); n.transform(Matrix.Translation((-.16,-.22,-.12)))
 kuy=bpy.data.objects.new('kedi_kuyruk',n); C.objects.link(kuy); kuy.location=K0+Vector((.16,.22,.12)); bit(kuy,kediM)
@@ -212,24 +212,8 @@ def kiris():
             if i%2: a,b=b,a
             silindir(metal,(x0,*a),(x1,*b),.017,5)
 grup('kiris',kiris)
-# ---- AO: köşe rengine pişir ----
-obs=[o for o in bpy.data.objects if o.type=='MESH']; bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
-for o in obs:
-    if o.modifiers: m=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data=m
-W=bpy.data.worlds.new('w'); S.world=W; W.light_settings.distance=.9; S.render.engine='CYCLES'; S.cycles.samples=8 if HIZ else 48; S.render.bake.target='VERTEX_COLORS'
-yerel={'kamera_ayak','kamera_kelle','kamera_ekran','kasalar','lamba_kol','lamba_kelle','lamba_cam','kiris'}
-for i,o in enumerate(obs):
-    if o.name in yerel: o.location.x+=40+['kamera_ayak','kasalar','lamba_kol','lamba_kelle','kiris'].index({'kamera_kelle':'kamera_ayak','kamera_ekran':'kamera_ayak','lamba_cam':'lamba_kelle'}.get(o.name,o.name))*30
-z=bpy.data.meshes.new('z'); z.from_pydata([(-60,-60,0),(260,-60,0),(260,60,0),(-60,60,0)],[],[(0,1,2,3)]); zo=bpy.data.objects.new('z',z); C.objects.link(zo)
-bpy.ops.object.select_all(action='DESELECT')
-for o in obs: a=o.data.color_attributes.new('AO','BYTE_COLOR','POINT'); o.data.color_attributes.active_color=a; o.data.color_attributes.render_color_index=0; o.select_set(True)
-bpy.context.view_layer.objects.active=obs[0]; bpy.ops.object.bake(type='AO')
-bpy.data.objects.remove(zo)
-for o in obs:
-    if o.name in yerel: o.location.x-=40+['kamera_ayak','kasalar','lamba_kol','lamba_kelle','kiris'].index({'kamera_kelle':'kamera_ayak','kamera_ekran':'kamera_ayak','lamba_cam':'lamba_kelle'}.get(o.name,o.name))*30
 
-import numpy as np
-for o in obs:
-    a=o.data.color_attributes['AO']; v=np.zeros(len(a.data)*4,np.float32); a.data.foreach_get('color',v); v=v.reshape(-1,4); print('AO',o.name,round(float(v[:,:3].mean()),2)); v[:,:3]=1-(1-v[:,:3])*.72; a.data.foreach_set('color',v.ravel())
-print('UCGEN',sum(len(p.vertices)-2 for o in obs for p in o.data.polygons)); [print(o.name,sum(len(p.vertices)-2 for p in o.data.polygons)) for o in obs]
-bpy.ops.export_scene.gltf(filepath=f'{H}/ham.glb',export_format='GLB',export_apply=True,export_vertex_color='ACTIVE',export_all_vertex_colors=True,export_active_vertex_color_when_no_material=True,export_yup=True,export_image_format='JPEG',export_jpeg_quality=88)
+bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
+for o in [o for o in bpy.data.objects if o.type=='MESH' and o.modifiers]: m=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data=m
+for o in bpy.data.objects: print('NES',o.name,[round(v,2) for v in o.location],[round(v,2) for v in o.dimensions],len(o.data.polygons))
+bpy.ops.wm.save_as_mainfile(filepath='/home/user/w/v3/taban.blend')
